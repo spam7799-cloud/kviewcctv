@@ -167,17 +167,23 @@ a:hover {
   width: 100%;
   height: 100%;
   z-index: 1;
+  background: #b7e6f9;
 }
 
-/* 부드러운 파스텔/카툰 일러스트 톤 지도 필터 */
-#cctv-map.map-tone--cartoon .leaflet-tile-pane {
-  filter: saturate(0.84) brightness(1.06) contrast(0.92) sepia(0.08);
-  transition: filter 0.3s ease;
+/* 카툰 일러스트 모드: 원본 SVG 파스텔 색감 유지 */
+#cctv-map.map-tone--illustrated {
+  background: #b7e6f9;
+}
+
+/* 실제 도로 지도(VWorld/OSM) 모드: 깔끔한 소프트 톤 유지 */
+#cctv-map.map-tone--real .leaflet-tile-pane {
+  filter: saturate(0.95) brightness(1.02) contrast(0.98);
+  transition: filter 0.25s ease;
 }
 
 #cctv-map.map-tone--satellite .leaflet-tile-pane {
-  filter: saturate(1.02) contrast(1.02);
-  transition: filter 0.3s ease;
+  filter: saturate(1.03) contrast(1.02);
+  transition: filter 0.25s ease;
 }
 
 /* 기본 Leaflet 컨트롤 깔끔하게 최소화 */
@@ -451,11 +457,49 @@ a:hover {
   gap: 8px;
 }
 
-.map-float-br {
+.map-float-br-stack {
   position: absolute;
   right: 16px;
-  bottom: 26px;
+  bottom: 24px;
   z-index: 800;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.map-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  gap: 3px;
+}
+
+.mode-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.mode-btn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.mode-btn.is-active {
+  background: #111827;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.22);
+}
+
+.map-float-br {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1236,8 +1280,19 @@ a:hover {
 
   .map-float-tr {
     top: auto;
-    bottom: 76px;
+    bottom: 118px;
     right: 16px;
+  }
+
+  .map-float-br-stack {
+    right: 12px;
+    bottom: 66px;
+    gap: 8px;
+  }
+
+  .mode-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
   }
 
   .cam-drawer {

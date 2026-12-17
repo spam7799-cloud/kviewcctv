@@ -113,13 +113,25 @@
   if (!mapEl || typeof L === 'undefined') return;
 
   const map = L.map('cctv-map', {
-    center: [37.72, 128.45],
+    center: [37.75, 128.42],
     zoom: 9,
-    minZoom: 7,
+    minZoom: 8,
     maxZoom: 18,
     zoomControl: false, // 우하단 애플 스타일 플로팅 줌 버튼 사용
   });
 
+  // 1단계: 강원도 실제 위경도(Web Mercator)에 맞춘 카툰/일러스트 SVG 오버레이
+  const CARTOON_BOUNDS = [
+    [35.8, 125.0],
+    [39.8, 131.6],
+  ];
+  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg', CARTOON_BOUNDS, {
+    interactive: false,
+    opacity: 1,
+    attribution: '&copy; Gangwon Cartoon Illustration',
+  });
+
+  // 2단계: 실제 도로 지도 (VWorld 우선 + OpenStreetMap 자동 폴백)
   const vworldKey = String(config.vworldApiKey || '').trim();
   const hasVworldKey = Boolean(vworldKey && vworldKey !== 'your_vworld_api_key_here');
 
@@ -172,22 +184,31 @@
     }),
   };
 
-  let currentTileKey = hasVworldKey ? 'vworldBase' : 'osm';
-  let currentTile = tileLayers[currentTileKey].addTo(map);
+  let currentBaseKey = 'cartoon';
+  let lastRealTileKey = hasVworldKey ? 'vworldBase' : 'osm';
+  let activeBaseLayer = cartoonOverlay.addTo(map);
 
-  function syncMapTone(tileKey) {
-    if (tileKey === 'vworldSat') {
-      mapEl.classList.remove('map-tone--cartoon');
+  function syncModeUI(baseKey) {
+    const isCartoon = baseKey === 'cartoon';
+    mapEl.classList.remove('map-tone--illustrated', 'map-tone--real', 'map-tone--satellite');
+    if (isCartoon) {
+      mapEl.classList.add('map-tone--illustrated');
+    } else if (baseKey === 'vworldSat') {
       mapEl.classList.add('map-tone--satellite');
     } else {
-      mapEl.classList.remove('map-tone--satellite');
-      mapEl.classList.add('map-tone--cartoon');
+      mapEl.classList.add('map-tone--real');
     }
+
+    document.querySelectorAll('[data-map-mode]').forEach((btn) => {
+      const m = btn.getAttribute('data-map-mode');
+      btn.classList.toggle('is-active', (isCartoon && m === 'cartoon') || (!isCartoon && m === 'real'));
+    });
+
     document.querySelectorAll('[data-tile-option]').forEach((btn) => {
-      btn.classList.toggle('is-selected', btn.getAttribute('data-tile-option') === tileKey);
+      btn.classList.toggle('is-selected', btn.getAttribute('data-tile-option') === baseKey);
     });
   }
-  syncMapTone(currentTileKey);
+  syncModeUI('cartoon');
 
   let vworldConsecutiveErrors = 0;
   let vworldFallbackTriggered = false;
@@ -203,24 +224,36 @@
   }
 
   function switchToTile(key) {
+    if (key === 'cartoon') {
+      if (activeBaseLayer !== cartoonOverlay) {
+        if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+        activeBaseLayer = cartoonOverlay.addTo(map);
+      }
+      currentBaseKey = 'cartoon';
+      syncModeUI('cartoon');
+      return;
+    }
+
     const nextLayer = tileLayers[key];
     if (!nextLayer) {
-      if (currentTile !== tileLayers.osm) {
-        map.removeLayer(currentTile);
-        currentTile = tileLayers.osm.addTo(map);
+      if (activeBaseLayer !== tileLayers.osm) {
+        if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+        activeBaseLayer = tileLayers.osm.addTo(map);
       }
-      currentTileKey = 'osm';
-      syncMapTone('osm');
+      currentBaseKey = 'osm';
+      lastRealTileKey = 'osm';
+      syncModeUI('osm');
       showToast(TEXT.vworldNoKey);
       return;
     }
 
-    if (currentTile !== nextLayer) {
-      map.removeLayer(currentTile);
-      currentTile = nextLayer.addTo(map);
+    if (activeBaseLayer !== nextLayer) {
+      if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+      activeBaseLayer = nextLayer.addTo(map);
     }
-    currentTileKey = key;
-    syncMapTone(key);
+    currentBaseKey = key;
+    lastRealTileKey = key;
+    syncModeUI(key);
   }
 
   ['vworldBase', 'vworldWhite', 'vworldSat'].forEach((vKey) => {
@@ -232,7 +265,7 @@
     });
 
     layer.on('tileerror', () => {
-      if (currentTileKey !== vKey) return;
+      if (currentBaseKey !== vKey) return;
       vworldConsecutiveErrors += 1;
       if (vworldConsecutiveErrors >= 3 && !vworldFallbackTriggered) {
         vworldFallbackTriggered = true;
@@ -732,6 +765,21 @@
       const target = QUICK_JUMPS[key];
       if (!target) return;
       map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.7 });
+      closeAllPopovers();
+    });
+  });
+
+  // 우하단 카툰 지도 / 실제 지도(VWorld) 전환 스위치
+  document.querySelectorAll('[data-map-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-map-mode');
+      vworldConsecutiveErrors = 0;
+      vworldFallbackTriggered = false;
+      if (mode === 'cartoon') {
+        switchToTile('cartoon');
+      } else {
+        switchToTile(lastRealTileKey);
+      }
       closeAllPopovers();
     });
   });

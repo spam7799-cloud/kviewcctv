@@ -174,6 +174,10 @@ async function main() {
   await fs.copyFile(path.join(SRC_DIR, 'styles', 'main.css'), path.join(DIST_DIR, 'assets', 'main.css'));
   await fs.copyFile(path.join(SRC_DIR, 'client', 'map-app.js'), path.join(DIST_DIR, 'assets', 'map-app.js'));
   await fs.copyFile(path.join(SRC_DIR, 'client', 'cam-player.js'), path.join(DIST_DIR, 'assets', 'cam-player.js'));
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map.svg'),
+    path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map.svg')
+  );
   await fs.copyFile(path.join(DATA_DIR, 'cameras.json'), path.join(DIST_DIR, 'data', 'cameras.json'));
   await fs.writeFile(
     path.join(DIST_DIR, 'data', 'weather.json'),

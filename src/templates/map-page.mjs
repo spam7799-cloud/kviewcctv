@@ -168,7 +168,7 @@ export function renderMapPage({
   const bodyHtml = `
   <main>
     <div class="map-stage">
-      <div id="cctv-map" class="map-tone--cartoon" role="region" aria-label="${
+      <div id="cctv-map" class="map-tone--illustrated" role="region" aria-label="${
         isEn ? 'Gangwon CCTV Interactive Map' : '강원도 실시간 CCTV 지도'
       }"></div>
 
@@ -284,11 +284,12 @@ export function renderMapPage({
             <span>${isEn ? 'Map Style' : '지도 스타일'}</span>
           </button>
           <div id="style-popover" class="tool-popover" role="menu">
-            <button type="button" class="popover-item is-selected" data-tile-option="vworldBase">${isEn ? 'VWorld Pastel (Default)' : 'VWorld 파스텔 (기본)'}</button>
-            <button type="button" class="popover-item" data-tile-option="vworldWhite">${isEn ? 'VWorld Light' : 'VWorld 백지도'}</button>
-            <button type="button" class="popover-item" data-tile-option="vworldSat">${isEn ? 'VWorld Satellite' : 'VWorld 위성'}</button>
-            <button type="button" class="popover-item" data-tile-option="osm">OpenStreetMap</button>
-            <button type="button" class="popover-item" data-tile-option="topo">${isEn ? 'Topo / Elevation' : '지형 · 등고선'}</button>
+            <button type="button" class="popover-item is-selected" data-tile-option="cartoon">🎨 ${isEn ? 'Cartoon Gangwon (Default)' : '카툰 일러스트 (기본)'}</button>
+            <button type="button" class="popover-item" data-tile-option="vworldBase">🗺️ ${isEn ? 'VWorld Road Map' : 'VWorld 실제 도로'}</button>
+            <button type="button" class="popover-item" data-tile-option="vworldWhite">⬜ ${isEn ? 'VWorld Light' : 'VWorld 백지도'}</button>
+            <button type="button" class="popover-item" data-tile-option="vworldSat">🛰️ ${isEn ? 'VWorld Satellite' : 'VWorld 위성'}</button>
+            <button type="button" class="popover-item" data-tile-option="osm">🌍 OpenStreetMap</button>
+            <button type="button" class="popover-item" data-tile-option="topo">⛰️ ${isEn ? 'Topo / Elevation' : '지형 · 등고선'}</button>
           </div>
         </div>
 
@@ -298,10 +299,23 @@ export function renderMapPage({
         </a>
       </div>
 
-      <!-- Floating Bottom-Right: Apple-style Zoom Controls -->
-      <div class="map-float-br" aria-label="${isEn ? 'Zoom Controls' : '지도 확대 축소'}">
-        <button id="zoom-in-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom in' : '확대'}">+</button>
-        <button id="zoom-out-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom out' : '축소'}">&minus;</button>
+      <!-- Floating Bottom-Right: Cartoon/Real Mode Switch + Apple-style Zoom Controls -->
+      <div class="map-float-br-stack">
+        <div class="glass-pill map-mode-switch" role="group" aria-label="${
+          isEn ? 'Map View Mode' : '지도 모드 전환'
+        }">
+          <button type="button" class="mode-btn is-active" data-map-mode="cartoon">🎨 ${
+            isEn ? 'Cartoon Map' : '카툰 지도'
+          }</button>
+          <button type="button" class="mode-btn" data-map-mode="real">🗺️ ${
+            isEn ? 'Real Map (VWorld)' : '실제 지도(VWorld)'
+          }</button>
+        </div>
+
+        <div class="map-float-br" aria-label="${isEn ? 'Zoom Controls' : '지도 확대 축소'}">
+          <button id="zoom-in-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom in' : '확대'}">+</button>
+          <button id="zoom-out-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom out' : '축소'}">&minus;</button>
+        </div>
       </div>
 
       <div id="map-toast" class="map-toast" role="status" aria-live="polite"></div>
