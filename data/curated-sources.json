@@ -20,7 +20,25 @@
     "titleEn": "Daegwallyeong Pass Summit Road",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 평창군",
-    "tags": ["대관령", "고개", "적설", "영동", "별보기"]
+    "tags": [
+      "대관령",
+      "고개",
+      "적설",
+      "영동",
+      "별보기"
+    ],
+    "bestSeason": "5~9월 (은하수) / 12~2월 (설경·겨울 별자리)",
+    "bestSeasonEn": "May–Sep (Milky Way) / Dec–Feb (Snow & Winter Stars)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-yeongdong-daegwallyeong-ic",
@@ -43,7 +61,20 @@
     "titleEn": "Yeongdong Expressway Daegwallyeong IC",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS (로컬 데모 스트림 포함)",
-    "tags": ["영동고속도로", "대관령", "횡계"]
+    "tags": [
+      "영동고속도로",
+      "대관령",
+      "횡계"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-yeongdong-jinbu-ic",
@@ -66,7 +97,20 @@
     "titleEn": "Yeongdong Expressway Jinbu IC",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS (로컬 데모 스트림 포함)",
-    "tags": ["영동고속도로", "진부", "오대산"]
+    "tags": [
+      "영동고속도로",
+      "진부",
+      "오대산"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-yeongdong-pyeongchang-ic",
@@ -89,7 +133,20 @@
     "titleEn": "Yeongdong Expressway Pyeongchang IC",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS",
-    "tags": ["영동고속도로", "평창", "장평"]
+    "tags": [
+      "영동고속도로",
+      "평창",
+      "장평"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-yeongdong-gangneung-jc",
@@ -112,7 +169,20 @@
     "titleEn": "Yeongdong Expressway Gangneung JC",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS",
-    "tags": ["영동고속도로", "강릉", "동해고속도로"]
+    "tags": [
+      "영동고속도로",
+      "강릉",
+      "동해고속도로"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-misiryeong-tunnel-pass",
@@ -135,7 +205,26 @@
     "titleEn": "Misiryeong Pass & Tunnel Road",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 미시령동서관통도로",
-    "tags": ["미시령", "속초", "인제", "폭설", "별보기"]
+    "tags": [
+      "미시령",
+      "속초",
+      "인제",
+      "폭설",
+      "별보기"
+    ],
+    "bestSeason": "5~10월 (드라이브·별보기) / 12~2월 (폭설·설경)",
+    "bestSeasonEn": "May–Oct (Scenic Drive) / Dec–Feb (Snowy Pass)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-hangyeryeong-pass",
@@ -158,7 +247,26 @@
     "titleEn": "Hangyeryeong Mountain Pass (Route 44)",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 원주지방국토관리청",
-    "tags": ["한계령", "설악산", "국도44호선", "고개", "별보기"]
+    "tags": [
+      "한계령",
+      "설악산",
+      "국도44호선",
+      "고개",
+      "별보기"
+    ],
+    "bestSeason": "10월 (단풍) / 5~9월 (은하수) / 12~2월 (겨울 별자리)",
+    "bestSeasonEn": "Oct (Autumn) / May–Sep (Milky Way) / Dec–Feb (Winter Stars)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-jinburyeong-pass",
@@ -181,7 +289,25 @@
     "titleEn": "Jinburyeong Pass (Route 46)",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS",
-    "tags": ["진부령", "고성", "국도46호선", "별보기"]
+    "tags": [
+      "진부령",
+      "고성",
+      "국도46호선",
+      "별보기"
+    ],
+    "bestSeason": "5~9월 (은하수) / 11~2월 (겨울 별자리·설경)",
+    "bestSeasonEn": "May–Sep (Milky Way) / Nov–Feb (Winter Stars & Snow)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-seoul-yangyang-inje-tunnel",
@@ -204,7 +330,24 @@
     "titleEn": "Seoul-Yangyang Expressway Inje-Yangyang Tunnel",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 한국도로공사",
-    "tags": ["서울양양고속도로", "인제양양터널", "양양"]
+    "tags": [
+      "서울양양고속도로",
+      "인제양양터널",
+      "양양"
+    ],
+    "bestSeason": "5~9월 (은하수) / 11~2월 (겨울 별자리·설경)",
+    "bestSeasonEn": "May–Sep (Milky Way) / Nov–Feb (Winter Stars & Snow)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-seoul-yangyang-donghongcheon-ic",
@@ -227,7 +370,19 @@
     "titleEn": "Seoul-Yangyang Expressway Donghongcheon IC",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS",
-    "tags": ["서울양양고속도로", "홍천"]
+    "tags": [
+      "서울양양고속도로",
+      "홍천"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-yeongdong-dunnae-ic",
@@ -250,7 +405,20 @@
     "titleEn": "Yeongdong Expressway Dunnae IC",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS",
-    "tags": ["영동고속도로", "둔내", "횡성"]
+    "tags": [
+      "영동고속도로",
+      "둔내",
+      "횡성"
+    ],
+    "bestSeason": "11~3월 (겨울 결빙·적설 확인) / 연중 상시",
+    "bestSeasonEn": "Nov–Mar (Winter Road & Snow Check) / Year-round",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-taebaek-ssarijae-pass",
@@ -273,7 +441,26 @@
     "titleEn": "Dumundongjae & Ssarijae Pass (Taebaek)",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 태백시",
-    "tags": ["태백", "싸리재", "두문동재", "폭설", "별보기"]
+    "tags": [
+      "태백",
+      "싸리재",
+      "두문동재",
+      "폭설",
+      "별보기"
+    ],
+    "bestSeason": "5~9월 (은하수) / 11~2월 (겨울 별자리·설경)",
+    "bestSeasonEn": "May–Sep (Milky Way) / Nov–Feb (Winter Stars & Snow)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-yongpyong-resort-dragon-plaza",
@@ -296,7 +483,22 @@
     "titleEn": "Mona Yongpyong Ski Resort Dragon Plaza",
     "isFeaturedEn": true,
     "sourceAttribution": "모나 용평 공식 웹캠",
-    "tags": ["용평리조트", "스키장", "평창", "슬로프"]
+    "tags": [
+      "용평리조트",
+      "스키장",
+      "평창",
+      "슬로프"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-balwangsan-peak-cablecar",
@@ -319,7 +521,24 @@
     "titleEn": "Balwangsan Mountain Peak Skywalk (1,458m)",
     "isFeaturedEn": true,
     "sourceAttribution": "모나 용평 발왕산 웹캠",
-    "tags": ["발왕산", "상고대", "설경", "평창", "별보기"]
+    "tags": [
+      "발왕산",
+      "상고대",
+      "설경",
+      "평창",
+      "별보기"
+    ],
+    "bestSeason": "12~2월 (상고대·겨울 별자리) / 6~9월 (고원 은하수)",
+    "bestSeasonEn": "Dec–Feb (Frost & Stars) / Jun–Sep (Highland Milky Way)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-alpensia-ski-resort",
@@ -342,7 +561,21 @@
     "titleEn": "Alpensia Ski Resort & Olympic Jump Tower",
     "isFeaturedEn": true,
     "sourceAttribution": "알펜시아 리조트 공식 웹캠",
-    "tags": ["알펜시아", "스키장", "평창"]
+    "tags": [
+      "알펜시아",
+      "스키장",
+      "평창"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-high1-ski-resort",
@@ -365,7 +598,25 @@
     "titleEn": "High1 Ski Resort Mountain Top & Slopes",
     "isFeaturedEn": true,
     "sourceAttribution": "하이원 리조트 공식 웹캠",
-    "tags": ["하이원", "정선", "스키장", "마운틴탑", "별보기"]
+    "tags": [
+      "하이원",
+      "정선",
+      "스키장",
+      "마운틴탑",
+      "별보기"
+    ],
+    "bestSeason": "12~3월 (스키·설경) / 6~9월 (고원 은하수·피서)",
+    "bestSeasonEn": "Dec–Mar (Ski Season) / Jun–Sep (Highland Milky Way)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "curated-phoenix-pyeongchang-ski",
@@ -388,7 +639,21 @@
     "titleEn": "Phoenix Pyeongchang Snow Park Mont Blanc Peak",
     "isFeaturedEn": true,
     "sourceAttribution": "휘닉스 호텔앤드리조트 공식 웹캠",
-    "tags": ["휘닉스파크", "평창", "스키장"]
+    "tags": [
+      "휘닉스파크",
+      "평창",
+      "스키장"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-vivaldi-park-ski",
@@ -411,7 +676,21 @@
     "titleEn": "Vivaldi Park Ski World Main Slopes",
     "isFeaturedEn": true,
     "sourceAttribution": "소노인터내셔널 비발디파크 공식 웹캠",
-    "tags": ["비발디파크", "홍천", "스키장"]
+    "tags": [
+      "비발디파크",
+      "홍천",
+      "스키장"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-welli-hilli-park-ski",
@@ -434,7 +713,21 @@
     "titleEn": "Welli Hilli Park Snow Park",
     "isFeaturedEn": true,
     "sourceAttribution": "웰리힐리파크 공식 웹캠",
-    "tags": ["웰리힐리", "횡성", "스키장"]
+    "tags": [
+      "웰리힐리",
+      "횡성",
+      "스키장"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-elysian-gangchon-ski",
@@ -457,7 +750,21 @@
     "titleEn": "Elysian Gangchon Ski Resort",
     "isFeaturedEn": true,
     "sourceAttribution": "엘리시안 강촌 공식 웹캠",
-    "tags": ["엘리시안강촌", "춘천", "스키장"]
+    "tags": [
+      "엘리시안강촌",
+      "춘천",
+      "스키장"
+    ],
+    "bestSeason": "12~3월 (스키·스노보드) / 7~8월 (고원 피서)",
+    "bestSeasonEn": "Dec–Mar (Ski & Snowboard) / Jul–Aug (Summer Retreat)",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      7,
+      8
+    ]
   },
   {
     "id": "curated-seoraksan-sogongwon-cablecar",
@@ -480,7 +787,20 @@
     "titleEn": "Seoraksan National Park Sogongwon & Gwongeumseong",
     "isFeaturedEn": true,
     "sourceAttribution": "국립공원공단 실시간 영상",
-    "tags": ["설악산", "권금성", "속초", "설경"]
+    "tags": [
+      "설악산",
+      "권금성",
+      "속초",
+      "설경"
+    ],
+    "bestSeason": "10월 (단풍) / 12~2월 (설악 설경)",
+    "bestSeasonEn": "Oct (Autumn Foliage) / Dec–Feb (Winter Snow)",
+    "bestMonths": [
+      10,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-seoraksan-daecheongbong",
@@ -503,7 +823,20 @@
     "titleEn": "Seoraksan Daecheongbong Peak (1,708m)",
     "isFeaturedEn": true,
     "sourceAttribution": "국립공원공단 실시간 영상",
-    "tags": ["설악산", "대청봉", "겨울산행", "별보기"]
+    "tags": [
+      "설악산",
+      "대청봉",
+      "겨울산행",
+      "별보기"
+    ],
+    "bestSeason": "10월 (단풍) / 12~2월 (상고대·최상급 암흑하늘)",
+    "bestSeasonEn": "Oct (Foliage) / Dec–Feb (Frost & Dark Sky)",
+    "bestMonths": [
+      10,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-odaesan-woljeongsa",
@@ -526,7 +859,21 @@
     "titleEn": "Odaesan National Park Woljeongsa Fir Forest",
     "isFeaturedEn": true,
     "sourceAttribution": "국립공원공단 실시간 영상",
-    "tags": ["오대산", "월정사", "전나무숲", "평창", "별보기"]
+    "tags": [
+      "오대산",
+      "월정사",
+      "전나무숲",
+      "평창",
+      "별보기"
+    ],
+    "bestSeason": "10월 (단풍) / 12~2월 (전나무 눈길·별보기)",
+    "bestSeasonEn": "Oct (Foliage) / Dec–Feb (Snowy Fir Forest)",
+    "bestMonths": [
+      10,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-taebaeksan-cheonjedan",
@@ -549,7 +896,24 @@
     "titleEn": "Taebaeksan National Park Cheonjedan Peak",
     "isFeaturedEn": true,
     "sourceAttribution": "국립공원공단 실시간 영상",
-    "tags": ["태백산", "눈꽃", "상고대", "태백", "별보기"]
+    "tags": [
+      "태백산",
+      "눈꽃",
+      "상고대",
+      "태백",
+      "별보기"
+    ],
+    "bestSeason": "12~2월 (눈꽃산행·겨울 별자리) / 5~8월 (은하수)",
+    "bestSeasonEn": "Dec–Feb (Snow Hiking & Stars) / May–Aug (Milky Way)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-daegwallyeong-sheep-ranch",
@@ -572,7 +936,25 @@
     "titleEn": "Daegwallyeong Sheep Farm & Snow Ridge",
     "isFeaturedEn": true,
     "sourceAttribution": "평창군 관광 / 기상청 관측 연동",
-    "tags": ["대관령", "양떼목장", "설원", "평창", "별보기"]
+    "tags": [
+      "대관령",
+      "양떼목장",
+      "설원",
+      "평창",
+      "별보기"
+    ],
+    "bestSeason": "5~9월 (초원·은하수) / 12~2월 (설원·별보기)",
+    "bestSeasonEn": "May–Sep (Meadows & Milky Way) / Dec–Feb (Snow Ridge)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-anbandegi-stargazing",
@@ -595,7 +977,26 @@
     "titleEn": "Anbandegi Milky Way & Stargazing Spot (1,100m)",
     "isFeaturedEn": true,
     "sourceAttribution": "기상청 실황 · 천문 별보기 관측 포인트",
-    "tags": ["안반데기", "은하수", "별보기", "차박", "강릉"]
+    "tags": [
+      "안반데기",
+      "은하수",
+      "별보기",
+      "차박",
+      "강릉"
+    ],
+    "bestSeason": "5~9월 (은하수·차박) / 11~2월 (겨울 별자리)",
+    "bestSeasonEn": "May–Sep (Milky Way) / Nov–Feb (Winter Constellations)",
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-gyeongpo-beach-gangneung",
@@ -618,7 +1019,22 @@
     "titleEn": "Gyeongpo Beach Gangneung Live Surf & Sunrise",
     "isFeaturedEn": true,
     "sourceAttribution": "강릉시 해변 공식 웹캠",
-    "tags": ["강릉", "경포해변", "동해", "일출"]
+    "tags": [
+      "강릉",
+      "경포해변",
+      "동해",
+      "일출"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-anmok-coffee-street-beach",
@@ -641,7 +1057,22 @@
     "titleEn": "Anmok Beach Coffee Street Gangneung",
     "isFeaturedEn": true,
     "sourceAttribution": "강릉시 해변 웹캠",
-    "tags": ["강릉", "안목해변", "커피거리", "동해"]
+    "tags": [
+      "강릉",
+      "안목해변",
+      "커피거리",
+      "동해"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-sokcho-beach-eye",
@@ -664,7 +1095,21 @@
     "titleEn": "Sokcho Beach & Sokcho Eye Ferris Wheel",
     "isFeaturedEn": true,
     "sourceAttribution": "속초시 관광 라이브",
-    "tags": ["속초", "속초해변", "동해"]
+    "tags": [
+      "속초",
+      "속초해변",
+      "동해"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-naksan-beach-yangyang",
@@ -687,7 +1132,21 @@
     "titleEn": "Naksan Beach & Naksansa Temple Yangyang",
     "isFeaturedEn": true,
     "sourceAttribution": "양양군 해변 웹캠",
-    "tags": ["양양", "낙산해변", "일출"]
+    "tags": [
+      "양양",
+      "낙산해변",
+      "일출"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-yangyang-surfyy-beach",
@@ -710,7 +1169,23 @@
     "titleEn": "Yangyang Hajodae & Surfyy Beach Live Waves",
     "isFeaturedEn": true,
     "sourceAttribution": "양양 서핑·해변 관측",
-    "tags": ["양양", "서피비치", "하조대", "서핑"]
+    "tags": [
+      "양양",
+      "서피비치",
+      "하조대",
+      "서핑"
+    ],
+    "bestSeason": "6~10월 (서핑·파도) / 12~1월 (겨울 일출)",
+    "bestSeasonEn": "Jun–Oct (Surfing) / Dec–Jan (Winter Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-jumunjin-breakwater",
@@ -733,7 +1208,21 @@
     "titleEn": "Jumunjin Breakwater & Harbor Gangneung",
     "isFeaturedEn": false,
     "sourceAttribution": "강릉시 / 해양수산부 항만",
-    "tags": ["주문진", "강릉", "해안"]
+    "tags": [
+      "주문진",
+      "강릉",
+      "해안"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-chuam-candlestick-rock",
@@ -756,7 +1245,22 @@
     "titleEn": "Chuam Candlestick Rock Sunrise Donghae",
     "isFeaturedEn": false,
     "sourceAttribution": "동해시 관광 웹캠",
-    "tags": ["동해", "추암", "촛대바위", "일출"]
+    "tags": [
+      "동해",
+      "추암",
+      "촛대바위",
+      "일출"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   },
   {
     "id": "curated-jeongdongjin-beach",
@@ -780,6 +1284,20 @@
     "isFeaturedEn": false,
     "initialStatus": "offline",
     "sourceAttribution": "강릉시 해변 웹캠",
-    "tags": ["정동진", "강릉", "일출"]
+    "tags": [
+      "정동진",
+      "강릉",
+      "일출"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
   }
 ]

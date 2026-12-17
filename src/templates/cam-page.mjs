@@ -165,19 +165,89 @@ export function renderCamPage({
     })
     .join('');
 
-  const astro5DayHtml = (astro.nightlyForecast || [])
-    .map((d) => {
+  const nights = Array.isArray(astro.nightlyForecast) ? astro.nightlyForecast : [];
+  const firstNight = nights[0] || null;
+  const firstSlots = Array.isArray(firstNight?.slots) ? firstNight.slots : [];
+  const initialSlotIdx = firstSlots.length
+    ? Math.min(firstSlots.length - 1, firstNight.bestSlotIdx || 0)
+    : 0;
+  const initialSlot = firstSlots[initialSlotIdx] || null;
+
+  const astro5DayHtml = nights
+    .map((d, idx) => {
       const isBest = best && d.date === best.date;
-      return `<div class="astro-day-chip ${isBest ? 'is-best' : ''}">
+      return `<button type="button" class="astro-day-chip ${isBest ? 'is-best' : ''} ${
+        idx === 0 ? 'is-active' : ''
+      }" data-page-astro-day="${idx}">
         <span>${escapeHtml(isEn ? d.dateLabelEn : d.dateLabelKo)}</span>
         <strong>${d.score}${isEn ? '' : '점'}</strong>
         <span>${escapeHtml(d.timeRange.slice(0, 5))}</span>
-      </div>`;
+      </button>`;
     })
     .join('');
 
+  const seasonText = isEn ? cam.bestSeasonEn || cam.bestSeason : cam.bestSeason;
+  const seasonMonths = Array.isArray(cam.bestMonths) ? new Set(cam.bestMonths) : new Set();
+  const seasonBlockHtml = seasonText
+    ? `<div class="season-badge">
+        <div class="season-badge-top">
+          <span class="season-pill-tag">🗓️ ${isEn ? 'Best Season' : '추천 시즌'}</span>
+          <span>${escapeHtml(seasonText)}</span>
+        </div>
+        ${
+          seasonMonths.size > 0
+            ? `<div class="season-months" aria-label="${isEn ? 'Recommended Months' : '월별 추천 시기'}">${Array.from(
+                { length: 12 },
+                (_, i) => {
+                  const m = i + 1;
+                  return `<span class="season-month-dot ${seasonMonths.has(m) ? 'is-peak' : ''}">${m}</span>`;
+                }
+              ).join('')}</div>`
+            : ''
+        }
+      </div>`
+    : '';
+
+  const sliderBlockHtml = initialSlot
+    ? `<div class="astro-slider-box">
+        <div class="astro-slider-head">
+          <span id="page-slot-label">${escapeHtml(
+            `${isEn ? firstNight.dateLabelEn : firstNight.dateLabelKo} ${initialSlot.h}`
+          )}</span>
+          <span id="page-slot-score" class="astro-slider-score">${
+            isEn
+              ? `${initialSlot.s}/100 (${firstNight.gradeEn})`
+              : `${initialSlot.s}점 (${firstNight.gradeKo})`
+          }</span>
+        </div>
+        <input id="page-astro-range" class="astro-range-input" type="range" min="0" max="${
+          firstSlots.length - 1
+        }" step="1" value="${initialSlotIdx}" aria-label="${
+        isEn ? 'Select stargazing time' : '별보기 시간대 선택'
+      }" />
+        <div id="page-slider-ticks" class="astro-slider-ticks">
+          <span>${escapeHtml(firstSlots[0].h)}</span>
+          <span>${escapeHtml(firstSlots[Math.floor(firstSlots.length / 2)].h)}</span>
+          <span>${escapeHtml(firstSlots[firstSlots.length - 1].h)}</span>
+        </div>
+        <div class="astro-slot-metrics">
+          <div class="astro-slot-stat"><span>${isEn ? 'Clouds' : '구름량'}</span><strong id="page-slot-cloud">☁️ ${initialSlot.c}%</strong></div>
+          <div class="astro-slot-stat"><span>${isEn ? 'Temp' : '예상 기온'}</span><strong id="page-slot-temp">${initialSlot.t}°C</strong></div>
+          <div class="astro-slot-stat"><span>${isEn ? 'Moon' : '달·월출/월몰'}</span><strong id="page-slot-moon">${firstNight.moonEmoji || '🌙'} ${
+        initialSlot.mu
+          ? isEn
+            ? `Up ${firstNight.moonPct}%`
+            : `${firstNight.moonPct}% 월출`
+          : isEn
+            ? 'Moonset (Dark)'
+            : '월몰(달 없음)'
+      }</strong></div>
+        </div>
+      </div>`
+    : '';
+
   const astroSectionHtml = `
-    <section class="astro-card" style="margin-top:16px;" aria-label="${
+    <section class="astro-card" id="page-astro-widget" data-lang="${lang}" style="margin-top:16px;" aria-label="${
       isEn ? 'Stargazing & Light Pollution Forecast' : '별보기 및 빛공해 예보'
     }">
       <div class="astro-card-header">
@@ -211,6 +281,12 @@ export function renderCamPage({
         }
       </div>
       <div class="astro-5day-grid">${astro5DayHtml}</div>
+      ${sliderBlockHtml}
+      ${seasonBlockHtml}
+      <script id="page-astro-data" type="application/json">${JSON.stringify(nights).replace(
+        /</g,
+        '\\u003c'
+      )}</script>
     </section>`;
 
   const canInline = cam.playbackSupport === 'inline';
@@ -466,6 +542,6 @@ export function renderCamPage({
     switchLangHref,
     adsenseClientId,
     bodyHtml,
-    extraScripts: isStargazingOnly ? '' : '<script src="/assets/cam-player.js" defer></script>',
+    extraScripts: '<script src="/assets/cam-player.js" defer></script>',
   });
 }

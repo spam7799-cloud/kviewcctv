@@ -979,19 +979,31 @@ a:hover {
 }
 
 .astro-day-chip {
+  appearance: none;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
   padding: 6px 4px;
   text-align: center;
   font-size: 0.7rem;
   color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, transform 0.14s;
+}
+
+.astro-day-chip:hover {
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .astro-day-chip.is-best {
-  background: rgba(250, 204, 21, 0.16);
-  border-color: rgba(250, 204, 21, 0.45);
-  color: #fef9c3;
+  border-color: rgba(250, 204, 21, 0.42);
+}
+
+.astro-day-chip.is-active {
+  background: rgba(99, 102, 241, 0.36);
+  border-color: #fde047;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.35);
 }
 
 .astro-day-chip strong {
@@ -999,6 +1011,125 @@ a:hover {
   font-size: 0.82rem;
   color: #fff;
   margin-top: 2px;
+}
+
+/* 5일 사용자 지정 시간 슬라이더 */
+.astro-slider-box {
+  margin-top: 11px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.astro-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.astro-slider-score {
+  font-weight: 800;
+  color: #fde047;
+}
+
+.astro-range-input {
+  width: 100%;
+  accent-color: #fbbf24;
+  cursor: pointer;
+  margin: 2px 0 4px;
+}
+
+.astro-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.astro-slot-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.astro-slot-stat {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 6px 7px;
+  text-align: center;
+}
+
+.astro-slot-stat span {
+  display: block;
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+.astro-slot-stat strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #f8fafc;
+  margin-top: 1px;
+}
+
+/* 장기 연중 추천 시즌 배지 */
+.season-badge {
+  margin-top: 11px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.season-badge-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.77rem;
+  color: #e0f2fe;
+}
+
+.season-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.24);
+  color: #bae6fd;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.season-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.season-month-dot {
+  text-align: center;
+  font-size: 0.62rem;
+  padding: 2px 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #64748b;
+  font-weight: 600;
+}
+
+.season-month-dot.is-peak {
+  background: rgba(250, 204, 21, 0.24);
+  color: #fef08a;
 }
 
 .stargazing-only-hero {

@@ -263,6 +263,9 @@ function normalizeCurated(rawItems, existingById) {
       elevationM: item.elevationM ?? null,
       bortle,
       stargazingSpot: Boolean(item.stargazingSpot ?? bortle <= 3),
+      bestSeason: item.bestSeason || null,
+      bestSeasonEn: item.bestSeasonEn || null,
+      bestMonths: Array.isArray(item.bestMonths) ? item.bestMonths : null,
       sourceType: streamType,
       streamType,
       playbackSupport: isStargazingOnly

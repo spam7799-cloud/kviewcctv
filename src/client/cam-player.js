@@ -139,3 +139,100 @@
     window.open(streamUrl, '_blank', 'noopener,noreferrer');
   });
 })();
+
+/**
+ * 정적 상세 페이지(/cam/{slug}/, /en/cam/{slug}/) 5일 날짜·시간 별보기 슬라이더 컨트롤러
+ */
+(function () {
+  const widget = document.getElementById('page-astro-widget');
+  const dataEl = document.getElementById('page-astro-data');
+  if (!widget || !dataEl) return;
+
+  let nights = [];
+  try {
+    nights = JSON.parse(dataEl.textContent || '[]');
+  } catch {
+    return;
+  }
+  if (!Array.isArray(nights) || nights.length === 0) return;
+
+  const isEn = (widget.dataset.lang || 'ko') === 'en';
+  const rangeEl = document.getElementById('page-astro-range');
+  const ticksEl = document.getElementById('page-slider-ticks');
+  const labelEl = document.getElementById('page-slot-label');
+  const scoreEl = document.getElementById('page-slot-score');
+  const cloudEl = document.getElementById('page-slot-cloud');
+  const tempEl = document.getElementById('page-slot-temp');
+  const moonEl = document.getElementById('page-slot-moon');
+
+  let selectedDayIdx = 0;
+
+  function gradeText(score) {
+    if (score >= 82) return isEn ? 'Prime' : '최적';
+    if (score >= 66) return isEn ? 'Good' : '좋음';
+    if (score >= 48) return isEn ? 'Fair' : '보통';
+    return isEn ? 'Poor' : '흐림';
+  }
+
+  function renderSlot(dayIdx, slotIdx) {
+    const night = nights[dayIdx];
+    const slots = Array.isArray(night?.slots) ? night.slots : [];
+    if (!night || !slots.length) return;
+    const safeIdx = Math.max(0, Math.min(slots.length - 1, slotIdx));
+    const slot = slots[safeIdx];
+
+    if (labelEl) {
+      labelEl.textContent = `${isEn ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
+    }
+    if (scoreEl) {
+      scoreEl.textContent = isEn
+        ? `${slot.s}/100 (${gradeText(slot.s)})`
+        : `${slot.s}점 (${gradeText(slot.s)})`;
+    }
+    if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
+    if (tempEl) tempEl.textContent = `${slot.t}°C`;
+    if (moonEl) {
+      const moonStatus = slot.mu
+        ? isEn
+          ? `Up ${night.moonPct}%`
+          : `${night.moonPct}% 월출`
+        : isEn
+          ? 'Moonset (Dark)'
+          : '월몰(달 없음)';
+      moonEl.textContent = `${night.moonEmoji || '🌙'} ${moonStatus}`;
+    }
+  }
+
+  function selectDay(dayIdx) {
+    selectedDayIdx = dayIdx;
+    const night = nights[dayIdx];
+    const slots = Array.isArray(night?.slots) ? night.slots : [];
+    widget.querySelectorAll('[data-page-astro-day]').forEach((btn) => {
+      btn.classList.toggle(
+        'is-active',
+        Number(btn.getAttribute('data-page-astro-day')) === dayIdx
+      );
+    });
+    if (rangeEl && slots.length) {
+      const defaultIdx = Math.min(slots.length - 1, night.bestSlotIdx || 0);
+      rangeEl.max = String(slots.length - 1);
+      rangeEl.value = String(defaultIdx);
+      if (ticksEl) {
+        ticksEl.innerHTML = `<span>${slots[0].h}</span><span>${
+          slots[Math.floor(slots.length / 2)].h
+        }</span><span>${slots[slots.length - 1].h}</span>`;
+      }
+      renderSlot(dayIdx, defaultIdx);
+    }
+  }
+
+  widget.querySelectorAll('[data-page-astro-day]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectDay(Number(btn.getAttribute('data-page-astro-day')));
+    });
+  });
+
+  rangeEl?.addEventListener('input', () => {
+    renderSlot(selectedDayIdx, Number(rangeEl.value));
+  });
+})();

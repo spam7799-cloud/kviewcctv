@@ -789,6 +789,39 @@
       `;
   }
 
+  function gradeLabel(score) {
+    if (score >= 82) return isEn ? 'Prime' : '최적';
+    if (score >= 66) return isEn ? 'Good' : '좋음';
+    if (score >= 48) return isEn ? 'Fair' : '보통';
+    return isEn ? 'Poor' : '흐림';
+  }
+
+  function renderSeasonHtml(cam) {
+    const seasonText = isEn ? cam.bestSeasonEn || cam.bestSeason : cam.bestSeason;
+    if (!seasonText) return '';
+    const months = Array.isArray(cam.bestMonths) ? new Set(cam.bestMonths) : new Set();
+    const monthsBar =
+      months.size > 0
+        ? `<div class="season-months" aria-label="${isEn ? 'Best Months' : '월별 추천 시기'}">${Array.from(
+            { length: 12 },
+            (_, idx) => {
+              const m = idx + 1;
+              return `<span class="season-month-dot ${months.has(m) ? 'is-peak' : ''}">${m}</span>`;
+            }
+          ).join('')}</div>`
+        : '';
+
+    return `
+      <div class="season-badge">
+        <div class="season-badge-top">
+          <span class="season-pill-tag">🗓️ ${isEn ? 'Best Season' : '추천 시즌'}</span>
+          <span>${escapeHtml(seasonText)}</span>
+        </div>
+        ${monthsBar}
+      </div>
+    `;
+  }
+
   function renderAstroBlock(cam, w) {
     if (!drawerAstro) return;
     const astro = w?.astro;
@@ -796,14 +829,18 @@
       drawerAstro.innerHTML = '';
       return;
     }
+    const nights = Array.isArray(astro.nightlyForecast) ? astro.nightlyForecast : [];
     const best = astro.bestWindow;
-    const daysHtml = (astro.nightlyForecast || [])
-      .map((d) => {
+
+    const daysHtml = nights
+      .map((d, idx) => {
         const isBest = best && d.date === best.date;
-        return `<div class="astro-day-chip ${isBest ? 'is-best' : ''}">
+        return `<button type="button" class="astro-day-chip ${isBest ? 'is-best' : ''} ${
+          idx === 0 ? 'is-active' : ''
+        }" data-drawer-astro-day="${idx}">
           <span>${escapeHtml(isEn ? d.dateLabelEn : d.dateLabelKo)}</span>
           <strong>${d.score}${isEn ? '' : '점'}</strong>
-        </div>`;
+        </button>`;
       })
       .join('');
 
@@ -840,8 +877,105 @@
             : ''
         }
         <div class="astro-5day-grid">${daysHtml}</div>
+        ${
+          nights.length > 0
+            ? `<div class="astro-slider-box">
+                <div class="astro-slider-head">
+                  <span id="drawer-slot-label"></span>
+                  <span id="drawer-slot-score" class="astro-slider-score"></span>
+                </div>
+                <input id="drawer-astro-range" class="astro-range-input" type="range" min="0" max="0" step="1" value="0" aria-label="${
+                  isEn ? 'Select night time' : '별보기 시간대 선택'
+                }" />
+                <div id="drawer-slider-ticks" class="astro-slider-ticks"></div>
+                <div class="astro-slot-metrics">
+                  <div class="astro-slot-stat"><span>${isEn ? 'Clouds' : '구름량'}</span><strong id="drawer-slot-cloud">-</strong></div>
+                  <div class="astro-slot-stat"><span>${isEn ? 'Temp' : '예상 기온'}</span><strong id="drawer-slot-temp">-</strong></div>
+                  <div class="astro-slot-stat"><span>${isEn ? 'Moon' : '달·월출/월몰'}</span><strong id="drawer-slot-moon">-</strong></div>
+                </div>
+              </div>`
+            : ''
+        }
+        ${renderSeasonHtml(cam)}
       </div>
     `;
+
+    if (nights.length === 0) return;
+
+    const rangeEl = document.getElementById('drawer-astro-range');
+    const ticksEl = document.getElementById('drawer-slider-ticks');
+    const labelEl = document.getElementById('drawer-slot-label');
+    const scoreEl = document.getElementById('drawer-slot-score');
+    const cloudEl = document.getElementById('drawer-slot-cloud');
+    const tempEl = document.getElementById('drawer-slot-temp');
+    const moonEl = document.getElementById('drawer-slot-moon');
+
+    let selectedDayIdx = 0;
+
+    function updateSlotView(dayIdx, slotIdx) {
+      const night = nights[dayIdx];
+      const slots = Array.isArray(night?.slots) && night.slots.length ? night.slots : [];
+      if (!night || !slots.length) return;
+      const safeIdx = Math.max(0, Math.min(slots.length - 1, slotIdx));
+      const slot = slots[safeIdx];
+
+      if (labelEl) {
+        labelEl.textContent = `${isEn ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
+      }
+      if (scoreEl) {
+        scoreEl.textContent = isEn
+          ? `${slot.s}/100 (${gradeLabel(slot.s)})`
+          : `${slot.s}점 (${gradeLabel(slot.s)})`;
+      }
+      if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
+      if (tempEl) tempEl.textContent = `${slot.t}°C`;
+      if (moonEl) {
+        const moonStatus = slot.mu
+          ? isEn
+            ? `Up ${night.moonPct}%`
+            : `${night.moonPct}% 월출`
+          : isEn
+            ? 'Moonset (Dark)'
+            : '월몰(달 없음)';
+        moonEl.textContent = `${night.moonEmoji || '🌙'} ${moonStatus}`;
+      }
+    }
+
+    function selectDay(dayIdx) {
+      selectedDayIdx = dayIdx;
+      const night = nights[dayIdx];
+      const slots = Array.isArray(night?.slots) ? night.slots : [];
+      drawerAstro.querySelectorAll('[data-drawer-astro-day]').forEach((btn) => {
+        btn.classList.toggle(
+          'is-active',
+          Number(btn.getAttribute('data-drawer-astro-day')) === dayIdx
+        );
+      });
+      if (rangeEl && slots.length) {
+        const defaultIdx = Math.min(slots.length - 1, night.bestSlotIdx || 0);
+        rangeEl.max = String(slots.length - 1);
+        rangeEl.value = String(defaultIdx);
+        if (ticksEl) {
+          const first = slots[0].h;
+          const mid = slots[Math.floor(slots.length / 2)].h;
+          const last = slots[slots.length - 1].h;
+          ticksEl.innerHTML = `<span>${first}</span><span>${mid}</span><span>${last}</span>`;
+        }
+        updateSlotView(dayIdx, defaultIdx);
+      }
+    }
+
+    drawerAstro.querySelectorAll('[data-drawer-astro-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectDay(Number(btn.getAttribute('data-drawer-astro-day')));
+      });
+    });
+
+    rangeEl?.addEventListener('input', () => {
+      updateSlotView(selectedDayIdx, Number(rangeEl.value));
+    });
+
+    selectDay(0);
   }
 
   function openDrawer(cam) {

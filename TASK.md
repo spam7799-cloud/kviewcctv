@@ -20,8 +20,8 @@
 
 ### 4단계: 지도 UI(Leaflet) 및 정적 SEO 사이트 빌더
 - [x] `scripts/generate-cartoon-map.mjs` & `src/assets/gangwon-cartoon-map(-night).svg`: 주간 파스텔 + 야간 다크 네이비 카툰 일러스트 SVG 지도 구축 (`v0.1.3`~`v0.2.0`)
-- [x] `scripts/lib/regions.mjs` & `scripts/lib/astro.mjs`: 전국 확장 지역 코드(`region`), `stargazing_only` 전용 포인트, 달 위상·Bortle 기반 5일 별보기 점수/최적 시간대 엔진 (`v0.2.0`)
-- [x] `src/styles/main.css` & `src/client/map-app.js`: 애플 스타일 시작화면, 콤팩트 지역 선택기, `🎨 카툰 / ✨ 별보기(Bortle 방사형 오버레이) / 🗺️ 실제(VWorld+OSM 폴백)` 3단 스위치, 날씨/별보기 알약 마커, 애플 시트 드로어
+- [x] `scripts/lib/regions.mjs` & `scripts/lib/astro.mjs`: 전국 확장 지역 코드(`region`), `stargazing_only` 전용 포인트, 달 위상·월출/월몰·Bortle 기반 5일 시간별 별보기 점수/슬라이더 엔진 (`v0.2.0`~`v0.2.1`)
+- [x] `src/styles/main.css` & `src/client/map-app.js`: 애플 스타일 시작화면, 콤팩트 지역 선택기, `🎨 카툰 / ✨ 별보기(Bortle 방사형 오버레이) / 🗺️ 실제(VWorld+OSM 폴백)` 3단 스위치, 5일 날짜·시간 슬라이더, `추천 시즌` 배지 (`v0.2.1`)
 - [x] `src/templates/*` & `scripts/build.mjs`: KO 34개 + EN 26개 정적 SEO 페이지(별보기·Bortle 메타 및 `TouristAttraction` JSON-LD 자동 생성), 안내/정책 6개, 주변 4곳 링크, `sitemap.xml`, `robots.txt` 생성
 - [x] `scripts/dev-server.mjs`: 로컬 미리보기 서버 (`http://localhost:8788`)
 
