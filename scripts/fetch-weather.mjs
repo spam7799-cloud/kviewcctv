@@ -14,6 +14,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from './lib/env.mjs';
+import { buildFallbackAstro, compute5DayAstro } from './lib/astro.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -264,19 +265,25 @@ async function fetchFromKma(nx, ny) {
   }
 }
 
-async function fetchFromOpenMeteo(lat, lng) {
+async function fetchOpenMeteoForecast(lat, lng) {
   const params = new URLSearchParams({
     latitude: String(lat),
     longitude: String(lng),
     current:
       'temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,wind_speed_10m,relative_humidity_2m',
+    hourly:
+      'temperature_2m,cloud_cover,precipitation,precipitation_probability,relative_humidity_2m,wind_speed_10m',
+    forecast_days: '6',
     wind_speed_unit: 'ms',
     timezone: 'Asia/Seoul',
   });
   const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
   const { status, ok, text } = await fetchTextWithTimeout(url);
   if (!ok) throw new Error(`Open-Meteo HTTP ${status}`);
-  const data = JSON.parse(text);
+  return JSON.parse(text);
+}
+
+function parseOpenMeteoCurrent(data) {
   const cur = data?.current;
   if (!cur) throw new Error('Open-Meteo missing current');
 
@@ -392,6 +399,16 @@ async function main() {
       cursor += 1;
 
       let weather = null;
+      let hourlyForecast = null;
+
+      // 5일 야간 별보기 예보(구름량/강수확률)는 Open-Meteo 무료 API에서 병행 수집
+      let openMeteoRaw = null;
+      try {
+        openMeteoRaw = await fetchOpenMeteoForecast(group.lat, group.lng);
+        hourlyForecast = openMeteoRaw?.hourly || null;
+      } catch (err) {
+        console.warn(`[weather] Open-Meteo 예보(${group.key}) 실패: ${err.message}`);
+      }
 
       if (KMA_API_KEY && group.nx && group.ny) {
         try {
@@ -402,24 +419,32 @@ async function main() {
         }
       }
 
-      if (!weather) {
+      if (!weather && openMeteoRaw) {
         try {
-          weather = await fetchFromOpenMeteo(group.lat, group.lng);
+          weather = parseOpenMeteoCurrent(openMeteoRaw);
           openMeteoSuccess += 1;
         } catch (err) {
           offlineFallback += 1;
-          console.warn(`[weather] Open-Meteo(${group.key}) 실패 -> 캐시/샘플 사용: ${err.message}`);
+          console.warn(`[weather] Open-Meteo 실황 파싱(${group.key}) 실패 -> 캐시/샘플 사용: ${err.message}`);
         }
+      } else if (!weather) {
+        offlineFallback += 1;
       }
 
       for (const cam of group.cameras) {
-        if (weather) {
-          byCameraId[cam.id] = weather;
-        } else if (existing?.byCameraId?.[cam.id]) {
-          byCameraId[cam.id] = existing.byCameraId[cam.id];
-        } else {
-          byCameraId[cam.id] = buildOfflineFallbackWeather(cam);
-        }
+        const baseWeather =
+          weather ||
+          existing?.byCameraId?.[cam.id] ||
+          buildOfflineFallbackWeather(cam);
+        const bortle = Number(cam.bortle || 4);
+        const astro = hourlyForecast
+          ? compute5DayAstro(hourlyForecast, bortle, baseWeather.tempC)
+          : existing?.byCameraId?.[cam.id]?.astro || buildFallbackAstro(bortle, baseWeather.tempC);
+
+        byCameraId[cam.id] = {
+          ...baseWeather,
+          astro,
+        };
       }
     }
   }

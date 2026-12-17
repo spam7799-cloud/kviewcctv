@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 2000" width="2600" height="2000">
+  <defs>
+    <!-- 부드러운 파스텔 동해 그라데이션 -->
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1936" />
+      <stop offset="55%" stop-color="#081228" />
+      <stop offset="100%" stop-color="#050b1a" />
+    </linearGradient>
+
+    <!-- 강원도 따뜻한 크림-파스텔연두 내륙 그라데이션 -->
+    <linearGradient id="gangwonLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172544" />
+      <stop offset="50%" stop-color="#1b2b4d" />
+      <stop offset="100%" stop-color="#14223e" />
+    </linearGradient>
+
+    <!-- 겨울 백두대간 설원 그라데이션 -->
+    <linearGradient id="snowRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#314a7c" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#1e345c" stop-opacity="0.55" />
+    </linearGradient>
+
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5b8ba3" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- 1. 파스텔 동해 배경 -->
+  <rect x="0" y="0" width="2600" height="2000" fill="url(#oceanGrad)" />
+
+  <!-- 2. 바다 물결 & 아기자기한 돛단배 -->
+  
+  <g transform="translate(1634.8, 687.2) scale(1.05)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1792.4, 803) scale(0.95)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1674.2, 923.5) scale(1.1)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1843.6, 1038.5) scale(1)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1820, 1173.1) scale(1.05)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1910.6, 1322.1) scale(0.95)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1843.6, 601.4) scale(0.9)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+    <path d="M -32 0 Q -20 -9 -8 0 T 16 0 T 40 0" />
+    <path d="M -18 11 Q -8 5 2 11 T 22 11" opacity="0.6" stroke-width="2.4" />
+  </g>
+  
+  <g transform="translate(1741.2, 953.5) scale(1.15)">
+    <path d="M -18 8 Q 0 18 18 8 L 13 15 Q 0 21 -13 15 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M 0 8 L 0 -16 L 14 4 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -2 6 L -2 -12 L -13 4 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -22 18 Q -10 14 0 18 T 22 18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+  </g>
+  
+  <g transform="translate(1871.2, 1222.9) scale(0.95)">
+    <path d="M -18 8 Q 0 18 18 8 L 13 15 Q 0 21 -13 15 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M 0 8 L 0 -16 L 14 4 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -2 6 L -2 -12 L -13 4 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -22 18 Q -10 14 0 18 T 22 18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+  </g>
+
+  <!-- 3. 해안선 얕은 바다 파스텔 테두리 (Glow) -->
+  <path d="M -78.8 -103 C 163.9 -587.1, 759.9 -187.6, 1024.2 -103 C 1288.5 -18.4, 1072.4 148.9, 1122.7 281.6 C 1173.0 414.3, 1205.9 425.4, 1252.7 500.2 C 1299.5 575.0, 1306.9 572.7, 1335.5 621.6 C 1364.1 670.5, 1363.6 680.4, 1382.7 722.5 C 1401.8 764.6, 1410.8 782.1, 1422.1 813.1 C 1433.4 844.1, 1422.6 842.3, 1433.9 863.3 C 1445.2 884.3, 1456.0 885.3, 1473.3 908.4 C 1490.6 931.5, 1494.5 943.2, 1512.7 968.5 C 1530.9 993.8, 1537.9 1000.4, 1556.1 1023.5 C 1574.3 1046.6, 1579.9 1047.1, 1595.5 1073.5 C 1611.1 1099.9, 1615.7 1119.2, 1627 1143.3 C 1638.3 1167.4, 1634.6 1158.0, 1646.7 1183.1 C 1658.8 1208.2, 1665.6 1222.7, 1682.1 1257.6 C 1698.6 1292.5, 1705.9 1259.3, 1721.5 1341.9 C 1737.1 1424.5, 1737.4 1466.9, 1753 1633.1 C 1768.6 1799.3, 2195.4 1995.2, 1792.4 2097.3 C 1389.4 2199.4, 332.9 2581.4, -78.8 2097.3 C -490.5 1613.2, -321.5 381.1, -78.8 -103 Z" fill="none" stroke="#1e3a6d" stroke-width="26" stroke-linejoin="round" opacity="0.9" />
+  <path d="M -78.8 -103 C 163.9 -587.1, 759.9 -187.6, 1024.2 -103 C 1288.5 -18.4, 1072.4 148.9, 1122.7 281.6 C 1173.0 414.3, 1205.9 425.4, 1252.7 500.2 C 1299.5 575.0, 1306.9 572.7, 1335.5 621.6 C 1364.1 670.5, 1363.6 680.4, 1382.7 722.5 C 1401.8 764.6, 1410.8 782.1, 1422.1 813.1 C 1433.4 844.1, 1422.6 842.3, 1433.9 863.3 C 1445.2 884.3, 1456.0 885.3, 1473.3 908.4 C 1490.6 931.5, 1494.5 943.2, 1512.7 968.5 C 1530.9 993.8, 1537.9 1000.4, 1556.1 1023.5 C 1574.3 1046.6, 1579.9 1047.1, 1595.5 1073.5 C 1611.1 1099.9, 1615.7 1119.2, 1627 1143.3 C 1638.3 1167.4, 1634.6 1158.0, 1646.7 1183.1 C 1658.8 1208.2, 1665.6 1222.7, 1682.1 1257.6 C 1698.6 1292.5, 1705.9 1259.3, 1721.5 1341.9 C 1737.1 1424.5, 1737.4 1466.9, 1753 1633.1 C 1768.6 1799.3, 2195.4 1995.2, 1792.4 2097.3 C 1389.4 2199.4, 332.9 2581.4, -78.8 2097.3 C -490.5 1613.2, -321.5 381.1, -78.8 -103 Z" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" opacity="0.45" />
+
+  <!-- 4. 주변 시·도(경기/충북/경북) 은은한 크림 배경 -->
+  <path d="M -78.8 -103 C 163.9 -587.1, 759.9 -187.6, 1024.2 -103 C 1288.5 -18.4, 1072.4 148.9, 1122.7 281.6 C 1173.0 414.3, 1205.9 425.4, 1252.7 500.2 C 1299.5 575.0, 1306.9 572.7, 1335.5 621.6 C 1364.1 670.5, 1363.6 680.4, 1382.7 722.5 C 1401.8 764.6, 1410.8 782.1, 1422.1 813.1 C 1433.4 844.1, 1422.6 842.3, 1433.9 863.3 C 1445.2 884.3, 1456.0 885.3, 1473.3 908.4 C 1490.6 931.5, 1494.5 943.2, 1512.7 968.5 C 1530.9 993.8, 1537.9 1000.4, 1556.1 1023.5 C 1574.3 1046.6, 1579.9 1047.1, 1595.5 1073.5 C 1611.1 1099.9, 1615.7 1119.2, 1627 1143.3 C 1638.3 1167.4, 1634.6 1158.0, 1646.7 1183.1 C 1658.8 1208.2, 1665.6 1222.7, 1682.1 1257.6 C 1698.6 1292.5, 1705.9 1259.3, 1721.5 1341.9 C 1737.1 1424.5, 1737.4 1466.9, 1753 1633.1 C 1768.6 1799.3, 2195.4 1995.2, 1792.4 2097.3 C 1389.4 2199.4, 332.9 2581.4, -78.8 2097.3 C -490.5 1613.2, -321.5 381.1, -78.8 -103 Z" fill="#101a32" stroke="#223254" stroke-width="3" />
+
+  <!-- 5. 강원특별자치도 메인 일러스트 실루엣 -->
+  <path d="M 843 747.7 C 877.5 735.2, 921.8 769.1, 1004.5 772.9 C 1087.2 776.7, 1102.0 782.9, 1173.9 762.8 C 1245.8 742.6, 1250.7 723.8, 1292.1 692.3 C 1333.5 660.8, 1316.8 629.3, 1339.4 636.8 C 1362.1 644.3, 1362.0 678.4, 1382.7 722.5 C 1403.4 766.6, 1409.3 777.9, 1422.1 813.1 C 1434.9 848.3, 1421.1 839.5, 1433.9 863.3 C 1446.7 887.1, 1453.6 882.1, 1473.3 908.4 C 1493.0 934.7, 1492.0 939.7, 1512.7 968.5 C 1533.4 997.3, 1535.4 997.3, 1556.1 1023.5 C 1576.8 1049.8, 1577.8 1043.5, 1595.5 1073.5 C 1613.2 1103.5, 1613.2 1114.7, 1627 1143.3 C 1640.8 1171.9, 1633.9 1150.8, 1650.6 1188.1 C 1667.3 1225.4, 1694.9 1244.1, 1693.9 1292.4 C 1692.9 1340.8, 1690.0 1358.0, 1646.7 1381.5 C 1603.4 1405.0, 1593.5 1392.7, 1520.6 1386.5 C 1447.7 1380.3, 1432.0 1374.1, 1355.2 1356.8 C 1278.4 1339.5, 1278.3 1329.6, 1213.3 1317.2 C 1148.3 1304.8, 1134.6 1334.5, 1095.2 1307.2 C 1055.8 1279.9, 1077.5 1258.9, 1055.8 1207.9 C 1034.1 1157.0, 1022.3 1153.3, 1008.5 1103.4 C 994.7 1053.6, 1006.5 1061.0, 1000.6 1008.5 C 994.7 956.0, 1018.3 939.8, 984.8 893.4 C 951.3 847.0, 902.2 859.5, 866.7 823.1 C 831.3 786.7, 808.5 760.3, 843 747.7 Z" fill="url(#gangwonLandGrad)" stroke="#4f6da8" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
+
+  <!-- 6. 백두대간 겨울 설경 파스텔 화이트 존 -->
+  <path d="M 1315.8 777.9 C 1338.3 750.8, 1354.0 768.4, 1378.8 803 C 1403.6 837.6, 1377.2 833.3, 1398.5 893.4 C 1419.8 953.5, 1419.0 949.5, 1449.7 1003.5 C 1480.4 1057.5, 1470.2 1019.6, 1500.9 1073.5 C 1531.6 1127.4, 1527.3 1102.6, 1552.1 1183.1 C 1576.9 1263.6, 1595.4 1285.4, 1583.6 1341.9 C 1571.8 1398.5, 1548.1 1386.4, 1512.7 1371.6 C 1477.3 1356.8, 1503.3 1360.9, 1465.5 1292.4 C 1427.7 1223.9, 1415.1 1215.0, 1386.7 1143.3 C 1358.3 1071.6, 1395.7 1128.5, 1370.9 1053.5 C 1346.1 978.5, 1320.4 976.1, 1303.9 893.4 C 1287.4 810.7, 1293.3 805.0, 1315.8 777.9 Z" fill="url(#snowRidgeGrad)" stroke="#60a5fa" stroke-width="3" stroke-dasharray="10 8" />
+
+  <!-- 7. 주요 고속도로 (굵고 둥근 파스텔 라인) -->
+  <!-- 영동고속도로 (파스텔 코랄/피치) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 1083.3 1247.7 C 995.6 1290.1, 1116.8 1225.4, 1162.1 1203 C 1207.4 1180.6, 1218.2 1174.4, 1264.5 1158.2 C 1310.8 1142.0, 1312.8 1154.5, 1347.3 1138.3 C 1381.8 1122.1, 1373.9 1108.4, 1402.4 1093.4 C 1431.0 1078.5, 1433.9 1093.5, 1461.5 1078.5 C 1489.1 1063.5, 1607.3 991.2, 1512.7 1033.5" stroke="#0f172a" stroke-width="13" opacity="0.92" />
+    <path d="M 1083.3 1247.7 C 995.6 1290.1, 1116.8 1225.4, 1162.1 1203 C 1207.4 1180.6, 1218.2 1174.4, 1264.5 1158.2 C 1310.8 1142.0, 1312.8 1154.5, 1347.3 1138.3 C 1381.8 1122.1, 1373.9 1108.4, 1402.4 1093.4 C 1431.0 1078.5, 1433.9 1093.5, 1461.5 1078.5 C 1489.1 1063.5, 1607.3 991.2, 1512.7 1033.5" stroke="#6366f1" stroke-width="8.5" />
+    <path d="M 1083.3 1247.7 C 995.6 1290.1, 1116.8 1225.4, 1162.1 1203 C 1207.4 1180.6, 1218.2 1174.4, 1264.5 1158.2 C 1310.8 1142.0, 1312.8 1154.5, 1347.3 1138.3 C 1381.8 1122.1, 1373.9 1108.4, 1402.4 1093.4 C 1431.0 1078.5, 1433.9 1093.5, 1461.5 1078.5 C 1489.1 1063.5, 1607.3 991.2, 1512.7 1033.5" stroke="#fff7ed" stroke-width="2" stroke-dasharray="10 10" />
+  </g>
+
+  <!-- 서울양양고속도로 (파스텔 버터 옐로우) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 965.2 1073.5 C 872.6 1114.8, 1002.6 1054.8, 1055.8 1043.5 C 1109.0 1032.3, 1124.7 1053.5, 1177.9 1028.5 C 1231.1 1003.5, 1225.2 976.0, 1268.5 943.5 C 1311.8 911.0, 1311.8 914.7, 1351.2 898.4 C 1390.6 882.1, 1522.6 834.6, 1426.1 878.4" stroke="#0f172a" stroke-width="13" opacity="0.92" />
+    <path d="M 965.2 1073.5 C 872.6 1114.8, 1002.6 1054.8, 1055.8 1043.5 C 1109.0 1032.3, 1124.7 1053.5, 1177.9 1028.5 C 1231.1 1003.5, 1225.2 976.0, 1268.5 943.5 C 1311.8 911.0, 1311.8 914.7, 1351.2 898.4 C 1390.6 882.1, 1522.6 834.6, 1426.1 878.4" stroke="#818cf8" stroke-width="8.5" />
+    <path d="M 965.2 1073.5 C 872.6 1114.8, 1002.6 1054.8, 1055.8 1043.5 C 1109.0 1032.3, 1124.7 1053.5, 1177.9 1028.5 C 1231.1 1003.5, 1225.2 976.0, 1268.5 943.5 C 1311.8 911.0, 1311.8 914.7, 1351.2 898.4 C 1390.6 882.1, 1522.6 834.6, 1426.1 878.4" stroke="#fefce8" stroke-width="2" stroke-dasharray="10 10" />
+  </g>
+
+  <!-- 동해고속도로 (파스텔 스카이 블루) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 1402.4 813.1 C 1350.2 732.0, 1403.4 838.3, 1426.1 878.4 C 1448.8 918.5, 1471.3 934.7, 1493 973.5 C 1514.7 1012.3, 1485.1 991.0, 1512.7 1033.5 C 1540.3 1076.0, 1572.8 1100.9, 1603.3 1143.3 C 1633.8 1185.7, 1685.0 1285.5, 1634.8 1203" stroke="#0f172a" stroke-width="11" opacity="0.9" />
+    <path d="M 1402.4 813.1 C 1350.2 732.0, 1403.4 838.3, 1426.1 878.4 C 1448.8 918.5, 1471.3 934.7, 1493 973.5 C 1514.7 1012.3, 1485.1 991.0, 1512.7 1033.5 C 1540.3 1076.0, 1572.8 1100.9, 1603.3 1143.3 C 1633.8 1185.7, 1685.0 1285.5, 1634.8 1203" stroke="#38bdf8" stroke-width="7" />
+    <path d="M 1402.4 813.1 C 1350.2 732.0, 1403.4 838.3, 1426.1 878.4 C 1448.8 918.5, 1471.3 934.7, 1493 973.5 C 1514.7 1012.3, 1485.1 991.0, 1512.7 1033.5 C 1540.3 1076.0, 1572.8 1100.9, 1603.3 1143.3 C 1633.8 1185.7, 1685.0 1285.5, 1634.8 1203" stroke="#eff6ff" stroke-width="1.8" stroke-dasharray="9 9" />
+  </g>
+
+  <!-- 8. 귀여운 눈 덮인 산 일러스트 (설악산·오대산·대관령·태백산) -->
+  
+  <g transform="translate(1351.2, 838.2) scale(1.12)">
+    <ellipse cx="0" cy="24" rx="42" ry="11" fill="#091124" opacity="0.65" />
+    <!-- 뒤편 작은 봉우리 -->
+    <path d="M -38 22 Q -22 -14 -12 -14 Q -2 -14 14 22 Z" fill="#213559" stroke="#476699" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M -21 0 Q -16 -14 -12 -14 Q -8 -14 -3 0 Q -8 4 -12 0 Q -16 4 -21 0 Z" fill="#ffffff" />
+    <!-- 메인 눈 덮인 봉우리 -->
+    <path d="M -24 24 Q 0 -36 12 -36 Q 24 -36 46 24 Z" fill="#263d66" stroke="#60a5fa" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M -4 -8 Q 5 -36 12 -36 Q 19 -36 28 -8 Q 21 -2 15 -7 Q 10 -1 4 -7 Q 0 -2 -4 -8 Z" fill="#ffffff" />
+    <circle cx="8" cy="-19" r="2.2" fill="#e0f2fe" />
+  </g>
+  
+  <g transform="translate(1394.5, 1018.5) scale(0.96)">
+    <ellipse cx="0" cy="24" rx="42" ry="11" fill="#091124" opacity="0.65" />
+    <!-- 뒤편 작은 봉우리 -->
+    <path d="M -38 22 Q -22 -14 -12 -14 Q -2 -14 14 22 Z" fill="#213559" stroke="#476699" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M -21 0 Q -16 -14 -12 -14 Q -8 -14 -3 0 Q -8 4 -12 0 Q -16 4 -21 0 Z" fill="#ffffff" />
+    <!-- 메인 눈 덮인 봉우리 -->
+    <path d="M -24 24 Q 0 -36 12 -36 Q 24 -36 46 24 Z" fill="#2a436e" stroke="#60a5fa" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M -4 -8 Q 5 -36 12 -36 Q 19 -36 28 -8 Q 21 -2 15 -7 Q 10 -1 4 -7 Q 0 -2 -4 -8 Z" fill="#ffffff" />
+    <circle cx="8" cy="-19" r="2.2" fill="#e0f2fe" />
+  </g>
+  
+  <g transform="translate(1469.4, 1088.4) scale(1)">
+    <ellipse cx="0" cy="24" rx="42" ry="11" fill="#091124" opacity="0.65" />
+    <!-- 뒤편 작은 봉우리 -->
+    <path d="M -38 22 Q -22 -14 -12 -14 Q -2 -14 14 22 Z" fill="#213559" stroke="#476699" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M -21 0 Q -16 -14 -12 -14 Q -8 -14 -3 0 Q -8 4 -12 0 Q -16 4 -21 0 Z" fill="#ffffff" />
+    <!-- 메인 눈 덮인 봉우리 -->
+    <path d="M -24 24 Q 0 -36 12 -36 Q 24 -36 46 24 Z" fill="#23395e" stroke="#60a5fa" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M -4 -8 Q 5 -36 12 -36 Q 19 -36 28 -8 Q 21 -2 15 -7 Q 10 -1 4 -7 Q 0 -2 -4 -8 Z" fill="#ffffff" />
+    <circle cx="8" cy="-19" r="2.2" fill="#e0f2fe" />
+  </g>
+  
+  <g transform="translate(1528.5, 1346.9) scale(1.08)">
+    <ellipse cx="0" cy="24" rx="42" ry="11" fill="#091124" opacity="0.65" />
+    <!-- 뒤편 작은 봉우리 -->
+    <path d="M -38 22 Q -22 -14 -12 -14 Q -2 -14 14 22 Z" fill="#213559" stroke="#476699" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M -21 0 Q -16 -14 -12 -14 Q -8 -14 -3 0 Q -8 4 -12 0 Q -16 4 -21 0 Z" fill="#ffffff" />
+    <!-- 메인 눈 덮인 봉우리 -->
+    <path d="M -24 24 Q 0 -36 12 -36 Q 24 -36 46 24 Z" fill="#263d66" stroke="#60a5fa" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M -4 -8 Q 5 -36 12 -36 Q 19 -36 28 -8 Q 21 -2 15 -7 Q 10 -1 4 -7 Q 0 -2 -4 -8 Z" fill="#ffffff" />
+    <circle cx="8" cy="-19" r="2.2" fill="#e0f2fe" />
+  </g>
+  
+  <g transform="translate(1485.2, 1193) scale(0.82)">
+    <ellipse cx="0" cy="24" rx="42" ry="11" fill="#091124" opacity="0.65" />
+    <!-- 뒤편 작은 봉우리 -->
+    <path d="M -38 22 Q -22 -14 -12 -14 Q -2 -14 14 22 Z" fill="#213559" stroke="#476699" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M -21 0 Q -16 -14 -12 -14 Q -8 -14 -3 0 Q -8 4 -12 0 Q -16 4 -21 0 Z" fill="#ffffff" />
+    <!-- 메인 눈 덮인 봉우리 -->
+    <path d="M -24 24 Q 0 -36 12 -36 Q 24 -36 46 24 Z" fill="#2c4673" stroke="#60a5fa" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M -4 -8 Q 5 -36 12 -36 Q 19 -36 28 -8 Q 21 -2 15 -7 Q 10 -1 4 -7 Q 0 -2 -4 -8 Z" fill="#ffffff" />
+    <circle cx="8" cy="-19" r="2.2" fill="#e0f2fe" />
+  </g>
+
+  <!-- 9. 스키장·고원 주변 아기자기한 침엽수 & 눈송이 -->
+  
+  <g transform="translate(1040, 1003.5) scale(0.95)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1071.5, 1078.5) scale(0.95)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1296.1, 1163.2) scale(0.9)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1327.6, 1113.4) scale(1)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1433.9, 1103.4) scale(0.95)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1433.9, 1058.5) scale(0.85)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1489.1, 1292.4) scale(0.95)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1319.7, 888.4) scale(0.9)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(1303.9, 782.9) scale(0.85)">
+    <ellipse cx="0" cy="18" rx="13" ry="4.5" fill="#091124" opacity="0.6" />
+    <rect x="-2.8" y="8" width="5.6" height="10" rx="2.5" fill="#b08968" />
+    <path d="M -14 10 Q 0 -10 14 10 Z" fill="#1f3b5c" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -11 1 Q 0 -17 11 1 Z" fill="#284c73" stroke="#4e7bb0" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M -7 -7 Q 0 -22 7 -7 Z" fill="#335f8c" stroke="#4e7bb0" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M -4 -12 Q 0 -21 4 -12 Q 0 -10 -4 -12 Z" fill="#ffffff" />
+  </g>
+
+  
+  <g transform="translate(1319.7, 808.1) scale(0.95)" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" opacity="0.88">
+    <line x1="-9" y1="0" x2="9" y2="0" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" />
+    <line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
+  </g>
+  
+  <g transform="translate(1489.1, 1053.5) scale(1)" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" opacity="0.88">
+    <line x1="-9" y1="0" x2="9" y2="0" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" />
+    <line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
+  </g>
+  
+  <g transform="translate(1430, 1123.3) scale(0.85)" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" opacity="0.88">
+    <line x1="-9" y1="0" x2="9" y2="0" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" />
+    <line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
+  </g>
+  
+  <g transform="translate(1552.1, 1297.3) scale(0.9)" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" opacity="0.88">
+    <line x1="-9" y1="0" x2="9" y2="0" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" />
+    <line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
+  </g>
+  
+  <g transform="translate(1370.9, 983.5) scale(0.8)" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" opacity="0.88">
+    <line x1="-9" y1="0" x2="9" y2="0" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" />
+    <line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
+  </g>
+
+  <!-- 10. 부드러운 파스텔 지역 라벨 -->
+  
+  <text x="1075.5" y="963.5" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#94a3b8" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">춘천</text>
+  
+  <text x="1150.3" y="1242.7" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#94a3b8" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">원주</text>
+  
+  <text x="1363" y="1173.1" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#cbd5e1" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">평창</text>
+  
+  <text x="1536.4" y="1033.5" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#7dd3fc" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">강릉</text>
+  
+  <text x="1406.4" y="803" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#7dd3fc" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">속초</text>
+  
+  <text x="1422.1" y="873.3" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#7dd3fc" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">양양</text>
+  
+  <text x="1615.2" y="1153.2" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#7dd3fc" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">동해</text>
+  
+  <text x="1567.9" y="1322.1" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#cbd5e1" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">태백</text>
+  
+  <text x="1780.6" y="1063.5" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#38bdf8" stroke="#0b132b" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">동 해  ·  East Sea</text>
+</svg>

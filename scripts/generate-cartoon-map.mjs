@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map.svg');
+const NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map-night.svg');
 
 export const CARTOON_BOUNDS = {
   south: 35.8,
@@ -363,4 +364,46 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 
 await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
 await fs.writeFile(OUT_PATH, svg, 'utf8');
-console.log(`[cartoon-map] 생성 완료: ${OUT_PATH} (${WIDTH}x${HEIGHT})`);
+
+// 전용 밤하늘 다크 네이비/인디고 카툰 SVG 생성 (별보기 모드 전용)
+const nightSvg = svg
+  .replace('#c9eefc', '#0b1936')
+  .replace('#b5e5f8', '#081228')
+  .replace('#a2daf2', '#050b1a')
+  .replace('#f4f8e8', '#172544')
+  .replace('#fbf9ee', '#1b2b4d')
+  .replace('#eef6e4', '#14223e')
+  .replace('stop-color="#ffffff" stop-opacity="0.92"', 'stop-color="#314a7c" stop-opacity="0.72"')
+  .replace('stop-color="#eff8ff" stop-opacity="0.72"', 'stop-color="#1e345c" stop-opacity="0.55"')
+  .replace('fill="#f2efe6" stroke="#d9d4c7"', 'fill="#101a32" stroke="#223254"')
+  .replace('stroke="#e4f7ff"', 'stroke="#1e3a6d"')
+  .replace('stroke="#93d5ef"', 'stroke="#38bdf8"')
+  .replace('stroke="#9ac8a7"', 'stroke="#4f6da8"')
+  .replace('stroke="#d8eefc"', 'stroke="#60a5fa"')
+  .replace(/fill="#86c5a3"/g, 'fill="#263d66"')
+  .replace(/fill="#8ec9a8"/g, 'fill="#2a436e"')
+  .replace(/fill="#81bfa0"/g, 'fill="#23395e"')
+  .replace(/fill="#87c4a5"/g, 'fill="#263d66"')
+  .replace(/fill="#9ad0b3"/g, 'fill="#2c4673"')
+  .replace(/fill="#a8d5ba"/g, 'fill="#213559"')
+  .replace(/stroke="#5f9379"/g, 'stroke="#60a5fa"')
+  .replace(/stroke="#6fa388"/g, 'stroke="#476699"')
+  .replace(/fill="#d9e5d6"/g, 'fill="#091124"')
+  .replace(/fill="#cbd5c0"/g, 'fill="#091124"')
+  .replace(/fill="#74b88d"/g, 'fill="#1f3b5c"')
+  .replace(/fill="#89cc9f"/g, 'fill="#284c73"')
+  .replace(/fill="#a4dcb7"/g, 'fill="#335f8c"')
+  .replace(/stroke="#538f6a"/g, 'stroke="#4e7bb0"')
+  .replace(/stroke="#ffffff" stroke-width="14"/g, 'stroke="#0f172a" stroke-width="13"')
+  .replace(/stroke="#ffffff" stroke-width="12"/g, 'stroke="#0f172a" stroke-width="11"')
+  .replace(/stroke="#ffb07c"/g, 'stroke="#6366f1"')
+  .replace(/stroke="#ffd166"/g, 'stroke="#818cf8"')
+  .replace(/stroke="#93c5fd"/g, 'stroke="#38bdf8"')
+  .replace(/stroke="#ffffff" stroke-width="5"/g, 'stroke="#0b132b" stroke-width="5"')
+  .replace(/fill="#6b7280"/g, 'fill="#94a3b8"')
+  .replace(/fill="#52796f"/g, 'fill="#cbd5e1"')
+  .replace(/fill="#0369a1"/g, 'fill="#7dd3fc"')
+  .replace(/fill="#0284c7"/g, 'fill="#38bdf8"');
+
+await fs.writeFile(NIGHT_OUT_PATH, nightSvg, 'utf8');
+console.log(`[cartoon-map] 생성 완료: ${OUT_PATH} & ${NIGHT_OUT_PATH} (${WIDTH}x${HEIGHT})`);

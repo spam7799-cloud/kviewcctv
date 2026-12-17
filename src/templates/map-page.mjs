@@ -4,6 +4,7 @@
  */
 
 import { escapeHtml, renderLayout } from './layout.mjs';
+import { getRegionMeta, normalizeRegionCode } from '../../scripts/lib/regions.mjs';
 
 function getWeatherEmoji(w) {
   if (!w) return '🌤️';
@@ -62,6 +63,42 @@ export function renderMapPage({
     : `실시간 도로·설경·스키장·해변 CCTV ${onlineCount}곳과 기상청 실시간 날씨를 지도에서 바로 확인하세요. 대관령, 미시령, 설악산, 평창 스키장, 강릉·속초 해변.`;
 
   const hubCameras = isEn ? cameras.filter((c) => c.isFeaturedEn) : cameras;
+
+  // 전국 확장 대비: 실제 데이터에 존재하는 지역 코드만 자동 추출
+  const regionCodes = Array.from(
+    new Set(cameras.map((c) => normalizeRegionCode(c.region)))
+  );
+  const regionMetaList = regionCodes.map((code) => getRegionMeta(code));
+  const regionSelectorHtml =
+    regionMetaList.length <= 3
+      ? `<div class="glass-pill region-pill-group" role="group" aria-label="${
+          isEn ? 'Region filter' : '지역 필터'
+        }">
+          <button type="button" class="chip is-active" data-region-chip="all">${
+            isEn ? 'All' : '전체'
+          }</button>
+          ${regionMetaList
+            .map(
+              (r) =>
+                `<button type="button" class="chip" data-region-chip="${escapeHtml(
+                  r.code
+                )}">${escapeHtml(isEn ? r.labelEn : r.labelKo)}</button>`
+            )
+            .join('')}
+        </div>`
+      : `<select id="region-filter-select" class="glass-pill region-select-pill" aria-label="${
+          isEn ? 'Region filter' : '지역 필터'
+        }">
+          <option value="all">${isEn ? 'All Regions' : '전체 지역'}</option>
+          ${regionMetaList
+            .map(
+              (r) =>
+                `<option value="${escapeHtml(r.code)}">${escapeHtml(
+                  isEn ? r.labelEn : r.labelKo
+                )}</option>`
+            )
+            .join('')}
+        </select>`;
 
   // 인기 거점 퀵 카드 4개 (대관령, 설악산, 평창 스키장, 강릉 해변)
   const quickHubSpecs = [
@@ -124,6 +161,7 @@ export function renderMapPage({
     lang,
     vworldApiKey,
     adsenseClientId,
+    regions: regionMetaList,
   };
 
   const extraScripts = `
@@ -137,18 +175,26 @@ export function renderMapPage({
       const w = weatherById[cam.id];
       const href = isEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
       const name = isEn ? cam.titleEn : cam.titleKo;
-      const region = isEn ? cam.regionEn || cam.region : cam.region;
+      const region = isEn
+        ? cam.subRegionEn || cam.regionEn || cam.region
+        : cam.subRegion || cam.region;
       const temp = w ? `${getWeatherEmoji(w)} ${w.tempC}°C` : '-';
-      const cond = w ? (isEn ? w.conditionEn : w.conditionKo) : '';
+      const astroBadge = w?.astro
+        ? `✨ B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? 'pt' : '점'}`
+        : '';
       const statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
       const statusText =
-        cam.status === 'online'
+        cam.streamType === 'stargazing_only'
           ? isEn
-            ? 'Online'
-            : '온라인'
-          : isEn
-            ? 'Offline'
-            : '오프라인';
+            ? 'Stargazing'
+            : '별보기 전용'
+          : cam.status === 'online'
+            ? isEn
+              ? 'Online'
+              : '온라인'
+            : isEn
+              ? 'Offline'
+              : '오프라인';
 
       return `
       <a class="cam-card" href="${escapeHtml(href)}">
@@ -158,8 +204,8 @@ export function renderMapPage({
         </div>
         <h3 class="cam-card-title">${escapeHtml(name)}</h3>
         <div class="cam-card-meta">
-          <span>${escapeHtml(temp)} · ${escapeHtml(cond)}</span>
-          <span>${cam.elevationM ? `${cam.elevationM}m` : ''}</span>
+          <span>${escapeHtml(temp)}</span>
+          <span>${escapeHtml(astroBadge)}</span>
         </div>
       </a>`;
     })
@@ -171,6 +217,15 @@ export function renderMapPage({
       <div id="cctv-map" class="map-tone--illustrated" role="region" aria-label="${
         isEn ? 'Gangwon CCTV Interactive Map' : '강원도 실시간 CCTV 지도'
       }"></div>
+      <div id="starfield-veil" class="starfield-veil" aria-hidden="true"></div>
+      <div id="stargazing-legend" class="stargazing-legend" aria-hidden="true">
+        <span class="stargazing-legend-dot"></span>
+        <span>${
+          isEn
+            ? 'Dark-Sky Zone (Bortle 1–3) · Tonight Stargazing Score'
+            : '암흑·별빛 구역 (Bortle 1~3) · 오늘 밤 별보기 점수'
+        }</span>
+      </div>
 
       <!-- Apple-Style Minimal Landing Overlay -->
       <section id="hero-overlay" class="hero-overlay" aria-label="${
@@ -232,7 +287,7 @@ export function renderMapPage({
         </div>
       </section>
 
-      <!-- Floating Top-Left: Home + Minimal Category Pills -->
+      <!-- Floating Top-Left: Home + Auto Region Selector + Minimal Category Pills -->
       <div class="map-float-tl">
         <button id="back-to-hero-btn" type="button" class="glass-pill home-pill-btn" title="${
           isEn ? 'Back to Start Screen' : '시작화면으로 돌아가기'
@@ -240,6 +295,8 @@ export function renderMapPage({
           <span class="brand-mark" style="width:24px;height:24px;font-size:0.68rem;border-radius:999px;" aria-hidden="true">GW</span>
           <span>${isEn ? 'Home' : '홈'}</span>
         </button>
+
+        ${regionSelectorHtml}
 
         <div class="glass-pill cat-pill-group" role="group" aria-label="${
           isEn ? 'Category filter' : '카테고리 필터'
@@ -285,6 +342,7 @@ export function renderMapPage({
           </button>
           <div id="style-popover" class="tool-popover" role="menu">
             <button type="button" class="popover-item is-selected" data-tile-option="cartoon">🎨 ${isEn ? 'Cartoon Gangwon (Default)' : '카툰 일러스트 (기본)'}</button>
+            <button type="button" class="popover-item" data-tile-option="stargazing">✨ ${isEn ? 'Stargazing Night Sky' : '별보기 밤하늘 모드'}</button>
             <button type="button" class="popover-item" data-tile-option="vworldBase">🗺️ ${isEn ? 'VWorld Road Map' : 'VWorld 실제 도로'}</button>
             <button type="button" class="popover-item" data-tile-option="vworldWhite">⬜ ${isEn ? 'VWorld Light' : 'VWorld 백지도'}</button>
             <button type="button" class="popover-item" data-tile-option="vworldSat">🛰️ ${isEn ? 'VWorld Satellite' : 'VWorld 위성'}</button>
@@ -299,16 +357,19 @@ export function renderMapPage({
         </a>
       </div>
 
-      <!-- Floating Bottom-Right: Cartoon/Real Mode Switch + Apple-style Zoom Controls -->
+      <!-- Floating Bottom-Right: Cartoon / Stargazing / Real Mode Switch + Zoom -->
       <div class="map-float-br-stack">
         <div class="glass-pill map-mode-switch" role="group" aria-label="${
           isEn ? 'Map View Mode' : '지도 모드 전환'
         }">
           <button type="button" class="mode-btn is-active" data-map-mode="cartoon">🎨 ${
-            isEn ? 'Cartoon Map' : '카툰 지도'
+            isEn ? 'Cartoon' : '카툰 지도'
+          }</button>
+          <button type="button" class="mode-btn mode-btn--astro" data-map-mode="stargazing">✨ ${
+            isEn ? 'Stargazing' : '별보기 모드'
           }</button>
           <button type="button" class="mode-btn" data-map-mode="real">🗺️ ${
-            isEn ? 'Real Map (VWorld)' : '실제 지도(VWorld)'
+            isEn ? 'VWorld' : '실제 지도'
           }</button>
         </div>
 
@@ -336,6 +397,7 @@ export function renderMapPage({
       </div>
       <div class="drawer-body">
         <div id="drawer-player" class="player-shell"></div>
+        <div id="drawer-astro"></div>
         <div id="drawer-weather" class="weather-box"></div>
         <div id="drawer-actions"></div>
         <div id="drawer-affiliate" class="affiliate-card"></div>

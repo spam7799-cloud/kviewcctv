@@ -178,6 +178,10 @@ async function main() {
     path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map.svg'),
     path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map.svg')
   );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map-night.svg'),
+    path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map-night.svg')
+  );
   await fs.copyFile(path.join(DATA_DIR, 'cameras.json'), path.join(DIST_DIR, 'data', 'cameras.json'));
   await fs.writeFile(
     path.join(DIST_DIR, 'data', 'weather.json'),

@@ -1,9 +1,12 @@
 /**
  * src/templates/cam-page.mjs
  * 정적 SEO 거점 상세 페이지(/cam/{slug}, /en/cam/{slug}) 렌더링
+ * - 실시간 기상 + Bortle 빛공해 + 5일 최적 별보기 시간대 SEO 메타 자동 생성
+ * - streamType: "stargazing_only" (CCTV 없는 별보기 전용 명소) 안전 지원
  */
 
 import { escapeHtml, renderLayout } from './layout.mjs';
+import { buildFallbackAstro } from '../../scripts/lib/astro.mjs';
 
 const CATEGORY_LABELS = {
   ko: { road: '도로·고개', ski: '스키장', mountain: '산악·설경', coast: '동해안·해변' },
@@ -22,9 +25,14 @@ export function renderCamPage({
   adsenseClientId = '',
 }) {
   const isEn = lang === 'en';
+  const siteBrand = isEn ? 'Gangwon Live' : '강원 라이브';
   const name = isEn ? cam.titleEn : cam.titleKo;
-  const region = isEn ? cam.regionEn || cam.region : cam.region;
+  const subRegion = isEn
+    ? cam.subRegionEn || cam.regionEn || cam.region
+    : cam.subRegion || cam.region;
   const catLabel = CATEGORY_LABELS[lang]?.[cam.category] || cam.category;
+  const isStargazingOnly =
+    cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only';
 
   const tempStr = weather ? `${weather.tempC}°C` : isEn ? 'N/A' : '정보없음';
   const windStr = weather ? `${weather.windMs}m/s` : '-';
@@ -49,13 +57,30 @@ export function renderCamPage({
       ? 'Open-Meteo'
       : '기상청 / Open-Meteo';
 
+  // 별보기·빛공해(Bortle) & 향후 5일 최적 시간대 메타 계산
+  const astro =
+    weather?.astro || buildFallbackAstro(Number(cam.bortle || 4), Number(weather?.tempC ?? 0));
+  const bortle = astro.bortle ?? cam.bortle ?? 4;
+  const bortleLabel = isEn ? astro.bortleLabelEn : astro.bortleLabelKo;
+  const best = astro.bestWindow;
+  const bestWindowSummaryKo = best
+    ? `${best.dateLabelKo} ${best.timeRange} (${best.score}점)`
+    : `오늘 밤 ${astro.tonightTimeRange} (${astro.tonightScore}점)`;
+  const bestWindowSummaryEn = best
+    ? `${best.dateLabelEn} ${best.timeRange} (${best.score}/100)`
+    : `Tonight ${astro.tonightTimeRange} (${astro.tonightScore}/100)`;
+
   const title = isEn
-    ? `${name} Live CCTV & Weather (${tempStr}) | Gangwon`
-    : `${name} 실시간 CCTV & 날씨 (${tempStr}) | 강원도`;
+    ? isStargazingOnly
+      ? `${name} Stargazing Score, Weather & Bortle ${bortle} | ${siteBrand}`
+      : `${name} Live View · Weather · Stargazing Score & Bortle ${bortle} | ${siteBrand}`
+    : isStargazingOnly
+      ? `${name} 별보기 점수 · 날씨 & 빛공해(Bortle ${bortle}) | ${siteBrand}`
+      : `${name} 실시간 뷰 · 날씨 · 별보기 점수 & 빛공해(Bortle ${bortle}) | ${siteBrand}`;
 
   const description = isEn
-    ? `Live ${name} webcam & weather: currently ${tempStr}, wind ${windStr} (${condStr}). Check real-time snow, road conditions, and 4 nearby cameras in ${region}.`
-    : `현재 ${name} 기온 ${tempStr}, 풍속 ${windStr}(${condStr}), 실시간 도로/설경 CCTV 영상 및 주변 카메라 4곳 현황 (${region}).`;
+    ? `Live ${name} view & weather in ${subRegion}: currently ${tempStr}, precip ${precipStr}, light pollution Bortle ${bortle} (${bortleLabel}, tonight stargazing score ${astro.tonightScore}/100). Best 5-day stargazing window: ${bestWindowSummaryEn}.`
+    : `현재 ${name}(${subRegion}) 기온 ${tempStr}, 강수 ${precipStr}, 빛공해 등급 Bortle ${bortle}(${bortleLabel}, 오늘 밤 별보기 ${astro.tonightScore}점). 향후 5일 최적 별보기 시간대: ${bestWindowSummaryKo}. 실시간 상태 및 주변 4곳 현황.`;
 
   const koUrl = `${siteUrl}/cam/${cam.slug}/`;
   const enUrl = `${siteUrl}/en/cam/${cam.slug}/`;
@@ -70,15 +95,15 @@ export function renderCamPage({
     : [{ hreflang: 'ko', href: koUrl }];
 
   const isStay = cam.category === 'ski' || cam.category === 'coast';
-  const stayQuery = encodeURIComponent(`${region} hotel resort`);
+  const stayQuery = encodeURIComponent(`${subRegion} hotel resort`);
   const affiliateHtml = isStay
     ? `
       <div class="affiliate-card affiliate-card--stay">
-        <h4>${isEn ? `Nearby Stays in ${escapeHtml(region)}` : `${escapeHtml(region)} 주변 스키장·해변 숙소 특가`}</h4>
+        <h4>${isEn ? `Nearby Stays in ${escapeHtml(subRegion)}` : `${escapeHtml(subRegion)} 주변 스키장·해변 숙소 특가`}</h4>
         <p>${
           isEn
-            ? 'Compare hotels, resorts, and winter stay deals close to this live camera.'
-            : '실시간 설경과 바다 상황을 확인한 뒤 인근 리조트·펜션 최저가를 비교해 보세요.'
+            ? 'Compare hotels, resorts, and winter stay deals close to this spot.'
+            : '실시간 설경·밤하늘과 바다 상황을 확인한 뒤 인근 리조트·펜션 최저가를 비교해 보세요.'
         }</p>
         <div class="affiliate-links">
           <a class="btn btn-primary" href="https://www.agoda.com/search?text=${stayQuery}" target="_blank" rel="noopener noreferrer sponsored nofollow">${
@@ -91,11 +116,11 @@ export function renderCamPage({
       </div>`
     : `
       <div class="affiliate-card">
-        <h4>${isEn ? 'Winter Driving & Cold-Weather Gear' : '겨울 도로·산악 월동 장비 준비'}</h4>
+        <h4>${isEn ? 'Winter Driving & Stargazing Cold-Weather Gear' : '겨울 도로·산악·별보기 방한 장비'}</h4>
         <p>${
           isEn
-            ? 'High-elevation passes in Gangwon can ice over quickly. Keep snow chains and winter gear ready.'
-            : '강원도 고갯길과 산악 구간은 기온 급강하·결빙 위험이 높습니다. 출발 전 스노우체인과 방한용품을 점검하세요.'
+            ? 'High-elevation passes and night-sky spots drop below freezing rapidly. Prepare snow chains and warm layers.'
+            : '고갯길과 별보기 명소는 야간 기온이 급강하합니다. 스노우체인·방한장갑·핫팩 등 월동장비를 미리 준비하세요.'
         }</p>
         <div class="affiliate-links">
           <a class="btn btn-primary" href="https://www.coupang.com/np/search?q=${encodeURIComponent(
@@ -104,9 +129,9 @@ export function renderCamPage({
             isEn ? 'Snow Chains & De-icer' : '스노우체인 · 월동용품 보기'
           }</a>
           <a class="btn btn-outline" href="https://www.coupang.com/np/search?q=${encodeURIComponent(
-            '등산 아이젠 방한장갑'
+            '겨울 방한장갑 별보기 침낭 핫팩'
           )}" target="_blank" rel="noopener noreferrer sponsored nofollow">${
-            isEn ? 'Crampons & Thermal Gear' : '겨울 산행 아이젠 · 방한용품'
+            isEn ? 'Thermal & Night-Sky Gear' : '방한용품 · 야간 관측 장비'
           }</a>
         </div>
       </div>`;
@@ -117,27 +142,76 @@ export function renderCamPage({
       const nearHref =
         isEn && near.isFeaturedEn ? `/en/cam/${near.slug}/` : `/cam/${near.slug}/`;
       const nearName = isEn ? near.titleEn : near.titleKo;
-      const nearRegion = isEn ? near.regionEn || near.region : near.region;
+      const nearSub = isEn
+        ? near.subRegionEn || near.regionEn || near.region
+        : near.subRegion || near.region;
       const nearTemp = nw ? `${nw.tempC}°C` : '-';
-      const nearStatus =
-        near.status === 'online'
-          ? `<span class="badge badge--online">${isEn ? 'Online' : '온라인'}</span>`
-          : `<span class="badge badge--offline">${isEn ? 'Offline' : '오프라인'}</span>`;
+      const nearAstro = nw?.astro
+        ? `✨ B${nw.astro.bortle} · ${nw.astro.tonightScore}${isEn ? '' : '점'}`
+        : '';
 
       return `
       <a class="cam-card" href="${escapeHtml(nearHref)}">
         <div class="cam-card-meta">
-          <span>${escapeHtml(nearRegion)}</span>
+          <span>${escapeHtml(nearSub)}</span>
           <strong>${near.distanceKm} km</strong>
         </div>
         <h3 class="cam-card-title">${escapeHtml(nearName)}</h3>
         <div class="cam-card-meta">
           <span>${escapeHtml(nearTemp)}</span>
-          ${nearStatus}
+          <span>${escapeHtml(nearAstro)}</span>
         </div>
       </a>`;
     })
     .join('');
+
+  const astro5DayHtml = (astro.nightlyForecast || [])
+    .map((d) => {
+      const isBest = best && d.date === best.date;
+      return `<div class="astro-day-chip ${isBest ? 'is-best' : ''}">
+        <span>${escapeHtml(isEn ? d.dateLabelEn : d.dateLabelKo)}</span>
+        <strong>${d.score}${isEn ? '' : '점'}</strong>
+        <span>${escapeHtml(d.timeRange.slice(0, 5))}</span>
+      </div>`;
+    })
+    .join('');
+
+  const astroSectionHtml = `
+    <section class="astro-card" style="margin-top:16px;" aria-label="${
+      isEn ? 'Stargazing & Light Pollution Forecast' : '별보기 및 빛공해 예보'
+    }">
+      <div class="astro-card-header">
+        <strong>✨ ${
+          isEn
+            ? `Stargazing & Light Pollution · Bortle ${bortle}`
+            : `별보기 점수 & 빛공해 · Bortle ${bortle}`
+        }</strong>
+        <span class="astro-score-pill">${
+          isEn
+            ? `Tonight ${astro.tonightScore}/100 (${astro.tonightGradeEn})`
+            : `오늘 밤 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+        }</span>
+      </div>
+      <div class="astro-meta-row">
+        <span>🌌 ${escapeHtml(bortleLabel)}</span>
+        <span>${astro.moonEmoji || '🌙'} ${
+          isEn
+            ? `Moon ${astro.moonPct}% (${astro.moonPhaseEn})`
+            : `달 밝기 ${astro.moonPct}% (${astro.moonPhaseKo})`
+        }</span>
+        <span>☁️ ${
+          isEn ? `Night Clouds ${astro.tonightCloudPct}%` : `야간 구름량 ${astro.tonightCloudPct}%`
+        }</span>
+      </div>
+      <div class="astro-best-window">
+        ${
+          isEn
+            ? `Best 5-Day Stargazing Window: <strong>${escapeHtml(bestWindowSummaryEn)}</strong>`
+            : `향후 5일 최적 별보기 시간대: <strong>${escapeHtml(bestWindowSummaryKo)}</strong>`
+        }
+      </div>
+      <div class="astro-5day-grid">${astro5DayHtml}</div>
+    </section>`;
 
   const canInline = cam.playbackSupport === 'inline';
   const playButtonLabel = canInline
@@ -148,10 +222,52 @@ export function renderCamPage({
       ? 'Open Official Live Feed (New Tab)'
       : '공식 실시간 영상 페이지 열기 (새 창)';
 
+  const playerBlockHtml = isStargazingOnly
+    ? `<div class="player-shell">
+        <div class="stargazing-only-hero">
+          <div style="font-size:2.1rem;">🌌</div>
+          <h3>${
+            isEn
+              ? `Dedicated Stargazing Point · Bortle ${bortle}`
+              : `별보기 전용 암흑하늘 포인트 · Bortle ${bortle}`
+          }</h3>
+          <p>${
+            isEn
+              ? `This dark-sky destination is tracked via live weather, cloud cover, and lunar illumination without an on-site camera.`
+              : `현장 CCTV 없이 기상청 실황·야간 구름량·달 밝기 데이터로 최적 관측 타이밍을 안내하는 전용 별보기 성지입니다.`
+          }</p>
+        </div>
+      </div>`
+    : `<div
+        id="static-cam-player"
+        class="player-shell"
+        data-source-type="${escapeHtml(cam.sourceType)}"
+        data-playback-support="${escapeHtml(cam.playbackSupport)}"
+        data-stream-url="${escapeHtml(cam.streamUrl)}"
+        data-embed-id="${escapeHtml(cam.embedId || '')}"
+        data-title="${escapeHtml(name)}"
+        data-lang="${lang}"
+      >
+        <div class="player-fallback">
+          <p>${
+            canInline
+              ? isEn
+                ? 'Click below to load the live stream on demand (saves data & speeds up page load).'
+                : '데이터 절약과 빠른 로딩을 위해 버튼을 클릭할 때만 실시간 영상을 연결합니다.'
+              : isEn
+                ? 'This camera streams on its official provider website for security & compatibility.'
+                : '브라우저 보안(HTTPS) 및 공식 사이트 정책상 공식 실시간 페이지에서 시청할 수 있습니다.'
+          }</p>
+          <button id="load-stream-btn" type="button" class="btn btn-primary">
+            ${escapeHtml(playButtonLabel)}
+          </button>
+        </div>
+      </div>`;
+
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Gangwon CCTV Map' : '강원도 CCTV 지도'}</a>
+      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Gangwon Live Map' : '강원 실시간 지도'}</a>
       <span>/</span>
       <span>${escapeHtml(catLabel)}</span>
       <span>/</span>
@@ -162,10 +278,23 @@ export function renderCamPage({
       <article class="panel">
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
           <span class="badge ${cam.status === 'online' ? 'badge--online' : 'badge--offline'}">
-            ${cam.status === 'online' ? (isEn ? 'Online' : '온라인') : isEn ? 'Offline' : '오프라인'}
+            ${
+              isStargazingOnly
+                ? isEn
+                  ? 'Stargazing Point'
+                  : '별보기 전용'
+                : cam.status === 'online'
+                  ? isEn
+                    ? 'Online'
+                    : '온라인'
+                  : isEn
+                    ? 'Offline'
+                    : '오프라인'
+            }
           </span>
           <span class="badge badge--cat">${escapeHtml(catLabel)}</span>
-          <span class="badge badge--cat">${escapeHtml(region)}</span>
+          <span class="badge badge--cat">${escapeHtml(subRegion)}</span>
+          <span class="badge badge--cat">✨ Bortle ${bortle}</span>
           ${
             cam.elevationM !== null && cam.elevationM !== undefined
               ? `<span class="badge badge--cat">${isEn ? 'Elev.' : '해발'} ${cam.elevationM}m</span>`
@@ -176,31 +305,9 @@ export function renderCamPage({
         <h1 class="detail-h1">${escapeHtml(name)}</h1>
         <p class="detail-summary">${escapeHtml(description)}</p>
 
-        <div
-          id="static-cam-player"
-          class="player-shell"
-          data-source-type="${escapeHtml(cam.sourceType)}"
-          data-playback-support="${escapeHtml(cam.playbackSupport)}"
-          data-stream-url="${escapeHtml(cam.streamUrl)}"
-          data-embed-id="${escapeHtml(cam.embedId || '')}"
-          data-title="${escapeHtml(name)}"
-          data-lang="${lang}"
-        >
-          <div class="player-fallback">
-            <p>${
-              canInline
-                ? isEn
-                  ? 'Click below to load the live stream on demand (saves data & speeds up page load).'
-                  : '데이터 절약과 빠른 로딩을 위해 버튼을 클릭할 때만 실시간 영상을 연결합니다.'
-                : isEn
-                  ? 'This camera streams on its official provider website for security & compatibility.'
-                  : '브라우저 보안(HTTPS) 및 공식 사이트 정책상 공식 실시간 페이지에서 시청할 수 있습니다.'
-            }</p>
-            <button id="load-stream-btn" type="button" class="btn btn-primary">
-              ${escapeHtml(playButtonLabel)}
-            </button>
-          </div>
-        </div>
+        ${playerBlockHtml}
+
+        ${astroSectionHtml}
 
         <section class="weather-box" style="margin-top:16px;" aria-label="${isEn ? 'Current Weather' : '현재 기상 정보'}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -217,14 +324,14 @@ export function renderCamPage({
 
         <div style="margin-top:16px;font-size:0.82rem;color:#64748b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
           <span>${isEn ? 'Coordinates' : '위치 좌표'}: ${cam.lat}, ${cam.lng} (KMA Grid ${cam.weatherGrid?.nx ?? '-'}, ${cam.weatherGrid?.ny ?? '-'})</span>
-          <span>${isEn ? 'Source' : '영상 출처'}: ${escapeHtml(cam.sourceAttribution)}</span>
+          <span>${isEn ? 'Source' : '출처'}: ${escapeHtml(cam.sourceAttribution)}</span>
         </div>
       </article>
 
       <aside style="display:flex;flex-direction:column;gap:14px;">
         <div class="panel">
-          <a class="btn btn-outline" style="width:100%;" href="${isEn ? '/en/' : '/'}">
-            &larr; ${isEn ? 'Back to Interactive CCTV Map' : '강원도 전체 CCTV 지도로 돌아가기'}
+          <a class="btn btn-outline" style="width:100%;" href="${isEn ? '/en/#map' : '/#map'}">
+            &larr; ${isEn ? 'Back to Interactive Map' : '실시간 카툰·별보기 지도로 돌아가기'}
           </a>
         </div>
 
@@ -247,12 +354,12 @@ export function renderCamPage({
           <p style="margin:6px 0 0;">
             ${
               isEn
-                ? `Last health check: ${escapeHtml(cam.lastChecked)}. Video: ${escapeHtml(
+                ? `Last check: ${escapeHtml(cam.lastChecked)}. Source: ${escapeHtml(
                     cam.sourceAttribution
-                  )}. Weather: ${escapeHtml(weatherProvider)}.`
-                : `최근 자동 점검: ${escapeHtml(cam.lastChecked)} · 영상 출처: ${escapeHtml(
+                  )}. Weather: ${escapeHtml(weatherProvider)} & Open-Meteo 5-day night forecast.`
+                : `최근 자동 점검: ${escapeHtml(cam.lastChecked)} · 출처: ${escapeHtml(
                     cam.sourceAttribution
-                  )} · 기상 출처: ${escapeHtml(weatherProvider)}`
+                  )} · 기상: ${escapeHtml(weatherProvider)} 및 Open-Meteo 5일 야간 예보`
             }
           </p>
         </div>
@@ -261,13 +368,13 @@ export function renderCamPage({
 
     <section style="margin-top:36px;" aria-labelledby="nearby-heading">
       <h2 id="nearby-heading" class="section-heading">
-        ${isEn ? '4 Nearest Live Cameras' : '주변 가까운 실시간 CCTV 4곳'}
+        ${isEn ? '4 Nearest Spots & Cameras' : '주변 가까운 거점 4곳'}
       </h2>
       <p class="section-desc">
         ${
           isEn
-            ? `Compare road, snow, and weather conditions around ${escapeHtml(name)}.`
-            : `${escapeHtml(name)} 인근 거점의 실시간 도로·적설·기상 상황을 함께 확인하세요.`
+            ? `Compare live weather, snow, and stargazing conditions around ${escapeHtml(name)}.`
+            : `${escapeHtml(name)} 인근 거점의 실시간 도로·적설·별보기 상태를 함께 확인하세요.`
         }
       </p>
       <div class="cam-grid">
@@ -278,11 +385,12 @@ export function renderCamPage({
 
   const graph = [
     {
-      '@type': 'Place',
+      '@type': ['Place', 'TouristAttraction'],
       name,
+      description,
       address: {
         '@type': 'PostalAddress',
-        addressRegion: region,
+        addressRegion: subRegion,
         addressCountry: 'KR',
       },
       geo: {
@@ -293,9 +401,29 @@ export function renderCamPage({
           ? { elevation: `${cam.elevationM} m` }
           : {}),
       },
+      additionalProperty: [
+        {
+          '@type': 'PropertyValue',
+          name: 'Bortle Light Pollution Scale',
+          value: `Bortle ${bortle} (${bortleLabel})`,
+        },
+        {
+          '@type': 'PropertyValue',
+          name: 'Tonight Stargazing Score',
+          value: `${astro.tonightScore}/100`,
+        },
+        {
+          '@type': 'PropertyValue',
+          name: 'Best 5-Day Stargazing Window',
+          value: isEn ? bestWindowSummaryEn : bestWindowSummaryKo,
+        },
+      ],
       url: canonicalUrl,
     },
-    {
+  ];
+
+  if (!isStargazingOnly && cam.streamUrl) {
+    graph.push({
       '@type': 'VideoObject',
       name: title,
       description,
@@ -312,8 +440,8 @@ export function renderCamPage({
         '@type': 'Organization',
         name: cam.sourceAttribution,
       },
-    },
-  ];
+    });
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -338,6 +466,6 @@ export function renderCamPage({
     switchLangHref,
     adsenseClientId,
     bodyHtml,
-    extraScripts: '<script src="/assets/cam-player.js" defer></script>',
+    extraScripts: isStargazingOnly ? '' : '<script src="/assets/cam-player.js" defer></script>',
   });
 }

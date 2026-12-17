@@ -19,6 +19,7 @@ import {
   latLngToKmaGrid,
   toSlug,
 } from './lib/geo.mjs';
+import { normalizeRegionCode } from './lib/regions.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -194,13 +195,18 @@ async function fetchItsCameras() {
         collected.push({
           id: `its-${toSlug(idSeed, roadType)}`,
           slug: slugBase,
-          region,
+          region: 'gangwon',
+          subRegion: region,
+          subRegionEn: regionEn,
           regionEn,
           category: 'road',
           lat: Number(lat.toFixed(6)),
           lng: Number(lng.toFixed(6)),
           elevationM: null,
+          bortle: 4,
+          stargazingSpot: false,
           sourceType: classified.sourceType,
+          streamType: classified.sourceType,
           playbackSupport: classified.playbackSupport,
           streamUrl: classified.streamUrl,
           embedId: classified.embedId,
@@ -238,20 +244,31 @@ function normalizeCurated(rawItems, existingById) {
     const initialStatus = item.initialStatus === 'offline' ? 'offline' : 'online';
     const initialFailures = initialStatus === 'offline' ? 2 : 0;
 
+    const streamType = item.streamType || item.sourceType || 'external';
+    const isStargazingOnly = streamType === 'stargazing_only';
+    const bortle = Number.isFinite(Number(item.bortle)) ? Number(item.bortle) : 4;
+    const subRegion = item.subRegion || inferred.region;
+    const subRegionEn = item.subRegionEn || item.regionEn || inferred.regionEn;
+
     return {
       id: item.id,
       slug: item.slug || toSlug(item.titleEn || item.titleKo, 'cam'),
-      region: item.region || inferred.region,
-      regionEn: item.regionEn || inferred.regionEn,
+      region: normalizeRegionCode(item.region || subRegion),
+      subRegion,
+      subRegionEn,
+      regionEn: subRegionEn,
       category: item.category || 'road',
       lat: Number(lat.toFixed(6)),
       lng: Number(lng.toFixed(6)),
       elevationM: item.elevationM ?? null,
-      sourceType: item.sourceType || 'external',
-      playbackSupport:
-        item.playbackSupport ||
-        (item.sourceType === 'external' ? 'external' : 'inline'),
-      streamUrl: item.streamUrl || '',
+      bortle,
+      stargazingSpot: Boolean(item.stargazingSpot ?? bortle <= 3),
+      sourceType: streamType,
+      streamType,
+      playbackSupport: isStargazingOnly
+        ? 'stargazing_only'
+        : item.playbackSupport || (streamType === 'external' ? 'external' : 'inline'),
+      streamUrl: isStargazingOnly ? '' : item.streamUrl || '',
       embedId: item.embedId ?? null,
       titleKo: item.titleKo,
       titleEn: item.titleEn || item.titleKo,
@@ -285,10 +302,12 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
 
     if (nearbyCurated) {
       if (
+        nearbyCurated.streamType !== 'stargazing_only' &&
         nearbyCurated.playbackSupport === 'external' &&
         itsCam.playbackSupport === 'inline'
       ) {
         nearbyCurated.sourceType = itsCam.sourceType;
+        nearbyCurated.streamType = itsCam.sourceType;
         nearbyCurated.playbackSupport = 'inline';
         nearbyCurated.streamUrl = itsCam.streamUrl;
         nearbyCurated.sourceAttribution = '국토교통부 ITS';

@@ -19,11 +19,10 @@
 - [x] `scripts/fetch-weather.mjs`: 기상청 초단기실황(`KMA_API_KEY`) 30개 격자 실수집 검증 완료 + Encoding/Decoding 안전 처리 + Open-Meteo 자동 폴백
 
 ### 4단계: 지도 UI(Leaflet) 및 정적 SEO 사이트 빌더
-- [x] `scripts/generate-cartoon-map.mjs` & `src/assets/gangwon-cartoon-map.svg`: Web Mercator 정렬 파스텔·카툰 일러스트 강원도 SVG 지도 구축 (`v0.1.3`)
-- [x] `src/styles/main.css`: 애플 스타일 글래스모피즘 시작화면, 플로팅 컨트롤, 카툰/실제 지도 2단계 하이브리드 스위치, 날씨+카메라 알약 마커 UI (`v0.1.2`~`v0.1.3`)
-- [x] `src/client/map-app.js`: 기본 카툰 일러스트(`L.imageOverlay`) ↔ 실제 지도(VWorld + OSM 자동 폴백) 즉시 전환, 글래스 클러스터, 알약 마커(`🚗/🎿/⛰️/🌊 + 날씨 + 기온`), 애플 시트 드로어
-- [x] `src/client/cam-player.js`: 정적 상세 페이지 클릭 기반 지연 로드 플레이어 + 유튜브 폴백 바
-- [x] `src/templates/*` & `scripts/build.mjs`: KO 33개 + EN 25개 정적 SEO 페이지, 안내/정책 6개, 주변 4곳 링크, 기상 반영 메타 태그, JSON-LD, `sitemap.xml`, `robots.txt` 생성
+- [x] `scripts/generate-cartoon-map.mjs` & `src/assets/gangwon-cartoon-map(-night).svg`: 주간 파스텔 + 야간 다크 네이비 카툰 일러스트 SVG 지도 구축 (`v0.1.3`~`v0.2.0`)
+- [x] `scripts/lib/regions.mjs` & `scripts/lib/astro.mjs`: 전국 확장 지역 코드(`region`), `stargazing_only` 전용 포인트, 달 위상·Bortle 기반 5일 별보기 점수/최적 시간대 엔진 (`v0.2.0`)
+- [x] `src/styles/main.css` & `src/client/map-app.js`: 애플 스타일 시작화면, 콤팩트 지역 선택기, `🎨 카툰 / ✨ 별보기(Bortle 방사형 오버레이) / 🗺️ 실제(VWorld+OSM 폴백)` 3단 스위치, 날씨/별보기 알약 마커, 애플 시트 드로어
+- [x] `src/templates/*` & `scripts/build.mjs`: KO 34개 + EN 26개 정적 SEO 페이지(별보기·Bortle 메타 및 `TouristAttraction` JSON-LD 자동 생성), 안내/정책 6개, 주변 4곳 링크, `sitemap.xml`, `robots.txt` 생성
 - [x] `scripts/dev-server.mjs`: 로컬 미리보기 서버 (`http://localhost:8788`)
 
 ### 5단계: 자동화 워크플로우·배포 가이드·로컬 검증

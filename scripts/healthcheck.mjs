@@ -262,6 +262,9 @@ async function checkExternal(streamUrl) {
 
 async function checkCamera(cam) {
   try {
+    if (cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only') {
+      return { ok: true, detail: 'stargazing-only-skip' };
+    }
     if (cam.sourceType === 'hls') return await checkHls(cam.streamUrl);
     if (cam.sourceType === 'youtube') return await checkYouTubeLive(cam);
     if (cam.sourceType === 'mp4') return await checkMp4(cam.streamUrl);
