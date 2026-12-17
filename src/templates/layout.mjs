@@ -24,6 +24,7 @@ export function renderLayout({
   totalCount = 0,
   switchLangHref = '/en/',
   adsenseClientId = '',
+  hideHeader = false,
   bodyHtml = '',
   extraScripts = '',
 }) {
@@ -79,7 +80,10 @@ export function renderLayout({
   ${jsonLdScript}
 </head>
 <body>
-  <header class="site-header">
+  ${
+    hideHeader
+      ? ''
+      : `<header class="site-header">
     <div class="header-inner">
       <a class="brand" href="${homeHref}">
         <span class="brand-mark" aria-hidden="true">GW</span>
@@ -92,7 +96,8 @@ export function renderLayout({
         <a class="lang-switch" href="${escapeHtml(switchLangHref)}">${escapeHtml(switchLabel)}</a>
       </div>
     </div>
-  </header>
+  </header>`
+  }
 
   ${bodyHtml}
 

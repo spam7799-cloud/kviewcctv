@@ -55,6 +55,15 @@
       iframe.allowFullscreen = true;
       root.innerHTML = '';
       root.appendChild(iframe);
+      const help = document.createElement('a');
+      help.className = 'player-yt-fallback-bar';
+      help.href = streamUrl;
+      help.target = '_blank';
+      help.rel = 'noopener noreferrer nofollow';
+      help.textContent = isEn
+        ? 'Playback issue? Open on YouTube ↗'
+        : '영상이 재생되지 않나요? YouTube에서 직접 열기 ↗';
+      root.appendChild(help);
       return;
     }
 

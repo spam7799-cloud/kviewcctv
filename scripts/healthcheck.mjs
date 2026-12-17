@@ -190,13 +190,22 @@ async function checkYouTubeLive(cam) {
 
   const html = await pageRes.text();
 
-  // 재생 불가 / 삭제 / 오프라인 방송 명시적 차단
+  // 재생 불가 / 삭제 / 오프라인 / 녹화 불가 방송 명시적 차단
   if (
     /"playabilityStatus"\s*:\s*\{\s*"status"\s*:\s*"(ERROR|UNPLAYABLE|LIVE_STREAM_OFFLINE)"/.test(
       html
     )
   ) {
     return { ok: false, detail: 'yt-unplayable-or-offline' };
+  }
+
+  if (
+    /"playableInEmbed"\s*:\s*false/.test(html) ||
+    /Live stream recording is not available|실시간 스트림 녹화를 볼 수 없습니다|동영상을 재생할 수 없음|Video unavailable/i.test(
+      html
+    )
+  ) {
+    return { ok: false, detail: 'yt-embed-or-recording-blocked' };
   }
 
   const hasEndTimestamp = /"liveBroadcastDetails"\s*:\s*\{[^}]*"endTimestamp"\s*:/.test(html);
@@ -210,7 +219,6 @@ async function checkYouTubeLive(cam) {
     /"liveBroadcastDetails"\s*:\s*\{[^}]*"isLiveNow"\s*:\s*true/.test(html);
 
   if (!isLive) {
-    // CI 데이터센터 IP에서 LOGIN_REQUIRED만 반환하고 oEmbed 200인 경우 안내 사유 구분
     if (/"playabilityStatus"\s*:\s*\{\s*"status"\s*:\s*"LOGIN_REQUIRED"/.test(html)) {
       return { ok: false, detail: 'yt-login-required-or-not-live' };
     }

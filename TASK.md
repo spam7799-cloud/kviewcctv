@@ -19,10 +19,10 @@
 - [x] `scripts/fetch-weather.mjs`: 기상청 초단기실황(`KMA_API_KEY`) 30개 격자 실수집 검증 완료 + Encoding/Decoding 안전 처리 + Open-Meteo 자동 폴백
 
 ### 4단계: 지도 UI(Leaflet) 및 정적 SEO 사이트 빌더
-- [x] `src/styles/main.css`: 모바일·데스크톱 반응형 겨울 테마 UI
-- [x] `src/client/map-app.js`: VWorld 기본 타일 + OSM 자동 폴백, MarkerCluster, 카테고리 필터, 온라인 전용 토글, 지역 퀵 점프, 클릭 지연 로드 모달, 맥락형 제휴·AdSense 슬롯
-- [x] `src/client/cam-player.js`: 정적 상세 페이지 클릭 기반 지연 로드 플레이어
-- [x] `src/templates/*` & `scripts/build.mjs`: KO 33개 + EN 25개 정적 SEO 페이지, 주변 4곳 링크, 기상 반영 메타 태그, JSON-LD, `sitemap.xml`, `robots.txt` 생성
+- [x] `src/styles/main.css`: 애플 스타일 글래스모피즘 시작화면, 플로팅 컨트롤, 파스텔/카툰 지도 필터, 날씨+카메라 알약 마커 UI 개편 (`v0.1.2`)
+- [x] `src/client/map-app.js`: VWorld 파스텔/백지도/위성 + OSM 자동 폴백, 글래스 클러스터, 알약 마커(`🚗/🎿/⛰️/🌊 + 날씨 + 기온`), 접이식 지역/지도 스타일 팝오버, 클릭 지연 로드 애플 시트 드로어
+- [x] `src/client/cam-player.js`: 정적 상세 페이지 클릭 기반 지연 로드 플레이어 + 유튜브 폴백 바
+- [x] `src/templates/*` & `scripts/build.mjs`: KO 33개 + EN 25개 정적 SEO 페이지, 안내/정책 6개, 주변 4곳 링크, 기상 반영 메타 태그, JSON-LD, `sitemap.xml`, `robots.txt` 생성
 - [x] `scripts/dev-server.mjs`: 로컬 미리보기 서버 (`http://localhost:8788`)
 
 ### 5단계: 자동화 워크플로우·배포 가이드·로컬 검증

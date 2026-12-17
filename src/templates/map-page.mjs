@@ -1,9 +1,30 @@
 /**
  * src/templates/map-page.mjs
- * 국문(/) 및 영문(/en/) 메인 지도 페이지 렌더링
+ * 애플(Apple) 스타일 미니멀 시작화면 + 플로팅 글래스 지도 UI (KO / EN)
  */
 
 import { escapeHtml, renderLayout } from './layout.mjs';
+
+function getWeatherEmoji(w) {
+  if (!w) return '🌤️';
+  const pType = String(w.precipTypeKo || '');
+  if (w.icon === 'snow' || w.snowfallCm > 0 || pType.includes('눈') || pType.includes('진눈깨비')) {
+    return '❄️';
+  }
+  if (w.icon === 'rain' || w.precipMm > 0 || pType.includes('비')) return '🌧️';
+  if (w.icon === 'fog') return '🌫️';
+  if (w.icon === 'partly') return '⛅';
+  if (w.icon === 'cloudy') return '☁️';
+  return '☀️';
+}
+
+function getCategoryEmoji(cat) {
+  if (cat === 'road') return '🚗';
+  if (cat === 'ski') return '🎿';
+  if (cat === 'mountain') return '⛰️';
+  if (cat === 'coast') return '🌊';
+  return '📷';
+}
 
 export function renderMapPage({
   lang = 'ko',
@@ -17,17 +38,82 @@ export function renderMapPage({
   const onlineCount = cameras.filter((c) => c.status === 'online').length;
   const totalCount = cameras.length;
 
+  // 시작화면 요약 지표 계산
+  const weatherList = cameras.map((c) => weatherById[c.id]).filter(Boolean);
+  const avgTemp =
+    weatherList.length > 0
+      ? `${(
+          weatherList.reduce((acc, w) => acc + Number(w.tempC || 0), 0) / weatherList.length
+        ).toFixed(1)}°C`
+      : '-';
+  const precipRegionCount = weatherList.filter(
+    (w) =>
+      w.snowfallCm > 0 ||
+      w.precipMm > 0 ||
+      (w.precipTypeKo && w.precipTypeKo !== '없음')
+  ).length;
+
   const pageUrl = isEn ? `${siteUrl}/en/` : `${siteUrl}/`;
   const title = isEn
-    ? 'Gangwon Live CCTV Map & Winter Weather | Ski, Snow Roads, Seoraksan & Beaches'
-    : '강원도 실시간 CCTV 지도 & 날씨 | 대관령·미시령·설악산·스키장·동해안';
+    ? 'Gangwon Live, At a Glance | Live CCTV Map & Winter Weather'
+    : '강원도의 지금, 한눈에 | 실시간 CCTV 지도 & 날씨';
   const description = isEn
-    ? `Interactive map of ${onlineCount} live Gangwon winter webcams & weather: Daegwallyeong, Misiryeong, Seoraksan, Yongpyong, High1 ski resorts, and East Coast beaches.`
-    : `강원도 실시간 도로·설경·스키장·산악·해안 CCTV ${onlineCount}곳 지도 및 현재 기온·적설·풍속 현황. 대관령, 미시령, 영동·서울양양고속도로, 설악산, 평창 스키장, 강릉·속초 해변을 한눈에 확인하세요.`;
+    ? `Interactive map of ${onlineCount} live Gangwon winter webcams & KMA weather: Daegwallyeong, Seoraksan, Pyeongchang ski resorts, and East Coast beaches.`
+    : `실시간 도로·설경·스키장·해변 CCTV ${onlineCount}곳과 기상청 실시간 날씨를 지도에서 바로 확인하세요. 대관령, 미시령, 설악산, 평창 스키장, 강릉·속초 해변.`;
 
-  const hubCameras = isEn
-    ? cameras.filter((c) => c.isFeaturedEn)
-    : cameras;
+  const hubCameras = isEn ? cameras.filter((c) => c.isFeaturedEn) : cameras;
+
+  // 인기 거점 퀵 카드 4개 (대관령, 설악산, 평창 스키장, 강릉 해변)
+  const quickHubSpecs = [
+    {
+      slug: 'daegwallyeong-pass',
+      labelKo: '대관령',
+      labelEn: 'Daegwallyeong',
+      subKo: '고개·도로 설경',
+      subEn: 'Mountain Pass',
+    },
+    {
+      slug: 'seoraksan-sogongwon-cablecar',
+      labelKo: '설악산',
+      labelEn: 'Seoraksan',
+      subKo: '국립공원 실시간',
+      subEn: 'National Park',
+    },
+    {
+      slug: 'yongpyong-resort-dragon-plaza',
+      labelKo: '평창 스키장',
+      labelEn: 'Pyeongchang Ski',
+      subKo: '모나 용평 슬로프',
+      subEn: 'Yongpyong Slopes',
+    },
+    {
+      slug: 'gyeongpo-beach-gangneung',
+      labelKo: '강릉 해변',
+      labelEn: 'Gangneung Beach',
+      subKo: '경포 동해 파도',
+      subEn: 'Gyeongpo Coast',
+    },
+  ];
+
+  const quickCardsHtml = quickHubSpecs
+    .map((spec) => {
+      const cam = cameras.find((c) => c.slug === spec.slug);
+      if (!cam) return '';
+      const w = weatherById[cam.id];
+      const catIcon = getCategoryEmoji(cam.category);
+      const wxIcon = getWeatherEmoji(w);
+      const tempText = w ? `${Math.round(w.tempC)}°` : '-';
+      return `
+      <button type="button" class="hero-quick-card" data-hero-cam="${escapeHtml(cam.slug)}">
+        <div class="hero-quick-top">
+          <span>${catIcon} ${wxIcon}</span>
+          <span class="hero-quick-temp">${escapeHtml(tempText)}</span>
+        </div>
+        <span class="hero-quick-name">${escapeHtml(isEn ? spec.labelEn : spec.labelKo)}</span>
+        <span class="hero-quick-sub">${escapeHtml(isEn ? spec.subEn : spec.subKo)}</span>
+      </button>`;
+    })
+    .join('');
 
   const extraHead = `
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -52,7 +138,7 @@ export function renderMapPage({
       const href = isEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
       const name = isEn ? cam.titleEn : cam.titleKo;
       const region = isEn ? cam.regionEn || cam.region : cam.region;
-      const temp = w ? `${w.tempC}°C` : '-';
+      const temp = w ? `${getWeatherEmoji(w)} ${w.tempC}°C` : '-';
       const cond = w ? (isEn ? w.conditionEn : w.conditionKo) : '';
       const statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
       const statusText =
@@ -67,12 +153,12 @@ export function renderMapPage({
       return `
       <a class="cam-card" href="${escapeHtml(href)}">
         <div class="cam-card-meta">
-          <span>${escapeHtml(region)}</span>
+          <span>${getCategoryEmoji(cam.category)} ${escapeHtml(region)}</span>
           <span class="badge ${statusCls}">${escapeHtml(statusText)}</span>
         </div>
         <h3 class="cam-card-title">${escapeHtml(name)}</h3>
         <div class="cam-card-meta">
-          <span>${escapeHtml(temp)} ${escapeHtml(cond)}</span>
+          <span>${escapeHtml(temp)} · ${escapeHtml(cond)}</span>
           <span>${cam.elevationM ? `${cam.elevationM}m` : ''}</span>
         </div>
       </a>`;
@@ -80,57 +166,159 @@ export function renderMapPage({
     .join('');
 
   const bodyHtml = `
-  <section class="control-bar" aria-label="${isEn ? 'Map Filters' : '지도 필터'}">
-    <div class="control-bar-inner">
-      <div class="chip-group" role="group" aria-label="${isEn ? 'Category filter' : '카테고리 필터'}">
-        <button type="button" class="chip is-active" data-category-chip="all">${isEn ? 'All' : '전체'}</button>
-        <button type="button" class="chip" data-category-chip="road">${isEn ? 'Roads & Passes' : '도로·고개'}</button>
-        <button type="button" class="chip" data-category-chip="ski-mountain">${isEn ? 'Ski & Mountains' : '스키·산악'}</button>
-        <button type="button" class="chip" data-category-chip="coast">${isEn ? 'Coast' : '해안'}</button>
-      </div>
-
-      <div class="chip-group" role="group" aria-label="${isEn ? 'Quick Jump' : '지역 퀵 점프'}">
-        <button type="button" class="jump-btn" data-quick-jump="daegwallyeong">${isEn ? 'Daegwallyeong' : '대관령'}</button>
-        <button type="button" class="jump-btn" data-quick-jump="misiryeong">${isEn ? 'Misiryeong / Sokcho' : '미시령/속초'}</button>
-        <button type="button" class="jump-btn" data-quick-jump="pyeongchang">${isEn ? 'Pyeongchang / Ski' : '평창/스키장'}</button>
-        <button type="button" class="jump-btn" data-quick-jump="gangneung">${isEn ? 'Gangneung / Coast' : '강릉/동해'}</button>
-      </div>
-
-      <div class="control-right">
-        <label class="toggle-label">
-          <input type="checkbox" id="online-only-toggle" checked />
-          <span>${isEn ? 'Online only' : '온라인 카메라만 보기'}</span>
-        </label>
-        <select id="tile-layer-select" class="tile-select" aria-label="${isEn ? 'Map style' : '지도 타일 선택'}">
-          <option value="vworldBase">${isEn ? 'VWorld Base (Default)' : 'VWorld 일반 (기본)'}</option>
-          <option value="vworldSat">${isEn ? 'VWorld Satellite' : 'VWorld 위성'}</option>
-          <option value="osm">${isEn ? 'OpenStreetMap' : 'OpenStreetMap (OSM)'}</option>
-          <option value="topo">${isEn ? 'Topo / Elevation' : '지형·등고선'}</option>
-        </select>
-        <span id="visible-cam-count" style="font-size:0.8rem;color:#64748b;font-weight:600;"></span>
-      </div>
-    </div>
-  </section>
-
   <main>
     <div class="map-stage">
-      <div id="cctv-map" role="region" aria-label="${isEn ? 'Gangwon CCTV Interactive Map' : '강원도 실시간 CCTV 지도'}"></div>
-      <div id="map-toast" class="map-toast" role="status" aria-live="polite"></div>
-      <div class="map-legend" aria-hidden="true">
-        <span class="legend-item"><span class="legend-dot" style="background:var(--road)"></span>${isEn ? 'Road' : '도로·고개'}</span>
-        <span class="legend-item"><span class="legend-dot" style="background:var(--ski)"></span>${isEn ? 'Ski' : '스키장'}</span>
-        <span class="legend-item"><span class="legend-dot" style="background:var(--mountain)"></span>${isEn ? 'Mountain' : '산악'}</span>
-        <span class="legend-item"><span class="legend-dot" style="background:var(--coast)"></span>${isEn ? 'Coast' : '해안'}</span>
+      <div id="cctv-map" class="map-tone--cartoon" role="region" aria-label="${
+        isEn ? 'Gangwon CCTV Interactive Map' : '강원도 실시간 CCTV 지도'
+      }"></div>
+
+      <!-- Apple-Style Minimal Landing Overlay -->
+      <section id="hero-overlay" class="hero-overlay" aria-label="${
+        isEn ? 'Welcome to Gangwon Live CCTV' : '강원도 실시간 CCTV 시작화면'
+      }">
+        <div class="hero-top-bar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">GW</span>
+            <span>${isEn ? 'Gangwon Live' : '강원 라이브'}</span>
+          </div>
+          <a class="lang-switch" href="${isEn ? '/' : '/en/'}">${isEn ? '한국어' : 'EN'}</a>
+        </div>
+
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>${
+              isEn
+                ? `Live KMA Weather & ${onlineCount} Webcams`
+                : `기상청 실시간 연동 · 온라인 카메라 ${onlineCount}곳`
+            }</span>
+          </div>
+
+          <h1 class="hero-title">${
+            isEn ? 'Gangwon Live, At a Glance.' : '강원도의 지금, 한눈에.'
+          }</h1>
+          <p class="hero-subtitle">${
+            isEn
+              ? 'Real-time roads, snow peaks, ski slopes, and East Coast beaches with live weather on one clean map.'
+              : '실시간 도로·설경·스키장·해변 CCTV와 날씨를 지도에서 바로 확인하세요.'
+          }</p>
+
+          <div class="hero-metrics" aria-label="${isEn ? 'Live Summary' : '실시간 요약 지표'}">
+            <div class="hero-metric-card">
+              <span class="metric-label">${isEn ? 'Online Cameras' : '온라인 카메라'}</span>
+              <span class="metric-value">${onlineCount} <span style="font-size:0.85rem;color:#64748b;font-weight:600;">/ ${totalCount}</span></span>
+            </div>
+            <div class="hero-metric-card">
+              <span class="metric-label">${isEn ? 'Avg. Temp' : '강원 평균 기온'}</span>
+              <span class="metric-value">${escapeHtml(avgTemp)}</span>
+            </div>
+            <div class="hero-metric-card">
+              <span class="metric-label">${isEn ? 'Snow / Rain Spots' : '현재 강설·강수'}</span>
+              <span class="metric-value">${precipRegionCount}${isEn ? '' : '곳'}</span>
+            </div>
+          </div>
+
+          <button id="enter-map-btn" type="button" class="hero-cta">
+            <span>${isEn ? 'Open Live Map' : '실시간 지도 열기'}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <div class="hero-quick-section">
+            <div class="hero-quick-label">${isEn ? 'Popular Spots' : '인기 거점 바로 보기'}</div>
+            <div class="hero-quick-grid">
+              ${quickCardsHtml}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Top-Left: Home + Minimal Category Pills -->
+      <div class="map-float-tl">
+        <button id="back-to-hero-btn" type="button" class="glass-pill home-pill-btn" title="${
+          isEn ? 'Back to Start Screen' : '시작화면으로 돌아가기'
+        }">
+          <span class="brand-mark" style="width:24px;height:24px;font-size:0.68rem;border-radius:999px;" aria-hidden="true">GW</span>
+          <span>${isEn ? 'Home' : '홈'}</span>
+        </button>
+
+        <div class="glass-pill cat-pill-group" role="group" aria-label="${
+          isEn ? 'Category filter' : '카테고리 필터'
+        }">
+          <button type="button" class="chip is-active" data-category-chip="all">${isEn ? 'All' : '전체'}</button>
+          <button type="button" class="chip" data-category-chip="road">${isEn ? 'Roads' : '도로'}</button>
+          <button type="button" class="chip" data-category-chip="ski">${isEn ? 'Ski' : '스키'}</button>
+          <button type="button" class="chip" data-category-chip="mountain">${isEn ? 'Mountains' : '산'}</button>
+          <button type="button" class="chip" data-category-chip="coast">${isEn ? 'Coast' : '해변'}</button>
+        </div>
       </div>
+
+      <!-- Floating Top-Right: Online Toggle + Lang Switch -->
+      <div class="map-float-tr">
+        <label class="glass-pill online-pill-toggle">
+          <input type="checkbox" id="online-only-toggle" checked />
+          <span>${isEn ? 'Online' : '온라인만'}</span>
+        </label>
+        <a class="glass-pill lang-pill-link" href="${isEn ? '/' : '/en/'}">${
+          isEn ? 'KO' : 'EN'
+        }</a>
+      </div>
+
+      <!-- Floating Bottom-Left: Collapsible Quick Jump & Map Style Popovers -->
+      <div class="map-float-bl">
+        <div class="popover-anchor">
+          <button type="button" class="glass-pill tool-pill-btn" data-popover-trigger="jump-popover" aria-expanded="false">
+            <span aria-hidden="true">📍</span>
+            <span>${isEn ? 'Regions' : '지역 이동'}</span>
+          </button>
+          <div id="jump-popover" class="tool-popover" role="menu">
+            <button type="button" class="popover-item" data-quick-jump="daegwallyeong">🏔️ ${isEn ? 'Daegwallyeong' : '대관령'}</button>
+            <button type="button" class="popover-item" data-quick-jump="misiryeong">🛣️ ${isEn ? 'Misiryeong / Sokcho' : '미시령 · 속초'}</button>
+            <button type="button" class="popover-item" data-quick-jump="pyeongchang">🎿 ${isEn ? 'Pyeongchang / Ski' : '평창 · 스키장'}</button>
+            <button type="button" class="popover-item" data-quick-jump="gangneung">🌊 ${isEn ? 'Gangneung / Coast' : '강릉 · 동해'}</button>
+          </div>
+        </div>
+
+        <div class="popover-anchor">
+          <button type="button" class="glass-pill tool-pill-btn" data-popover-trigger="style-popover" aria-expanded="false">
+            <span aria-hidden="true">🗺️</span>
+            <span>${isEn ? 'Map Style' : '지도 스타일'}</span>
+          </button>
+          <div id="style-popover" class="tool-popover" role="menu">
+            <button type="button" class="popover-item is-selected" data-tile-option="vworldBase">${isEn ? 'VWorld Pastel (Default)' : 'VWorld 파스텔 (기본)'}</button>
+            <button type="button" class="popover-item" data-tile-option="vworldWhite">${isEn ? 'VWorld Light' : 'VWorld 백지도'}</button>
+            <button type="button" class="popover-item" data-tile-option="vworldSat">${isEn ? 'VWorld Satellite' : 'VWorld 위성'}</button>
+            <button type="button" class="popover-item" data-tile-option="osm">OpenStreetMap</button>
+            <button type="button" class="popover-item" data-tile-option="topo">${isEn ? 'Topo / Elevation' : '지형 · 등고선'}</button>
+          </div>
+        </div>
+
+        <a class="glass-pill tool-pill-btn" href="#hub-directory-heading">
+          <span aria-hidden="true">📋</span>
+          <span id="visible-cam-count">${isEn ? `${onlineCount} cams` : `목록 (${onlineCount})`}</span>
+        </a>
+      </div>
+
+      <!-- Floating Bottom-Right: Apple-style Zoom Controls -->
+      <div class="map-float-br" aria-label="${isEn ? 'Zoom Controls' : '지도 확대 축소'}">
+        <button id="zoom-in-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom in' : '확대'}">+</button>
+        <button id="zoom-out-btn" type="button" class="zoom-btn" aria-label="${isEn ? 'Zoom out' : '축소'}">&minus;</button>
+      </div>
+
+      <div id="map-toast" class="map-toast" role="status" aria-live="polite"></div>
     </div>
 
-    <aside id="cam-drawer" class="cam-drawer" aria-hidden="true" aria-label="${isEn ? 'Camera Live Preview' : '선택한 CCTV 상세 보기'}">
+    <!-- Floating Apple Sheet Detail Drawer -->
+    <aside id="cam-drawer" class="cam-drawer" aria-hidden="true" aria-label="${
+      isEn ? 'Camera Live Preview' : '선택한 CCTV 상세 보기'
+    }">
       <div class="drawer-header">
         <div>
           <h2 id="drawer-title" class="drawer-title"></h2>
           <div id="drawer-sub" class="drawer-sub"></div>
         </div>
-        <button id="drawer-close" class="drawer-close" type="button" aria-label="${isEn ? 'Close' : '닫기'}">&times;</button>
+        <button id="drawer-close" class="drawer-close" type="button" aria-label="${
+          isEn ? 'Close' : '닫기'
+        }">&times;</button>
       </div>
       <div class="drawer-body">
         <div id="drawer-player" class="player-shell"></div>
@@ -148,23 +336,24 @@ export function renderMapPage({
                 : '비침해적 광고 영역 (AdSense 슬롯 Placeholder)'
           }
         </div>
-        <p id="drawer-attribution" style="margin:0;font-size:0.75rem;color:#64748b;"></p>
+        <p id="drawer-attribution" style="margin:0;font-size:0.74rem;color:#64748b;"></p>
       </div>
     </aside>
 
+    <!-- Below-the-Fold SEO Hub Directory -->
     <section class="container" aria-labelledby="hub-directory-heading">
-      <h1 id="hub-directory-heading" class="section-heading">
+      <h2 id="hub-directory-heading" class="section-heading">
         ${
           isEn
-            ? `Featured Gangwon Live Webcams (${hubCameras.length} Winter Destinations)`
-            : `강원도 주요 겨울 도로·설경·스키장·해안 CCTV 거점 (${hubCameras.length}곳)`
+            ? `Featured Gangwon Live Webcams (${hubCameras.length} Destinations)`
+            : `강원도 전체 실시간 CCTV 거점 목록 (${hubCameras.length}곳)`
         }
-      </h1>
+      </h2>
       <p class="section-desc">
         ${
           isEn
-            ? 'Click any marker on the map to preview live streams without auto-playing multiple videos, or open a dedicated weather & nearby-camera page below.'
-            : '지도 마커를 클릭하면 선택한 영상만 즉시 지연 로드됩니다. 아래 거점별 정적 페이지에서 실시간 기상 요약과 주변 카메라 4곳을 함께 확인할 수 있습니다.'
+            ? 'Click any pill marker on the map to preview live streams without auto-playing multiple videos, or browse dedicated weather & nearby-camera pages below.'
+            : '지도의 날씨·카메라 알약 마커를 클릭하면 선택한 영상만 지연 로드됩니다. 각 거점 페이지에서 기상청 실황과 주변 카메라 4곳을 확인하세요.'
         }
       </p>
       <div class="cam-grid">
@@ -198,6 +387,7 @@ export function renderMapPage({
     totalCount,
     switchLangHref: isEn ? '/' : '/en/',
     adsenseClientId,
+    hideHeader: true,
     bodyHtml,
     extraScripts,
   });

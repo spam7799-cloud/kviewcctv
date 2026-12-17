@@ -1,10 +1,11 @@
 /**
  * src/client/map-app.js
  *
- * Leaflet + MarkerCluster 기반 강원도 실시간 CCTV 지도 컨트롤러
- * - 초기 진입 시 자동 영상 재생 금지 (클릭 시에만 hls.js / YouTube iframe 지연 로드)
- * - 모달 닫힘 시 HLS 인스턴스 및 iframe 즉시 해제
- * - OSM 기본 타일 + 지형 + VWorld 타일 전환 옵션 지원
+ * Apple Maps / Weather 스타일 강원도 실시간 CCTV 지도 컨트롤러
+ * - 시작화면(Hero Overlay) <-> 전체 화면 지도 부드러운 전환 + 인기 거점 바로 점프
+ * - 브이월드(VWorld) 파스텔/카툰 스타일 기본 타일 + 백지도/위성/OSM/지형 전환 + OSM 자동 폴백
+ * - 알파벳 마커 폐기 -> [카메라 점 + 카테고리 아이콘 + 날씨 이모지 + 현재 기온] 둥근 흰색 알약 마커
+ * - 클릭 시에만 hls.js / YouTube iframe 지연 로드 및 닫힘 시 즉시 해제
  */
 
 (function () {
@@ -18,7 +19,6 @@
 
   const TEXT = isEn
     ? {
-        all: 'All',
         road: 'Road / Pass',
         ski: 'Ski Resort',
         mountain: 'Mountain',
@@ -30,13 +30,14 @@
         wind: 'Wind Speed',
         precip: 'Precip / Snow',
         elevation: 'Elevation',
-        openDetail: 'Open Full SEO Page & Nearby 4 Cams',
+        openDetail: 'Open Full Page & 4 Nearby Cams',
         openExternal: 'Open Official Live Stream',
+        ytFallback: 'Playback issue? Open on YouTube ↗',
         externalNote:
-          'This camera is hosted on an official external portal or non-embeddable source. Open it safely in a new tab.',
-        hlsLoading: 'Loading live HLS stream...',
+          'This camera is provided via an official external portal for reliability and browser security.',
+        hlsLoading: 'Connecting to live HLS stream...',
         hlsError:
-          'Stream temporarily unavailable or token expired. Try opening the official source below.',
+          'Stream temporarily unavailable or token expired. Open the official source below.',
         vworldNoKey:
           'VWorld API key is not configured — automatically using OpenStreetMap.',
         vworldFallback:
@@ -44,24 +45,22 @@
         affRoadTitle: 'Winter Driving & Mountain Safety Gear',
         affRoadDesc:
           'Snow chains, de-icers, and thermal layers are recommended before crossing Gangwon mountain passes.',
-        affRoadCta1: 'Snow Chains & Winter Tire Gear',
+        affRoadCta1: 'Snow Chains & Winter Gear',
         affRoadCta2: 'Thermal Gloves & Crampons',
         affStayTitle: 'Nearby Ski & Ocean-View Stays',
         affStayDesc:
           'Check real-time availability at hotels and resorts near this camera location.',
-        affStayCta1: 'Compare Nearby Resorts & Hotels',
-        affStayCta2: 'Gangwon Winter Stay Deals',
-        adLabel: 'Advertisement (Non-intrusive AdSense Slot)',
+        affStayCta1: 'Compare Nearby Resorts',
+        affStayCta2: 'Gangwon Stay Deals',
         attributionPrefix: 'Source',
         weatherPrefix: 'Weather',
-        visibleCount: (n) => `${n} cameras shown`,
+        visibleCount: (n) => `${n} cams`,
       }
     : {
-        all: '전체',
         road: '도로·고개',
         ski: '스키장',
         mountain: '산악',
-        coast: '해안',
+        coast: '해변',
         online: '온라인',
         offline: '오프라인',
         temp: '현재 기온',
@@ -71,11 +70,12 @@
         elevation: '해발고도',
         openDetail: '상세 페이지 · 주변 카메라 4곳 보기',
         openExternal: '공식 실시간 영상 열기 (새 창)',
+        ytFallback: '영상이 재생되지 않나요? YouTube에서 직접 열기 ↗',
         externalNote:
-          '브라우저 보안 정책(Mixed Content) 또는 공식 사이트 정책으로 외부 공식 페이지에서 실시간 영상을 제공합니다.',
+          '공식 사이트 정책 및 HTTPS 보안 기준에 따라 공식 실시간 웹캠 페이지로 안전하게 연결합니다.',
         hlsLoading: '실시간 HLS 스트림 연결 중...',
         hlsError:
-          '실시간 스트림이 일시 중단되었거나 토큰이 만료되었습니다. 공식 출처 링크를 이용하거나 잠시 후 다시 시도해 주세요.',
+          '실시간 스트림이 일시 중단되었거나 토큰이 만료되었습니다. 공식 출처 링크를 이용해 주세요.',
         vworldNoKey:
           'VWORLD_API_KEY가 설정되지 않아 OpenStreetMap으로 자동 전환했습니다.',
         vworldFallback:
@@ -83,17 +83,16 @@
         affRoadTitle: '강원도 겨울 도로·산악 월동 장비 체크',
         affRoadDesc:
           '대관령·미시령·한계령 등 결빙 구간 진입 전 스노우체인과 방한용품을 미리 준비하세요.',
-        affRoadCta1: '스노우체인 · 스프레이체인 보기',
+        affRoadCta1: '스노우체인 · 월동용품 보기',
         affRoadCta2: '겨울 산행 아이젠 · 방한용품',
         affStayTitle: '주변 스키장 리조트 · 동해안 숙소 특가',
         affStayDesc:
           '실시간 설경과 파도를 확인한 뒤 인근 평창·강릉·속초·양양 숙소를 바로 비교해 보세요.',
-        affStayCta1: '주변 리조트·펜션 최저가 비교',
-        affStayCta2: '강원도 겨울 여행 숙소 보기',
-        adLabel: '광고 영역 (비침해적 Google AdSense 슬롯)',
+        affStayCta1: '주변 리조트·펜션 비교',
+        affStayCta2: '강원도 여행 숙소 보기',
         attributionPrefix: '영상 출처',
         weatherPrefix: '기상 출처',
-        visibleCount: (n) => `표시 중 ${n}대`,
+        visibleCount: (n) => `목록 (${n})`,
       };
 
   const QUICK_JUMPS = {
@@ -118,7 +117,7 @@
     zoom: 9,
     minZoom: 7,
     maxZoom: 18,
-    zoomControl: true,
+    zoomControl: false, // 우하단 애플 스타일 플로팅 줌 버튼 사용
   });
 
   const vworldKey = String(config.vworldApiKey || '').trim();
@@ -126,16 +125,27 @@
 
   const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors',
+    attribution: '&copy; OpenStreetMap',
   });
 
-  // 기본 타일: 브이월드(VWorld) 우선, 키 미설정 또는 로딩 실패 시 OpenStreetMap 자동 폴백
   const tileLayers = {
     vworldBase: hasVworldKey
       ? L.tileLayer(
           `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(
             vworldKey
           )}/Base/{z}/{y}/{x}.png`,
+          {
+            minZoom: 6,
+            maxZoom: 19,
+            attribution: '&copy; 국토정보플랫폼 VWorld',
+          }
+        )
+      : null,
+    vworldWhite: hasVworldKey
+      ? L.tileLayer(
+          `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(
+            vworldKey
+          )}/white/{z}/{y}/{x}.png`,
           {
             minZoom: 6,
             maxZoom: 19,
@@ -158,19 +168,39 @@
     osm: osmLayer,
     topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 17,
-      attribution: '&copy; OpenTopoMap (CC-BY-SA)',
+      attribution: '&copy; OpenTopoMap',
     }),
   };
 
   let currentTileKey = hasVworldKey ? 'vworldBase' : 'osm';
   let currentTile = tileLayers[currentTileKey].addTo(map);
-  const tileSelect = document.getElementById('tile-layer-select');
-  if (tileSelect) {
-    tileSelect.value = currentTileKey;
+
+  function syncMapTone(tileKey) {
+    if (tileKey === 'vworldSat') {
+      mapEl.classList.remove('map-tone--cartoon');
+      mapEl.classList.add('map-tone--satellite');
+    } else {
+      mapEl.classList.remove('map-tone--satellite');
+      mapEl.classList.add('map-tone--cartoon');
+    }
+    document.querySelectorAll('[data-tile-option]').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.getAttribute('data-tile-option') === tileKey);
+    });
   }
+  syncMapTone(currentTileKey);
 
   let vworldConsecutiveErrors = 0;
   let vworldFallbackTriggered = false;
+
+  const toastEl = document.getElementById('map-toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
+  }
 
   function switchToTile(key) {
     const nextLayer = tileLayers[key];
@@ -180,7 +210,7 @@
         currentTile = tileLayers.osm.addTo(map);
       }
       currentTileKey = 'osm';
-      if (tileSelect) tileSelect.value = 'osm';
+      syncMapTone('osm');
       showToast(TEXT.vworldNoKey);
       return;
     }
@@ -190,11 +220,10 @@
       currentTile = nextLayer.addTo(map);
     }
     currentTileKey = key;
-    if (tileSelect) tileSelect.value = key;
+    syncMapTone(key);
   }
 
-  // 브이월드 타일 로딩 실패(키 오류·도메인 제한·장애 등) 감지 시 OpenStreetMap으로 자동 폴백
-  ['vworldBase', 'vworldSat'].forEach((vKey) => {
+  ['vworldBase', 'vworldWhite', 'vworldSat'].forEach((vKey) => {
     const layer = tileLayers[vKey];
     if (!layer) return;
 
@@ -213,22 +242,22 @@
     });
   });
 
+  // 글래스모피즘 파스텔 클러스터 마커
   const clusterGroup = L.markerClusterGroup({
-    maxClusterRadius: 46,
+    maxClusterRadius: 48,
     showCoverageOnHover: false,
     spiderfyOnMaxZoom: true,
+    iconCreateFunction: (cluster) => {
+      const count = cluster.getChildCount();
+      return L.divIcon({
+        className: 'glass-cluster-wrap',
+        html: `<div class="glass-cluster"><span class="glass-cluster__icon" aria-hidden="true">📷</span><span>${count}</span></div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+    },
   });
   map.addLayer(clusterGroup);
-
-  const toastEl = document.getElementById('map-toast');
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
-  }
 
   function loadHlsLibrary() {
     if (window.Hls) return Promise.resolve(window.Hls);
@@ -245,33 +274,6 @@
     return hlsScriptPromise;
   }
 
-  function categoryBadgeLabel(cat) {
-    return TEXT[cat] || cat;
-  }
-
-  function categorySymbol(cat) {
-    if (cat === 'road') return 'R';
-    if (cat === 'ski') return 'S';
-    if (cat === 'mountain') return 'M';
-    if (cat === 'coast') return 'C';
-    return '•';
-  }
-
-  function createMarkerIcon(cam) {
-    const cls =
-      cam.status === 'offline'
-        ? 'cam-marker cam-marker--offline'
-        : `cam-marker cam-marker--${cam.category}`;
-    return L.divIcon({
-      className: 'cam-marker-wrap',
-      html: `<div class="${cls}" aria-label="${escapeHtml(
-        isEn ? cam.titleEn : cam.titleKo
-      )}">${categorySymbol(cam.category)}</div>`,
-      iconSize: [34, 34],
-      iconAnchor: [17, 17],
-    });
-  }
-
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -281,15 +283,61 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getCategoryEmoji(cat) {
+    if (cat === 'road') return '🚗';
+    if (cat === 'ski') return '🎿';
+    if (cat === 'mountain') return '⛰️';
+    if (cat === 'coast') return '🌊';
+    return '📷';
+  }
+
+  function getWeatherEmoji(w) {
+    if (!w) return '🌤️';
+    const pType = String(w.precipTypeKo || '');
+    if (
+      w.icon === 'snow' ||
+      w.snowfallCm > 0 ||
+      pType.includes('눈') ||
+      pType.includes('진눈깨비')
+    ) {
+      return '❄️';
+    }
+    if (w.icon === 'rain' || w.precipMm > 0 || pType.includes('비')) return '🌧️';
+    if (w.icon === 'fog') return '🌫️';
+    if (w.icon === 'partly') return '⛅';
+    if (w.icon === 'cloudy') return '☁️';
+    return '☀️';
+  }
+
+  function createPillMarkerIcon(cam, w) {
+    const cls =
+      cam.status === 'offline'
+        ? 'pill-marker pill-marker--offline'
+        : `pill-marker pill-marker--${cam.category}`;
+    const catIcon = getCategoryEmoji(cam.category);
+    const wxIcon = getWeatherEmoji(w);
+    const tempVal =
+      w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°` : '';
+
+    return L.divIcon({
+      className: 'pill-marker-wrap',
+      html: `<div class="${cls}" aria-label="${escapeHtml(
+        isEn ? cam.titleEn : cam.titleKo
+      )}">
+        <span class="pill-marker__dot" aria-hidden="true"></span>
+        <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
+        <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
+        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+      </div>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+    });
+  }
+
   function matchesFilter(cam) {
     if (onlineOnly && cam.status !== 'online') return false;
     if (activeCategory === 'all') return true;
-    if (activeCategory === 'road') return cam.category === 'road';
-    if (activeCategory === 'ski-mountain') {
-      return cam.category === 'ski' || cam.category === 'mountain';
-    }
-    if (activeCategory === 'coast') return cam.category === 'coast';
-    return true;
+    return cam.category === activeCategory;
   }
 
   function renderMarkers() {
@@ -299,12 +347,14 @@
     for (const cam of visible) {
       const w = weatherMap[cam.id];
       const title = isEn ? cam.titleEn : cam.titleKo;
-      const tempLabel = w ? ` · ${w.tempC}°C` : '';
+      const tempLabel = w ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C` : '';
 
-      const marker = L.marker([cam.lat, cam.lng], { icon: createMarkerIcon(cam) });
+      const marker = L.marker([cam.lat, cam.lng], {
+        icon: createPillMarkerIcon(cam, w),
+      });
       marker.bindTooltip(`${escapeHtml(title)}${tempLabel}`, {
         direction: 'top',
-        offset: [0, -14],
+        offset: [0, -18],
       });
       marker.on('click', () => openDrawer(cam));
       clusterGroup.addLayer(marker);
@@ -315,6 +365,72 @@
       counterEl.textContent = TEXT.visibleCount(visible.length);
     }
   }
+
+  // Hero Overlay <-> Map 전환
+  const heroOverlay = document.getElementById('hero-overlay');
+  const enterMapBtn = document.getElementById('enter-map-btn');
+  const backToHeroBtn = document.getElementById('back-to-hero-btn');
+
+  function enterMapView() {
+    heroOverlay?.classList.add('is-hidden');
+    setTimeout(() => map.invalidateSize(), 260);
+  }
+
+  function showHeroView() {
+    closeDrawer();
+    closeAllPopovers();
+    heroOverlay?.classList.remove('is-hidden');
+  }
+
+  enterMapBtn?.addEventListener('click', enterMapView);
+  backToHeroBtn?.addEventListener('click', showHeroView);
+
+  document.querySelectorAll('[data-hero-cam]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.getAttribute('data-hero-cam');
+      enterMapView();
+      const target = allCameras.find((c) => c.slug === slug);
+      if (target) {
+        map.flyTo([target.lat, target.lng], 12, { duration: 0.7 });
+        setTimeout(() => openDrawer(target), 260);
+      }
+    });
+  });
+
+  // Popover 관리 (지역 이동 / 지도 스타일)
+  function closeAllPopovers() {
+    document.querySelectorAll('.tool-popover').forEach((el) => el.classList.remove('is-open'));
+    document.querySelectorAll('[data-popover-trigger]').forEach((btn) => {
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  document.querySelectorAll('[data-popover-trigger]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute('data-popover-trigger');
+      const pop = targetId ? document.getElementById(targetId) : null;
+      if (!pop) return;
+      const wasOpen = pop.classList.contains('is-open');
+      closeAllPopovers();
+      if (!wasOpen) {
+        pop.classList.add('is-open');
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.popover-anchor')) {
+      closeAllPopovers();
+    }
+  });
+
+  // 줌 버튼
+  document.getElementById('zoom-in-btn')?.addEventListener('click', () => map.zoomIn());
+  document.getElementById('zoom-out-btn')?.addEventListener('click', () => map.zoomOut());
 
   // Drawer DOM references
   const drawerEl = document.getElementById('cam-drawer');
@@ -382,6 +498,14 @@
       iframe.allowFullscreen = true;
       iframe.loading = 'lazy';
       drawerPlayer.appendChild(iframe);
+
+      const help = document.createElement('a');
+      help.className = 'player-yt-fallback-bar';
+      help.href = cam.streamUrl;
+      help.target = '_blank';
+      help.rel = 'noopener noreferrer nofollow';
+      help.textContent = TEXT.ytFallback;
+      drawerPlayer.appendChild(help);
       return;
     }
 
@@ -502,29 +626,28 @@
         cam.elevationM !== null && cam.elevationM !== undefined
           ? `<span>${escapeHtml(TEXT.elevation)} ${cam.elevationM}m</span>`
           : '';
-      drawerSub.innerHTML = `${statusBadge} <span class="badge badge--cat">${escapeHtml(
-        categoryBadgeLabel(cam.category)
-      )}</span> <span>${escapeHtml(region)}</span> ${elevText}`;
+      drawerSub.innerHTML = `${statusBadge} <span class="badge badge--cat">${getCategoryEmoji(
+        cam.category
+      )} ${escapeHtml(TEXT[cam.category] || cam.category)}</span> <span>${escapeHtml(
+        region
+      )}</span> ${elevText}`;
     }
 
     if (drawerWeather) {
       if (w) {
         const cond = isEn ? w.conditionEn : w.conditionKo;
-        const pType = isEn ? w.precipTypeEn || '' : w.precipTypeKo || '';
+        const pType = isEn ? w.precipTypeEn || 'None' : w.precipTypeKo || '없음';
         const amountText =
           w.snowfallCm > 0
             ? `${w.snowfallCm} cm`
             : w.precipMm > 0
               ? `${w.precipMm} mm`
               : '0 mm';
-        const snowText =
-          pType && pType !== '없음' && pType !== 'None'
-            ? `${pType} (${amountText})`
-            : `${pType || (isEn ? 'None' : '없음')} (${amountText})`;
+        const snowText = `${pType} (${amountText})`;
         drawerWeather.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;font-weight:700;">
-            <span>${escapeHtml(cond)}</span>
-            <span style="font-size:0.75rem;color:#64748b;">${escapeHtml(
+            <span>${getWeatherEmoji(w)} ${escapeHtml(cond)}</span>
+            <span style="font-size:0.74rem;color:#64748b;">${escapeHtml(
               isEn ? w.providerEn : w.provider
             )}</span>
           </div>
@@ -575,10 +698,13 @@
 
   drawerCloseBtn?.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') {
+      closeDrawer();
+      closeAllPopovers();
+    }
   });
 
-  // 카테고리 필터 칩 바인딩
+  // 카테고리 필터 칩
   document.querySelectorAll('[data-category-chip]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.getAttribute('data-category-chip') || 'all';
@@ -589,7 +715,7 @@
     });
   });
 
-  // 온라인 카메라만 보기 토글 (기본 ON)
+  // 온라인만 토글 (기본 ON)
   const onlineToggle = document.getElementById('online-only-toggle');
   if (onlineToggle) {
     onlineToggle.checked = true;
@@ -599,22 +725,26 @@
     });
   }
 
-  // 지역 퀵 점프 버튼
+  // 접이식 지역 이동 팝오버 항목
   document.querySelectorAll('[data-quick-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-quick-jump');
       const target = QUICK_JUMPS[key];
       if (!target) return;
       map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.7 });
+      closeAllPopovers();
     });
   });
 
-  // 타일 전환기 (VWorld 일반 / VWorld 위성 / OSM / 지형)
-  tileSelect?.addEventListener('change', () => {
-    const key = tileSelect.value;
-    vworldConsecutiveErrors = 0;
-    vworldFallbackTriggered = false;
-    switchToTile(key);
+  // 접이식 지도 스타일 팝오버 항목
+  document.querySelectorAll('[data-tile-option]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-tile-option');
+      vworldConsecutiveErrors = 0;
+      vworldFallbackTriggered = false;
+      switchToTile(key);
+      closeAllPopovers();
+    });
   });
 
   // 초기 데이터 로드
@@ -628,6 +758,20 @@
       const weatherPayload = await weatherRes.json();
       weatherMap = weatherPayload?.byCameraId || {};
       renderMarkers();
+
+      // URL 해시(#map) 또는 ?cam=slug 직접 진입 지원
+      const params = new URLSearchParams(window.location.search);
+      const camSlug = params.get('cam');
+      if (camSlug) {
+        const found = allCameras.find((c) => c.slug === camSlug);
+        if (found) {
+          enterMapView();
+          map.flyTo([found.lat, found.lng], 12, { duration: 0.5 });
+          setTimeout(() => openDrawer(found), 250);
+        }
+      } else if (window.location.hash === '#map') {
+        enterMapView();
+      }
     } catch (err) {
       console.error('Failed to load CCTV data:', err);
       showToast(isEn ? 'Failed to load camera data.' : '카메라 데이터를 불러오지 못했습니다.');
