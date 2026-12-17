@@ -4,6 +4,27 @@
 
 ---
 
+## [v0.2.0] - 2026-12-17 (전국 확장 지역 구조 · 별보기 모드 Bortle 밤하늘 오버레이 · 별보기 SEO 자동화)
+
+### [추가]
+- **전국 확장 대비 표준 지역 구조 & 콤팩트 지역 선택기:** `scripts/lib/regions.mjs` 추가, `data/curated-sources.json`·`data/cameras.json` 전 항목에 표준 `region` 코드(`"gangwon"`, 향후 `"gyeongbuk"`, `"gyeongnam"`, `"jeju"`, `"chungbuk"` 확장 가능)와 `subRegion`, `bortle`(1~9), `stargazingSpot` 필드 표준화
+- **CCTV 없는 별보기 전용 포인트(`streamType: "stargazing_only"`) 지원:** 첫 전용 포인트 `강릉 안반데기 은하수·별보기 성지 (Bortle 2)` 추가 및 `collect-cameras.mjs`, `healthcheck.mjs`, `build.mjs`, `map-app.js`, `cam-page.mjs` 무결성 대응
+- **천문·별보기 점수 및 향후 5일 야간 예보 엔진 (`scripts/lib/astro.mjs`):** 달 위상·조도(0~100%), Bortle 등급, 야간 구름량·강수·습도 기반 별보기 점수(0~100점) 및 향후 5일 최적 별보기 시간대 자동 산출
+- **카툰 지도 `✨ 별보기 모드` 및 밤하늘 Bortle 방사형 그라데이션 오버레이:**
+  - 전용 밤하늘 다크 네이비/인디고 카툰 SVG(`src/assets/gangwon-cartoon-map-night.svg`) 생성 및 우하단 3단 스위치(`🎨 카툰 지도` · `✨ 별보기 모드` · `🗺️ 실제 지도`) 적용
+  - `bortle <= 3` 또는 `stargazingSpot: true` 거점 주변에 Leaflet `L.circle` + 방사형 별빛 그라데이션 오버레이(`.bortle-halo`) 및 다크 글래스 `✨ B3 · 86점` 별보기 마커·클러스터 구현
+- **별보기·빛공해 키워드 SEO 메타 및 구조화 데이터 자동화 (`src/templates/cam-page.mjs`):**
+  - KO/EN 전 상세 페이지 `<title>`·`<meta name="description">`에 현재 기온, 강수 여부, 빛공해 등급(`Bortle`), 오늘 밤 별보기 점수 및 향후 5일 최적 별보기 시간대 자동 결합
+  - JSON-LD `@type: ["Place", "TouristAttraction"]`에 별보기/빛공해 설명 및 `additionalProperty` 반영 (`stargazing_only` 포인트는 `VideoObject` 자동 생략)
+
+### [데이터/자동화]
+- `scripts/fetch-weather.mjs`에서 기상청 초단기실황(`KMA_API_KEY`, 31개 격자)과 Open-Meteo 5일 시간별 야간 예보를 결합해 `data/weather.json`에 `astro` 5일 예보 자동 저장
+
+### [보안]
+- `dist/` 전체 빌드 산출물 내 `KMA_API_KEY`·`ITS_API_KEY` 미노출(0건) 재검증 완료
+
+---
+
 ## [v0.1.3] - 2026-12-17 (커스텀 카툰 일러스트 강원도 지도 & VWorld 2단계 하이브리드 전환)
 
 ### [추가]
