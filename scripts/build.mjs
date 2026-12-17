@@ -1,0 +1,270 @@
+#!/usr/bin/env node
+/**
+ * scripts/build.mjs
+ *
+ * data/cameras.json + data/weather.json을 기반으로 Cloudflare Pages 배포용 정적 사이트(dist/)를 생성한다.
+ * - 국문 지도: dist/index.html
+ * - 영문 지도: dist/en/index.html
+ * - 국문 거점 페이지: dist/cam/{slug}/index.html (전체 카메라)
+ * - 영문 거점 페이지: dist/en/cam/{slug}/index.html (isFeaturedEn === true 핵심 명소만)
+ * - sitemap.xml (hreflang 포함), robots.txt, 404.html, 에셋 및 JSON 데이터 복사
+ */
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadEnv } from './lib/env.mjs';
+import { findNearestCameras } from './lib/geo.mjs';
+import { renderMapPage } from '../src/templates/map-page.mjs';
+import { renderCamPage } from '../src/templates/cam-page.mjs';
+import { renderLayout } from '../src/templates/layout.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const SRC_DIR = path.join(ROOT_DIR, 'src');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+
+loadEnv(ROOT_DIR);
+
+const SITE_URL = (process.env.SITE_URL || 'https://gangwon-cctv.pages.dev').replace(/\/+$/, '');
+const RAW_VWORLD_KEY = (process.env.VWORLD_API_KEY || '').trim();
+const VWORLD_API_KEY =
+  RAW_VWORLD_KEY && RAW_VWORLD_KEY !== 'your_vworld_api_key_here' ? RAW_VWORLD_KEY : '';
+const ADSENSE_CLIENT_ID = (process.env.ADSENSE_CLIENT_ID || '').trim();
+
+async function ensureDir(dir) {
+  await fs.mkdir(dir, { recursive: true });
+}
+
+async function writeHtml(relPath, html) {
+  const fullPath = path.join(DIST_DIR, relPath);
+  await ensureDir(path.dirname(fullPath));
+  await fs.writeFile(fullPath, html, 'utf8');
+}
+
+function buildSitemapXml(cameras, lastmod) {
+  const urls = [];
+
+  // 메인 지도 KO / EN
+  urls.push({
+    loc: `${SITE_URL}/`,
+    lastmod,
+    changefreq: 'hourly',
+    priority: '1.0',
+    alternates: [
+      { hreflang: 'ko', href: `${SITE_URL}/` },
+      { hreflang: 'en', href: `${SITE_URL}/en/` },
+      { hreflang: 'x-default', href: `${SITE_URL}/` },
+    ],
+  });
+
+  urls.push({
+    loc: `${SITE_URL}/en/`,
+    lastmod,
+    changefreq: 'hourly',
+    priority: '0.9',
+    alternates: [
+      { hreflang: 'ko', href: `${SITE_URL}/` },
+      { hreflang: 'en', href: `${SITE_URL}/en/` },
+      { hreflang: 'x-default', href: `${SITE_URL}/` },
+    ],
+  });
+
+  for (const cam of cameras) {
+    const koUrl = `${SITE_URL}/cam/${cam.slug}/`;
+    const enUrl = `${SITE_URL}/en/cam/${cam.slug}/`;
+    const alts = cam.isFeaturedEn
+      ? [
+          { hreflang: 'ko', href: koUrl },
+          { hreflang: 'en', href: enUrl },
+          { hreflang: 'x-default', href: koUrl },
+        ]
+      : [];
+
+    urls.push({
+      loc: koUrl,
+      lastmod: cam.lastChecked || lastmod,
+      changefreq: 'hourly',
+      priority: cam.isFeaturedEn ? '0.8' : '0.7',
+      alternates: alts,
+    });
+
+    if (cam.isFeaturedEn) {
+      urls.push({
+        loc: enUrl,
+        lastmod: cam.lastChecked || lastmod,
+        changefreq: 'hourly',
+        priority: '0.8',
+        alternates: alts,
+      });
+    }
+  }
+
+  const entries = urls
+    .map((u) => {
+      const altTags = u.alternates
+        .map(
+          (a) =>
+            `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
+        )
+        .join('\n');
+      return `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>${altTags ? `\n${altTags}` : ''}
+  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries}
+</urlset>
+`;
+}
+
+function buildRobotsTxt() {
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
+}
+
+async function main() {
+  const camerasRaw = await fs.readFile(path.join(DATA_DIR, 'cameras.json'), 'utf8');
+  const cameras = JSON.parse(camerasRaw);
+
+  let weatherPayload = { updatedAt: new Date().toISOString(), byCameraId: {} };
+  try {
+    const weatherRaw = await fs.readFile(path.join(DATA_DIR, 'weather.json'), 'utf8');
+    weatherPayload = JSON.parse(weatherRaw);
+  } catch {
+    console.warn('[build] data/weather.json이 없어 빈 기상 정보로 빌드합니다.');
+  }
+
+  const weatherById = weatherPayload.byCameraId || {};
+  const onlineCount = cameras.filter((c) => c.status === 'online').length;
+  const totalCount = cameras.length;
+
+  await fs.rm(DIST_DIR, { recursive: true, force: true });
+  await ensureDir(path.join(DIST_DIR, 'assets'));
+  await ensureDir(path.join(DIST_DIR, 'data'));
+
+  // 정적 에셋 및 데이터 복사
+  await fs.copyFile(path.join(SRC_DIR, 'styles', 'main.css'), path.join(DIST_DIR, 'assets', 'main.css'));
+  await fs.copyFile(path.join(SRC_DIR, 'client', 'map-app.js'), path.join(DIST_DIR, 'assets', 'map-app.js'));
+  await fs.copyFile(path.join(SRC_DIR, 'client', 'cam-player.js'), path.join(DIST_DIR, 'assets', 'cam-player.js'));
+  await fs.copyFile(path.join(DATA_DIR, 'cameras.json'), path.join(DIST_DIR, 'data', 'cameras.json'));
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'weather.json'),
+    `${JSON.stringify(weatherPayload, null, 2)}\n`,
+    'utf8'
+  );
+
+  // 1. 메인 지도 페이지 (KO / EN)
+  await writeHtml(
+    'index.html',
+    renderMapPage({
+      lang: 'ko',
+      cameras,
+      weatherById,
+      siteUrl: SITE_URL,
+      vworldApiKey: VWORLD_API_KEY,
+      adsenseClientId: ADSENSE_CLIENT_ID,
+    })
+  );
+
+  await writeHtml(
+    'en/index.html',
+    renderMapPage({
+      lang: 'en',
+      cameras,
+      weatherById,
+      siteUrl: SITE_URL,
+      vworldApiKey: VWORLD_API_KEY,
+      adsenseClientId: ADSENSE_CLIENT_ID,
+    })
+  );
+
+  // 2. 거점별 정적 SEO 페이지 (KO 전체 / EN 핵심 명소만)
+  let koPages = 0;
+  let enPages = 0;
+
+  for (const cam of cameras) {
+    const nearest = findNearestCameras(cam, cameras, 4);
+    const weather = weatherById[cam.id] || null;
+
+    await writeHtml(
+      `cam/${cam.slug}/index.html`,
+      renderCamPage({
+        lang: 'ko',
+        cam,
+        weather,
+        nearestCameras: nearest,
+        weatherById,
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    koPages += 1;
+
+    if (cam.isFeaturedEn) {
+      await writeHtml(
+        `en/cam/${cam.slug}/index.html`,
+        renderCamPage({
+          lang: 'en',
+          cam,
+          weather,
+          nearestCameras: nearest,
+          weatherById,
+          onlineCount,
+          totalCount,
+          siteUrl: SITE_URL,
+          adsenseClientId: ADSENSE_CLIENT_ID,
+        })
+      );
+      enPages += 1;
+    }
+  }
+
+  // 3. 404 페이지
+  await writeHtml(
+    '404.html',
+    renderLayout({
+      lang: 'ko',
+      title: '페이지를 찾을 수 없습니다 | 강원도 실시간 CCTV 지도',
+      description: '요청하신 CCTV 거점 페이지를 찾을 수 없습니다.',
+      canonicalUrl: `${SITE_URL}/404.html`,
+      onlineCount,
+      totalCount,
+      switchLangHref: '/en/',
+      bodyHtml: `<main class="container" style="text-align:center;padding:80px 16px;">
+        <h1 class="detail-h1">404 - 페이지를 찾을 수 없습니다</h1>
+        <p class="detail-summary">삭제되었거나 주소가 변경된 CCTV 페이지입니다. 지도에서 실시간 카메라를 다시 확인해 주세요.</p>
+        <a class="btn btn-primary" href="/">강원도 실시간 CCTV 지도로 이동</a>
+      </main>`,
+    })
+  );
+
+  // 4. sitemap.xml & robots.txt
+  const lastmod = weatherPayload.updatedAt || new Date().toISOString();
+  await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), buildSitemapXml(cameras, lastmod), 'utf8');
+  await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
+
+  console.log(
+    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
+      VWORLD_API_KEY ? 'VWorld + OSM 자동 폴백' : 'OpenStreetMap 폴백'
+    })`
+  );
+}
+
+main().catch((err) => {
+  console.error('[build] 빌드 오류:', err);
+  process.exit(1);
+});

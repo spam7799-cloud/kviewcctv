@@ -1,0 +1,54 @@
+# TASK.md — 강원도 실시간 CCTV & 날씨 웹서비스 진행 현황
+
+## 완료된 작업 (`v0.1.0` MVP 기준)
+
+### 1단계: 프로젝트 기반 및 거버넌스
+- [x] `GEMINI.md` 작성 (원칙·비목표·스키마·SEO·버전 관리 및 롤백 영구 규칙)
+- [x] `TASK.md`, `CHANGELOG.md` 작성 및 동기화
+- [x] `package.json`, `.env.example`(빈 템플릿), `.gitignore`(`.env`, `.env.*`, `dist/` 차단) 구성
+
+### 2단계: 데이터 모델 & 큐레이션 초기 데이터
+- [x] `scripts/lib/env.mjs`: Windows UTF-8 BOM 대응 `.env`/`.env.local` 로더
+- [x] `scripts/lib/geo.mjs`: Haversine 거리 계산, 슬러그 생성, 기상청 단기예보 격자(`nx`, `ny`) 변환 유틸
+- [x] `data/curated-sources.json`: 강원도 도로·고개, 스키장, 산악, 동해안 33개 핵심 거점 (`isFeaturedEn: true` 25곳)
+- [x] `data/cameras.json` 및 `data/weather.json` 실데이터 생성
+
+### 3단계: 수집·헬스체크·기상 파이프라인
+- [x] `scripts/collect-cameras.mjs`: 국토부 ITS Open API 수집 + HTTPS/Mixed Content 필터링 + 큐레이션 병합 및 중복 제거
+- [x] `scripts/healthcheck.mjs`: HLS(`#EXTM3U` + 세그먼트 HEAD/Range) & YouTube Live(`oEmbed` + `isLive` 검증) + 2회 연속 실패 플래핑 방지
+- [x] `scripts/fetch-weather.mjs`: 기상청 초단기실황(`KMA_API_KEY`) 30개 격자 실수집 검증 완료 + Encoding/Decoding 안전 처리 + Open-Meteo 자동 폴백
+
+### 4단계: 지도 UI(Leaflet) 및 정적 SEO 사이트 빌더
+- [x] `src/styles/main.css`: 모바일·데스크톱 반응형 겨울 테마 UI
+- [x] `src/client/map-app.js`: VWorld 기본 타일 + OSM 자동 폴백, MarkerCluster, 카테고리 필터, 온라인 전용 토글, 지역 퀵 점프, 클릭 지연 로드 모달, 맥락형 제휴·AdSense 슬롯
+- [x] `src/client/cam-player.js`: 정적 상세 페이지 클릭 기반 지연 로드 플레이어
+- [x] `src/templates/*` & `scripts/build.mjs`: KO 33개 + EN 25개 정적 SEO 페이지, 주변 4곳 링크, 기상 반영 메타 태그, JSON-LD, `sitemap.xml`, `robots.txt` 생성
+- [x] `scripts/dev-server.mjs`: 로컬 미리보기 서버 (`http://localhost:8788`)
+
+### 5단계: 자동화 워크플로우·배포 가이드·로컬 검증
+- [x] `.github/workflows/healthcheck.yml`: 2시간 주기 수집·헬스체크·기상 갱신 (`secrets.KMA_API_KEY` 격리)
+- [x] `README.md`: 로컬 실행, Cloudflare Pages 배포, VWorld 키 등록, 버전 확인 및 롤백 가이드
+- [x] `collect`, `weather`, `build`, `healthcheck --dry-run` 및 `dist/` 내 `KMA_API_KEY` 미노출(0건) 검증 완료
+
+---
+
+## 남은 작업 (다음 마일스톤)
+
+### 6단계: 첫 Git 저장소 초기화·커밋 및 `v0.1.0` 태그 생성
+- [x] `.gitignore` 및 `.env` 제외 상태 최종 확인 후 첫 커밋 및 `v0.1.0` 태그 생성
+- [ ] GitHub 원격 저장소 생성 및 `main` 브랜치·`v0.1.0` 태그 푸시
+
+### 7단계: 국토부 ITS Open API 실제 연동 (`v0.2.0` 예정)
+- [ ] 국가교통정보센터(`its.go.kr`) Open API 키 승인 완료 후 `.env`에 `ITS_API_KEY` 등록
+- [ ] `npm run collect` 및 `npm run healthcheck`로 강원도 실제 고속도로·국도 HTTPS HLS 스트림 병합 검증
+- [ ] 큐레이션 유튜브/공식 웹캠 중 깨진 외부 링크 정리 및 실방송 링크 최신화
+
+### 8단계: GitHub Secrets 등록 및 Cloudflare Pages 첫 배포 (`v0.3.0` 예정)
+- [ ] GitHub Repository Secrets(`ITS_API_KEY`, `KMA_API_KEY`, `VWORLD_API_KEY`) 및 Variables(`SITE_URL`) 등록
+- [ ] GitHub Actions `healthcheck.yml` 수동 실행(`workflow_dispatch`) 동작 검증
+- [ ] Cloudflare Pages 프로젝트 연결, Production 환경변수(`NODE_VERSION=20`, `SITE_URL`, `VWORLD_API_KEY` Encrypt) 등록 및 첫 배포
+- [ ] 브이월드 콘솔 허용 도메인에 실제 배포 도메인 등록
+
+### 9단계: 수익화 및 검색엔진 등록 (`v0.4.0` 예정)
+- [ ] Google Search Console 및 네이버 서치어드바이저에 `sitemap.xml` 제출
+- [ ] 실제 Google AdSense 게시자 ID(`ADSENSE_CLIENT_ID`) 및 제휴 링크 트래킹 ID 반영

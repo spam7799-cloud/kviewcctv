@@ -1,0 +1,27 @@
+{
+  "name": "gangwon-cctv",
+  "version": "1.0.0",
+  "description": "강원도 겨울 도로·설경·스키장·산악·해안 실시간 CCTV 지도 & 날씨 웹서비스 (KO/EN)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "collect": "node scripts/collect-cameras.mjs",
+    "healthcheck": "node scripts/healthcheck.mjs",
+    "weather": "node scripts/fetch-weather.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "pipeline": "node scripts/collect-cameras.mjs && node scripts/healthcheck.mjs && node scripts/fetch-weather.mjs && node scripts/build.mjs"
+  },
+  "keywords": [
+    "gangwon",
+    "cctv",
+    "weather",
+    "leaflet",
+    "cloudflare-pages",
+    "seo",
+    "hls"
+  ],
+  "license": "MIT"
+}
