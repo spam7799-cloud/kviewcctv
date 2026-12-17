@@ -1,0 +1,54 @@
+name: ITS Camera List Sync (Daily / Manual)
+
+on:
+  schedule:
+    # 하루 1회 18:00 UTC (한국시간 새벽 03:00) 실행 — 월 약 60건 호출로 ITS 무료 한도(월 1,000건) 보호
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gangwon-cctv-data-sync
+  cancel-in-progress: false
+
+jobs:
+  collect-its:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect & merge cameras (MOLIT ITS Open API + Curated)
+        env:
+          ITS_API_KEY: ${{ secrets.ITS_API_KEY }}
+          INCLUDE_EXTERNAL_HTTP: 'false'
+        run: node scripts/collect-cameras.mjs
+
+      - name: Run stream healthcheck after merge
+        run: node scripts/healthcheck.mjs --skip-noop-write
+
+      - name: Verify static build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://gangwon-cctv.pages.dev' }}
+          VWORLD_API_KEY: ${{ secrets.VWORLD_API_KEY }}
+          ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
+        run: node scripts/build.mjs
+
+      - name: Commit and push only when camera list changed
+        run: |
+          if git diff --quiet data/cameras.json; then
+            echo "No camera list changes detected; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cameras.json
+          git commit -m "chore(data): sync MOLIT ITS CCTV camera list"
+          git push

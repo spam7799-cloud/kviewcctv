@@ -82,7 +82,7 @@ node scripts/healthcheck.mjs --dry-run
 - **도메인 제한 참고:** 브이월드 콘솔에서 도메인 제한을 설정한 경우, 실제 서비스 도메인(`https://your-domain.com` 등)과 로컬 테스트용 `http://localhost:8788`을 허용 도메인에 추가하세요. 키가 없거나 도메인 제한·장애로 타일 로드에 실패하면 자동으로 **OpenStreetMap**으로 폴백됩니다.
 
 5. GitHub 저장소의 **Settings → Secrets and variables → Actions**에 `ITS_API_KEY`, `KMA_API_KEY`(Secrets) 및 `SITE_URL`(Variables)을 등록합니다.
-6. 이후 `.github/workflows/healthcheck.yml`이 매 2시간마다 스트림 상태와 기상 데이터를 갱신해 변경 시에만 커밋하며, 커밋이 푸시되면 Cloudflare Pages가 자동으로 정적 페이지를 재빌드합니다.
+6. 이후 `.github/workflows/healthcheck.yml`이 매 2시간마다 스트림 상태와 기상 데이터를 갱신하고, `.github/workflows/collect-its.yml`이 하루 1회(한국시간 새벽 03:00, 월 약 60건 호출로 ITS 무료 한도 보호) 도로 CCTV 목록을 동기화합니다. 변경이 있을 때만 자동 커밋되며 Cloudflare Pages가 정적 페이지를 재빌드합니다.
 
 ---
 
@@ -90,7 +90,9 @@ node scripts/healthcheck.mjs --dry-run
 
 ```text
 gangwon-cctv/
-├── .github/workflows/healthcheck.yml  # 2시간 주기 수집·헬스체크·기상 갱신 워크플로우
+├── .github/workflows/
+│   ├── healthcheck.yml                # 2시간 주기 헬스체크·기상 갱신 워크플로우
+│   └── collect-its.yml                # 일 1회(새벽 03시)·수동 ITS 목록 동기화 워크플로우
 ├── data/
 │   ├── curated-sources.json           # 강원도 핵심 겨울 거점 큐레이션 원본
 │   ├── cameras.json                   # 정규화·병합된 CCTV 목록 (표준 스키마)

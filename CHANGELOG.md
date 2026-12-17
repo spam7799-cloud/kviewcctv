@@ -4,6 +4,20 @@
 
 ---
 
+## [v0.1.1] - 2026-12-17 (ITS 쿼터 보호 및 애드센스 심사 대비 페이지 추가)
+
+### [추가]
+- Google AdSense 심사 및 서비스 신뢰성 확보를 위한 기본 정적 페이지 6종 생성 (`src/templates/info-pages.mjs`):
+  - 국문: `/about/`(서비스 소개 및 데이터 출처 안내), `/privacy/`(개인정보처리방침), `/terms/`(이용약관)
+  - 영문: `/en/about/`, `/en/privacy/`, `/en/terms/`
+- 모든 메인·상세 페이지 푸터(`src/templates/layout.mjs`)에 서비스 소개·개인정보처리방침·이용약관 링크 연결 및 `sitemap.xml`(`hreflang` 포함) 자동 반영
+
+### [데이터/자동화]
+- 국토교통부 ITS Open API 무료 한도(월 1,000건) 보호를 위해 2시간 주기 `.github/workflows/healthcheck.yml`에서 `collect-cameras.mjs` 호출을 제거 (`healthcheck.mjs` + `fetch-weather.mjs` + `build.mjs`만 실행)
+- ITS 목록 동기화 전용 `.github/workflows/collect-its.yml` 워크플로우 신규 분리 (하루 1회 한국시간 새벽 03:00 실행, 월 약 60건 호출 + `workflow_dispatch` 수동 실행 지원)
+
+---
+
 ## [v0.1.0] - 2026-12-17 (MVP 초기 구축 완료)
 
 ### [추가]

@@ -26,7 +26,9 @@
 - [x] `scripts/dev-server.mjs`: 로컬 미리보기 서버 (`http://localhost:8788`)
 
 ### 5단계: 자동화 워크플로우·배포 가이드·로컬 검증
-- [x] `.github/workflows/healthcheck.yml`: 2시간 주기 수집·헬스체크·기상 갱신 (`secrets.KMA_API_KEY` 격리)
+- [x] `.github/workflows/healthcheck.yml`: 2시간 주기 헬스체크·기상 갱신 (`secrets.KMA_API_KEY` 격리, ITS 수집 제외)
+- [x] `.github/workflows/collect-its.yml`: ITS 무료 한도(월 1,000건) 보호용 일 1회(새벽 03:00 KST) + 수동 수집 워크플로우 분리
+- [x] 애드센스 심사 대비 기본 정적 페이지(`about/`, `privacy/`, `terms/` KO·EN 6종) 및 푸터·`sitemap.xml` 연결
 - [x] `README.md`: 로컬 실행, Cloudflare Pages 배포, VWorld 키 등록, 버전 확인 및 롤백 가이드
 - [x] `collect`, `weather`, `build`, `healthcheck --dry-run` 및 `dist/` 내 `KMA_API_KEY` 미노출(0건) 검증 완료
 

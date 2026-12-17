@@ -106,11 +106,16 @@ export function renderLayout({
             : '강원도 겨울 도로·설경·스키장·산악·동해안 실시간 CCTV 지도 & 날씨 서비스'
         }
       </div>
-      <div>
+      <nav class="footer-links" aria-label="${isEn ? 'Site information' : '사이트 안내'}">
+        <a href="${isEn ? '/en/about/' : '/about/'}">${isEn ? 'About & Sources' : '서비스 소개'}</a>
+        <a href="${isEn ? '/en/privacy/' : '/privacy/'}">${isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
+        <a href="${isEn ? '/en/terms/' : '/terms/'}">${isEn ? 'Terms of Service' : '이용약관'}</a>
+      </nav>
+      <div style="flex-basis:100%;">
         ${
           isEn
-            ? 'Data Sources: MOLIT ITS Open API, KMA / Open-Meteo, KNPS, YouTube, OpenStreetMap / VWorld.'
-            : '데이터 출처: 국토교통부 ITS, 기상청 / Open-Meteo, 국립공원공단, YouTube, OpenStreetMap / VWorld'
+            ? 'Data Sources: MOLIT ITS Open API, KMA / Open-Meteo, KNPS, YouTube, VWorld / OpenStreetMap.'
+            : '데이터 출처: 국토교통부 ITS, 기상청 / Open-Meteo, 국립공원공단, YouTube, VWorld / OpenStreetMap'
         }
       </div>
     </div>

@@ -2,7 +2,7 @@ name: CCTV Healthcheck & Weather Sync
 
 on:
   schedule:
-    # 매 2시간 정각(UTC) 실행 — 월 0원 무료 범위 내에서 상태·기상 최신화
+    # 매 2시간 정각(UTC) 실행 — ITS 무료 한도 보호를 위해 collect는 별도 일 1회 워크플로우로 분리
     - cron: '0 */2 * * *'
   workflow_dispatch:
 
@@ -24,12 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Collect & merge cameras (ITS Open API + Curated)
-        env:
-          ITS_API_KEY: ${{ secrets.ITS_API_KEY }}
-          INCLUDE_EXTERNAL_HTTP: 'false'
-        run: node scripts/collect-cameras.mjs
 
       - name: Run deep stream healthcheck (HLS segments & YouTube Live)
         run: node scripts/healthcheck.mjs --skip-noop-write

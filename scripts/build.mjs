@@ -18,6 +18,9 @@ import { findNearestCameras } from './lib/geo.mjs';
 import { renderMapPage } from '../src/templates/map-page.mjs';
 import { renderCamPage } from '../src/templates/cam-page.mjs';
 import { renderLayout } from '../src/templates/layout.mjs';
+import { renderInfoPage } from '../src/templates/info-pages.mjs';
+
+const INFO_PAGE_KEYS = ['about', 'privacy', 'terms'];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -70,6 +73,19 @@ function buildSitemapXml(cameras, lastmod) {
       { hreflang: 'x-default', href: `${SITE_URL}/` },
     ],
   });
+
+  // 기본 안내·정책 페이지 (about / privacy / terms, KO & EN)
+  for (const key of INFO_PAGE_KEYS) {
+    const koUrl = `${SITE_URL}/${key}/`;
+    const enUrl = `${SITE_URL}/en/${key}/`;
+    const alts = [
+      { hreflang: 'ko', href: koUrl },
+      { hreflang: 'en', href: enUrl },
+      { hreflang: 'x-default', href: koUrl },
+    ];
+    urls.push({ loc: koUrl, lastmod, changefreq: 'monthly', priority: '0.4', alternates: alts });
+    urls.push({ loc: enUrl, lastmod, changefreq: 'monthly', priority: '0.4', alternates: alts });
+  }
 
   for (const cam of cameras) {
     const koUrl = `${SITE_URL}/cam/${cam.slug}/`;
@@ -233,7 +249,33 @@ async function main() {
     }
   }
 
-  // 3. 404 페이지
+  // 3. 애드센스 심사 대비 기본 안내·정책 페이지 (KO & EN: about / privacy / terms)
+  for (const pageKey of INFO_PAGE_KEYS) {
+    await writeHtml(
+      `${pageKey}/index.html`,
+      renderInfoPage({
+        pageKey,
+        lang: 'ko',
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    await writeHtml(
+      `en/${pageKey}/index.html`,
+      renderInfoPage({
+        pageKey,
+        lang: 'en',
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+  }
+
+  // 4. 404 페이지
   await writeHtml(
     '404.html',
     renderLayout({
@@ -258,7 +300,7 @@ async function main() {
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
 
   console.log(
-    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
+    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 안내/정책 6개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
       VWORLD_API_KEY ? 'VWorld + OSM 자동 폴백' : 'OpenStreetMap 폴백'
     })`
   );
