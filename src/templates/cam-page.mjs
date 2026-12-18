@@ -147,9 +147,10 @@ export function renderCamPage({
         ? near.subRegionEn || near.regionEn || near.region
         : near.subRegion || near.region;
       const nearTemp = nw ? `${nw.tempC}°C` : '-';
-      const nearAstro = nw?.astro
-        ? `✨ B${nw.astro.bortle} · ${nw.astro.tonightScore}${isEn ? '' : '점'}`
-        : '';
+      const nearHasVideo = Boolean(near.hasLiveVideo || near.playbackSupport === 'inline');
+      const nearBadge = nearHasVideo
+        ? `<span class="badge badge--online">${isEn ? '🎥 CCTV' : '🎥 실시간 CCTV'}</span>`
+        : `<span class="badge badge--spot">${isEn ? '✨ Weather/Stars' : '✨ 날씨·별보기'}</span>`;
 
       return `
       <a class="cam-card" href="${escapeHtml(nearHref)}">
@@ -160,7 +161,7 @@ export function renderCamPage({
         <h3 class="cam-card-title">${escapeHtml(nearName)}</h3>
         <div class="cam-card-meta">
           <span>${escapeHtml(nearTemp)}</span>
-          <span>${escapeHtml(nearAstro)}</span>
+          ${nearBadge}
         </div>
       </a>`;
     })
@@ -299,20 +300,29 @@ export function renderCamPage({
       ? 'Open Official Live Feed (New Tab)'
       : '공식 실시간 영상 페이지 열기 (새 창)';
 
+  const officialLinkBtn = cam.officialUrl
+    ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
+        cam.officialUrl
+      )}" target="_blank" rel="noopener noreferrer nofollow">${
+        isEn ? 'Official Site Info' : '공식 홈페이지 안내'
+      } &nearr;</a>`
+    : '';
+
   const playerBlockHtml = isStargazingOnly
     ? `<div class="player-shell">
         <div class="stargazing-only-hero">
-          <div style="font-size:2.1rem;">🌌</div>
+          <div style="font-size:2.1rem;">✨</div>
           <h3>${
             isEn
-              ? `Dedicated Stargazing Point · Bortle ${bortle}`
-              : `별보기 전용 암흑하늘 포인트 · Bortle ${bortle}`
+              ? `Weather & Stargazing Spot · Bortle ${bortle}`
+              : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
           }</h3>
           <p>${
             isEn
-              ? `This dark-sky destination is tracked via live weather, cloud cover, and lunar illumination without an on-site camera.`
-              : `현장 CCTV 없이 기상청 실황·야간 구름량·달 밝기 데이터로 최적 관측 타이밍을 안내하는 전용 별보기 성지입니다.`
+              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination without an on-site camera. Check nearby 🎥 CCTV cards below for live road video.`
+              : `이 지점은 현장 CCTV 미설치 거점으로 기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 도로 영상은 아래 🎥 실시간 CCTV 카드에서 확인하세요.`
           }</p>
+          ${officialLinkBtn}
         </div>
       </div>`
     : `<div
@@ -354,16 +364,22 @@ export function renderCamPage({
     <div class="detail-layout">
       <article class="panel">
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-          <span class="badge ${cam.status === 'online' ? 'badge--online' : 'badge--offline'}">
+          <span class="badge ${
+            isStargazingOnly
+              ? 'badge--spot'
+              : cam.status === 'online'
+                ? 'badge--online'
+                : 'badge--offline'
+          }">
             ${
               isStargazingOnly
                 ? isEn
-                  ? 'Stargazing Point'
-                  : '별보기 전용'
+                  ? '✨ Weather & Stars'
+                  : '✨ 날씨·별보기 거점'
                 : cam.status === 'online'
                   ? isEn
-                    ? 'Online'
-                    : '온라인'
+                    ? '🎥 Live CCTV'
+                    : '🎥 실시간 CCTV'
                   : isEn
                     ? 'Offline'
                     : '오프라인'

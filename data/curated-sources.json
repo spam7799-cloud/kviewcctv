@@ -11,10 +11,10 @@
     "elevationM": 832,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "대관령 정상 (구 영동고속도로 456번 지방도)",
     "titleEn": "Daegwallyeong Pass Summit Road",
@@ -38,7 +38,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yeongdong-daegwallyeong-ic",
@@ -52,10 +54,10 @@
     "elevationM": 735,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "hls",
-    "streamType": "hls",
-    "playbackSupport": "inline",
-    "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "영동고속도로 대관령IC (횡계 방면)",
     "titleEn": "Yeongdong Expressway Daegwallyeong IC",
@@ -74,7 +76,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yeongdong-jinbu-ic",
@@ -88,10 +92,10 @@
     "elevationM": 540,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "hls",
-    "streamType": "hls",
-    "playbackSupport": "inline",
-    "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "영동고속도로 진부IC (오대산 진입로)",
     "titleEn": "Yeongdong Expressway Jinbu IC",
@@ -110,7 +114,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yeongdong-pyeongchang-ic",
@@ -124,10 +130,10 @@
     "elevationM": 510,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "영동고속도로 평창IC (장평·휘닉스 방면)",
     "titleEn": "Yeongdong Expressway Pyeongchang IC",
@@ -146,7 +152,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yeongdong-gangneung-jc",
@@ -160,10 +168,10 @@
     "elevationM": 88,
     "bortle": 5,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "영동고속도로 강릉JC (동해고속도로 분기점)",
     "titleEn": "Yeongdong Expressway Gangneung JC",
@@ -182,7 +190,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-misiryeong-tunnel-pass",
@@ -196,10 +206,10 @@
     "elevationM": 767,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "hls",
-    "streamType": "hls",
-    "playbackSupport": "inline",
-    "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "미시령 관통도로·미시령 옛길 (속초·인제)",
     "titleEn": "Misiryeong Pass & Tunnel Road",
@@ -224,7 +234,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-hangyeryeong-pass",
@@ -238,10 +250,10 @@
     "elevationM": 920,
     "bortle": 2,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "국도 44호선 한계령 정상 휴게소",
     "titleEn": "Hangyeryeong Mountain Pass (Route 44)",
@@ -266,7 +278,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-jinburyeong-pass",
@@ -280,10 +294,10 @@
     "elevationM": 520,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "국도 46호선 진부령 정상 (고성·인제)",
     "titleEn": "Jinburyeong Pass (Route 46)",
@@ -307,7 +321,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-seoul-yangyang-inje-tunnel",
@@ -321,10 +337,10 @@
     "elevationM": 395,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "서울양양고속도로 인제양양터널 서측·동측",
     "titleEn": "Seoul-Yangyang Expressway Inje-Yangyang Tunnel",
@@ -347,7 +363,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-seoul-yangyang-donghongcheon-ic",
@@ -361,10 +379,10 @@
     "elevationM": 265,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "서울양양고속도로 동홍천IC",
     "titleEn": "Seoul-Yangyang Expressway Donghongcheon IC",
@@ -382,7 +400,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yeongdong-dunnae-ic",
@@ -396,10 +416,10 @@
     "elevationM": 468,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "영동고속도로 둔내IC (웰리힐리 방면)",
     "titleEn": "Yeongdong Expressway Dunnae IC",
@@ -418,7 +438,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-taebaek-ssarijae-pass",
@@ -432,10 +454,10 @@
     "elevationM": 1268,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.its.go.kr/map/cctv",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "국도 38호선 두문동재·싸리재 (태백·정선)",
     "titleEn": "Dumundongjae & Ssarijae Pass (Taebaek)",
@@ -460,7 +482,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yongpyong-resort-dragon-plaza",
@@ -474,10 +498,10 @@
     "elevationM": 775,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.yongpyong.co.kr/kor/skiNboard/webcam.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "모나 용평리조트 스키장 드래곤프라자 슬로프",
     "titleEn": "Mona Yongpyong Ski Resort Dragon Plaza",
@@ -498,7 +522,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-balwangsan-peak-cablecar",
@@ -512,10 +538,10 @@
     "elevationM": 1458,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.yongpyong.co.kr/kor/skiNboard/webcam.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "발왕산 정상 기스카이워크 (해발 1,458m 설경)",
     "titleEn": "Balwangsan Mountain Peak Skywalk (1,458m)",
@@ -538,7 +564,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-alpensia-ski-resort",
@@ -552,10 +580,10 @@
     "elevationM": 750,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.alpensia.com/ski/webcam.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "알펜시아 리조트 스키장 베이스 & 점프대",
     "titleEn": "Alpensia Ski Resort & Olympic Jump Tower",
@@ -575,7 +603,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": "https://www.alpensia.com/ski/webcam.do",
+    "allowNearbyIts": false
   },
   {
     "id": "curated-high1-ski-resort",
@@ -589,10 +619,10 @@
     "elevationM": 1340,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.high1.com/ski/webcam.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "하이원 리조트 마운틴탑 & 아테나 슬로프",
     "titleEn": "High1 Ski Resort Mountain Top & Slopes",
@@ -616,7 +646,9 @@
       1,
       2,
       3
-    ]
+    ],
+    "officialUrl": "https://www.high1.com/ski/webcam.do",
+    "allowNearbyIts": true
   },
   {
     "id": "curated-phoenix-pyeongchang-ski",
@@ -630,10 +662,10 @@
     "elevationM": 1050,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://phoenixhnr.co.kr/page/pyeongchang/snowpark/webcam",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "휘닉스 평창 스노우파크 몽블랑 정상",
     "titleEn": "Phoenix Pyeongchang Snow Park Mont Blanc Peak",
@@ -653,7 +685,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-vivaldi-park-ski",
@@ -667,10 +701,10 @@
     "elevationM": 580,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.sonohotelsresorts.com/skiboard/webcam",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "소노벨 비발디파크 스키월드 메인 슬로프",
     "titleEn": "Vivaldi Park Ski World Main Slopes",
@@ -690,7 +724,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-welli-hilli-park-ski",
@@ -704,10 +740,10 @@
     "elevationM": 670,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.wellihillipark.com/sub3/webcam.asp",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "웰리힐리파크 스노우파크 광장 슬로프",
     "titleEn": "Welli Hilli Park Snow Park",
@@ -727,7 +763,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": "https://www.wellihillipark.com/sub3/webcam.asp",
+    "allowNearbyIts": false
   },
   {
     "id": "curated-elysian-gangchon-ski",
@@ -741,10 +779,10 @@
     "elevationM": 320,
     "bortle": 5,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.elysian.co.kr/gangchon/ski/webcam.asp",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "엘리시안 강촌 스키장 슬로프",
     "titleEn": "Elysian Gangchon Ski Resort",
@@ -764,7 +802,9 @@
       3,
       7,
       8
-    ]
+    ],
+    "officialUrl": "https://www.elysian.co.kr/gangchon/ski/webcam.asp",
+    "allowNearbyIts": false
   },
   {
     "id": "curated-seoraksan-sogongwon-cablecar",
@@ -778,10 +818,10 @@
     "elevationM": 670,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000180",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "설악산 국립공원 소공원·권금성 설경",
     "titleEn": "Seoraksan National Park Sogongwon & Gwongeumseong",
@@ -800,7 +840,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-seoraksan-daecheongbong",
@@ -814,10 +856,10 @@
     "elevationM": 1708,
     "bortle": 2,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000180",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "설악산 대청봉·중청대피소 (해발 1,708m)",
     "titleEn": "Seoraksan Daecheongbong Peak (1,708m)",
@@ -836,7 +878,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-odaesan-woljeongsa",
@@ -850,10 +894,10 @@
     "elevationM": 650,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000180",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "오대산 국립공원 월정사 전나무숲길",
     "titleEn": "Odaesan National Park Woljeongsa Fir Forest",
@@ -873,7 +917,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-taebaeksan-cheonjedan",
@@ -887,10 +933,10 @@
     "elevationM": 1567,
     "bortle": 2,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000180",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "태백산 국립공원 천제단·당골 눈꽃산행",
     "titleEn": "Taebaeksan National Park Cheonjedan Peak",
@@ -913,7 +959,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-daegwallyeong-sheep-ranch",
@@ -927,10 +975,10 @@
     "elevationM": 890,
     "bortle": 3,
     "stargazingSpot": true,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.weather.go.kr/w/obs-climate/land/city-obs.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "대관령 삼양라운드힐·양떼목장 능선 설원",
     "titleEn": "Daegwallyeong Sheep Farm & Snow Ridge",
@@ -954,7 +1002,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": "https://www.weather.go.kr/w/obs-climate/land/city-obs.do",
+    "allowNearbyIts": false
   },
   {
     "id": "curated-anbandegi-stargazing",
@@ -996,7 +1046,9 @@
       12,
       1,
       2
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-gyeongpo-beach-gangneung",
@@ -1010,10 +1062,10 @@
     "elevationM": 5,
     "bortle": 6,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.gn.go.kr/tour/index.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "강릉 경포해변 실시간 파도·일출",
     "titleEn": "Gyeongpo Beach Gangneung Live Surf & Sunrise",
@@ -1034,7 +1086,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-anmok-coffee-street-beach",
@@ -1048,10 +1102,10 @@
     "elevationM": 4,
     "bortle": 6,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.gn.go.kr/tour/index.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "강릉 안목해변 커피거리 & 강릉항",
     "titleEn": "Anmok Beach Coffee Street Gangneung",
@@ -1072,7 +1126,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": false
   },
   {
     "id": "curated-sokcho-beach-eye",
@@ -1086,10 +1142,10 @@
     "elevationM": 5,
     "bortle": 6,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.sokchotour.com/",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "속초해수욕장 & 속초아이 대관람차 해변",
     "titleEn": "Sokcho Beach & Sokcho Eye Ferris Wheel",
@@ -1109,7 +1165,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-naksan-beach-yangyang",
@@ -1123,10 +1181,10 @@
     "elevationM": 6,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://tour.yangyang.go.kr/",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "양양 낙산해변·낙산사 의상대 일출",
     "titleEn": "Naksan Beach & Naksansa Temple Yangyang",
@@ -1146,7 +1204,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": "https://tour.yangyang.go.kr/",
+    "allowNearbyIts": true
   },
   {
     "id": "curated-yangyang-surfyy-beach",
@@ -1160,10 +1220,10 @@
     "elevationM": 4,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://tour.yangyang.go.kr/",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "양양 하조대·서피비치 실시간 파도 현황",
     "titleEn": "Yangyang Hajodae & Surfyy Beach Live Waves",
@@ -1185,7 +1245,9 @@
       10,
       12,
       1
-    ]
+    ],
+    "officialUrl": "https://tour.yangyang.go.kr/",
+    "allowNearbyIts": true
   },
   {
     "id": "curated-jumunjin-breakwater",
@@ -1199,10 +1261,10 @@
     "elevationM": 5,
     "bortle": 5,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.gn.go.kr/tour/index.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "강릉 주문진항 방파제·영진해변",
     "titleEn": "Jumunjin Breakwater & Harbor Gangneung",
@@ -1222,7 +1284,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   },
   {
     "id": "curated-chuam-candlestick-rock",
@@ -1236,10 +1300,10 @@
     "elevationM": 12,
     "bortle": 5,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.dh.go.kr/tour/",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
     "titleKo": "동해 추암 촛대바위·출렁다리 일출",
     "titleEn": "Chuam Candlestick Rock Sunrise Donghae",
@@ -1260,7 +1324,9 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": "https://www.dh.go.kr/tour/",
+    "allowNearbyIts": true
   },
   {
     "id": "curated-jeongdongjin-beach",
@@ -1274,15 +1340,14 @@
     "elevationM": 8,
     "bortle": 5,
     "stargazingSpot": false,
-    "sourceType": "external",
-    "streamType": "external",
-    "playbackSupport": "external",
-    "streamUrl": "https://www.gn.go.kr/tour/index.do",
+    "sourceType": "stargazing_only",
+    "streamType": "stargazing_only",
+    "playbackSupport": "stargazing_only",
+    "streamUrl": "",
     "embedId": null,
-    "titleKo": "강릉 정동진 해변·모래시계공원 (점검 테스트용 오프라인 예시)",
+    "titleKo": "강릉 정동진 해변·모래시계공원 (인근 도로 CCTV)",
     "titleEn": "Jeongdongjin Sunrise Beach Gangneung",
     "isFeaturedEn": false,
-    "initialStatus": "offline",
     "sourceAttribution": "강릉시 해변 웹캠",
     "tags": [
       "정동진",
@@ -1298,6 +1363,8 @@
       9,
       12,
       1
-    ]
+    ],
+    "officialUrl": null,
+    "allowNearbyIts": true
   }
 ]

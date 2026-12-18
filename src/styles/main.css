@@ -866,10 +866,20 @@ a:hover {
 .pill-marker--ski { border-color: var(--ski); }
 .pill-marker--mountain { border-color: var(--mountain); }
 .pill-marker--coast { border-color: var(--coast); }
+.pill-marker--spot {
+  border-style: dashed;
+  background: rgba(248, 250, 252, 0.92);
+  opacity: 0.94;
+}
 .pill-marker--offline {
   border-color: var(--offline);
   opacity: 0.68;
   filter: grayscale(0.4);
+}
+
+.pill-marker__cam {
+  font-size: 11px;
+  line-height: 1;
 }
 
 .pill-marker__dot {
@@ -1419,6 +1429,7 @@ a:hover {
 }
 
 .badge--online { background: #dcfce7; color: #166534; }
+.badge--spot { background: #e0e7ff; color: #3730a3; }
 .badge--offline { background: #fee2e2; color: #991b1b; }
 .badge--cat { background: #f1f5f9; color: #334155; }
 

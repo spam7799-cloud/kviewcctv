@@ -312,7 +312,9 @@ async function fetchItsCameras() {
           sourceType: classified.sourceType,
           streamType: classified.sourceType,
           playbackSupport: classified.playbackSupport,
+          hasLiveVideo: classified.playbackSupport === 'inline',
           streamUrl: classified.streamUrl,
+          officialUrl: null,
           embedId: classified.embedId,
           titleKo: name,
           titleEn: `${name} (${roadType === 'ex' ? 'Expressway' : 'Highway'} CCTV)`,
@@ -377,7 +379,10 @@ function normalizeCurated(rawItems, existingById) {
       playbackSupport: isStargazingOnly
         ? 'stargazing_only'
         : item.playbackSupport || (streamType === 'external' ? 'external' : 'inline'),
+      hasLiveVideo: !isStargazingOnly && item.playbackSupport === 'inline',
       streamUrl: isStargazingOnly ? '' : item.streamUrl || '',
+      officialUrl: item.officialUrl || null,
+      allowNearbyIts: Boolean(item.allowNearbyIts),
       embedId: item.embedId ?? null,
       titleKo: item.titleKo,
       titleEn: item.titleEn || item.titleKo,
@@ -401,17 +406,14 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
   const seenIds = new Set(merged.map((c) => c.id));
   const usedItsIds = new Set();
 
-  // 1단계: 큐레이션 도로 카메라에 가장 가까운 실제 ITS HTTPS HLS 스트림 매칭
+  // 1단계: 큐레이션 거점 중 allowNearbyIts 대상에 가장 가까운 실제 ITS HTTPS HLS 스트림 매칭
   let upgradedCount = 0;
   for (const curated of merged) {
-    if (curated.category !== 'road' || curated.streamType === 'stargazing_only') continue;
-    const isDemoOrExternal =
-      curated.playbackSupport === 'external' ||
-      String(curated.streamUrl || '').includes('test-streams.mux.dev');
-    if (!isDemoOrExternal) continue;
+    if (!curated.allowNearbyIts) continue;
+    const maxRadiusKm = curated.category === 'road' ? 7.0 : 2.4;
 
     let bestMatch = null;
-    let bestDist = 3.5; // 3.5km 이내 가장 가까운 실제 ITS 카메라 매칭
+    let bestDist = maxRadiusKm;
     for (const itsCam of itsList) {
       if (itsCam.playbackSupport !== 'inline' || usedItsIds.has(itsCam.id)) continue;
       const d = haversineKm(curated.lat, curated.lng, itsCam.lat, itsCam.lng);
@@ -425,11 +427,16 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
       curated.sourceType = bestMatch.sourceType;
       curated.streamType = bestMatch.streamType;
       curated.playbackSupport = 'inline';
+      curated.hasLiveVideo = true;
       curated.streamUrl = bestMatch.streamUrl;
       curated.sourceAttribution = `국토교통부 ITS (${bestMatch.titleKo})`;
       usedItsIds.add(bestMatch.id);
       upgradedCount += 1;
     }
+  }
+
+  for (const c of merged) {
+    delete c.allowNearbyIts;
   }
 
   // 2단계: 고속도로(ex) 우선 정렬 후 최소 간격 필터로 주요 강원 도로 거점 추가

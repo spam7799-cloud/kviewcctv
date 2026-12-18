@@ -38,6 +38,10 @@ export function renderMapPage({
 }) {
   const isEn = lang === 'en';
   const onlineCount = cameras.filter((c) => c.status === 'online').length;
+  const liveCctvCount = cameras.filter(
+    (c) => c.status === 'online' && (c.hasLiveVideo || c.playbackSupport === 'inline')
+  ).length;
+  const spotOnlyCount = cameras.length - liveCctvCount;
   const totalCount = cameras.length;
 
   // 시작화면 요약 지표 계산
@@ -184,19 +188,23 @@ export function renderMapPage({
       const astroBadge = w?.astro
         ? `✨ B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? 'pt' : '점'}`
         : '';
-      const statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
-      const statusText =
-        cam.streamType === 'stargazing_only'
+      const isLiveCam = Boolean(cam.hasLiveVideo || cam.playbackSupport === 'inline');
+      const statusCls = isLiveCam
+        ? cam.status === 'online'
+          ? 'badge--online'
+          : 'badge--offline'
+        : 'badge--spot';
+      const statusText = isLiveCam
+        ? cam.status === 'online'
           ? isEn
-            ? 'Stargazing'
-            : '별보기 전용'
-          : cam.status === 'online'
-            ? isEn
-              ? 'Online'
-              : '온라인'
-            : isEn
-              ? 'Offline'
-              : '오프라인';
+            ? '🎥 Live CCTV'
+            : '🎥 실시간 CCTV'
+          : isEn
+            ? 'Offline'
+            : '오프라인'
+        : isEn
+          ? '✨ Weather & Stars'
+          : '✨ 날씨·별보기';
 
       return `
       <a class="cam-card" href="${escapeHtml(href)}">
@@ -246,8 +254,8 @@ export function renderMapPage({
             <span class="live-dot" aria-hidden="true"></span>
             <span>${
               isEn
-                ? `Live KMA Weather & ${onlineCount} Webcams`
-                : `기상청 실시간 연동 · 온라인 카메라 ${onlineCount}곳`
+                ? `${liveCctvCount} Live CCTVs · ${spotOnlyCount} Weather/Star Spots`
+                : `실시간 CCTV ${liveCctvCount}곳 · 날씨/별보기 거점 ${spotOnlyCount}곳`
             }</span>
           </div>
 
@@ -262,8 +270,8 @@ export function renderMapPage({
 
           <div class="hero-metrics" aria-label="${isEn ? 'Live Summary' : '실시간 요약 지표'}">
             <div class="hero-metric-card">
-              <span class="metric-label">${isEn ? 'Online Cameras' : '온라인 카메라'}</span>
-              <span class="metric-value">${onlineCount} <span style="font-size:0.85rem;color:#64748b;font-weight:600;">/ ${totalCount}</span></span>
+              <span class="metric-label">${isEn ? 'Live CCTVs' : '실시간 CCTV'}</span>
+              <span class="metric-value">${liveCctvCount} <span style="font-size:0.82rem;color:#64748b;font-weight:600;">/ ${totalCount}</span></span>
             </div>
             <div class="hero-metric-card">
               <span class="metric-label">${isEn ? 'Avg. Temp' : '강원 평균 기온'}</span>
@@ -311,11 +319,13 @@ export function renderMapPage({
         </div>
       </div>
 
-      <!-- Floating Top-Right: Online Toggle + Lang Switch -->
+      <!-- Floating Top-Right: CCTV-Only Filter + Lang Switch -->
       <div class="map-float-tr">
-        <label class="glass-pill online-pill-toggle">
-          <input type="checkbox" id="online-only-toggle" checked />
-          <span>${isEn ? 'Online' : '온라인만'}</span>
+        <label class="glass-pill online-pill-toggle" title="${
+          isEn ? 'Show only spots with live CCTV video' : '실시간 CCTV 영상이 있는 곳만 보기'
+        }">
+          <input type="checkbox" id="cctv-only-toggle" />
+          <span>${isEn ? '🎥 CCTV Only' : '🎥 CCTV만'}</span>
         </label>
         <a class="glass-pill lang-pill-link" href="${isEn ? '/' : '/en/'}">${
           isEn ? 'KO' : 'EN'

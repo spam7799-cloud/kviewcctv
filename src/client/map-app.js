@@ -107,6 +107,7 @@
   let activeCategory = 'all';
   let activeRegion = 'all';
   let isStargazingMode = false;
+  let cctvOnly = false;
   let onlineOnly = true;
   let activeHlsInstance = null;
   let hlsScriptPromise = null;
@@ -426,7 +427,13 @@
     return '☀️';
   }
 
+  function isLiveCctv(cam) {
+    return Boolean(cam.hasLiveVideo || cam.playbackSupport === 'inline');
+  }
+
   function createPillMarkerIcon(cam, w) {
+    const hasVideo = isLiveCctv(cam);
+
     if (isStargazingMode) {
       const astro = w?.astro;
       const bortle = astro?.bortle ?? cam.bortle ?? 4;
@@ -438,13 +445,14 @@
             ? 'pill-marker--astro-good'
             : 'pill-marker--astro-fair';
       const scoreSuffix = isEn ? '' : '점';
+      const leadIcon = hasVideo ? '📹' : '✨';
 
       return L.divIcon({
         className: 'pill-marker-wrap',
         html: `<div class="pill-marker pill-marker--astro ${tierCls}" aria-label="${escapeHtml(
           isEn ? cam.titleEn : cam.titleKo
         )}">
-          <span aria-hidden="true">✨</span>
+          <span aria-hidden="true">${leadIcon}</span>
           <span class="pill-marker__bortle">B${bortle}</span>
           <span style="opacity:0.45;">·</span>
           <span class="pill-marker__score">${score}${scoreSuffix}</span>
@@ -457,9 +465,10 @@
     const cls =
       cam.status === 'offline'
         ? 'pill-marker pill-marker--offline'
-        : `pill-marker pill-marker--${cam.category}`;
-    const catIcon =
-      cam.streamType === 'stargazing_only' ? '✨' : getCategoryEmoji(cam.category);
+        : hasVideo
+          ? `pill-marker pill-marker--${cam.category}`
+          : `pill-marker pill-marker--${cam.category} pill-marker--spot`;
+    const catIcon = getCategoryEmoji(cam.category);
     const wxIcon = getWeatherEmoji(w);
     const tempVal =
       w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°` : '';
@@ -469,7 +478,11 @@
       html: `<div class="${cls}" aria-label="${escapeHtml(
         isEn ? cam.titleEn : cam.titleKo
       )}">
-        <span class="pill-marker__dot" aria-hidden="true"></span>
+        ${
+          hasVideo
+            ? '<span class="pill-marker__dot" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">📹</span>'
+            : '<span class="pill-marker__cam" aria-hidden="true">✨</span>'
+        }
         <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
         <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
         ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
@@ -481,6 +494,7 @@
 
   function matchesFilter(cam) {
     if (onlineOnly && cam.status !== 'online') return false;
+    if (cctvOnly && !isLiveCctv(cam)) return false;
     if (activeRegion !== 'all' && cam.region !== activeRegion) return false;
     if (activeCategory === 'all') return true;
     return cam.category === activeCategory;
@@ -493,8 +507,15 @@
     for (const cam of visible) {
       const w = weatherMap[cam.id];
       const title = isEn ? cam.titleEn : cam.titleKo;
+      const typePrefix = isLiveCctv(cam)
+        ? isEn
+          ? '🎥 CCTV · '
+          : '🎥 실시간 CCTV · '
+        : isEn
+          ? '✨ Weather/Stars · '
+          : '✨ 날씨·별보기 · ';
       const tipExtra = isStargazingMode && w?.astro
-        ? ` · ✨ B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
+        ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
         : w
           ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C`
           : '';
@@ -502,7 +523,7 @@
       const marker = L.marker([cam.lat, cam.lng], {
         icon: createPillMarkerIcon(cam, w),
       });
-      marker.bindTooltip(`${escapeHtml(title)}${tipExtra}`, {
+      marker.bindTooltip(`${typePrefix}${escapeHtml(title)}${tipExtra}`, {
         direction: 'top',
         offset: [0, -18],
       });
@@ -638,28 +659,31 @@
     teardownPlayer();
     if (!drawerPlayer) return;
 
-    if (cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only') {
+    if (!isLiveCctv(cam)) {
       const astro = w?.astro;
-      const bortle = astro?.bortle ?? cam.bortle ?? 3;
+      const bortle = astro?.bortle ?? cam.bortle ?? 4;
       const score = astro?.tonightScore ?? '-';
-      const best = astro?.bestWindow;
+      const officialBtn = cam.officialUrl
+        ? `<a class="btn btn-outline" style="margin-top:4px;font-size:0.78rem;padding:6px 13px;" href="${escapeHtml(
+            cam.officialUrl
+          )}" target="_blank" rel="noopener noreferrer nofollow">${
+            isEn ? 'Official Site Info' : '공식 홈페이지 안내'
+          } &nearr;</a>`
+        : '';
       drawerPlayer.innerHTML = `
         <div class="stargazing-only-hero">
-          <div style="font-size:1.7rem;">🌌</div>
+          <div style="font-size:1.65rem;">✨</div>
           <h3>${
             isEn
-              ? `Dedicated Dark-Sky Point · Bortle ${bortle}`
-              : `별보기 전용 관측 포인트 · Bortle ${bortle}`
+              ? `Weather & Stargazing Spot · Bortle ${bortle}`
+              : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
           }</h3>
           <p>${
             isEn
-              ? `No live camera installed here. Tonight's stargazing score is ${score}/100${
-                  best ? ` · Best 5-day window: ${best.dateLabelEn} ${best.timeRange}` : ''
-                }.`
-              : `CCTV 없이 밤하늘·기상 데이터로 관측하는 별보기 명소입니다. 오늘 밤 ${score}점${
-                  best ? ` · 5일 최적: ${best.dateLabelKo} ${best.timeRange}` : ''
-                }`
+              ? `No direct CCTV feed at this summit/resort spot. Live KMA weather & tonight's stargazing score (${score}/100) are updated automatically.`
+              : `이 지점은 CCTV 미설치 거점으로 기상청 실황·적설·별보기 점수(${score}점)를 실시간 제공합니다. 인근 도로 영상은 지도의 📹 마커를 확인하세요.`
           }</p>
+          ${officialBtn}
         </div>
       `;
       return;
@@ -993,10 +1017,12 @@
 
     if (drawerTitle) drawerTitle.textContent = title;
     if (drawerSub) {
-      const statusBadge =
-        cam.status === 'online'
-          ? `<span class="badge badge--online">${escapeHtml(TEXT.online)}</span>`
-          : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`;
+      const hasVideo = isLiveCctv(cam);
+      const statusBadge = hasVideo
+        ? cam.status === 'online'
+          ? `<span class="badge badge--online">${isEn ? '🎥 Live CCTV' : '🎥 실시간 CCTV'}</span>`
+          : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`
+        : `<span class="badge badge--spot">${isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기'}</span>`;
       const elevText =
         cam.elevationM !== null && cam.elevationM !== undefined
           ? `<span>${escapeHtml(TEXT.elevation)} ${cam.elevationM}m</span>`
@@ -1116,12 +1142,12 @@
     });
   });
 
-  // 온라인만 토글 (기본 ON)
-  const onlineToggle = document.getElementById('online-only-toggle');
-  if (onlineToggle) {
-    onlineToggle.checked = true;
-    onlineToggle.addEventListener('change', () => {
-      onlineOnly = onlineToggle.checked;
+  // 실시간 CCTV만 보기 토글
+  const cctvOnlyToggle = document.getElementById('cctv-only-toggle');
+  if (cctvOnlyToggle) {
+    cctvOnlyToggle.checked = false;
+    cctvOnlyToggle.addEventListener('change', () => {
+      cctvOnly = cctvOnlyToggle.checked;
       renderMarkers();
     });
   }
