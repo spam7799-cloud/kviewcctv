@@ -36,20 +36,20 @@
 
 ## 남은 작업 (다음 마일스톤)
 
-### 6단계: 첫 Git 저장소 초기화·커밋 및 `v0.1.0` 태그 생성
-- [x] `.gitignore` 및 `.env` 제외 상태 최종 확인 후 첫 커밋 및 `v0.1.0` 태그 생성
-- [ ] GitHub 원격 저장소 생성 및 `main` 브랜치·`v0.1.0` 태그 푸시
+### 6단계: 첫 Git 저장소 초기화·커밋 및 GitHub 푸시
+- [x] `.gitignore` 및 `.env` 제외 상태 최종 확인 후 첫 커밋 및 태그 생성
+- [x] GitHub 원격 저장소(`spam7799-cloud/kviewcctv`) 연결 및 `main` 브랜치·전체 태그 푸시 완료
 
 ### 7단계: 국토부 ITS Open API 실제 연동 (`v0.3.0` 완료)
 - [x] 국가교통정보센터(`its.go.kr`) Open API 키 승인 완료 및 `.env`에 `ITS_API_KEY` 등록
 - [x] `cctvType=4`(HTTPS HLS) 적용 및 강원도 실제 고속도로·국도 56대 인라인 HLS 병합·기상(76격자)·정적 빌드 검증 (`v0.3.0`)
 - [ ] 큐레이션 외부 웹캠 중 깨진 링크 지속 정리 및 실방송 링크 최신화
 
-### 8단계: GitHub Secrets 등록 및 Cloudflare Pages 첫 배포 (`v0.3.0` 예정)
-- [ ] GitHub Repository Secrets(`ITS_API_KEY`, `KMA_API_KEY`, `VWORLD_API_KEY`) 및 Variables(`SITE_URL`) 등록
-- [ ] GitHub Actions `healthcheck.yml` 수동 실행(`workflow_dispatch`) 동작 검증
-- [ ] Cloudflare Pages 프로젝트 연결, Production 환경변수(`NODE_VERSION=20`, `SITE_URL`, `VWORLD_API_KEY` Encrypt) 등록 및 첫 배포
-- [ ] 브이월드 콘솔 허용 도메인에 실제 배포 도메인 등록
+### 8단계: Cloudflare 프로덕션 배포 및 `kviewmap.com` 연결 (`v0.3.3`)
+- [x] 커스텀 도메인 `kviewmap.com` 확보 및 Cloudflare DNS 활성화
+- [x] `SITE_URL` 기본값·`sitemap.xml`·`canonical`/`hreflang` 실제 주소(`https://kviewmap.com`) 동기화 및 첫 프로덕션 배포
+- [ ] GitHub Repository Secrets(`ITS_API_KEY`, `KMA_API_KEY`, `VWORLD_API_KEY`) 등록 및 `healthcheck.yml` 수동 실행 검증
+- [ ] 브이월드 콘솔 허용 도메인에 `https://kviewmap.com` 등록 (미등록 시 OSM 자동 폴백 동작)
 
 ### 9단계: 수익화 및 검색엔진 등록 (`v0.4.0` 예정)
 - [ ] Google Search Console 및 네이버 서치어드바이저에 `sitemap.xml` 제출

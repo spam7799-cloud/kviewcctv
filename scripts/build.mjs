@@ -30,7 +30,11 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 loadEnv(ROOT_DIR);
 
-const SITE_URL = (process.env.SITE_URL || 'https://gangwon-cctv.pages.dev').replace(/\/+$/, '');
+const SITE_URL = (
+  process.env.SITE_URL ||
+  process.env.CF_PAGES_URL ||
+  'https://kviewmap.com'
+).replace(/\/+$/, '');
 const RAW_VWORLD_KEY = (process.env.VWORLD_API_KEY || '').trim();
 const VWORLD_API_KEY =
   RAW_VWORLD_KEY && RAW_VWORLD_KEY !== 'your_vworld_api_key_here' ? RAW_VWORLD_KEY : '';

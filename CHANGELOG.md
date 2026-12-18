@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.3.3] - 2026-12-18 (Cloudflare 첫 배포 및 커스텀 도메인 `kviewmap.com` 연결)
+
+### [추가]
+- Cloudflare Workers Static Assets(`cloudflare.config.ts`)로 첫 프로덕션 배포 및 커스텀 도메인 **`https://kviewmap.com`** (`www.kviewmap.com`) 연결 완료
+- GitHub 원격 저장소(`spam7799-cloud/kviewcctv`) 연결 및 전체 버전 태그 푸시 완료
+
+### [수정]
+- `scripts/build.mjs`의 `SITE_URL` 우선순위(`SITE_URL` → `CF_PAGES_URL` → `https://kviewmap.com`)를 실제 운영 도메인 기준으로 정비해 `sitemap.xml`, `canonical`, `hreflang`, `robots.txt`가 `https://kviewmap.com`으로 자동 생성되도록 동기화
+- `.env.example`, `.github/workflows/healthcheck.yml`, `.github/workflows/collect-its.yml`, `src/templates/info-pages.mjs`, `README.md`, `TASK.md`의 기준 도메인 최신화
+
+---
+
 ## [v0.3.2] - 2026-12-18 (제휴·광고 자리표시자 기본 숨김 및 배포 UI 정리)
 
 ### [수정]

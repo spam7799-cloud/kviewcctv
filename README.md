@@ -53,14 +53,19 @@ node scripts/healthcheck.mjs --dry-run
 | `ITS_API_KEY` | 국토교통부 ITS Open API 실시간 고속도로·국도 CCTV 수집 | 선택 (미설정 시 큐레이션 데이터 사용) |
 | `KMA_API_KEY` | 기상청 초단기실황 API 연동 | 선택 (미설정 시 무료 Open-Meteo 자동 사용) |
 | `VWORLD_API_KEY` | 국토정보플랫폼 VWorld 기본 배경지도(일반·위성) 타일 API 키 | 권장 (미설정·오류 시 OSM 자동 폴백) |
-| `SITE_URL` | `canonical`, `hreflang`, `sitemap.xml` 기준 도메인 | 권장 (기본: `https://gangwon-cctv.pages.dev`) |
+| `SITE_URL` | `canonical`, `hreflang`, `sitemap.xml` 기준 도메인 | 권장 (기본: `https://kviewmap.com`) |
 | `ADSENSE_CLIENT_ID` | Google AdSense 게시자 ID (`ca-pub-...`) | 선택 |
 
 ---
 
-## Cloudflare Pages 배포 가이드
+## Cloudflare 배포 가이드
 
-1. 이 프로젝트(`gangwon-cctv`)를 GitHub 저장소에 푸시합니다.
+- **실제 운영 도메인:** https://kviewmap.com (`www.kviewmap.com` 포함)
+- **GitHub 저장소:** https://github.com/spam7799-cloud/kviewcctv
+
+`cloudflare.config.ts`를 통해 Cloudflare Workers Static Assets로 배포할 수 있습니다(`npm run build && cf deploy dist`). 또는 Cloudflare Pages와 GitHub을 연결해 자동 배포할 수도 있습니다.
+
+1. 이 프로젝트(`kviewcctv`)를 GitHub 저장소에 푸시합니다.
 2. **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**에서 해당 저장소를 연결합니다.
 3. 아래와 같이 빌드 설정을 입력합니다.
    - **Framework preset:** `None`

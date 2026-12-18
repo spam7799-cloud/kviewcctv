@@ -33,7 +33,7 @@ const CONCURRENCY = Number(process.env.HEALTHCHECK_CONCURRENCY || 5);
 
 const DEFAULT_HEADERS = {
   'User-Agent':
-    'Mozilla/5.0 (compatible; GangwonCCTVHealthBot/1.0; +https://gangwon-cctv.pages.dev)',
+    'Mozilla/5.0 (compatible; KViewMapHealthBot/1.0; +https://kviewmap.com)',
   Accept: '*/*',
 };
 

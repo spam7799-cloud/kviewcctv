@@ -35,7 +35,7 @@ jobs:
 
       - name: Verify static build before committing
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://gangwon-cctv.pages.dev' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://kviewmap.com' }}
           VWORLD_API_KEY: ${{ secrets.VWORLD_API_KEY }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
         run: node scripts/build.mjs
