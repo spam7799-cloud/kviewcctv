@@ -23,6 +23,7 @@ export function renderCamPage({
   totalCount,
   siteUrl,
   adsenseClientId = '',
+  enableAffiliate = false,
 }) {
   const isEn = lang === 'en';
   const siteBrand = isEn ? 'Gangwon Live' : '강원 라이브';
@@ -411,19 +412,15 @@ export function renderCamPage({
           </a>
         </div>
 
-        ${affiliateHtml}
+        ${enableAffiliate ? affiliateHtml : ''}
 
-        <div class="ad-slot" data-ad-slot="cam-detail-sidebar">
-          ${
-            adsenseClientId
-              ? `<ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(
-                  adsenseClientId
-                )}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>`
-              : isEn
-                ? 'Non-intrusive AdSense Slot Placeholder'
-                : '비침해적 광고 영역 (AdSense 슬롯 Placeholder)'
-          }
-        </div>
+        ${
+          adsenseClientId
+            ? `<div class="ad-slot" data-ad-slot="cam-detail-sidebar"><ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(
+                adsenseClientId
+              )}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`
+            : ''
+        }
 
         <div class="panel" style="font-size:0.82rem;color:#475569;">
           <strong>${isEn ? 'Status & Attribution' : '점검 상태 및 출처 안내'}</strong>

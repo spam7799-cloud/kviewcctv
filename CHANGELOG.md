@@ -4,6 +4,14 @@
 
 ---
 
+## [v0.3.2] - 2026-12-18 (제휴·광고 자리표시자 기본 숨김 및 배포 UI 정리)
+
+### [수정]
+- 수익 코드가 연결되지 않은 제휴 자리표시자(쿠팡·숙소 검색 링크)와 빈 AdSense Placeholder 박스를 기본 숨김 처리해 화면 완성도 및 애드센스 심사 대비 품질 향상 (`scripts/build.mjs`, `src/templates/map-page.mjs`, `src/templates/cam-page.mjs`, `src/client/map-app.js`)
+- 추후 제휴·애드센스 승인 시 환경변수(`ENABLE_AFFILIATE=true`, `ADSENSE_CLIENT_ID`) 설정만으로 즉시 활성화 가능하도록 구조화 (`.env.example`)
+
+---
+
 ## [v0.3.1] - 2026-12-18 (상세 페이지 단일 CCTV 음소거 자동 재생 적용)
 
 ### [수정]

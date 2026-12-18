@@ -747,6 +747,12 @@
 
   function renderAffiliateBlock(cam) {
     if (!drawerAffiliate) return;
+    if (!config.enableAffiliate) {
+      drawerAffiliate.style.display = 'none';
+      drawerAffiliate.innerHTML = '';
+      return;
+    }
+    drawerAffiliate.style.display = '';
     const isStay = cam.category === 'ski' || cam.category === 'coast';
     const query = encodeURIComponent(
       isStay

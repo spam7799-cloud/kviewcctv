@@ -35,6 +35,7 @@ const RAW_VWORLD_KEY = (process.env.VWORLD_API_KEY || '').trim();
 const VWORLD_API_KEY =
   RAW_VWORLD_KEY && RAW_VWORLD_KEY !== 'your_vworld_api_key_here' ? RAW_VWORLD_KEY : '';
 const ADSENSE_CLIENT_ID = (process.env.ADSENSE_CLIENT_ID || '').trim();
+const ENABLE_AFFILIATE = process.env.ENABLE_AFFILIATE === 'true';
 
 async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
@@ -199,6 +200,7 @@ async function main() {
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
       adsenseClientId: ADSENSE_CLIENT_ID,
+      enableAffiliate: ENABLE_AFFILIATE,
     })
   );
 
@@ -211,6 +213,7 @@ async function main() {
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
       adsenseClientId: ADSENSE_CLIENT_ID,
+      enableAffiliate: ENABLE_AFFILIATE,
     })
   );
 
@@ -234,6 +237,7 @@ async function main() {
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
+        enableAffiliate: ENABLE_AFFILIATE,
       })
     );
     koPages += 1;
@@ -251,6 +255,7 @@ async function main() {
           totalCount,
           siteUrl: SITE_URL,
           adsenseClientId: ADSENSE_CLIENT_ID,
+          enableAffiliate: ENABLE_AFFILIATE,
         })
       );
       enPages += 1;

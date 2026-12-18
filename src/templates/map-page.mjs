@@ -34,6 +34,7 @@ export function renderMapPage({
   siteUrl,
   vworldApiKey = '',
   adsenseClientId = '',
+  enableAffiliate = false,
 }) {
   const isEn = lang === 'en';
   const onlineCount = cameras.filter((c) => c.status === 'online').length;
@@ -161,6 +162,7 @@ export function renderMapPage({
     lang,
     vworldApiKey,
     adsenseClientId,
+    enableAffiliate,
     regions: regionMetaList,
   };
 
@@ -400,18 +402,14 @@ export function renderMapPage({
         <div id="drawer-astro"></div>
         <div id="drawer-weather" class="weather-box"></div>
         <div id="drawer-actions"></div>
-        <div id="drawer-affiliate" class="affiliate-card"></div>
-        <div class="ad-slot" data-ad-slot="map-drawer-bottom">
-          ${
-            adsenseClientId
-              ? `<ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(
-                  adsenseClientId
-                )}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>`
-              : isEn
-                ? 'Non-intrusive AdSense Slot Placeholder'
-                : '비침해적 광고 영역 (AdSense 슬롯 Placeholder)'
-          }
-        </div>
+        <div id="drawer-affiliate" class="affiliate-card" style="display:none;"></div>
+        ${
+          adsenseClientId
+            ? `<div class="ad-slot" data-ad-slot="map-drawer-bottom"><ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(
+                adsenseClientId
+              )}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`
+            : ''
+        }
         <p id="drawer-attribution" style="margin:0;font-size:0.74rem;color:#64748b;"></p>
       </div>
     </aside>
