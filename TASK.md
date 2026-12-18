@@ -40,10 +40,10 @@
 - [x] `.gitignore` 및 `.env` 제외 상태 최종 확인 후 첫 커밋 및 `v0.1.0` 태그 생성
 - [ ] GitHub 원격 저장소 생성 및 `main` 브랜치·`v0.1.0` 태그 푸시
 
-### 7단계: 국토부 ITS Open API 실제 연동 (`v0.2.0` 예정)
-- [ ] 국가교통정보센터(`its.go.kr`) Open API 키 승인 완료 후 `.env`에 `ITS_API_KEY` 등록
-- [ ] `npm run collect` 및 `npm run healthcheck`로 강원도 실제 고속도로·국도 HTTPS HLS 스트림 병합 검증
-- [ ] 큐레이션 유튜브/공식 웹캠 중 깨진 외부 링크 정리 및 실방송 링크 최신화
+### 7단계: 국토부 ITS Open API 실제 연동 (`v0.3.0` 완료)
+- [x] 국가교통정보센터(`its.go.kr`) Open API 키 승인 완료 및 `.env`에 `ITS_API_KEY` 등록
+- [x] `cctvType=4`(HTTPS HLS) 적용 및 강원도 실제 고속도로·국도 56대 인라인 HLS 병합·기상(76격자)·정적 빌드 검증 (`v0.3.0`)
+- [ ] 큐레이션 외부 웹캠 중 깨진 링크 지속 정리 및 실방송 링크 최신화
 
 ### 8단계: GitHub Secrets 등록 및 Cloudflare Pages 첫 배포 (`v0.3.0` 예정)
 - [ ] GitHub Repository Secrets(`ITS_API_KEY`, `KMA_API_KEY`, `VWORLD_API_KEY`) 및 Variables(`SITE_URL`) 등록

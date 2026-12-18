@@ -2,9 +2,9 @@
 /**
  * scripts/collect-cameras.mjs
  *
- * 1. 국토교통부 ITS Open API(환경변수 ITS_API_KEY)에서 강원도 바운딩 박스 내 CCTV 목록 수집
+ * 1. 국토교통부 ITS Open API(환경변수 ITS_API_KEY, cctvType=4 HTTPS HLS)에서 강원도 CCTV 목록 수집
  * 2. HTTPS 지원 여부 및 스트림 형식(.m3u8, hls, mp4) 필터링 (Mixed Content 차단 링크 제외 또는 external 처리)
- * 3. data/curated-sources.json 병합 및 ID/좌표 반경 중복 제거
+ * 3. 강원도 주요 고속도로·국도 거점 선별 + 기존 큐레이션 도로 거점에 실제 ITS HTTPS HLS 스트림 자동 업그레이드
  * 4. 표준 스키마로 data/cameras.json 저장 (API 키 없을 시 curated 데이터 fallback)
  */
 
@@ -29,8 +29,86 @@ const OUTPUT_PATH = path.join(DATA_DIR, 'cameras.json');
 
 loadEnv(ROOT_DIR);
 
-const ITS_API_KEY = (process.env.ITS_API_KEY || '').trim();
+const RAW_ITS_KEY = (process.env.ITS_API_KEY || '').trim();
+const ITS_API_KEY =
+  RAW_ITS_KEY && RAW_ITS_KEY !== 'your_its_api_key_here' ? RAW_ITS_KEY : '';
 const INCLUDE_EXTERNAL_HTTP = process.env.INCLUDE_EXTERNAL_HTTP === 'true';
+const ITS_MIN_SPACING_KM = Number(process.env.ITS_MIN_SPACING_KM || 4.0);
+const ITS_MAX_ADDITIONAL = Number(process.env.ITS_MAX_ADDITIONAL || 45);
+
+const GANGWON_ITS_KEYWORDS = [
+  '영동선',
+  '서울양양선',
+  '동해선',
+  '중앙선',
+  '광주원주선',
+  '대관령',
+  '미시령',
+  '한계령',
+  '진부령',
+  '싸리재',
+  '두문동재',
+  '평창',
+  '강릉',
+  '속초',
+  '양양',
+  '인제',
+  '홍천',
+  '횡성',
+  '태백',
+  '정선',
+  '춘천',
+  '원주',
+  '동해',
+  '삼척',
+  '고성',
+  '영월',
+  '철원',
+  '화천',
+  '양구',
+  '주문진',
+  '진부',
+  '둔내',
+  '문막',
+  '옥계',
+  '망상',
+  '근덕',
+  '북강릉',
+  '남양양',
+  '하조대',
+];
+
+const NON_GANGWON_EXCLUSIONS = [
+  '용인',
+  '이천',
+  '여주',
+  '호법',
+  '덕평',
+  '마성',
+  '신갈',
+  '군포',
+  '안산',
+  '수원',
+  '가평',
+  '설악IC',
+  '청평',
+  '양평',
+  '제천',
+  '충주',
+  '단양',
+  '영주',
+  '봉화',
+  '울진',
+  '안동',
+  '포천',
+  '연천',
+  '남양주',
+  '화도',
+  '서종',
+  '강일',
+  '미사',
+  '덕소',
+];
 
 async function readJsonIfExists(filePath, fallback) {
   try {
@@ -57,6 +135,7 @@ function classifyStreamUrl(rawUrl, preferredType = '') {
   }
 
   const lowerUrl = parsed.href.toLowerCase();
+  const pref = String(preferredType || '').toLowerCase();
   const isHttps = parsed.protocol === 'https:';
   const isHttp = parsed.protocol === 'http:';
 
@@ -64,7 +143,6 @@ function classifyStreamUrl(rawUrl, preferredType = '') {
     return { allowed: false, reason: 'unsupported-protocol' };
   }
 
-  // 유튜브 URL 처리
   if (lowerUrl.includes('youtube.com/') || lowerUrl.includes('youtu.be/')) {
     const embedId =
       parsed.searchParams.get('v') ||
@@ -83,10 +161,9 @@ function classifyStreamUrl(rawUrl, preferredType = '') {
   const isHls =
     lowerUrl.includes('.m3u8') ||
     lowerUrl.includes('hls') ||
-    preferredType === 'hls';
-  const isMp4 = lowerUrl.includes('.mp4') || preferredType === 'mp4';
+    pref === 'hls';
+  const isMp4 = lowerUrl.includes('.mp4') || pref === 'mp4';
 
-  // HTTP(비암호화) 스트림은 브라우저 Mixed Content 정책에 의해 차단됨
   if (isHttp) {
     if (!INCLUDE_EXTERNAL_HTTP) {
       return { allowed: false, reason: 'mixed-content-http-excluded' };
@@ -130,7 +207,24 @@ function classifyStreamUrl(rawUrl, preferredType = '') {
 }
 
 /**
- * 국토교통부 ITS Open API 호출 (고속도로 ex + 국도 its)
+ * 사각형 바운딩 박스 응답 중 강원도 실제 관내 도로 CCTV만 판별한다.
+ */
+function isGangwonRoadCamera(name, lat, lng) {
+  if (lat < 37.05 || lat > 38.56 || lng < 127.2 || lng > 129.36) return false;
+  if (NON_GANGWON_EXCLUSIONS.some((kw) => name.includes(kw))) return false;
+  // 서측 경계(경기·충북 인접) 보수 필터링
+  if (lng < 127.65 && lat < 37.55) return false;
+  if (lng < 127.48 && lat < 38.05) return false;
+  // 남측 경계(경북 울진·봉화 인접) 보수 필터링
+  if (lat < 37.16 && lng > 129.15) return false;
+
+  const hasKeyword = GANGWON_ITS_KEYWORDS.some((kw) => name.includes(kw));
+  // 강원 핵심 내륙·영동 영역(lng >= 127.8)은 모두 허용, 서측 경계는 키워드 매칭 시 허용
+  return lng >= 127.8 || hasKeyword;
+}
+
+/**
+ * 국토교통부 ITS Open API 호출 (고속도로 ex + 국도 its, cctvType=4 HTTPS HLS)
  */
 async function fetchItsCameras() {
   if (!ITS_API_KEY) {
@@ -145,7 +239,7 @@ async function fetchItsCameras() {
     const params = new URLSearchParams({
       apiKey: ITS_API_KEY,
       type: roadType,
-      cctvType: '1', // 1: HLS 실시간 스트리밍, 2: MP4 동영상
+      cctvType: '4', // 4: HTTPS HLS 실시간 스트리밍 (Mixed Content 안전)
       minX: String(GANGWON_BBOX.minX),
       maxX: String(GANGWON_BBOX.maxX),
       minY: String(GANGWON_BBOX.minY),
@@ -155,7 +249,7 @@ async function fetchItsCameras() {
 
     const endpoint = `https://openapi.its.go.kr:9443/cctvInfo?${params.toString()}`;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    const timer = setTimeout(() => controller.abort(), 15000);
 
     try {
       const res = await fetch(endpoint, {
@@ -174,6 +268,9 @@ async function fetchItsCameras() {
       if (!Array.isArray(rows)) continue;
 
       let skippedHttp = 0;
+      let skippedOutside = 0;
+      let addedHere = 0;
+
       for (const item of rows) {
         const lat = Number(item.coordy);
         const lng = Number(item.coordx);
@@ -181,8 +278,12 @@ async function fetchItsCameras() {
         const url = String(item.cctvurl || '').trim();
 
         if (!Number.isFinite(lat) || !Number.isFinite(lng) || !name || !url) continue;
+        if (!isGangwonRoadCamera(name, lat, lng)) {
+          skippedOutside += 1;
+          continue;
+        }
 
-        const classified = classifyStreamUrl(url, item.cctvformat?.toLowerCase());
+        const classified = classifyStreamUrl(url, item.cctvformat || 'hls');
         if (!classified.allowed) {
           if (classified.reason === 'mixed-content-http-excluded') skippedHttp += 1;
           continue;
@@ -205,6 +306,9 @@ async function fetchItsCameras() {
           elevationM: null,
           bortle: 4,
           stargazingSpot: false,
+          bestSeason: '11~3월 (겨울 결빙·적설 확인) / 연중 상시',
+          bestSeasonEn: 'Nov–Mar (Winter Road & Snow Check) / Year-round',
+          bestMonths: [11, 12, 1, 2, 3],
           sourceType: classified.sourceType,
           streamType: classified.sourceType,
           playbackSupport: classified.playbackSupport,
@@ -219,11 +323,13 @@ async function fetchItsCameras() {
           lastChecked: new Date().toISOString(),
           sourceAttribution: '국토교통부 ITS',
           tags: [roadType === 'ex' ? '고속도로' : '국도', 'ITS'],
+          _roadType: roadType,
         });
+        addedHere += 1;
       }
 
       console.log(
-        `[collect] ITS(${roadType}) 수집 완료: 유효 ${collected.length}건 누적 (HTTP 차단 제외 ${skippedHttp}건)`
+        `[collect] ITS(${roadType}) 수집 완료: 강원 HTTPS ${addedHere}건 (타지역 제외 ${skippedOutside}건, HTTP 제외 ${skippedHttp}건)`
       );
     } catch (err) {
       clearTimeout(timer);
@@ -287,52 +393,75 @@ function normalizeCurated(rawItems, existingById) {
 }
 
 /**
- * 큐레이션 목록과 ITS 수집 목록을 병합하며 ID 및 좌표 반경 중복을 제거한다.
+ * 1) 큐레이션 도로 거점을 가장 가까운 실제 ITS HTTPS HLS 스트림(반경 3.5km)으로 업그레이드
+ * 2) 나머지 강원 ITS 카메라 중 고속도로 우선·공간 간격(ITS_MIN_SPACING_KM) 중복 제거 후 상위 N대 추가
  */
 function mergeAndDeduplicate(curatedList, itsList, existingById) {
   const merged = curatedList.map((cam) => ({ ...cam }));
   const seenIds = new Set(merged.map((c) => c.id));
+  const usedItsIds = new Set();
 
-  for (const itsCam of itsList) {
-    if (seenIds.has(itsCam.id)) continue;
+  // 1단계: 큐레이션 도로 카메라에 가장 가까운 실제 ITS HTTPS HLS 스트림 매칭
+  let upgradedCount = 0;
+  for (const curated of merged) {
+    if (curated.category !== 'road' || curated.streamType === 'stargazing_only') continue;
+    const isDemoOrExternal =
+      curated.playbackSupport === 'external' ||
+      String(curated.streamUrl || '').includes('test-streams.mux.dev');
+    if (!isDemoOrExternal) continue;
 
-    // 250m 이내에 external 상태의 큐레이션 도로 카메라가 있으면 실시간 ITS HLS 스트림으로 승격
-    const nearbyCurated = merged.find(
-      (c) =>
-        c.category === 'road' &&
-        haversineKm(c.lat, c.lng, itsCam.lat, itsCam.lng) <= 0.25
-    );
-
-    if (nearbyCurated) {
-      if (
-        nearbyCurated.streamType !== 'stargazing_only' &&
-        nearbyCurated.playbackSupport === 'external' &&
-        itsCam.playbackSupport === 'inline'
-      ) {
-        nearbyCurated.sourceType = itsCam.sourceType;
-        nearbyCurated.streamType = itsCam.sourceType;
-        nearbyCurated.playbackSupport = 'inline';
-        nearbyCurated.streamUrl = itsCam.streamUrl;
-        nearbyCurated.sourceAttribution = '국토교통부 ITS';
+    let bestMatch = null;
+    let bestDist = 3.5; // 3.5km 이내 가장 가까운 실제 ITS 카메라 매칭
+    for (const itsCam of itsList) {
+      if (itsCam.playbackSupport !== 'inline' || usedItsIds.has(itsCam.id)) continue;
+      const d = haversineKm(curated.lat, curated.lng, itsCam.lat, itsCam.lng);
+      if (d < bestDist) {
+        bestDist = d;
+        bestMatch = itsCam;
       }
-      continue;
     }
 
-    // 일반 150m 반경 중복 제거
-    const isDuplicateNearby = merged.some(
-      (c) => haversineKm(c.lat, c.lng, itsCam.lat, itsCam.lng) <= 0.15
+    if (bestMatch) {
+      curated.sourceType = bestMatch.sourceType;
+      curated.streamType = bestMatch.streamType;
+      curated.playbackSupport = 'inline';
+      curated.streamUrl = bestMatch.streamUrl;
+      curated.sourceAttribution = `국토교통부 ITS (${bestMatch.titleKo})`;
+      usedItsIds.add(bestMatch.id);
+      upgradedCount += 1;
+    }
+  }
+
+  // 2단계: 고속도로(ex) 우선 정렬 후 최소 간격 필터로 주요 강원 도로 거점 추가
+  const sortedIts = [...itsList].sort((a, b) => {
+    const aEx = a._roadType === 'ex' ? 0 : 1;
+    const bEx = b._roadType === 'ex' ? 0 : 1;
+    return aEx - bEx;
+  });
+
+  let addedItsCount = 0;
+  for (const itsCam of sortedIts) {
+    if (addedItsCount >= ITS_MAX_ADDITIONAL) break;
+    if (seenIds.has(itsCam.id) || usedItsIds.has(itsCam.id)) continue;
+
+    const isTooClose = merged.some(
+      (c) => haversineKm(c.lat, c.lng, itsCam.lat, itsCam.lng) < ITS_MIN_SPACING_KM
     );
-    if (isDuplicateNearby) continue;
+    if (isTooClose) continue;
 
-    const prev = existingById.get(itsCam.id);
+    const cleanCam = { ...itsCam };
+    delete cleanCam._roadType;
+
+    const prev = existingById.get(cleanCam.id);
     if (prev) {
-      itsCam.status = prev.status;
-      itsCam.consecutiveFailures = prev.consecutiveFailures;
-      itsCam.lastChecked = prev.lastChecked;
+      cleanCam.status = prev.status;
+      cleanCam.consecutiveFailures = prev.consecutiveFailures;
+      cleanCam.lastChecked = prev.lastChecked;
     }
 
-    seenIds.add(itsCam.id);
-    merged.push(itsCam);
+    seenIds.add(cleanCam.id);
+    merged.push(cleanCam);
+    addedItsCount += 1;
   }
 
   // 슬러그 유일성 보장
@@ -343,6 +472,10 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
     slugCount.set(base, count + 1);
     cam.slug = count === 0 ? base : `${base}-${count + 1}`;
   }
+
+  console.log(
+    `[collect] ITS 병합 요약: 기존 큐레이션 도로 실시간 업그레이드 ${upgradedCount}곳, 신규 강원 ITS 추가 ${addedItsCount}곳`
+  );
 
   return merged;
 }
@@ -365,8 +498,11 @@ async function main() {
 
   const featuredEnCount = finalCameras.filter((c) => c.isFeaturedEn).length;
   const onlineCount = finalCameras.filter((c) => c.status === 'online').length;
+  const inlineHlsCount = finalCameras.filter(
+    (c) => c.sourceType === 'hls' && c.playbackSupport === 'inline'
+  ).length;
   console.log(
-    `[collect] data/cameras.json 저장 완료: 총 ${finalCameras.length}대 (온라인 ${onlineCount}대, 영문 핵심 ${featuredEnCount}곳)`
+    `[collect] data/cameras.json 저장 완료: 총 ${finalCameras.length}대 (온라인 ${onlineCount}대, 실시간 인라인 HLS ${inlineHlsCount}대, 영문 핵심 ${featuredEnCount}곳)`
   );
 }
 
