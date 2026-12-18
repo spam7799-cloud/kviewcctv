@@ -730,6 +730,7 @@
       const video = document.createElement('video');
       video.controls = true;
       video.muted = true;
+      video.defaultMuted = true;
       video.playsInline = true;
       video.autoplay = true;
 
@@ -738,6 +739,7 @@
           drawerPlayer.innerHTML = '';
           drawerPlayer.appendChild(video);
           video.src = cam.streamUrl;
+          video.play().catch(() => {});
           video.onerror = () => renderExternalFallback(cam, TEXT.hlsError);
           return;
         }
@@ -754,6 +756,9 @@
         activeHlsInstance = hls;
         hls.loadSource(cam.streamUrl);
         hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
         hls.on(Hls.Events.ERROR, (_evt, data) => {
           if (data?.fatal) {
             teardownPlayer();

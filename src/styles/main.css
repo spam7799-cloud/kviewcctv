@@ -1319,6 +1319,8 @@ a:hover {
 }
 
 .drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 16px 18px 20px;
   overflow-y: auto;
   display: flex;
@@ -1326,10 +1328,16 @@ a:hover {
   gap: 14px;
 }
 
+.drawer-body > * {
+  flex-shrink: 0;
+}
+
 /* Video Player Frame */
 .player-shell {
   position: relative;
+  flex-shrink: 0;
   width: 100%;
+  min-height: 210px;
   aspect-ratio: 16 / 9;
   background: #0f172a;
   border-radius: 16px;

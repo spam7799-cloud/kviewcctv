@@ -4,6 +4,14 @@
 
 ---
 
+## [v0.3.5] - 2026-12-18 (지도 드로어 CCTV 영상 영역 0px 축소 Flexbox 버그 긴급 수정)
+
+### [수정]
+- 지도 상세 드로어(`.drawer-body`) 내부에서 5일 별보기 카드 높이에 밀려 상단 영상 플레이어(`.player-shell`)가 `flex-shrink: 1`로 `0px`까지 찌그러지던 레이아웃 버그 수정 (`flex-shrink: 0; min-height: 210px;` 적용, `src/styles/main.css`)
+- 드로어 내 HLS 플레이어에 `defaultMuted = true` 및 `MANIFEST_PARSED` 즉시 `video.play()` 호출 보강 (`src/client/map-app.js`)
+
+---
+
 ## [v0.3.4] - 2026-12-18 (깨진 외부 링크·데모 영상 제거, 실시간 CCTV 확대 및 지도 CCTV 식별 UI 도입)
 
 ### [추가]
