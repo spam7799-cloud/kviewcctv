@@ -328,8 +328,8 @@ export function renderCamPage({
           <p>${
             canInline
               ? isEn
-                ? 'Click below to load the live stream on demand (saves data & speeds up page load).'
-                : '데이터 절약과 빠른 로딩을 위해 버튼을 클릭할 때만 실시간 영상을 연결합니다.'
+                ? 'Connecting to live stream automatically (muted)...'
+                : '실시간 CCTV 영상을 음소거 상태로 자동 연결하고 있습니다...'
               : isEn
                 ? 'This camera streams on its official provider website for security & compatibility.'
                 : '브라우저 보안(HTTPS) 및 공식 사이트 정책상 공식 실시간 페이지에서 시청할 수 있습니다.'

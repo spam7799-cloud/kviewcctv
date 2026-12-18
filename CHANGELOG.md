@@ -4,6 +4,14 @@
 
 ---
 
+## [v0.3.1] - 2026-12-18 (상세 페이지 단일 CCTV 음소거 자동 재생 적용)
+
+### [수정]
+- 개별 상세 페이지(`/cam/{slug}/`, `/en/cam/{slug}/`) 진입 시 인라인 스트림(HLS·MP4·YouTube)이 추가 클릭 없이 **음소거(`muted + playsinline`) 상태로 즉시 자동 재생**되도록 개선 (`src/client/cam-player.js`, `src/templates/cam-page.mjs`)
+- 지도 화면(`/#map`)의 성능 보호 원칙(마커 클릭 시 1개씩만 로드·닫힘 시 즉시 해제)은 그대로 유지
+
+---
+
 ## [v0.3.0] - 2026-12-18 (국토교통부 ITS Open API 실시간 HTTPS HLS 연동 완료)
 
 ### [데이터/자동화]

@@ -43,7 +43,12 @@
     `;
   }
 
-  loadBtn.addEventListener('click', async () => {
+  let started = false;
+
+  async function startPlayback() {
+    if (started) return;
+    started = true;
+
     if (sourceType === 'youtube' && embedId) {
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
@@ -71,6 +76,7 @@
       const video = document.createElement('video');
       video.controls = true;
       video.muted = true;
+      video.defaultMuted = true;
       video.playsInline = true;
       video.autoplay = true;
       video.src = streamUrl;
@@ -82,16 +88,20 @@
         );
       root.innerHTML = '';
       root.appendChild(video);
+      video.play().catch(() => {});
       return;
     }
 
     if (sourceType === 'hls' && playbackSupport === 'inline') {
-      loadBtn.disabled = true;
-      loadBtn.textContent = isEn ? 'Connecting stream...' : '실시간 스트림 연결 중...';
+      if (loadBtn) {
+        loadBtn.disabled = true;
+        loadBtn.textContent = isEn ? 'Connecting stream...' : '실시간 스트림 연결 중...';
+      }
 
       const video = document.createElement('video');
       video.controls = true;
       video.muted = true;
+      video.defaultMuted = true;
       video.playsInline = true;
       video.autoplay = true;
 
@@ -100,6 +110,7 @@
           root.innerHTML = '';
           root.appendChild(video);
           video.src = streamUrl;
+          video.play().catch(() => {});
           return;
         }
         const Hls = await loadHlsScript();
@@ -116,6 +127,9 @@
         const hls = new Hls({ lowLatencyMode: true, maxBufferLength: 15 });
         hls.loadSource(streamUrl);
         hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
         hls.on(Hls.Events.ERROR, (_e, data) => {
           if (data?.fatal) {
             hls.destroy();
@@ -136,8 +150,16 @@
       return;
     }
 
+    started = false;
     window.open(streamUrl, '_blank', 'noopener,noreferrer');
-  });
+  }
+
+  loadBtn?.addEventListener('click', startPlayback);
+
+  // 상세 페이지(단일 영상)는 진입 즉시 음소거 자동 재생 (외부 링크 전용 카메라는 제외)
+  if (playbackSupport === 'inline') {
+    startPlayback();
+  }
 })();
 
 /**
