@@ -40,7 +40,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([영동선] 대관령5터널(인천)-외부)",
     "tags": [
       "대관령",
@@ -88,7 +88,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([영동선] 대관령)",
     "tags": [
       "영동고속도로",
@@ -134,7 +134,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도6] 평창 진부IC)",
     "tags": [
       "영동고속도로",
@@ -180,7 +180,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도31] 평창 평창IC)",
     "tags": [
       "영동고속도로",
@@ -226,7 +226,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([영동선] 강릉분기점2)",
     "tags": [
       "영동고속도로",
@@ -276,7 +276,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도46] 인제 용대교차로)",
     "tags": [
       "미시령",
@@ -328,7 +328,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도44] 양양 한계령 정상)",
     "tags": [
       "한계령",
@@ -380,7 +380,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도46] 고성 진부령 정상)",
     "tags": [
       "진부령",
@@ -430,8 +430,8 @@
       "ny": 136
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([서울양양선] 인제양양터널(양양1))",
     "tags": [
       "서울양양고속도로",
@@ -477,7 +477,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([서울양양선] 동홍천)",
     "tags": [
       "서울양양고속도로",
@@ -522,7 +522,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도6] 횡성 둔내IC)",
     "tags": [
       "영동고속도로",
@@ -572,7 +572,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS ([국도38] 정선 두문동재(고한))",
     "tags": [
       "태백",
@@ -621,7 +621,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "용평리조트",
@@ -670,7 +670,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "발왕산",
@@ -719,7 +719,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 알펜시아 공식 웹캠 안내",
     "tags": [
       "알펜시아",
@@ -768,7 +768,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 하이원 공식 웹캠 안내",
     "tags": [
       "하이원",
@@ -817,7 +817,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "휘닉스파크",
@@ -864,7 +864,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "비발디파크",
@@ -911,7 +911,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 웰리힐리 공식 웹캠 안내",
     "tags": [
       "웰리힐리",
@@ -958,7 +958,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 엘리시안 공식 웹캠 안내",
     "tags": [
       "엘리시안강촌",
@@ -1003,7 +1003,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
     "tags": [
       "설악산",
@@ -1049,7 +1049,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
     "tags": [
       "설악산",
@@ -1095,7 +1095,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 오대산 기상·별보기 관측",
     "tags": [
       "오대산",
@@ -1145,7 +1145,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 태백산 기상·별보기 관측",
     "tags": [
       "태백산",
@@ -1196,7 +1196,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "평창군 관광 / 기상청 관측 연동",
     "tags": [
       "대관령",
@@ -1248,7 +1248,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 천문 별보기 관측 포인트",
     "tags": [
       "안반데기",
@@ -1297,7 +1297,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "강릉",
@@ -1345,7 +1345,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "강릉",
@@ -1393,7 +1393,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "속초",
@@ -1440,7 +1440,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 양양 관광 안내",
     "tags": [
       "양양",
@@ -1488,7 +1488,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 양양 관광 안내",
     "tags": [
       "양양",
@@ -1536,7 +1536,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "주문진",
@@ -1583,7 +1583,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 동해 관광 안내",
     "tags": [
       "동해",
@@ -1631,7 +1631,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "정동진",
@@ -1677,7 +1677,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1721,8 +1721,8 @@
       "ny": 133
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1767,7 +1767,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1811,8 +1811,8 @@
       "ny": 122
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1857,7 +1857,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1902,7 +1902,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1947,7 +1947,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -1992,7 +1992,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2037,7 +2037,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2082,7 +2082,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2127,7 +2127,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2172,7 +2172,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2217,7 +2217,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2261,8 +2261,8 @@
       "ny": 119
     },
     "status": "online",
-    "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 1,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2307,7 +2307,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2352,7 +2352,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2397,7 +2397,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2442,7 +2442,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2486,8 +2486,8 @@
       "ny": 128
     },
     "status": "online",
-    "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 1,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2532,7 +2532,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2577,7 +2577,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2620,9 +2620,9 @@
       "nx": 71,
       "ny": 131
     },
-    "status": "offline",
-    "consecutiveFailures": 3,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "online",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2667,7 +2667,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2712,7 +2712,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2757,7 +2757,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2801,8 +2801,8 @@
       "ny": 129
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2845,9 +2845,9 @@
       "nx": 91,
       "ny": 131
     },
-    "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "offline",
+    "consecutiveFailures": 2,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2890,9 +2890,9 @@
       "nx": 78,
       "ny": 120
     },
-    "status": "offline",
-    "consecutiveFailures": 2,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "online",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2936,8 +2936,8 @@
       "ny": 126
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -2980,9 +2980,9 @@
       "nx": 75,
       "ny": 129
     },
-    "status": "offline",
-    "consecutiveFailures": 2,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "online",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3026,8 +3026,8 @@
       "ny": 133
     },
     "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3072,7 +3072,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3117,7 +3117,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3162,7 +3162,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3207,7 +3207,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3251,8 +3251,8 @@
       "ny": 135
     },
     "status": "online",
-    "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "consecutiveFailures": 1,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3295,9 +3295,9 @@
       "nx": 72,
       "ny": 131
     },
-    "status": "offline",
-    "consecutiveFailures": 2,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "online",
+    "consecutiveFailures": 0,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3342,7 +3342,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3387,7 +3387,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3432,7 +3432,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3477,7 +3477,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3520,9 +3520,9 @@
       "nx": 76,
       "ny": 128
     },
-    "status": "online",
-    "consecutiveFailures": 1,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "status": "offline",
+    "consecutiveFailures": 2,
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3567,7 +3567,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3612,7 +3612,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
@@ -3657,7 +3657,7 @@
     },
     "status": "online",
     "consecutiveFailures": 0,
-    "lastChecked": "2026-12-18T14:41:53.110Z",
+    "lastChecked": "2026-12-18T16:33:15.762Z",
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "고속도로",
