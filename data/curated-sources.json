@@ -16,8 +16,8 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "대관령 정상 (구 영동고속도로 456번 지방도)",
-    "titleEn": "Daegwallyeong Pass Summit Road",
+    "titleKo": "대관령 (영동고속도로 대관령5터널 부근)",
+    "titleEn": "Daegwallyeong Pass (Yeongdong Expwy Tunnel 5)",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 평창군",
     "tags": [
@@ -40,7 +40,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[영동선] 대관령5터널(인천)-외부"
   },
   {
     "id": "curated-yeongdong-daegwallyeong-ic",
@@ -62,7 +63,7 @@
     "titleKo": "영동고속도로 대관령IC (횡계 방면)",
     "titleEn": "Yeongdong Expressway Daegwallyeong IC",
     "isFeaturedEn": true,
-    "sourceAttribution": "국토교통부 ITS (로컬 데모 스트림 포함)",
+    "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "영동고속도로",
       "대관령",
@@ -78,7 +79,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[영동선] 대관령"
   },
   {
     "id": "curated-yeongdong-jinbu-ic",
@@ -100,7 +102,7 @@
     "titleKo": "영동고속도로 진부IC (오대산 진입로)",
     "titleEn": "Yeongdong Expressway Jinbu IC",
     "isFeaturedEn": false,
-    "sourceAttribution": "국토교통부 ITS (로컬 데모 스트림 포함)",
+    "sourceAttribution": "국토교통부 ITS",
     "tags": [
       "영동고속도로",
       "진부",
@@ -116,7 +118,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도6] 평창 진부IC"
   },
   {
     "id": "curated-yeongdong-pyeongchang-ic",
@@ -154,7 +157,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도31] 평창 평창IC"
   },
   {
     "id": "curated-yeongdong-gangneung-jc",
@@ -192,7 +196,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[영동선] 강릉분기점2"
   },
   {
     "id": "curated-misiryeong-tunnel-pass",
@@ -211,10 +216,10 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "미시령 관통도로·미시령 옛길 (속초·인제)",
-    "titleEn": "Misiryeong Pass & Tunnel Road",
+    "titleKo": "미시령 진입로 · 인제 용대교차로 (속초·인제)",
+    "titleEn": "Misiryeong Approach & Yongdae Junction (Inje)",
     "isFeaturedEn": true,
-    "sourceAttribution": "국토교통부 ITS / 미시령동서관통도로",
+    "sourceAttribution": "국토교통부 ITS / 인제 국도46",
     "tags": [
       "미시령",
       "속초",
@@ -236,7 +241,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도46] 인제 용대교차로"
   },
   {
     "id": "curated-hangyeryeong-pass",
@@ -280,7 +286,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도44] 양양 한계령 정상"
   },
   {
     "id": "curated-jinburyeong-pass",
@@ -300,7 +307,7 @@
     "streamUrl": "",
     "embedId": null,
     "titleKo": "국도 46호선 진부령 정상 (고성·인제)",
-    "titleEn": "Jinburyeong Pass (Route 46)",
+    "titleEn": "Jinburyeong Pass Summit (Route 46)",
     "isFeaturedEn": false,
     "sourceAttribution": "국토교통부 ITS",
     "tags": [
@@ -323,7 +330,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도46] 고성 진부령 정상"
   },
   {
     "id": "curated-seoul-yangyang-inje-tunnel",
@@ -342,7 +350,7 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "서울양양고속도로 인제양양터널 서측·동측",
+    "titleKo": "서울양양고속도로 인제양양터널 (양양 방면 입구)",
     "titleEn": "Seoul-Yangyang Expressway Inje-Yangyang Tunnel",
     "isFeaturedEn": true,
     "sourceAttribution": "국토교통부 ITS / 한국도로공사",
@@ -365,7 +373,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[서울양양선] 인제양양터널(양양1)"
   },
   {
     "id": "curated-seoul-yangyang-donghongcheon-ic",
@@ -402,7 +411,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[서울양양선] 동홍천"
   },
   {
     "id": "curated-yeongdong-dunnae-ic",
@@ -440,7 +450,8 @@
       3
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도6] 횡성 둔내IC"
   },
   {
     "id": "curated-taebaek-ssarijae-pass",
@@ -484,7 +495,8 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": true,
+    "preferredItsName": "[국도38] 정선 두문동재(고한)"
   },
   {
     "id": "curated-yongpyong-resort-dragon-plaza",
@@ -506,7 +518,7 @@
     "titleKo": "모나 용평리조트 스키장 드래곤프라자 슬로프",
     "titleEn": "Mona Yongpyong Ski Resort Dragon Plaza",
     "isFeaturedEn": true,
-    "sourceAttribution": "모나 용평 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "용평리조트",
       "스키장",
@@ -546,7 +558,7 @@
     "titleKo": "발왕산 정상 기스카이워크 (해발 1,458m 설경)",
     "titleEn": "Balwangsan Mountain Peak Skywalk (1,458m)",
     "isFeaturedEn": true,
-    "sourceAttribution": "모나 용평 발왕산 웹캠",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "발왕산",
       "상고대",
@@ -588,7 +600,7 @@
     "titleKo": "알펜시아 리조트 스키장 베이스 & 점프대",
     "titleEn": "Alpensia Ski Resort & Olympic Jump Tower",
     "isFeaturedEn": true,
-    "sourceAttribution": "알펜시아 리조트 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 알펜시아 공식 웹캠 안내",
     "tags": [
       "알펜시아",
       "스키장",
@@ -627,7 +639,7 @@
     "titleKo": "하이원 리조트 마운틴탑 & 아테나 슬로프",
     "titleEn": "High1 Ski Resort Mountain Top & Slopes",
     "isFeaturedEn": true,
-    "sourceAttribution": "하이원 리조트 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 하이원 공식 웹캠 안내",
     "tags": [
       "하이원",
       "정선",
@@ -648,7 +660,7 @@
       3
     ],
     "officialUrl": "https://www.high1.com/ski/webcam.do",
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-phoenix-pyeongchang-ski",
@@ -670,7 +682,7 @@
     "titleKo": "휘닉스 평창 스노우파크 몽블랑 정상",
     "titleEn": "Phoenix Pyeongchang Snow Park Mont Blanc Peak",
     "isFeaturedEn": true,
-    "sourceAttribution": "휘닉스 호텔앤드리조트 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "휘닉스파크",
       "평창",
@@ -687,7 +699,7 @@
       8
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-vivaldi-park-ski",
@@ -709,7 +721,7 @@
     "titleKo": "소노벨 비발디파크 스키월드 메인 슬로프",
     "titleEn": "Vivaldi Park Ski World Main Slopes",
     "isFeaturedEn": true,
-    "sourceAttribution": "소노인터내셔널 비발디파크 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "비발디파크",
       "홍천",
@@ -748,7 +760,7 @@
     "titleKo": "웰리힐리파크 스노우파크 광장 슬로프",
     "titleEn": "Welli Hilli Park Snow Park",
     "isFeaturedEn": true,
-    "sourceAttribution": "웰리힐리파크 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 웰리힐리 공식 웹캠 안내",
     "tags": [
       "웰리힐리",
       "횡성",
@@ -787,7 +799,7 @@
     "titleKo": "엘리시안 강촌 스키장 슬로프",
     "titleEn": "Elysian Gangchon Ski Resort",
     "isFeaturedEn": true,
-    "sourceAttribution": "엘리시안 강촌 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 엘리시안 공식 웹캠 안내",
     "tags": [
       "엘리시안강촌",
       "춘천",
@@ -826,7 +838,7 @@
     "titleKo": "설악산 국립공원 소공원·권금성 설경",
     "titleEn": "Seoraksan National Park Sogongwon & Gwongeumseong",
     "isFeaturedEn": true,
-    "sourceAttribution": "국립공원공단 실시간 영상",
+    "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
     "tags": [
       "설악산",
       "권금성",
@@ -864,7 +876,7 @@
     "titleKo": "설악산 대청봉·중청대피소 (해발 1,708m)",
     "titleEn": "Seoraksan Daecheongbong Peak (1,708m)",
     "isFeaturedEn": true,
-    "sourceAttribution": "국립공원공단 실시간 영상",
+    "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
     "tags": [
       "설악산",
       "대청봉",
@@ -902,7 +914,7 @@
     "titleKo": "오대산 국립공원 월정사 전나무숲길",
     "titleEn": "Odaesan National Park Woljeongsa Fir Forest",
     "isFeaturedEn": true,
-    "sourceAttribution": "국립공원공단 실시간 영상",
+    "sourceAttribution": "기상청 실황 · 오대산 기상·별보기 관측",
     "tags": [
       "오대산",
       "월정사",
@@ -941,7 +953,7 @@
     "titleKo": "태백산 국립공원 천제단·당골 눈꽃산행",
     "titleEn": "Taebaeksan National Park Cheonjedan Peak",
     "isFeaturedEn": true,
-    "sourceAttribution": "국립공원공단 실시간 영상",
+    "sourceAttribution": "기상청 실황 · 태백산 기상·별보기 관측",
     "tags": [
       "태백산",
       "눈꽃",
@@ -1067,10 +1079,10 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "강릉 경포해변 실시간 파도·일출",
-    "titleEn": "Gyeongpo Beach Gangneung Live Surf & Sunrise",
+    "titleKo": "강릉 경포해변 · 일출/날씨",
+    "titleEn": "Gyeongpo Beach Gangneung Weather & Sunrise",
     "isFeaturedEn": true,
-    "sourceAttribution": "강릉시 해변 공식 웹캠",
+    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "강릉",
       "경포해변",
@@ -1110,7 +1122,7 @@
     "titleKo": "강릉 안목해변 커피거리 & 강릉항",
     "titleEn": "Anmok Beach Coffee Street Gangneung",
     "isFeaturedEn": true,
-    "sourceAttribution": "강릉시 해변 웹캠",
+    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "강릉",
       "안목해변",
@@ -1150,7 +1162,7 @@
     "titleKo": "속초해수욕장 & 속초아이 대관람차 해변",
     "titleEn": "Sokcho Beach & Sokcho Eye Ferris Wheel",
     "isFeaturedEn": true,
-    "sourceAttribution": "속초시 관광 라이브",
+    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "속초",
       "속초해변",
@@ -1167,7 +1179,7 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-naksan-beach-yangyang",
@@ -1189,7 +1201,7 @@
     "titleKo": "양양 낙산해변·낙산사 의상대 일출",
     "titleEn": "Naksan Beach & Naksansa Temple Yangyang",
     "isFeaturedEn": true,
-    "sourceAttribution": "양양군 해변 웹캠",
+    "sourceAttribution": "기상청 실황 · 양양 관광 안내",
     "tags": [
       "양양",
       "낙산해변",
@@ -1206,7 +1218,7 @@
       1
     ],
     "officialUrl": "https://tour.yangyang.go.kr/",
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-yangyang-surfyy-beach",
@@ -1225,10 +1237,10 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "양양 하조대·서피비치 실시간 파도 현황",
-    "titleEn": "Yangyang Hajodae & Surfyy Beach Live Waves",
+    "titleKo": "양양 하조대·서피비치 · 날씨/파도",
+    "titleEn": "Yangyang Hajodae & Surfyy Beach Weather",
     "isFeaturedEn": true,
-    "sourceAttribution": "양양 서핑·해변 관측",
+    "sourceAttribution": "기상청 실황 · 양양 관광 안내",
     "tags": [
       "양양",
       "서피비치",
@@ -1247,7 +1259,7 @@
       1
     ],
     "officialUrl": "https://tour.yangyang.go.kr/",
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-jumunjin-breakwater",
@@ -1269,7 +1281,7 @@
     "titleKo": "강릉 주문진항 방파제·영진해변",
     "titleEn": "Jumunjin Breakwater & Harbor Gangneung",
     "isFeaturedEn": false,
-    "sourceAttribution": "강릉시 / 해양수산부 항만",
+    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "주문진",
       "강릉",
@@ -1286,7 +1298,7 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-chuam-candlestick-rock",
@@ -1308,7 +1320,7 @@
     "titleKo": "동해 추암 촛대바위·출렁다리 일출",
     "titleEn": "Chuam Candlestick Rock Sunrise Donghae",
     "isFeaturedEn": false,
-    "sourceAttribution": "동해시 관광 웹캠",
+    "sourceAttribution": "기상청 실황 · 동해 관광 안내",
     "tags": [
       "동해",
       "추암",
@@ -1326,7 +1338,7 @@
       1
     ],
     "officialUrl": "https://www.dh.go.kr/tour/",
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   },
   {
     "id": "curated-jeongdongjin-beach",
@@ -1345,10 +1357,10 @@
     "playbackSupport": "stargazing_only",
     "streamUrl": "",
     "embedId": null,
-    "titleKo": "강릉 정동진 해변·모래시계공원 (인근 도로 CCTV)",
+    "titleKo": "강릉 정동진 해변·모래시계공원",
     "titleEn": "Jeongdongjin Sunrise Beach Gangneung",
     "isFeaturedEn": false,
-    "sourceAttribution": "강릉시 해변 웹캠",
+    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
     "tags": [
       "정동진",
       "강릉",
@@ -1365,6 +1377,6 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": true
+    "allowNearbyIts": false
   }
 ]

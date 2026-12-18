@@ -91,6 +91,13 @@ const NON_GANGWON_EXCLUSIONS = [
   '수원',
   '가평',
   '설악IC',
+  '[서울양양선] 설악',
+  '설악영업소',
+  '멱곡',
+  '남한강',
+  '신천리',
+  '장평리',
+  '월림',
   '청평',
   '양평',
   '제천',
@@ -212,9 +219,11 @@ function classifyStreamUrl(rawUrl, preferredType = '') {
 function isGangwonRoadCamera(name, lat, lng) {
   if (lat < 37.05 || lat > 38.56 || lng < 127.2 || lng > 129.36) return false;
   if (NON_GANGWON_EXCLUSIONS.some((kw) => name.includes(kw))) return false;
-  // 서측 경계(경기·충북 인접) 보수 필터링
-  if (lng < 127.65 && lat < 37.55) return false;
-  if (lng < 127.48 && lat < 38.05) return false;
+  // 서측 경계(경기 여주·가평·양평 인접) 보수 필터링
+  if (lng < 127.72 && lat < 37.55) return false;
+  if (lng < 127.58 && lat < 37.95) return false;
+  // 남서측 경계(충북 제천·단양 인접) 보수 필터링
+  if (lat < 37.18 && lng < 128.25) return false;
   // 남측 경계(경북 울진·봉화 인접) 보수 필터링
   if (lat < 37.16 && lng > 129.15) return false;
 
@@ -382,7 +391,8 @@ function normalizeCurated(rawItems, existingById) {
       hasLiveVideo: !isStargazingOnly && item.playbackSupport === 'inline',
       streamUrl: isStargazingOnly ? '' : item.streamUrl || '',
       officialUrl: item.officialUrl || null,
-      allowNearbyIts: Boolean(item.allowNearbyIts),
+      allowNearbyIts: Boolean(item.allowNearbyIts) && (item.category || 'road') === 'road',
+      preferredItsName: item.preferredItsName || null,
       embedId: item.embedId ?? null,
       titleKo: item.titleKo,
       titleEn: item.titleEn || item.titleKo,
@@ -406,20 +416,32 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
   const seenIds = new Set(merged.map((c) => c.id));
   const usedItsIds = new Set();
 
-  // 1단계: 큐레이션 거점 중 allowNearbyIts 대상에 가장 가까운 실제 ITS HTTPS HLS 스트림 매칭
+  // 1단계: 큐레이션 도로 거점(allowNearbyIts && road)에 정확 일치(preferredItsName) 또는 반경 내 실제 ITS HTTPS HLS 스트림 매칭
   let upgradedCount = 0;
   for (const curated of merged) {
-    if (!curated.allowNearbyIts) continue;
-    const maxRadiusKm = curated.category === 'road' ? 7.0 : 2.4;
+    if (!curated.allowNearbyIts || curated.category !== 'road') continue;
 
     let bestMatch = null;
-    let bestDist = maxRadiusKm;
-    for (const itsCam of itsList) {
-      if (itsCam.playbackSupport !== 'inline' || usedItsIds.has(itsCam.id)) continue;
-      const d = haversineKm(curated.lat, curated.lng, itsCam.lat, itsCam.lng);
-      if (d < bestDist) {
-        bestDist = d;
-        bestMatch = itsCam;
+    if (curated.preferredItsName) {
+      bestMatch = itsList.find(
+        (itsCam) =>
+          itsCam.playbackSupport === 'inline' &&
+          !usedItsIds.has(itsCam.id) &&
+          (itsCam.titleKo === curated.preferredItsName ||
+            itsCam.titleKo.includes(curated.preferredItsName))
+      );
+    }
+
+    if (!bestMatch) {
+      const maxRadiusKm = 3.5;
+      let bestDist = maxRadiusKm;
+      for (const itsCam of itsList) {
+        if (itsCam.playbackSupport !== 'inline' || usedItsIds.has(itsCam.id)) continue;
+        const d = haversineKm(curated.lat, curated.lng, itsCam.lat, itsCam.lng);
+        if (d < bestDist) {
+          bestDist = d;
+          bestMatch = itsCam;
+        }
       }
     }
 
@@ -429,6 +451,9 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
       curated.playbackSupport = 'inline';
       curated.hasLiveVideo = true;
       curated.streamUrl = bestMatch.streamUrl;
+      curated.lat = bestMatch.lat;
+      curated.lng = bestMatch.lng;
+      curated.weatherGrid = bestMatch.weatherGrid;
       curated.sourceAttribution = `국토교통부 ITS (${bestMatch.titleKo})`;
       usedItsIds.add(bestMatch.id);
       upgradedCount += 1;
@@ -437,6 +462,7 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
 
   for (const c of merged) {
     delete c.allowNearbyIts;
+    delete c.preferredItsName;
   }
 
   // 2단계: 고속도로(ex) 우선 정렬 후 최소 간격 필터로 주요 강원 도로 거점 추가
