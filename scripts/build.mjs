@@ -168,8 +168,58 @@ async function main() {
   }
 
   const weatherById = weatherPayload.byCameraId || {};
-  const onlineCount = cameras.filter((c) => c.status === 'online').length;
-  const totalCount = cameras.length;
+
+  let healthStatusPayload = {
+    checkedAt: null,
+    summary: { total: 0, online: 0, offline: 0, fallback: 0 },
+    byId: {},
+  };
+  try {
+    const hsRaw = await fs.readFile(path.join(DATA_DIR, 'health-status.json'), 'utf8');
+    healthStatusPayload = JSON.parse(hsRaw);
+  } catch {
+    console.warn('[build] data/health-status.json이 없어 기본 상태로 빌드합니다.');
+  }
+  const healthById = healthStatusPayload.byId || {};
+
+  // 각 카메라에 최종 표시 유형(displayKind) 및 헬스 상태(liveHealthStatus) 결합
+  const enrichedCameras = cameras.map((cam) => {
+    const kind =
+      cam.sourceKind ||
+      (cam.sourceType === 'hls'
+        ? 'its'
+        : cam.sourceType === 'youtube'
+          ? 'live_embed'
+          : cam.officialUrl
+            ? 'official_link'
+            : 'weather_spot');
+    const hs = healthById[cam.id] || null;
+    let displayKind = kind;
+    let liveHealthStatus = hs?.status || (kind === 'its' ? cam.status : 'online');
+    let liveHealthReason = hs?.reason || null;
+    let embedId = cam.embedId || null;
+
+    if (kind === 'live_embed' || kind === 'official_link') {
+      if (hs && hs.status !== 'online') {
+        displayKind = 'weather_spot';
+        liveHealthStatus = hs.status;
+      } else if (hs?.resolvedEmbedId && kind === 'live_embed') {
+        embedId = hs.resolvedEmbedId;
+      }
+    }
+
+    return {
+      ...cam,
+      sourceKind: kind,
+      displayKind,
+      liveHealthStatus,
+      liveHealthReason,
+      embedId,
+    };
+  });
+
+  const onlineCount = enrichedCameras.filter((c) => c.status === 'online').length;
+  const totalCount = enrichedCameras.length;
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await ensureDir(path.join(DIST_DIR, 'assets'));
@@ -187,7 +237,16 @@ async function main() {
     path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map-night.svg'),
     path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map-night.svg')
   );
-  await fs.copyFile(path.join(DATA_DIR, 'cameras.json'), path.join(DIST_DIR, 'data', 'cameras.json'));
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'cameras.json'),
+    `${JSON.stringify(enrichedCameras, null, 2)}\n`,
+    'utf8'
+  );
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'health-status.json'),
+    `${JSON.stringify(healthStatusPayload, null, 2)}\n`,
+    'utf8'
+  );
   await fs.writeFile(
     path.join(DIST_DIR, 'data', 'weather.json'),
     `${JSON.stringify(weatherPayload, null, 2)}\n`,
@@ -199,7 +258,7 @@ async function main() {
     'index.html',
     renderMapPage({
       lang: 'ko',
-      cameras,
+      cameras: enrichedCameras,
       weatherById,
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
@@ -212,7 +271,7 @@ async function main() {
     'en/index.html',
     renderMapPage({
       lang: 'en',
-      cameras,
+      cameras: enrichedCameras,
       weatherById,
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
@@ -225,8 +284,8 @@ async function main() {
   let koPages = 0;
   let enPages = 0;
 
-  for (const cam of cameras) {
-    const nearest = findNearestCameras(cam, cameras, 4);
+  for (const cam of enrichedCameras) {
+    const nearest = findNearestCameras(cam, enrichedCameras, 4);
     const weather = weatherById[cam.id] || null;
 
     await writeHtml(

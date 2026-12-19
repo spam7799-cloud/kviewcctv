@@ -10,9 +10,11 @@
   if (!root) return;
 
   const sourceType = root.dataset.sourceType || 'external';
+  const sourceKind = root.dataset.sourceKind || '';
   const playbackSupport = root.dataset.playbackSupport || 'external';
   const streamUrl = root.dataset.streamUrl || '';
   const embedId = root.dataset.embedId || '';
+  const bortle = root.dataset.bortle || '4';
   const title = root.dataset.title || 'CCTV Live';
   const lang = root.dataset.lang || 'ko';
   const isEn = lang === 'en';
@@ -32,7 +34,36 @@
     });
   }
 
+  function showWeatherFallback() {
+    root.innerHTML = `
+      <div class="stargazing-only-hero">
+        <div style="font-size:2rem;">✨</div>
+        <h3>${
+          isEn
+            ? `Weather & Stargazing Spot · Bortle ${bortle}`
+            : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
+        }</h3>
+        <div class="live-fallback-banner">${
+          isEn
+            ? 'Live stream is currently inactive (off-season or provider schedule). Showing live KMA weather & stargazing info below.'
+            : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 아래 기상청 실황 날씨·별보기 정보를 확인해 주세요.'
+        }</div>
+        ${
+          streamUrl
+            ? `<a class="btn btn-outline" style="margin-top:8px;" href="${streamUrl}" target="_blank" rel="noopener noreferrer nofollow">${
+                isEn ? 'Check Official Channel' : '공식 채널에서 확인'
+              } &nearr;</a>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
   function showFallback(msg) {
+    if (sourceKind === 'live_embed') {
+      showWeatherFallback();
+      return;
+    }
     root.innerHTML = `
       <div class="player-fallback">
         <p>${msg}</p>
@@ -53,11 +84,21 @@
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
         embedId
-      )}?autoplay=1&mute=1&rel=0`;
+      )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
       iframe.title = title;
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
+      iframe.onerror = () => showWeatherFallback();
+      window.addEventListener('message', (evt) => {
+        if (!evt.origin || !evt.origin.includes('youtube')) return;
+        try {
+          const payload = typeof evt.data === 'string' ? JSON.parse(evt.data) : evt.data;
+          if (payload?.event === 'onError') showWeatherFallback();
+        } catch {
+          // ignore
+        }
+      });
       root.innerHTML = '';
       root.appendChild(iframe);
       const help = document.createElement('a');

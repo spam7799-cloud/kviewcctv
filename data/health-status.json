@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-19T02:50:39.047Z",
+  "summary": {
+    "total": 6,
+    "online": 6,
+    "offline": 0,
+    "fallback": 0
+  },
+  "byId": {
+    "curated-yongpyong-resort-dragon-plaza": {
+      "id": "curated-yongpyong-resort-dragon-plaza",
+      "slug": "yongpyong-resort-dragon-plaza",
+      "titleKo": "모나 용평리조트 스키장 드래곤프라자 슬로프",
+      "sourceKind": "official_link",
+      "liveUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "http-200-ok",
+      "resolvedEmbedId": null
+    },
+    "curated-balwangsan-peak-cablecar": {
+      "id": "curated-balwangsan-peak-cablecar",
+      "slug": "balwangsan-peak-cablecar",
+      "titleKo": "발왕산 정상 기스카이워크 (해발 1,458m 설경)",
+      "sourceKind": "official_link",
+      "liveUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "http-200-ok",
+      "resolvedEmbedId": null
+    },
+    "curated-alpensia-ski-resort": {
+      "id": "curated-alpensia-ski-resort",
+      "slug": "alpensia-ski-resort",
+      "titleKo": "알펜시아 리조트 스키장 베이스 & 점프대",
+      "sourceKind": "live_embed",
+      "liveUrl": "https://www.youtube.com/channel/UCrmFQpznvkrLQSjJG1wGdGg/live",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "mNElgJ0XYTU"
+    },
+    "curated-gyeongpo-beach-gangneung": {
+      "id": "curated-gyeongpo-beach-gangneung",
+      "slug": "gyeongpo-beach-gangneung",
+      "titleKo": "강릉 강문·경포해변 (공식 라이브)",
+      "sourceKind": "live_embed",
+      "liveUrl": "https://www.youtube.com/watch?v=YdIEGiAV9hU",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "YdIEGiAV9hU"
+    },
+    "curated-goseong-beach-live": {
+      "id": "curated-goseong-beach-live",
+      "slug": "goseong-beach-live",
+      "titleKo": "고성 아야진·천진·거진 해변 (고성군 공식 라이브)",
+      "sourceKind": "live_embed",
+      "liveUrl": "https://www.youtube.com/channel/UCyjC8Vk4AGIXVP0zhWokf4w/live",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "VSiH88nJHGk"
+    },
+    "curated-ulsanbawi-misiryeong-live": {
+      "id": "curated-ulsanbawi-misiryeong-live",
+      "slug": "ulsanbawi-misiryeong-live",
+      "titleKo": "설악산 울산바위 전경 (미시령터널 요금소 공식 라이브)",
+      "sourceKind": "live_embed",
+      "liveUrl": "https://www.youtube.com/channel/UCDuwKtsyOe1mX68TVnM9AaQ/live",
+      "status": "online",
+      "checkedAt": "2026-12-19T02:50:39.047Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "CZUh-qbGvsM"
+    }
+  }
+}

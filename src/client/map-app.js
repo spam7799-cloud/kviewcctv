@@ -104,12 +104,14 @@
 
   let allCameras = [];
   let weatherMap = {};
+  let healthStatusMap = {};
   let activeCategory = 'all';
   let activeRegion = 'all';
+  let activeKind = 'all';
   let isStargazingMode = false;
-  let cctvOnly = false;
   let onlineOnly = true;
   let activeHlsInstance = null;
+  let activeYtErrorListener = null;
   let hlsScriptPromise = null;
 
   const mapEl = document.getElementById('cctv-map');
@@ -427,12 +429,40 @@
     return '☀️';
   }
 
+  function getSourceKind(cam) {
+    if (cam.sourceKind) return cam.sourceKind;
+    if (cam.sourceType === 'hls') return 'its';
+    if (cam.sourceType === 'youtube') return 'live_embed';
+    if (cam.officialUrl) return 'official_link';
+    return 'weather_spot';
+  }
+
+  function getHealthEntry(cam) {
+    return healthStatusMap[cam.id] || null;
+  }
+
+  function getDisplayKind(cam) {
+    const base = cam.displayKind || getSourceKind(cam);
+    const hs = getHealthEntry(cam);
+    if ((base === 'live_embed' || base === 'official_link') && hs && hs.status !== 'online') {
+      return 'weather_spot';
+    }
+    return base;
+  }
+
+  function isLiveFallbackSpot(cam) {
+    const rawKind = getSourceKind(cam);
+    if (rawKind !== 'live_embed' && rawKind !== 'official_link') return false;
+    return getDisplayKind(cam) === 'weather_spot';
+  }
+
   function isLiveCctv(cam) {
-    return Boolean(cam.hasLiveVideo || cam.playbackSupport === 'inline');
+    const kind = getDisplayKind(cam);
+    return kind === 'its' || kind === 'live_embed';
   }
 
   function createPillMarkerIcon(cam, w) {
-    const hasVideo = isLiveCctv(cam);
+    const kind = getDisplayKind(cam);
 
     if (isStargazingMode) {
       const astro = w?.astro;
@@ -445,7 +475,8 @@
             ? 'pill-marker--astro-good'
             : 'pill-marker--astro-fair';
       const scoreSuffix = isEn ? '' : '점';
-      const leadIcon = hasVideo ? '📹' : '✨';
+      const leadIcon =
+        kind === 'its' ? '🎥' : kind === 'live_embed' ? '📺' : kind === 'official_link' ? '🔗' : '✨';
 
       return L.divIcon({
         className: 'pill-marker-wrap',
@@ -462,12 +493,25 @@
       });
     }
 
-    const cls =
-      cam.status === 'offline'
-        ? 'pill-marker pill-marker--offline'
-        : hasVideo
-          ? `pill-marker pill-marker--${cam.category}`
-          : `pill-marker pill-marker--${cam.category} pill-marker--spot`;
+    let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot`;
+    let leadHtml = '<span class="pill-marker__cam" aria-hidden="true">✨</span>';
+    if (cam.status === 'offline') {
+      cls = 'pill-marker pill-marker--offline';
+      leadHtml = '<span class="pill-marker__cam" aria-hidden="true">🎥</span>';
+    } else if (kind === 'its') {
+      cls = `pill-marker pill-marker--${cam.category}`;
+      leadHtml =
+        '<span class="pill-marker__dot" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🎥</span>';
+    } else if (kind === 'live_embed') {
+      cls = `pill-marker pill-marker--${cam.category} pill-marker--live`;
+      leadHtml =
+        '<span class="pill-marker__dot pill-marker__dot--live" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">📺</span>';
+    } else if (kind === 'official_link') {
+      cls = `pill-marker pill-marker--${cam.category} pill-marker--link`;
+      leadHtml =
+        '<span class="pill-marker__dot pill-marker__dot--link" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🔗</span>';
+    }
+
     const catIcon = getCategoryEmoji(cam.category);
     const wxIcon = getWeatherEmoji(w);
     const tempVal =
@@ -478,11 +522,7 @@
       html: `<div class="${cls}" aria-label="${escapeHtml(
         isEn ? cam.titleEn : cam.titleKo
       )}">
-        ${
-          hasVideo
-            ? '<span class="pill-marker__dot" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">📹</span>'
-            : '<span class="pill-marker__cam" aria-hidden="true">✨</span>'
-        }
+        ${leadHtml}
         <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
         <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
         ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
@@ -492,28 +532,82 @@
     });
   }
 
-  function matchesFilter(cam) {
+  function matchesBaseFilter(cam) {
     if (onlineOnly && cam.status !== 'online') return false;
-    if (cctvOnly && !isLiveCctv(cam)) return false;
     if (activeRegion !== 'all' && cam.region !== activeRegion) return false;
     if (activeCategory === 'all') return true;
     return cam.category === activeCategory;
   }
 
+  function updateKindChipCounts(basePool) {
+    const counts = {
+      all: basePool.length,
+      its: 0,
+      live_embed: 0,
+      official_link: 0,
+      weather_spot: 0,
+    };
+    for (const cam of basePool) {
+      const k = getDisplayKind(cam);
+      if (counts[k] !== undefined) counts[k] += 1;
+    }
+    document.querySelectorAll('[data-kind-count]').forEach((el) => {
+      const key = el.getAttribute('data-kind-count');
+      if (key && counts[key] !== undefined) {
+        el.textContent = String(counts[key]);
+      }
+    });
+    return counts;
+  }
+
   function renderMarkers() {
     clusterGroup.clearLayers();
-    const visible = allCameras.filter(matchesFilter);
+    const basePool = allCameras.filter(matchesBaseFilter);
+    const counts = updateKindChipCounts(basePool);
+    const emptyNoticeEl = document.getElementById('live-empty-notice');
+
+    let visible = basePool;
+    let showEmptyLiveNotice = false;
+    if (activeKind !== 'all') {
+      visible = basePool.filter((c) => getDisplayKind(c) === activeKind);
+      if (activeKind === 'live_embed' && visible.length === 0) {
+        showEmptyLiveNotice = true;
+        visible = basePool.filter((c) => getDisplayKind(c) === 'weather_spot');
+      }
+    }
+
+    if (emptyNoticeEl) {
+      if (showEmptyLiveNotice) {
+        emptyNoticeEl.hidden = false;
+        emptyNoticeEl.textContent = isEn
+          ? 'No active official live streams right now (off-season or provider schedule). Showing ✨ Weather & Stargazing spots instead.'
+          : '현재 조건에 활성화된 공식 라이브가 없습니다. 대신 ✨ 날씨·별보기 거점을 함께 안내합니다.';
+      } else {
+        emptyNoticeEl.hidden = true;
+        emptyNoticeEl.textContent = '';
+      }
+    }
 
     for (const cam of visible) {
       const w = weatherMap[cam.id];
       const title = isEn ? cam.titleEn : cam.titleKo;
-      const typePrefix = isLiveCctv(cam)
-        ? isEn
-          ? '🎥 CCTV · '
-          : '🎥 실시간 CCTV · '
-        : isEn
-          ? '✨ Weather/Stars · '
-          : '✨ 날씨·별보기 · ';
+      const kind = getDisplayKind(cam);
+      const typePrefix =
+        kind === 'its'
+          ? isEn
+            ? '🎥 Road CCTV · '
+            : '🎥 도로 CCTV · '
+          : kind === 'live_embed'
+            ? isEn
+              ? '📺 Official Live · '
+              : '📺 공식 라이브 · '
+            : kind === 'official_link'
+              ? isEn
+                ? '🔗 Official Webcam · '
+                : '🔗 공식 웹캠 · '
+              : isEn
+                ? '✨ Weather/Stars · '
+                : '✨ 날씨·별보기 · ';
       const tipExtra = isStargazingMode && w?.astro
         ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
         : w
@@ -535,6 +629,7 @@
     if (counterEl) {
       counterEl.textContent = TEXT.visibleCount(visible.length);
     }
+    return counts;
   }
 
   // Hero Overlay <-> Map 전환
@@ -616,6 +711,10 @@
   const drawerCloseBtn = document.getElementById('drawer-close');
 
   function teardownPlayer() {
+    if (activeYtErrorListener) {
+      window.removeEventListener('message', activeYtErrorListener);
+      activeYtErrorListener = null;
+    }
     if (activeHlsInstance) {
       try {
         activeHlsInstance.destroy();
@@ -641,13 +740,52 @@
     drawerEl?.setAttribute('aria-hidden', 'true');
   }
 
+  function renderWeatherSpotHero(cam, w, inactiveNotice = false) {
+    if (!drawerPlayer) return;
+    const astro = w?.astro;
+    const bortle = astro?.bortle ?? cam.bortle ?? 4;
+    const score = astro?.tonightScore ?? '-';
+    const noticeHtml = inactiveNotice
+      ? `<div class="live-fallback-banner">${
+          isEn
+            ? 'Live stream is currently inactive (off-season or provider schedule). Showing live KMA weather & stargazing info.'
+            : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 기상청 실황 날씨·별보기 정보로 전환되었습니다.'
+        }</div>`
+      : '';
+    const officialBtn =
+      cam.officialUrl && !inactiveNotice
+        ? `<a class="btn btn-outline" style="margin-top:4px;font-size:0.78rem;padding:6px 13px;" href="${escapeHtml(
+            cam.officialUrl
+          )}" target="_blank" rel="noopener noreferrer nofollow">${
+            isEn ? 'Official Site Info' : '공식 홈페이지 안내'
+          } &nearr;</a>`
+        : '';
+    drawerPlayer.innerHTML = `
+      <div class="stargazing-only-hero">
+        <div style="font-size:1.65rem;">✨</div>
+        <h3>${
+          isEn
+            ? `Weather & Stargazing Spot · Bortle ${bortle}`
+            : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
+        }</h3>
+        ${noticeHtml}
+        <p>${
+          isEn
+            ? `Live KMA weather & tonight's stargazing score (${score}/100) are updated automatically. Check nearby 🎥 Road CCTV markers for live road video.`
+            : `기상청 실황·적설·별보기 점수(${score}점)를 실시간 제공합니다. 인근 도로 영상은 지도의 🎥 마커를 확인하세요.`
+        }</p>
+        ${officialBtn}
+      </div>
+    `;
+  }
+
   function renderExternalFallback(cam, message) {
     if (!drawerPlayer) return;
     drawerPlayer.innerHTML = `
       <div class="player-fallback">
         <p>${escapeHtml(message)}</p>
         <a class="btn btn-primary" href="${escapeHtml(
-          cam.streamUrl
+          cam.liveUrl || cam.streamUrl
         )}" target="_blank" rel="noopener noreferrer nofollow">
           ${escapeHtml(TEXT.openExternal)} &nearr;
         </a>
@@ -659,51 +797,72 @@
     teardownPlayer();
     if (!drawerPlayer) return;
 
-    if (!isLiveCctv(cam)) {
-      const astro = w?.astro;
-      const bortle = astro?.bortle ?? cam.bortle ?? 4;
-      const score = astro?.tonightScore ?? '-';
-      const officialBtn = cam.officialUrl
-        ? `<a class="btn btn-outline" style="margin-top:4px;font-size:0.78rem;padding:6px 13px;" href="${escapeHtml(
-            cam.officialUrl
-          )}" target="_blank" rel="noopener noreferrer nofollow">${
-            isEn ? 'Official Site Info' : '공식 홈페이지 안내'
-          } &nearr;</a>`
-        : '';
+    const kind = getDisplayKind(cam);
+
+    if (kind === 'weather_spot') {
+      renderWeatherSpotHero(cam, w, isLiveFallbackSpot(cam));
+      return;
+    }
+
+    if (kind === 'official_link') {
+      const targetUrl = cam.liveUrl || cam.officialUrl || '';
       drawerPlayer.innerHTML = `
         <div class="stargazing-only-hero">
-          <div style="font-size:1.65rem;">✨</div>
-          <h3>${
-            isEn
-              ? `Weather & Stargazing Spot · Bortle ${bortle}`
-              : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
-          }</h3>
+          <div style="font-size:1.65rem;">🔗</div>
+          <h3>${isEn ? 'Official Webcam Page' : '공식 웹캠 페이지 안내'}</h3>
           <p>${
             isEn
-              ? `No direct CCTV feed at this summit/resort spot. Live KMA weather & tonight's stargazing score (${score}/100) are updated automatically.`
-              : `이 지점은 CCTV 미설치 거점으로 기상청 실황·적설·별보기 점수(${score}점)를 실시간 제공합니다. 인근 도로 영상은 지도의 📹 마커를 확인하세요.`
+              ? 'This resort streams official slope webcams on its website. Open the official webcam page below while checking live KMA weather here.'
+              : '리조트 공식 홈페이지에서 실시간 슬로프·정상 웹캠을 직접 제공합니다. 아래 버튼으로 바로 확인하실 수 있습니다.'
           }</p>
-          ${officialBtn}
+          ${
+            targetUrl
+              ? `<a class="btn btn-primary" style="margin-top:6px;font-size:0.82rem;padding:8px 15px;" href="${escapeHtml(
+                  targetUrl
+                )}" target="_blank" rel="noopener noreferrer nofollow">${
+                  isEn ? '🔗 Open Official Webcam' : '🔗 공식 웹캠 열기'
+                } &nearr;</a>`
+              : ''
+          }
         </div>
       `;
       return;
     }
 
-    if (cam.sourceType === 'youtube' && cam.embedId) {
+    if (kind === 'live_embed' && cam.embedId) {
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
         cam.embedId
-      )}?autoplay=1&mute=1&rel=0`;
+      )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
       iframe.title = isEn ? cam.titleEn : cam.titleKo;
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
       iframe.loading = 'lazy';
+      iframe.onerror = () => {
+        teardownPlayer();
+        renderWeatherSpotHero(cam, w, true);
+      };
+
+      activeYtErrorListener = (evt) => {
+        if (!evt.origin || !evt.origin.includes('youtube')) return;
+        try {
+          const payload = typeof evt.data === 'string' ? JSON.parse(evt.data) : evt.data;
+          if (payload?.event === 'onError') {
+            teardownPlayer();
+            renderWeatherSpotHero(cam, w, true);
+          }
+        } catch {
+          // ignore non-JSON messages
+        }
+      };
+      window.addEventListener('message', activeYtErrorListener);
+
       drawerPlayer.appendChild(iframe);
 
       const help = document.createElement('a');
       help.className = 'player-yt-fallback-bar';
-      help.href = cam.streamUrl;
+      help.href = cam.liveUrl || cam.streamUrl;
       help.target = '_blank';
       help.rel = 'noopener noreferrer nofollow';
       help.textContent = TEXT.ytFallback;
@@ -1022,12 +1181,18 @@
 
     if (drawerTitle) drawerTitle.textContent = title;
     if (drawerSub) {
-      const hasVideo = isLiveCctv(cam);
-      const statusBadge = hasVideo
-        ? cam.status === 'online'
-          ? `<span class="badge badge--online">${isEn ? '🎥 Live CCTV' : '🎥 실시간 CCTV'}</span>`
-          : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`
-        : `<span class="badge badge--spot">${isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기'}</span>`;
+      const kind = getDisplayKind(cam);
+      let statusBadge = `<span class="badge badge--spot">${isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기'}</span>`;
+      if (kind === 'its') {
+        statusBadge =
+          cam.status === 'online'
+            ? `<span class="badge badge--online">${isEn ? '🎥 Road CCTV' : '🎥 도로 CCTV'}</span>`
+            : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`;
+      } else if (kind === 'live_embed') {
+        statusBadge = `<span class="badge badge--live">${isEn ? '📺 Official Live' : '📺 공식 라이브'}</span>`;
+      } else if (kind === 'official_link') {
+        statusBadge = `<span class="badge badge--link">${isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠'}</span>`;
+      }
       const elevText =
         cam.elevationM !== null && cam.elevationM !== undefined
           ? `<span>${escapeHtml(TEXT.elevation)} ${cam.elevationM}m</span>`
@@ -1147,15 +1312,16 @@
     });
   });
 
-  // 실시간 CCTV만 보기 토글
-  const cctvOnlyToggle = document.getElementById('cctv-only-toggle');
-  if (cctvOnlyToggle) {
-    cctvOnlyToggle.checked = false;
-    cctvOnlyToggle.addEventListener('change', () => {
-      cctvOnly = cctvOnlyToggle.checked;
+  // 거점 유형 퀵 필터 칩 (전체 / 도로 CCTV / 공식 라이브 / 공식 웹캠 / 날씨·별보기)
+  document.querySelectorAll('[data-kind-chip]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeKind = btn.getAttribute('data-kind-chip') || 'all';
+      document
+        .querySelectorAll('[data-kind-chip]')
+        .forEach((el) => el.classList.toggle('is-active', el === btn));
       renderMarkers();
     });
-  }
+  });
 
   // 접이식 지역 이동 팝오버 항목
   document.querySelectorAll('[data-quick-jump]').forEach((btn) => {
@@ -1199,13 +1365,18 @@
   // 초기 데이터 로드
   async function init() {
     try {
-      const [camRes, weatherRes] = await Promise.all([
+      const [camRes, weatherRes, healthRes] = await Promise.all([
         fetch('/data/cameras.json'),
         fetch('/data/weather.json'),
+        fetch('/data/health-status.json').catch(() => null),
       ]);
       allCameras = await camRes.json();
       const weatherPayload = await weatherRes.json();
       weatherMap = weatherPayload?.byCameraId || {};
+      if (healthRes && healthRes.ok) {
+        const hsPayload = await healthRes.json();
+        healthStatusMap = hsPayload?.byId || {};
+      }
       renderMarkers();
 
       // URL 해시(#map) 또는 ?cam=slug 직접 진입 지원

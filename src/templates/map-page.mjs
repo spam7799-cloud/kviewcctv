@@ -37,11 +37,23 @@ export function renderMapPage({
   enableAffiliate = false,
 }) {
   const isEn = lang === 'en';
+  const getKind = (c) =>
+    c.displayKind ||
+    c.sourceKind ||
+    (c.hasLiveVideo || c.playbackSupport === 'inline' ? 'its' : 'weather_spot');
   const onlineCount = cameras.filter((c) => c.status === 'online').length;
-  const liveCctvCount = cameras.filter(
-    (c) => c.status === 'online' && (c.hasLiveVideo || c.playbackSupport === 'inline')
+  const itsCount = cameras.filter((c) => c.status === 'online' && getKind(c) === 'its').length;
+  const liveEmbedCount = cameras.filter(
+    (c) => c.status === 'online' && getKind(c) === 'live_embed'
   ).length;
-  const spotOnlyCount = cameras.length - liveCctvCount;
+  const officialLinkCount = cameras.filter(
+    (c) => c.status === 'online' && getKind(c) === 'official_link'
+  ).length;
+  const weatherSpotCount = cameras.filter(
+    (c) => c.status === 'online' && getKind(c) === 'weather_spot'
+  ).length;
+  const liveCctvCount = itsCount + liveEmbedCount;
+  const spotOnlyCount = weatherSpotCount;
   const totalCount = cameras.length;
 
   // 시작화면 요약 지표 계산
@@ -188,23 +200,26 @@ export function renderMapPage({
       const astroBadge = w?.astro
         ? `✨ B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? 'pt' : '점'}`
         : '';
-      const isLiveCam = Boolean(cam.hasLiveVideo || cam.playbackSupport === 'inline');
-      const statusCls = isLiveCam
-        ? cam.status === 'online'
-          ? 'badge--online'
-          : 'badge--offline'
-        : 'badge--spot';
-      const statusText = isLiveCam
-        ? cam.status === 'online'
-          ? isEn
-            ? '🎥 Live CCTV'
-            : '🎥 실시간 CCTV'
-          : isEn
-            ? 'Offline'
-            : '오프라인'
-        : isEn
-          ? '✨ Weather & Stars'
-          : '✨ 날씨·별보기';
+      const kind = getKind(cam);
+      let statusCls = 'badge--spot';
+      let statusText = isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기';
+      if (kind === 'its') {
+        statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
+        statusText =
+          cam.status === 'online'
+            ? isEn
+              ? '🎥 Road CCTV'
+              : '🎥 도로 CCTV'
+            : isEn
+              ? 'Offline'
+              : '오프라인';
+      } else if (kind === 'live_embed') {
+        statusCls = 'badge--live';
+        statusText = isEn ? '📺 Official Live' : '📺 공식 라이브';
+      } else if (kind === 'official_link') {
+        statusCls = 'badge--link';
+        statusText = isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠';
+      }
 
       return `
       <a class="cam-card" href="${escapeHtml(href)}">
@@ -254,8 +269,8 @@ export function renderMapPage({
             <span class="live-dot" aria-hidden="true"></span>
             <span>${
               isEn
-                ? `${liveCctvCount} Live CCTVs · ${spotOnlyCount} Weather/Star Spots`
-                : `실시간 CCTV ${liveCctvCount}곳 · 날씨/별보기 거점 ${spotOnlyCount}곳`
+                ? `${itsCount} Road CCTVs · ${liveEmbedCount} Official Lives · ${officialLinkCount} Webcams · ${weatherSpotCount} Weather/Star Spots`
+                : `도로 CCTV ${itsCount}곳 · 공식 라이브 ${liveEmbedCount}곳 · 공식 웹캠 ${officialLinkCount}곳 · 날씨/별보기 ${weatherSpotCount}곳`
             }</span>
           </div>
 
@@ -319,17 +334,40 @@ export function renderMapPage({
         </div>
       </div>
 
-      <!-- Floating Top-Right: CCTV-Only Filter + Lang Switch -->
+      <!-- Floating Top-Right: Lang Switch -->
       <div class="map-float-tr">
-        <label class="glass-pill online-pill-toggle" title="${
-          isEn ? 'Show only spots with live CCTV video' : '실시간 CCTV 영상이 있는 곳만 보기'
-        }">
-          <input type="checkbox" id="cctv-only-toggle" />
-          <span>${isEn ? '🎥 CCTV Only' : '🎥 CCTV만'}</span>
-        </label>
         <a class="glass-pill lang-pill-link" href="${isEn ? '/' : '/en/'}">${
           isEn ? 'KO' : 'EN'
         }</a>
+      </div>
+
+      <!-- Floating Quick Filter Chips (Source Kind) -->
+      <div class="map-quick-filter-bar" role="group" aria-label="${
+        isEn ? 'Source type quick filter' : '거점 유형 퀵 필터'
+      }">
+        <div class="glass-pill kind-pill-group">
+          <button type="button" class="chip kind-chip is-active" data-kind-chip="all">
+            <span>${isEn ? 'All' : '전체'}</span>
+            <span class="kind-chip-count" data-kind-count="all">${onlineCount}</span>
+          </button>
+          <button type="button" class="chip kind-chip" data-kind-chip="its">
+            <span>${isEn ? '🎥 Road CCTV' : '🎥 도로 CCTV'}</span>
+            <span class="kind-chip-count" data-kind-count="its">${itsCount}</span>
+          </button>
+          <button type="button" class="chip kind-chip" data-kind-chip="live_embed">
+            <span>${isEn ? '📺 Official Live' : '📺 공식 라이브'}</span>
+            <span class="kind-chip-count" data-kind-count="live_embed">${liveEmbedCount}</span>
+          </button>
+          <button type="button" class="chip kind-chip" data-kind-chip="official_link">
+            <span>${isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠'}</span>
+            <span class="kind-chip-count" data-kind-count="official_link">${officialLinkCount}</span>
+          </button>
+          <button type="button" class="chip kind-chip" data-kind-chip="weather_spot">
+            <span>${isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기'}</span>
+            <span class="kind-chip-count" data-kind-count="weather_spot">${weatherSpotCount}</span>
+          </button>
+        </div>
+        <div id="live-empty-notice" class="live-empty-notice" role="status" hidden></div>
       </div>
 
       <!-- Floating Bottom-Left: Collapsible Quick Jump & Map Style Popovers -->

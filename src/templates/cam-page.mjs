@@ -32,8 +32,20 @@ export function renderCamPage({
     ? cam.subRegionEn || cam.regionEn || cam.region
     : cam.subRegion || cam.region;
   const catLabel = CATEGORY_LABELS[lang]?.[cam.category] || cam.category;
-  const isStargazingOnly =
-    cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only';
+  const displayKind =
+    cam.displayKind ||
+    cam.sourceKind ||
+    (cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only'
+      ? 'weather_spot'
+      : cam.sourceType === 'youtube'
+        ? 'live_embed'
+        : 'its');
+  const isLiveFallback =
+    (cam.sourceKind === 'live_embed' || cam.sourceKind === 'official_link') &&
+    displayKind === 'weather_spot';
+  const isStargazingOnly = displayKind === 'weather_spot';
+  const isOfficialLink = displayKind === 'official_link';
+  const isLiveEmbed = displayKind === 'live_embed';
 
   const tempStr = weather ? `${weather.tempC}°C` : isEn ? 'N/A' : '정보없음';
   const windStr = weather ? `${weather.windMs}m/s` : '-';
@@ -147,10 +159,18 @@ export function renderCamPage({
         ? near.subRegionEn || near.regionEn || near.region
         : near.subRegion || near.region;
       const nearTemp = nw ? `${nw.tempC}°C` : '-';
-      const nearHasVideo = Boolean(near.hasLiveVideo || near.playbackSupport === 'inline');
-      const nearBadge = nearHasVideo
-        ? `<span class="badge badge--online">${isEn ? '🎥 CCTV' : '🎥 실시간 CCTV'}</span>`
-        : `<span class="badge badge--spot">${isEn ? '✨ Weather/Stars' : '✨ 날씨·별보기'}</span>`;
+      const nearKind =
+        near.displayKind ||
+        near.sourceKind ||
+        (near.hasLiveVideo || near.playbackSupport === 'inline' ? 'its' : 'weather_spot');
+      let nearBadge = `<span class="badge badge--spot">${isEn ? '✨ Weather/Stars' : '✨ 날씨·별보기'}</span>`;
+      if (nearKind === 'its') {
+        nearBadge = `<span class="badge badge--online">${isEn ? '🎥 Road CCTV' : '🎥 도로 CCTV'}</span>`;
+      } else if (nearKind === 'live_embed') {
+        nearBadge = `<span class="badge badge--live">${isEn ? '📺 Official Live' : '📺 공식 라이브'}</span>`;
+      } else if (nearKind === 'official_link') {
+        nearBadge = `<span class="badge badge--link">${isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠'}</span>`;
+      }
 
       return `
       <a class="cam-card" href="${escapeHtml(nearHref)}">
@@ -291,21 +311,34 @@ export function renderCamPage({
       )}</script>
     </section>`;
 
-  const canInline = cam.playbackSupport === 'inline';
-  const playButtonLabel = canInline
+  const canInline = (displayKind === 'its' || isLiveEmbed) && cam.playbackSupport === 'inline';
+  const playButtonLabel = isLiveEmbed
     ? isEn
-      ? 'Load Live Video Stream'
-      : '실시간 CCTV 영상 불러오기'
-    : isEn
-      ? 'Open Official Live Feed (New Tab)'
-      : '공식 실시간 영상 페이지 열기 (새 창)';
+      ? 'Load Official YouTube Live'
+      : '공식 실시간 라이브 불러오기'
+    : canInline
+      ? isEn
+        ? 'Load Live Video Stream'
+        : '실시간 CCTV 영상 불러오기'
+      : isEn
+        ? 'Open Official Webcam Page (New Tab)'
+        : '공식 웹캠 페이지 열기 (새 창)';
 
-  const officialLinkBtn = cam.officialUrl
-    ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
-        cam.officialUrl
+  const webcamTargetUrl = cam.liveUrl || cam.officialUrl || '';
+  const officialLinkBtn = webcamTargetUrl
+    ? `<a class="btn btn-primary" style="margin-top:8px;" href="${escapeHtml(
+        webcamTargetUrl
       )}" target="_blank" rel="noopener noreferrer nofollow">${
-        isEn ? 'Official Site Info' : '공식 홈페이지 안내'
+        isEn ? '🔗 Open Official Webcam' : '🔗 공식 웹캠 페이지 열기'
       } &nearr;</a>`
+    : '';
+
+  const fallbackNoticeHtml = isLiveFallback
+    ? `<div class="live-fallback-banner">${
+        isEn
+          ? 'Live stream is currently inactive (off-season or provider schedule). Showing live KMA weather & stargazing data.'
+          : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 기상청 실황 날씨·별보기 정보로 자동 전환되었습니다.'
+      }</div>`
     : '';
 
   const playerBlockHtml = isStargazingOnly
@@ -317,21 +350,41 @@ export function renderCamPage({
               ? `Weather & Stargazing Spot · Bortle ${bortle}`
               : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
           }</h3>
+          ${fallbackNoticeHtml}
           <p>${
             isEn
-              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination without an on-site camera. Check nearby 🎥 CCTV cards below for live road video.`
-              : `이 지점은 현장 CCTV 미설치 거점으로 기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 도로 영상은 아래 🎥 실시간 CCTV 카드에서 확인하세요.`
+              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination. Check nearby 🎥 Road CCTV or 📺 Official Live cards below.`
+              : `기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 영상은 아래 🎥 도로 CCTV 또는 📺 공식 라이브 카드에서 확인하세요.`
           }</p>
-          ${officialLinkBtn}
+          ${cam.officialUrl && !isLiveFallback ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(cam.officialUrl)}" target="_blank" rel="noopener noreferrer nofollow">${isEn ? 'Official Site Info' : '공식 홈페이지 안내'} &nearr;</a>` : ''}
         </div>
       </div>`
-    : `<div
+    : isOfficialLink
+      ? `<div class="player-shell">
+          <div class="stargazing-only-hero">
+            <div style="font-size:2.1rem;">🔗</div>
+            <h3>${
+              isEn
+                ? 'Official Webcam Page'
+                : '공식 웹캠 페이지 안내'
+            }</h3>
+            <p>${
+              isEn
+                ? 'This resort provides its official multi-angle live webcams directly on its own website. Open the official page below while checking live KMA weather here.'
+                : '리조트 공식 홈페이지에서 슬로프·정상 실시간 웹캠을 직접 제공하고 있습니다. 아래 버튼으로 공식 웹캠을 확인하실 수 있습니다.'
+            }</p>
+            ${officialLinkBtn}
+          </div>
+        </div>`
+      : `<div
         id="static-cam-player"
         class="player-shell"
         data-source-type="${escapeHtml(cam.sourceType)}"
+        data-source-kind="${escapeHtml(displayKind)}"
         data-playback-support="${escapeHtml(cam.playbackSupport)}"
-        data-stream-url="${escapeHtml(cam.streamUrl)}"
+        data-stream-url="${escapeHtml(cam.liveUrl || cam.streamUrl)}"
         data-embed-id="${escapeHtml(cam.embedId || '')}"
+        data-bortle="${bortle}"
         data-title="${escapeHtml(name)}"
         data-lang="${lang}"
       >
@@ -340,7 +393,7 @@ export function renderCamPage({
             canInline
               ? isEn
                 ? 'Connecting to live stream automatically (muted)...'
-                : '실시간 CCTV 영상을 음소거 상태로 자동 연결하고 있습니다...'
+                : '실시간 영상을 음소거 상태로 자동 연결하고 있습니다...'
               : isEn
                 ? 'This camera streams on its official provider website for security & compatibility.'
                 : '브라우저 보안(HTTPS) 및 공식 사이트 정책상 공식 실시간 페이지에서 시청할 수 있습니다.'
@@ -367,22 +420,34 @@ export function renderCamPage({
           <span class="badge ${
             isStargazingOnly
               ? 'badge--spot'
-              : cam.status === 'online'
-                ? 'badge--online'
-                : 'badge--offline'
+              : isLiveEmbed
+                ? 'badge--live'
+                : isOfficialLink
+                  ? 'badge--link'
+                  : cam.status === 'online'
+                    ? 'badge--online'
+                    : 'badge--offline'
           }">
             ${
               isStargazingOnly
                 ? isEn
                   ? '✨ Weather & Stars'
                   : '✨ 날씨·별보기 거점'
-                : cam.status === 'online'
+                : isLiveEmbed
                   ? isEn
-                    ? '🎥 Live CCTV'
-                    : '🎥 실시간 CCTV'
-                  : isEn
-                    ? 'Offline'
-                    : '오프라인'
+                    ? '📺 Official Live'
+                    : '📺 공식 라이브'
+                  : isOfficialLink
+                    ? isEn
+                      ? '🔗 Official Webcam'
+                      : '🔗 공식 웹캠'
+                    : cam.status === 'online'
+                      ? isEn
+                        ? '🎥 Road CCTV'
+                        : '🎥 도로 CCTV'
+                      : isEn
+                        ? 'Offline'
+                        : '오프라인'
             }
           </span>
           <span class="badge badge--cat">${escapeHtml(catLabel)}</span>

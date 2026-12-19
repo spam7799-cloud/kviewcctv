@@ -1,0 +1,47 @@
+name: Weekly Official Live & Webcam Health Check
+
+on:
+  schedule:
+    # 매주 월요일 00:00 UTC (09:00 KST) 주 1회 실행
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check-report:
+    name: Check Official Live & Webcam Links (Report Only)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run official live & webcam health check (no git push)
+        run: npm run health-check -- --dry-run --report-markdown health-report.md
+
+      - name: Publish workflow summary
+        run: cat health-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open human-review issue if any link is offline or fallback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "조치 필요 항목" health-report.md; then
+            TITLE="[Health Check] 비활성 공식 라이브·웹캠 점검 리포트 ($(date -u +%Y-%m-%d))"
+            EXISTING=$(gh issue list --state open --search "[Health Check] 비활성 공식 라이브" --json number --jq 'length')
+            if [ "$EXISTING" -eq 0 ]; then
+              gh issue create --title "$TITLE" --body-file health-report.md
+            else
+              echo "이미 열려 있는 Health Check 점검 이슈가 있어 중복 생성을 건너뜁니다."
+            fi
+          else
+            echo "모든 공식 라이브·웹캠이 정상(online) 상태이므로 이슈를 생성하지 않습니다."
+          fi

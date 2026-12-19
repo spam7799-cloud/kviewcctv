@@ -4,6 +4,25 @@
 
 ---
 
+## [v0.3.7] - 2026-12-19 (대표 공식 라이브·웹캠 추가, 자동 헬스체크·폴백 및 상단 퀵 필터 도입)
+
+### [추가]
+- **검증된 공식 YouTube 라이브 4곳 & 공식 웹캠 2곳 연결** (`data/curated-sources.json`):
+  - `📺 공식 라이브`: 알펜시아 리조트(공식 채널), 강릉 강문·경포해변(KT GiGAeyes 공식 라이브), 고성 아야진·천진·거진 해변(강원고성군 공식 채널), 설악산 울산바위 전경(미시령동서관통도로 공식 채널)
+  - `🔗 공식 웹캠`: 모나 용평리조트 드래곤프라자, 발왕산 정상 스카이워크(모나용평 공식 웹캠 페이지)
+- **공식 라이브·웹캠 헬스체크 스크립트 및 주간 리포트 워크플로우 구축:**
+  - `scripts/health-check.mjs` (`npm run health-check`): 5초 타임아웃 HTTP 200 + YouTube oEmbed/임베드/라이브 활성 여부를 검증해 `data/health-status.json` 저장
+  - `.github/workflows/health-check.yml`: 주 1회 자동 실행(`main` 자동 커밋·푸시 금지), 비활성 항목 감지 시 워크플로우 요약 및 GitHub Issue 리포트로만 보고
+- **지도 상단 퀵 필터 칩 & 4종 배지/마커 구분** (`src/templates/map-page.mjs`, `src/client/map-app.js`, `src/styles/main.css`):
+  - `전체` / `🎥 도로 CCTV` / `📺 공식 라이브` / `🔗 공식 웹캠` / `✨ 날씨·별보기` 원클릭 필터 및 실시간 동적 개수 표시
+  - 활성 공식 라이브가 0건일 때 안내 문구와 함께 `✨ 날씨·별보기` 거점을 자동 안내
+
+### [수정]
+- **자동 폴백(Fallback) 처리:** 헬스체크가 `offline`/`fallback`이거나 `iframe` 로드·재생 오류가 발생하면 검은 화면 대신 기상청 실황 날씨·별보기 정보와 `"현재 라이브가 비활성 상태입니다(시즌/기관 사정)"` 안내로 즉시 전환 (`src/client/map-app.js`, `src/client/cam-player.js`, `src/templates/cam-page.mjs`)
+- 기존 실시간 도로 CCTV 57대 및 `allowNearbyIts: false` 정책을 그대로 유지하고, 깨진 것으로 확인된 리조트 구 웹캠 보조 링크(하이원·웰리힐리·엘리시안) 정리
+
+---
+
 ## [v0.3.6] - 2026-12-18 (하이원·해변·도로 거점 명칭과 실제 CCTV 1:1 정확 매칭 교정)
 
 ### [수정]

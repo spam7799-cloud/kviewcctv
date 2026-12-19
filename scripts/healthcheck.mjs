@@ -262,8 +262,16 @@ async function checkExternal(streamUrl) {
 
 async function checkCamera(cam) {
   try {
-    if (cam.streamType === 'stargazing_only' || cam.sourceType === 'stargazing_only') {
-      return { ok: true, detail: 'stargazing-only-skip' };
+    if (
+      cam.streamType === 'stargazing_only' ||
+      cam.sourceType === 'stargazing_only' ||
+      cam.sourceKind === 'weather_spot' ||
+      cam.sourceKind === 'official_link'
+    ) {
+      return { ok: true, detail: 'weather-or-link-skip' };
+    }
+    if (cam.sourceKind === 'live_embed' && cam.fallbackToWeather) {
+      return { ok: true, detail: 'managed-by-live-health-check' };
     }
     if (cam.sourceType === 'hls') return await checkHls(cam.streamUrl);
     if (cam.sourceType === 'youtube') return await checkYouTubeLive(cam);

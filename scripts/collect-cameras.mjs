@@ -319,12 +319,17 @@ async function fetchItsCameras() {
           bestSeasonEn: 'Nov–Mar (Winter Road & Snow Check) / Year-round',
           bestMonths: [11, 12, 1, 2, 3],
           sourceType: classified.sourceType,
+          sourceKind: 'its',
           streamType: classified.sourceType,
           playbackSupport: classified.playbackSupport,
           hasLiveVideo: classified.playbackSupport === 'inline',
           streamUrl: classified.streamUrl,
+          liveUrl: null,
           officialUrl: null,
           embedId: classified.embedId,
+          embedChannelId: null,
+          fallbackToWeather: false,
+          verifiedAt: null,
           titleKo: name,
           titleEn: `${name} (${roadType === 'ex' ? 'Expressway' : 'Highway'} CCTV)`,
           isFeaturedEn: false,
@@ -363,6 +368,15 @@ function normalizeCurated(rawItems, existingById) {
 
     const streamType = item.streamType || item.sourceType || 'external';
     const isStargazingOnly = streamType === 'stargazing_only';
+    const sourceKind =
+      item.sourceKind ||
+      (item.allowNearbyIts && (item.category || 'road') === 'road'
+        ? 'its'
+        : streamType === 'youtube'
+          ? 'live_embed'
+          : item.officialUrl
+            ? 'official_link'
+            : 'weather_spot');
     const bortle = Number.isFinite(Number(item.bortle)) ? Number(item.bortle) : 4;
     const subRegion = item.subRegion || inferred.region;
     const subRegionEn = item.subRegionEn || item.regionEn || inferred.regionEn;
@@ -384,16 +398,21 @@ function normalizeCurated(rawItems, existingById) {
       bestSeasonEn: item.bestSeasonEn || null,
       bestMonths: Array.isArray(item.bestMonths) ? item.bestMonths : null,
       sourceType: streamType,
+      sourceKind,
       streamType,
       playbackSupport: isStargazingOnly
         ? 'stargazing_only'
         : item.playbackSupport || (streamType === 'external' ? 'external' : 'inline'),
       hasLiveVideo: !isStargazingOnly && item.playbackSupport === 'inline',
-      streamUrl: isStargazingOnly ? '' : item.streamUrl || '',
+      streamUrl: isStargazingOnly ? '' : item.streamUrl || item.liveUrl || '',
+      liveUrl: item.liveUrl || null,
       officialUrl: item.officialUrl || null,
       allowNearbyIts: Boolean(item.allowNearbyIts) && (item.category || 'road') === 'road',
       preferredItsName: item.preferredItsName || null,
       embedId: item.embedId ?? null,
+      embedChannelId: item.embedChannelId ?? null,
+      fallbackToWeather: item.fallbackToWeather !== false,
+      verifiedAt: item.verifiedAt || null,
       titleKo: item.titleKo,
       titleEn: item.titleEn || item.titleKo,
       isFeaturedEn: Boolean(item.isFeaturedEn),
@@ -447,10 +466,12 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
 
     if (bestMatch) {
       curated.sourceType = bestMatch.sourceType;
+      curated.sourceKind = 'its';
       curated.streamType = bestMatch.streamType;
       curated.playbackSupport = 'inline';
       curated.hasLiveVideo = true;
       curated.streamUrl = bestMatch.streamUrl;
+      curated.fallbackToWeather = false;
       curated.lat = bestMatch.lat;
       curated.lng = bestMatch.lng;
       curated.weatherGrid = bestMatch.weatherGrid;

@@ -41,7 +41,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[영동선] 대관령5터널(인천)-외부"
+    "preferredItsName": "[영동선] 대관령5터널(인천)-외부",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yeongdong-daegwallyeong-ic",
@@ -80,7 +81,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[영동선] 대관령"
+    "preferredItsName": "[영동선] 대관령",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yeongdong-jinbu-ic",
@@ -119,7 +121,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도6] 평창 진부IC"
+    "preferredItsName": "[국도6] 평창 진부IC",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yeongdong-pyeongchang-ic",
@@ -158,7 +161,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도31] 평창 평창IC"
+    "preferredItsName": "[국도31] 평창 평창IC",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yeongdong-gangneung-jc",
@@ -197,7 +201,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[영동선] 강릉분기점2"
+    "preferredItsName": "[영동선] 강릉분기점2",
+    "sourceKind": "its"
   },
   {
     "id": "curated-misiryeong-tunnel-pass",
@@ -242,7 +247,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도46] 인제 용대교차로"
+    "preferredItsName": "[국도46] 인제 용대교차로",
+    "sourceKind": "its"
   },
   {
     "id": "curated-hangyeryeong-pass",
@@ -287,7 +293,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도44] 양양 한계령 정상"
+    "preferredItsName": "[국도44] 양양 한계령 정상",
+    "sourceKind": "its"
   },
   {
     "id": "curated-jinburyeong-pass",
@@ -331,7 +338,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도46] 고성 진부령 정상"
+    "preferredItsName": "[국도46] 고성 진부령 정상",
+    "sourceKind": "its"
   },
   {
     "id": "curated-seoul-yangyang-inje-tunnel",
@@ -374,7 +382,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[서울양양선] 인제양양터널(양양1)"
+    "preferredItsName": "[서울양양선] 인제양양터널(양양1)",
+    "sourceKind": "its"
   },
   {
     "id": "curated-seoul-yangyang-donghongcheon-ic",
@@ -412,7 +421,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[서울양양선] 동홍천"
+    "preferredItsName": "[서울양양선] 동홍천",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yeongdong-dunnae-ic",
@@ -451,7 +461,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도6] 횡성 둔내IC"
+    "preferredItsName": "[국도6] 횡성 둔내IC",
+    "sourceKind": "its"
   },
   {
     "id": "curated-taebaek-ssarijae-pass",
@@ -496,7 +507,8 @@
     ],
     "officialUrl": null,
     "allowNearbyIts": true,
-    "preferredItsName": "[국도38] 정선 두문동재(고한)"
+    "preferredItsName": "[국도38] 정선 두문동재(고한)",
+    "sourceKind": "its"
   },
   {
     "id": "curated-yongpyong-resort-dragon-plaza",
@@ -518,7 +530,7 @@
     "titleKo": "모나 용평리조트 스키장 드래곤프라자 슬로프",
     "titleEn": "Mona Yongpyong Ski Resort Dragon Plaza",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
+    "sourceAttribution": "모나용평 공식 웹캠 · 기상청 실황",
     "tags": [
       "용평리조트",
       "스키장",
@@ -535,8 +547,12 @@
       7,
       8
     ],
-    "officialUrl": null,
-    "allowNearbyIts": false
+    "officialUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+    "allowNearbyIts": false,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z"
   },
   {
     "id": "curated-balwangsan-peak-cablecar",
@@ -558,7 +574,7 @@
     "titleKo": "발왕산 정상 기스카이워크 (해발 1,458m 설경)",
     "titleEn": "Balwangsan Mountain Peak Skywalk (1,458m)",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
+    "sourceAttribution": "모나용평 공식 웹캠(발왕산 스카이워크) · 기상청 실황",
     "tags": [
       "발왕산",
       "상고대",
@@ -577,8 +593,12 @@
       1,
       2
     ],
-    "officialUrl": null,
-    "allowNearbyIts": false
+    "officialUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+    "allowNearbyIts": false,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z"
   },
   {
     "id": "curated-alpensia-ski-resort",
@@ -592,15 +612,15 @@
     "elevationM": 750,
     "bortle": 4,
     "stargazingSpot": false,
-    "sourceType": "stargazing_only",
-    "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "embedId": null,
+    "sourceType": "youtube",
+    "streamType": "youtube",
+    "playbackSupport": "inline",
+    "streamUrl": "https://www.youtube.com/channel/UCrmFQpznvkrLQSjJG1wGdGg/live",
+    "embedId": "mNElgJ0XYTU",
     "titleKo": "알펜시아 리조트 스키장 베이스 & 점프대",
     "titleEn": "Alpensia Ski Resort & Olympic Jump Tower",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 알펜시아 공식 웹캠 안내",
+    "sourceAttribution": "알펜시아리조트 공식 YouTube 라이브 · 기상청 실황",
     "tags": [
       "알펜시아",
       "스키장",
@@ -616,8 +636,13 @@
       7,
       8
     ],
-    "officialUrl": "https://www.alpensia.com/ski/webcam.do",
-    "allowNearbyIts": false
+    "officialUrl": "https://www.alpensia.com/guide/web-cam.do",
+    "allowNearbyIts": false,
+    "sourceKind": "live_embed",
+    "liveUrl": "https://www.youtube.com/channel/UCrmFQpznvkrLQSjJG1wGdGg/live",
+    "embedChannelId": "UCrmFQpznvkrLQSjJG1wGdGg",
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z"
   },
   {
     "id": "curated-high1-ski-resort",
@@ -639,7 +664,7 @@
     "titleKo": "하이원 리조트 마운틴탑 & 아테나 슬로프",
     "titleEn": "High1 Ski Resort Mountain Top & Slopes",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 하이원 공식 웹캠 안내",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "하이원",
       "정선",
@@ -659,8 +684,12 @@
       2,
       3
     ],
-    "officialUrl": "https://www.high1.com/ski/webcam.do",
-    "allowNearbyIts": false
+    "officialUrl": null,
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-phoenix-pyeongchang-ski",
@@ -699,7 +728,11 @@
       8
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-vivaldi-park-ski",
@@ -738,7 +771,11 @@
       8
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-welli-hilli-park-ski",
@@ -760,7 +797,7 @@
     "titleKo": "웰리힐리파크 스노우파크 광장 슬로프",
     "titleEn": "Welli Hilli Park Snow Park",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 웰리힐리 공식 웹캠 안내",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "웰리힐리",
       "횡성",
@@ -776,8 +813,12 @@
       7,
       8
     ],
-    "officialUrl": "https://www.wellihillipark.com/sub3/webcam.asp",
-    "allowNearbyIts": false
+    "officialUrl": null,
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-elysian-gangchon-ski",
@@ -799,7 +840,7 @@
     "titleKo": "엘리시안 강촌 스키장 슬로프",
     "titleEn": "Elysian Gangchon Ski Resort",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 엘리시안 공식 웹캠 안내",
+    "sourceAttribution": "기상청 실황 · 별보기 관측 포인트",
     "tags": [
       "엘리시안강촌",
       "춘천",
@@ -815,8 +856,12 @@
       7,
       8
     ],
-    "officialUrl": "https://www.elysian.co.kr/gangchon/ski/webcam.asp",
-    "allowNearbyIts": false
+    "officialUrl": null,
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-seoraksan-sogongwon-cablecar",
@@ -854,7 +899,11 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-seoraksan-daecheongbong",
@@ -892,7 +941,11 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-odaesan-woljeongsa",
@@ -931,7 +984,11 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-taebaeksan-cheonjedan",
@@ -973,7 +1030,11 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-daegwallyeong-sheep-ranch",
@@ -1016,7 +1077,11 @@
       2
     ],
     "officialUrl": "https://www.weather.go.kr/w/obs-climate/land/city-obs.do",
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-anbandegi-stargazing",
@@ -1060,7 +1125,11 @@
       2
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-gyeongpo-beach-gangneung",
@@ -1069,20 +1138,20 @@
     "subRegion": "강원도 강릉시",
     "subRegionEn": "Gangneung, Gangwon",
     "category": "coast",
-    "lat": 37.8058,
-    "lng": 128.9078,
+    "lat": 37.7955,
+    "lng": 128.9185,
     "elevationM": 5,
     "bortle": 6,
     "stargazingSpot": false,
-    "sourceType": "stargazing_only",
-    "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "embedId": null,
-    "titleKo": "강릉 경포해변 · 일출/날씨",
-    "titleEn": "Gyeongpo Beach Gangneung Weather & Sunrise",
+    "sourceType": "youtube",
+    "streamType": "youtube",
+    "playbackSupport": "inline",
+    "streamUrl": "https://www.youtube.com/watch?v=YdIEGiAV9hU",
+    "embedId": "YdIEGiAV9hU",
+    "titleKo": "강릉 강문·경포해변 (공식 라이브)",
+    "titleEn": "Gangmun & Gyeongpo Beach Gangneung (Official Live)",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 해안 기상·별보기 관측",
+    "sourceAttribution": "KT GiGAeyes 공식 YouTube 라이브(강문해변) · 기상청 실황",
     "tags": [
       "강릉",
       "경포해변",
@@ -1100,7 +1169,12 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "live_embed",
+    "liveUrl": "https://www.youtube.com/watch?v=YdIEGiAV9hU",
+    "embedChannelId": null,
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z"
   },
   {
     "id": "curated-anmok-coffee-street-beach",
@@ -1140,7 +1214,11 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-sokcho-beach-eye",
@@ -1179,7 +1257,11 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-naksan-beach-yangyang",
@@ -1218,7 +1300,11 @@
       1
     ],
     "officialUrl": "https://tour.yangyang.go.kr/",
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-yangyang-surfyy-beach",
@@ -1259,7 +1345,11 @@
       1
     ],
     "officialUrl": "https://tour.yangyang.go.kr/",
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-jumunjin-breakwater",
@@ -1298,7 +1388,11 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-chuam-candlestick-rock",
@@ -1338,7 +1432,11 @@
       1
     ],
     "officialUrl": "https://www.dh.go.kr/tour/",
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
   },
   {
     "id": "curated-jeongdongjin-beach",
@@ -1377,6 +1475,99 @@
       1
     ],
     "officialUrl": null,
-    "allowNearbyIts": false
+    "allowNearbyIts": false,
+    "sourceKind": "weather_spot",
+    "liveUrl": null,
+    "fallbackToWeather": true,
+    "verifiedAt": null
+  },
+  {
+    "region": "gangwon",
+    "stargazingSpot": false,
+    "embedId": "VSiH88nJHGk",
+    "isFeaturedEn": true,
+    "allowNearbyIts": false,
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z",
+    "sourceType": "youtube",
+    "streamType": "youtube",
+    "playbackSupport": "inline",
+    "sourceKind": "live_embed",
+    "id": "curated-goseong-beach-live",
+    "slug": "goseong-beach-live",
+    "subRegion": "강원도 고성군",
+    "subRegionEn": "Goseong, Gangwon",
+    "category": "coast",
+    "lat": 38.2722,
+    "lng": 128.5571,
+    "elevationM": 4,
+    "bortle": 4,
+    "titleKo": "고성 아야진·천진·거진 해변 (고성군 공식 라이브)",
+    "titleEn": "Goseong Ayajin & Cheonjin Beaches (Official County Live)",
+    "liveUrl": "https://www.youtube.com/channel/UCyjC8Vk4AGIXVP0zhWokf4w/live",
+    "streamUrl": "https://www.youtube.com/channel/UCyjC8Vk4AGIXVP0zhWokf4w/live",
+    "embedChannelId": "UCyjC8Vk4AGIXVP0zhWokf4w",
+    "officialUrl": null,
+    "sourceAttribution": "강원고성군 공식 YouTube 라이브(아야진·거진·천진해변 순환) · 기상청 실황",
+    "tags": [
+      "고성",
+      "아야진해변",
+      "천진해변",
+      "거진해변",
+      "동해"
+    ],
+    "bestSeason": "6~9월 (여름 해변) / 12~1월 (동해 해돋이·겨울 바다)",
+    "bestSeasonEn": "Jun–Sep (Beach Season) / Dec–Jan (East Sea Sunrise)",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      1
+    ]
+  },
+  {
+    "region": "gangwon",
+    "stargazingSpot": false,
+    "embedId": "CZUh-qbGvsM",
+    "isFeaturedEn": true,
+    "allowNearbyIts": false,
+    "fallbackToWeather": true,
+    "verifiedAt": "2026-12-19T02:40:00.000Z",
+    "sourceType": "youtube",
+    "streamType": "youtube",
+    "playbackSupport": "inline",
+    "sourceKind": "live_embed",
+    "id": "curated-ulsanbawi-misiryeong-live",
+    "slug": "ulsanbawi-misiryeong-live",
+    "subRegion": "강원도 고성군",
+    "subRegionEn": "Goseong, Gangwon",
+    "category": "mountain",
+    "lat": 38.2135,
+    "lng": 128.489,
+    "elevationM": 230,
+    "bortle": 4,
+    "titleKo": "설악산 울산바위 전경 (미시령터널 요금소 공식 라이브)",
+    "titleEn": "Seoraksan Ulsanbawi Rock View (Misiryeong Official Live)",
+    "liveUrl": "https://www.youtube.com/channel/UCDuwKtsyOe1mX68TVnM9AaQ/live",
+    "streamUrl": "https://www.youtube.com/channel/UCDuwKtsyOe1mX68TVnM9AaQ/live",
+    "embedChannelId": "UCDuwKtsyOe1mX68TVnM9AaQ",
+    "officialUrl": null,
+    "sourceAttribution": "미시령동서관통도로(주) 공식 YouTube 라이브 · 기상청 실황",
+    "tags": [
+      "울산바위",
+      "설악산",
+      "미시령",
+      "설경"
+    ],
+    "bestSeason": "10월 (단풍) / 12~2월 (설악 설경)",
+    "bestSeasonEn": "Oct (Autumn Foliage) / Dec–Feb (Winter Snow)",
+    "bestMonths": [
+      10,
+      12,
+      1,
+      2
+    ]
   }
 ]
