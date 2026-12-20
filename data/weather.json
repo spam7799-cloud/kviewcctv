@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:37:12.256Z",
+  "updatedAt": "2026-12-20T04:36:32.449Z",
   "sourceMode": "open-meteo",
   "gridCount": 32,
   "stats": {
@@ -8,999 +8,21 @@
     "fallback": 0
   },
   "byCameraId": {
-    "curated-yeongdong-jinbu-ic": {
-      "tempC": 1.1,
-      "feelsLikeC": -2.8,
-      "windMs": 3,
-      "precipMm": 0,
-      "snowfallCm": 0,
-      "precipTypeKo": "없음",
-      "precipTypeEn": "None",
-      "humidityPct": 85,
-      "conditionKo": "구름 조금",
-      "conditionEn": "Partly Cloudy",
-      "icon": "partly",
-      "provider": "Open-Meteo",
-      "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
-      "astro": {
-        "bortle": 4,
-        "bortleLabelKo": "외곽·리조트 하늘",
-        "bortleLabelEn": "Rural / Suburban Transition",
-        "tonightScore": 58,
-        "tonightGradeKo": "보통",
-        "tonightGradeEn": "Fair",
-        "tonightCloudPct": 65,
-        "tonightTimeRange": "04:00~05:00",
-        "moonPct": 86,
-        "moonEmoji": "🌔",
-        "moonPhaseKo": "상현망간달",
-        "moonPhaseEn": "Waxing Gibbous",
-        "bestWindow": {
-          "date": "2026-12-21",
-          "dateLabelKo": "12/21(월)",
-          "dateLabelEn": "Mon 12/21",
-          "timeRange": "04:00~05:00",
-          "score": 79
-        },
-        "nightlyForecast": [
-          {
-            "date": "2026-12-20",
-            "dateLabelKo": "12/20(일)",
-            "dateLabelEn": "Sun 12/20",
-            "timeRange": "04:00~05:00",
-            "score": 58,
-            "cloudPct": 65,
-            "tempC": -5.1,
-            "moonPct": 86,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 52,
-                "c": 48,
-                "t": -2.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 43,
-                "c": 67,
-                "t": -3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 44,
-                "c": 65,
-                "t": -2.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 39,
-                "c": 77,
-                "t": -2.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 48,
-                "c": 55,
-                "t": -3.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 38,
-                "c": 77,
-                "t": -3.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 38,
-                "c": 78,
-                "t": -4.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 42,
-                "c": 70,
-                "t": -4.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 58,
-                "c": 65,
-                "t": -5.1,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-21",
-            "dateLabelKo": "12/21(월)",
-            "dateLabelEn": "Mon 12/21",
-            "timeRange": "04:00~05:00",
-            "score": 79,
-            "cloudPct": 15,
-            "tempC": -7.8,
-            "moonPct": 92,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "좋음",
-            "gradeEn": "Good",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 71,
-                "c": 5,
-                "t": -6.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 70,
-                "c": 8,
-                "t": -6.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 73,
-                "c": 0,
-                "t": -7.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 73,
-                "c": 0,
-                "t": -7.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 72,
-                "c": 0,
-                "t": -7.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 72,
-                "c": 0,
-                "t": -7.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 65,
-                "c": 16,
-                "t": -7.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 66,
-                "c": 12,
-                "t": -7.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 79,
-                "c": 15,
-                "t": -7.8,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-22",
-            "dateLabelKo": "12/22(화)",
-            "dateLabelEn": "Tue 12/22",
-            "timeRange": "20:00~23:00",
-            "score": 68,
-            "cloudPct": 9,
-            "tempC": -5,
-            "moonPct": 97,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "좋음",
-            "gradeEn": "Good",
-            "bestSlotIdx": 0,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 71,
-                "c": 3,
-                "t": -4.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 68,
-                "c": 9,
-                "t": -4.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 66,
-                "c": 14,
-                "t": -5.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 64,
-                "c": 17,
-                "t": -6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 63,
-                "c": 19,
-                "t": -6.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 57,
-                "c": 32,
-                "t": -6.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 51,
-                "c": 45,
-                "t": -5.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 43,
-                "c": 64,
-                "t": -4.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 37,
-                "c": 80,
-                "t": -2.8,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-23",
-            "dateLabelKo": "12/23(수)",
-            "dateLabelEn": "Wed 12/23",
-            "timeRange": "01:00~04:00",
-            "score": 55,
-            "cloudPct": 35,
-            "tempC": -0.7,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 5,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 51,
-                "c": 45,
-                "t": 0.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 50,
-                "c": 47,
-                "t": -0.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 50,
-                "c": 46,
-                "t": -0.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 48,
-                "c": 50,
-                "t": 0,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 47,
-                "c": 52,
-                "t": 0,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 51,
-                "c": 44,
-                "t": -0.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 56,
-                "c": 32,
-                "t": -0.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 57,
-                "c": 29,
-                "t": -1.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 51,
-                "c": 43,
-                "t": -3.6,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-24",
-            "dateLabelKo": "12/24(목)",
-            "dateLabelEn": "Thu 12/24",
-            "timeRange": "03:00~05:00",
-            "score": 30,
-            "cloudPct": 89,
-            "tempC": -1.8,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "흐림",
-            "gradeEn": "Poor",
-            "bestSlotIdx": 7,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 30,
-                "c": 98,
-                "t": -2.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 29,
-                "c": 100,
-                "t": -2.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 29,
-                "c": 100,
-                "t": -2.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 28,
-                "c": 100,
-                "t": -2.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 28,
-                "c": 100,
-                "t": -2.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 28,
-                "c": 98,
-                "t": -1.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 29,
-                "c": 96,
-                "t": -1.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 31,
-                "c": 92,
-                "t": -1.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 28,
-                "c": 85,
-                "t": -2.1,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "curated-yeongdong-pyeongchang-ic": {
-      "tempC": -1,
-      "feelsLikeC": -4.8,
-      "windMs": 2.4,
-      "precipMm": 0,
-      "snowfallCm": 0,
-      "precipTypeKo": "없음",
-      "precipTypeEn": "None",
-      "humidityPct": 85,
-      "conditionKo": "구름 조금",
-      "conditionEn": "Partly Cloudy",
-      "icon": "partly",
-      "provider": "Open-Meteo",
-      "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
-      "astro": {
-        "bortle": 4,
-        "bortleLabelKo": "외곽·리조트 하늘",
-        "bortleLabelEn": "Rural / Suburban Transition",
-        "tonightScore": 55,
-        "tonightGradeKo": "보통",
-        "tonightGradeEn": "Fair",
-        "tonightCloudPct": 58,
-        "tonightTimeRange": "03:00~05:00",
-        "moonPct": 86,
-        "moonEmoji": "🌔",
-        "moonPhaseKo": "상현망간달",
-        "moonPhaseEn": "Waxing Gibbous",
-        "bestWindow": {
-          "date": "2026-12-21",
-          "dateLabelKo": "12/21(월)",
-          "dateLabelEn": "Mon 12/21",
-          "timeRange": "04:00~05:00",
-          "score": 82
-        },
-        "nightlyForecast": [
-          {
-            "date": "2026-12-20",
-            "dateLabelKo": "12/20(일)",
-            "dateLabelEn": "Sun 12/20",
-            "timeRange": "03:00~05:00",
-            "score": 55,
-            "cloudPct": 58,
-            "tempC": -8.3,
-            "moonPct": 86,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 7,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 53,
-                "c": 45,
-                "t": -5.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 53,
-                "c": 45,
-                "t": -6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 48,
-                "c": 56,
-                "t": -6.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 52,
-                "c": 47,
-                "t": -6.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 58,
-                "c": 35,
-                "t": -6.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 44,
-                "c": 64,
-                "t": -7.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 41,
-                "c": 72,
-                "t": -7.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 57,
-                "c": 38,
-                "t": -8.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 53,
-                "c": 77,
-                "t": -8.6,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-21",
-            "dateLabelKo": "12/21(월)",
-            "dateLabelEn": "Mon 12/21",
-            "timeRange": "04:00~05:00",
-            "score": 82,
-            "cloudPct": 10,
-            "tempC": -10.4,
-            "moonPct": 92,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "최적",
-            "gradeEn": "Prime",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 67,
-                "c": 17,
-                "t": -8.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 63,
-                "c": 26,
-                "t": -8.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 73,
-                "c": 2,
-                "t": -9.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 72,
-                "c": 3,
-                "t": -9.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 71,
-                "c": 5,
-                "t": -10.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 69,
-                "c": 6,
-                "t": -10.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 69,
-                "c": 6,
-                "t": -10.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 68,
-                "c": 8,
-                "t": -10.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 82,
-                "c": 10,
-                "t": -10.4,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-22",
-            "dateLabelKo": "12/22(화)",
-            "dateLabelEn": "Tue 12/22",
-            "timeRange": "20:00~23:00",
-            "score": 65,
-            "cloudPct": 17,
-            "tempC": -6.9,
-            "moonPct": 97,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 0,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 68,
-                "c": 11,
-                "t": -6.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 65,
-                "c": 18,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 63,
-                "c": 23,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 61,
-                "c": 25,
-                "t": -7.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 56,
-                "c": 37,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 53,
-                "c": 44,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 57,
-                "c": 35,
-                "t": -6.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 38,
-                "c": 79,
-                "t": -6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 52,
-                "c": 48,
-                "t": -4.2,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-23",
-            "dateLabelKo": "12/23(수)",
-            "dateLabelEn": "Wed 12/23",
-            "timeRange": "20:00~23:00",
-            "score": 57,
-            "cloudPct": 33,
-            "tempC": -3.4,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 0,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 60,
-                "c": 27,
-                "t": -2.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 56,
-                "c": 34,
-                "t": -3.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 54,
-                "c": 39,
-                "t": -3.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 48,
-                "c": 53,
-                "t": -3.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 43,
-                "c": 62,
-                "t": -3.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 45,
-                "c": 57,
-                "t": -3.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 50,
-                "c": 46,
-                "t": -4.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 51,
-                "c": 44,
-                "t": -5.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 44,
-                "c": 59,
-                "t": -6.4,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-24",
-            "dateLabelKo": "12/24(목)",
-            "dateLabelEn": "Thu 12/24",
-            "timeRange": "00:00~03:00",
-            "score": 30,
-            "cloudPct": 96,
-            "tempC": -3.4,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "흐림",
-            "gradeEn": "Poor",
-            "bestSlotIdx": 4,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 30,
-                "c": 100,
-                "t": -4.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 29,
-                "c": 100,
-                "t": -4.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 29,
-                "c": 100,
-                "t": -4.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 29,
-                "c": 100,
-                "t": -3.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 28,
-                "c": 100,
-                "t": -3.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 30,
-                "c": 96,
-                "t": -3.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 32,
-                "c": 91,
-                "t": -3.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 27,
-                "c": 87,
-                "t": -3.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 28,
-                "c": 84,
-                "t": -4.5,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          }
-        ]
-      }
-    },
     "curated-yeongdong-daegwallyeong-ic": {
-      "tempC": -1.4,
-      "feelsLikeC": -5.2,
+      "tempC": -1.6,
+      "feelsLikeC": -5.5,
       "windMs": 2.5,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -1056,7 +78,7 @@
               },
               {
                 "h": "22:00",
-                "s": 24,
+                "s": 16,
                 "c": 93,
                 "t": -3.5,
                 "p": 0,
@@ -1064,7 +86,7 @@
               },
               {
                 "h": "23:00",
-                "s": 31,
+                "s": 24,
                 "c": 93,
                 "t": -3.1,
                 "p": 0,
@@ -1476,20 +498,20 @@
       }
     },
     "curated-daegwallyeong-pass": {
-      "tempC": -2.7,
-      "feelsLikeC": -6.5,
-      "windMs": 2.1,
-      "precipMm": 0.1,
+      "tempC": -2.8,
+      "feelsLikeC": -6.7,
+      "windMs": 2.3,
+      "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "눈",
       "precipTypeEn": "Snow",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "눈",
       "conditionEn": "Snow",
       "icon": "snow",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -1545,7 +567,7 @@
               },
               {
                 "h": "22:00",
-                "s": 26,
+                "s": 18,
                 "c": 100,
                 "t": -3.4,
                 "p": 0.1,
@@ -1553,7 +575,7 @@
               },
               {
                 "h": "23:00",
-                "s": 39,
+                "s": 32,
                 "c": 86,
                 "t": -3.2,
                 "p": 0.1,
@@ -1965,20 +987,20 @@
       }
     },
     "curated-daegwallyeong-sheep-ranch": {
-      "tempC": -2.7,
-      "feelsLikeC": -6.5,
-      "windMs": 2.1,
-      "precipMm": 0.1,
+      "tempC": -2.8,
+      "feelsLikeC": -6.7,
+      "windMs": 2.3,
+      "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "눈",
       "precipTypeEn": "Snow",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "눈",
       "conditionEn": "Snow",
       "icon": "snow",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -2034,7 +1056,7 @@
               },
               {
                 "h": "22:00",
-                "s": 26,
+                "s": 18,
                 "c": 100,
                 "t": -3.4,
                 "p": 0.1,
@@ -2042,7 +1064,7 @@
               },
               {
                 "h": "23:00",
-                "s": 39,
+                "s": 32,
                 "c": 86,
                 "t": -3.2,
                 "p": 0.1,
@@ -2453,10 +1475,988 @@
         ]
       }
     },
+    "curated-yeongdong-pyeongchang-ic": {
+      "tempC": -0.9,
+      "feelsLikeC": -4.8,
+      "windMs": 2.5,
+      "precipMm": 0,
+      "snowfallCm": 0,
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 83,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
+      "provider": "Open-Meteo",
+      "providerEn": "Open-Meteo",
+      "observedAt": "2026-12-20T13:30+09:00",
+      "astro": {
+        "bortle": 4,
+        "bortleLabelKo": "외곽·리조트 하늘",
+        "bortleLabelEn": "Rural / Suburban Transition",
+        "tonightScore": 55,
+        "tonightGradeKo": "보통",
+        "tonightGradeEn": "Fair",
+        "tonightCloudPct": 58,
+        "tonightTimeRange": "03:00~05:00",
+        "moonPct": 86,
+        "moonEmoji": "🌔",
+        "moonPhaseKo": "상현망간달",
+        "moonPhaseEn": "Waxing Gibbous",
+        "bestWindow": {
+          "date": "2026-12-21",
+          "dateLabelKo": "12/21(월)",
+          "dateLabelEn": "Mon 12/21",
+          "timeRange": "04:00~05:00",
+          "score": 82
+        },
+        "nightlyForecast": [
+          {
+            "date": "2026-12-20",
+            "dateLabelKo": "12/20(일)",
+            "dateLabelEn": "Sun 12/20",
+            "timeRange": "03:00~05:00",
+            "score": 55,
+            "cloudPct": 58,
+            "tempC": -8.3,
+            "moonPct": 86,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 7,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 53,
+                "c": 45,
+                "t": -5.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 53,
+                "c": 45,
+                "t": -6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 48,
+                "c": 56,
+                "t": -6.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 52,
+                "c": 47,
+                "t": -6.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 58,
+                "c": 35,
+                "t": -6.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 44,
+                "c": 64,
+                "t": -7.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 41,
+                "c": 72,
+                "t": -7.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 57,
+                "c": 38,
+                "t": -8.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 53,
+                "c": 77,
+                "t": -8.6,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "dateLabelKo": "12/21(월)",
+            "dateLabelEn": "Mon 12/21",
+            "timeRange": "04:00~05:00",
+            "score": 82,
+            "cloudPct": 10,
+            "tempC": -10.4,
+            "moonPct": 92,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "최적",
+            "gradeEn": "Prime",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 67,
+                "c": 17,
+                "t": -8.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 63,
+                "c": 26,
+                "t": -8.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 73,
+                "c": 2,
+                "t": -9.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 72,
+                "c": 3,
+                "t": -9.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 71,
+                "c": 5,
+                "t": -10.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 69,
+                "c": 6,
+                "t": -10.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 69,
+                "c": 6,
+                "t": -10.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 68,
+                "c": 8,
+                "t": -10.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 82,
+                "c": 10,
+                "t": -10.4,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "dateLabelKo": "12/22(화)",
+            "dateLabelEn": "Tue 12/22",
+            "timeRange": "20:00~23:00",
+            "score": 65,
+            "cloudPct": 17,
+            "tempC": -6.9,
+            "moonPct": 97,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 0,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 68,
+                "c": 11,
+                "t": -6.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 65,
+                "c": 18,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 63,
+                "c": 23,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 61,
+                "c": 25,
+                "t": -7.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 56,
+                "c": 37,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 53,
+                "c": 44,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 57,
+                "c": 35,
+                "t": -6.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 38,
+                "c": 79,
+                "t": -6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 52,
+                "c": 48,
+                "t": -4.2,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "dateLabelKo": "12/23(수)",
+            "dateLabelEn": "Wed 12/23",
+            "timeRange": "20:00~23:00",
+            "score": 57,
+            "cloudPct": 33,
+            "tempC": -3.4,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 0,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 60,
+                "c": 27,
+                "t": -2.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 56,
+                "c": 34,
+                "t": -3.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 54,
+                "c": 39,
+                "t": -3.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 48,
+                "c": 53,
+                "t": -3.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 43,
+                "c": 62,
+                "t": -3.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 45,
+                "c": 57,
+                "t": -3.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 50,
+                "c": 46,
+                "t": -4.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 51,
+                "c": 44,
+                "t": -5.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 44,
+                "c": 59,
+                "t": -6.4,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-24",
+            "dateLabelKo": "12/24(목)",
+            "dateLabelEn": "Thu 12/24",
+            "timeRange": "04:00~05:00",
+            "score": 35,
+            "cloudPct": 84,
+            "tempC": -4.5,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "흐림",
+            "gradeEn": "Poor",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 30,
+                "c": 100,
+                "t": -4.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 29,
+                "c": 100,
+                "t": -4.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 29,
+                "c": 100,
+                "t": -4.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 29,
+                "c": 100,
+                "t": -3.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 28,
+                "c": 100,
+                "t": -3.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 30,
+                "c": 96,
+                "t": -3.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 32,
+                "c": 91,
+                "t": -3.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 34,
+                "c": 87,
+                "t": -3.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 35,
+                "c": 84,
+                "t": -4.5,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "curated-yeongdong-jinbu-ic": {
+      "tempC": 0.7,
+      "feelsLikeC": -3.2,
+      "windMs": 3,
+      "precipMm": 0,
+      "snowfallCm": 0,
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 84,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
+      "provider": "Open-Meteo",
+      "providerEn": "Open-Meteo",
+      "observedAt": "2026-12-20T13:30+09:00",
+      "astro": {
+        "bortle": 4,
+        "bortleLabelKo": "외곽·리조트 하늘",
+        "bortleLabelEn": "Rural / Suburban Transition",
+        "tonightScore": 58,
+        "tonightGradeKo": "보통",
+        "tonightGradeEn": "Fair",
+        "tonightCloudPct": 65,
+        "tonightTimeRange": "04:00~05:00",
+        "moonPct": 86,
+        "moonEmoji": "🌔",
+        "moonPhaseKo": "상현망간달",
+        "moonPhaseEn": "Waxing Gibbous",
+        "bestWindow": {
+          "date": "2026-12-21",
+          "dateLabelKo": "12/21(월)",
+          "dateLabelEn": "Mon 12/21",
+          "timeRange": "04:00~05:00",
+          "score": 79
+        },
+        "nightlyForecast": [
+          {
+            "date": "2026-12-20",
+            "dateLabelKo": "12/20(일)",
+            "dateLabelEn": "Sun 12/20",
+            "timeRange": "04:00~05:00",
+            "score": 58,
+            "cloudPct": 65,
+            "tempC": -5.1,
+            "moonPct": 86,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 52,
+                "c": 48,
+                "t": -2.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 43,
+                "c": 67,
+                "t": -3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 44,
+                "c": 65,
+                "t": -2.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 39,
+                "c": 77,
+                "t": -2.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 48,
+                "c": 55,
+                "t": -3.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 38,
+                "c": 77,
+                "t": -3.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 38,
+                "c": 78,
+                "t": -4.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 42,
+                "c": 70,
+                "t": -4.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 58,
+                "c": 65,
+                "t": -5.1,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "dateLabelKo": "12/21(월)",
+            "dateLabelEn": "Mon 12/21",
+            "timeRange": "04:00~05:00",
+            "score": 79,
+            "cloudPct": 15,
+            "tempC": -7.8,
+            "moonPct": 92,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "좋음",
+            "gradeEn": "Good",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 71,
+                "c": 5,
+                "t": -6.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 70,
+                "c": 8,
+                "t": -6.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 73,
+                "c": 0,
+                "t": -7.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 73,
+                "c": 0,
+                "t": -7.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 72,
+                "c": 0,
+                "t": -7.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 72,
+                "c": 0,
+                "t": -7.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 65,
+                "c": 16,
+                "t": -7.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 66,
+                "c": 12,
+                "t": -7.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 79,
+                "c": 15,
+                "t": -7.8,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "dateLabelKo": "12/22(화)",
+            "dateLabelEn": "Tue 12/22",
+            "timeRange": "20:00~23:00",
+            "score": 68,
+            "cloudPct": 9,
+            "tempC": -5,
+            "moonPct": 97,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "좋음",
+            "gradeEn": "Good",
+            "bestSlotIdx": 0,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 71,
+                "c": 3,
+                "t": -4.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 68,
+                "c": 9,
+                "t": -4.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 66,
+                "c": 14,
+                "t": -5.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 64,
+                "c": 17,
+                "t": -6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 63,
+                "c": 19,
+                "t": -6.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 57,
+                "c": 32,
+                "t": -6.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 51,
+                "c": 45,
+                "t": -5.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 43,
+                "c": 64,
+                "t": -4.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 37,
+                "c": 80,
+                "t": -2.8,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "dateLabelKo": "12/23(수)",
+            "dateLabelEn": "Wed 12/23",
+            "timeRange": "01:00~04:00",
+            "score": 55,
+            "cloudPct": 35,
+            "tempC": -0.7,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 5,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 51,
+                "c": 45,
+                "t": 0.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 50,
+                "c": 47,
+                "t": -0.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 50,
+                "c": 46,
+                "t": -0.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 48,
+                "c": 50,
+                "t": 0,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 47,
+                "c": 52,
+                "t": 0,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 51,
+                "c": 44,
+                "t": -0.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 56,
+                "c": 32,
+                "t": -0.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 57,
+                "c": 29,
+                "t": -1.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 51,
+                "c": 43,
+                "t": -3.6,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-24",
+            "dateLabelKo": "12/24(목)",
+            "dateLabelEn": "Thu 12/24",
+            "timeRange": "04:00~05:00",
+            "score": 35,
+            "cloudPct": 85,
+            "tempC": -2.1,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "흐림",
+            "gradeEn": "Poor",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 30,
+                "c": 98,
+                "t": -2.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 29,
+                "c": 100,
+                "t": -2.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 29,
+                "c": 100,
+                "t": -2.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 28,
+                "c": 100,
+                "t": -2.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 28,
+                "c": 100,
+                "t": -2.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 28,
+                "c": 98,
+                "t": -1.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 29,
+                "c": 96,
+                "t": -1.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 31,
+                "c": 92,
+                "t": -1.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 35,
+                "c": 85,
+                "t": -2.1,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          }
+        ]
+      }
+    },
     "curated-yeongdong-gangneung-jc": {
-      "tempC": 1.8,
-      "feelsLikeC": -2.3,
-      "windMs": 3.8,
+      "tempC": 1.9,
+      "feelsLikeC": -2,
+      "windMs": 3.7,
       "precipMm": 0.1,
       "snowfallCm": 0,
       "precipTypeKo": "비",
@@ -2467,7 +2467,7 @@
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 5,
         "bortleLabelKo": "교외 하늘",
@@ -2531,7 +2531,7 @@
               },
               {
                 "h": "23:00",
-                "s": 41,
+                "s": 34,
                 "c": 62,
                 "t": 1.4,
                 "p": 0.1,
@@ -2943,20 +2943,20 @@
       }
     },
     "curated-misiryeong-tunnel-pass": {
-      "tempC": -3.1,
-      "feelsLikeC": -6.7,
-      "windMs": 1.7,
-      "precipMm": 0,
+      "tempC": -2.9,
+      "feelsLikeC": -6.6,
+      "windMs": 2,
+      "precipMm": 0.1,
       "snowfallCm": 0,
-      "precipTypeKo": "없음",
-      "precipTypeEn": "None",
-      "humidityPct": 93,
-      "conditionKo": "흐림",
-      "conditionEn": "Overcast",
-      "icon": "cloudy",
+      "precipTypeKo": "눈",
+      "precipTypeEn": "Snow",
+      "humidityPct": 95,
+      "conditionKo": "눈",
+      "conditionEn": "Snow",
+      "icon": "snow",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -2996,7 +2996,7 @@
             "slots": [
               {
                 "h": "20:00",
-                "s": 33,
+                "s": 26,
                 "c": 100,
                 "t": -4.3,
                 "p": 0.1,
@@ -3432,20 +3432,20 @@
       }
     },
     "curated-hangyeryeong-pass": {
-      "tempC": -2.8,
-      "feelsLikeC": -6.5,
-      "windMs": 2,
+      "tempC": -2.6,
+      "feelsLikeC": -6.3,
+      "windMs": 2.2,
       "precipMm": 0,
       "snowfallCm": 0,
-      "precipTypeKo": "눈",
-      "precipTypeEn": "Snow",
-      "humidityPct": 91,
-      "conditionKo": "눈",
-      "conditionEn": "Snow",
-      "icon": "snow",
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 92,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 2,
         "bortleLabelKo": "최상급 암흑하늘",
@@ -3485,7 +3485,7 @@
             "slots": [
               {
                 "h": "20:00",
-                "s": 39,
+                "s": 32,
                 "c": 90,
                 "t": -4,
                 "p": 0.1,
@@ -3831,17 +3831,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "01:00~04:00",
-            "score": 35,
-            "cloudPct": 99,
-            "tempC": -4.6,
+            "timeRange": "04:00~05:00",
+            "score": 41,
+            "cloudPct": 85,
+            "tempC": -4.8,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 5,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -3909,7 +3909,7 @@
               },
               {
                 "h": "04:00",
-                "s": 34,
+                "s": 41,
                 "c": 85,
                 "t": -4.8,
                 "p": 0,
@@ -3921,20 +3921,20 @@
       }
     },
     "curated-jinburyeong-pass": {
-      "tempC": -2.1,
-      "feelsLikeC": -5.9,
+      "tempC": -2,
+      "feelsLikeC": -5.8,
       "windMs": 2.3,
       "precipMm": 0,
       "snowfallCm": 0,
-      "precipTypeKo": "없음",
-      "precipTypeEn": "None",
-      "humidityPct": 93,
-      "conditionKo": "흐림",
-      "conditionEn": "Overcast",
-      "icon": "cloudy",
+      "precipTypeKo": "눈",
+      "precipTypeEn": "Snow",
+      "humidityPct": 94,
+      "conditionKo": "눈",
+      "conditionEn": "Snow",
+      "icon": "snow",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -4320,17 +4320,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "01:00~04:00",
-            "score": 33,
-            "cloudPct": 100,
-            "tempC": -2.2,
+            "timeRange": "04:00~05:00",
+            "score": 37,
+            "cloudPct": 90,
+            "tempC": -3.1,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 5,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -4398,7 +4398,7 @@
               },
               {
                 "h": "04:00",
-                "s": 30,
+                "s": 37,
                 "c": 90,
                 "t": -3.1,
                 "p": 0,
@@ -4410,20 +4410,20 @@
       }
     },
     "curated-seoul-yangyang-inje-tunnel": {
-      "tempC": -4.6,
-      "feelsLikeC": -8.7,
-      "windMs": 2.3,
+      "tempC": -4.1,
+      "feelsLikeC": -8.3,
+      "windMs": 2.6,
       "precipMm": 0,
       "snowfallCm": 0,
-      "precipTypeKo": "눈",
-      "precipTypeEn": "Snow",
-      "humidityPct": 90,
-      "conditionKo": "눈",
-      "conditionEn": "Snow",
-      "icon": "snow",
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 87,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -4463,7 +4463,7 @@
             "slots": [
               {
                 "h": "20:00",
-                "s": 46,
+                "s": 39,
                 "c": 71,
                 "t": -6.9,
                 "p": 0.1,
@@ -4809,17 +4809,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "01:00~04:00",
-            "score": 33,
-            "cloudPct": 99,
-            "tempC": -6.6,
+            "timeRange": "04:00~05:00",
+            "score": 39,
+            "cloudPct": 85,
+            "tempC": -6.8,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 5,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -4887,7 +4887,7 @@
               },
               {
                 "h": "04:00",
-                "s": 32,
+                "s": 39,
                 "c": 85,
                 "t": -6.8,
                 "p": 0,
@@ -4899,20 +4899,20 @@
       }
     },
     "curated-seoul-yangyang-donghongcheon-ic": {
-      "tempC": -0.3,
-      "feelsLikeC": -3.7,
-      "windMs": 0.7,
+      "tempC": 2.6,
+      "feelsLikeC": -0.5,
+      "windMs": 0.8,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 56,
+      "humidityPct": 60,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -5298,17 +5298,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "20:00~23:00",
-            "score": 29,
-            "cloudPct": 100,
-            "tempC": -1.1,
+            "timeRange": "04:00~05:00",
+            "score": 32,
+            "cloudPct": 92,
+            "tempC": -1.8,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 0,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -5368,7 +5368,7 @@
               },
               {
                 "h": "03:00",
-                "s": 22,
+                "s": 29,
                 "c": 100,
                 "t": -1.5,
                 "p": 0,
@@ -5376,7 +5376,7 @@
               },
               {
                 "h": "04:00",
-                "s": 25,
+                "s": 32,
                 "c": 92,
                 "t": -1.8,
                 "p": 0,
@@ -5388,20 +5388,20 @@
       }
     },
     "curated-yeongdong-dunnae-ic": {
-      "tempC": -0.2,
-      "feelsLikeC": -3.8,
-      "windMs": 1.3,
+      "tempC": 1.1,
+      "feelsLikeC": -2.7,
+      "windMs": 1.9,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 63,
+      "humidityPct": 61,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -5879,8 +5879,8 @@
     "curated-taebaek-ssarijae-pass": {
       "tempC": -5.1,
       "feelsLikeC": -9.6,
-      "windMs": 3.1,
-      "precipMm": 0.1,
+      "windMs": 3.3,
+      "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "눈",
       "precipTypeEn": "Snow",
@@ -5890,7 +5890,7 @@
       "icon": "snow",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -6276,17 +6276,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "20:00~23:00",
-            "score": 34,
-            "cloudPct": 96,
-            "tempC": -6.8,
+            "timeRange": "04:00~05:00",
+            "score": 39,
+            "cloudPct": 82,
+            "tempC": -4.9,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 0,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -6354,7 +6354,7 @@
               },
               {
                 "h": "04:00",
-                "s": 32,
+                "s": 39,
                 "c": 82,
                 "t": -4.9,
                 "p": 0,
@@ -6366,20 +6366,20 @@
       }
     },
     "curated-yongpyong-resort-dragon-plaza": {
-      "tempC": -1.4,
-      "feelsLikeC": -5.2,
+      "tempC": -1.6,
+      "feelsLikeC": -5.4,
       "windMs": 2.5,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -6435,7 +6435,7 @@
               },
               {
                 "h": "22:00",
-                "s": 24,
+                "s": 16,
                 "c": 93,
                 "t": -3.5,
                 "p": 0,
@@ -6443,7 +6443,7 @@
               },
               {
                 "h": "23:00",
-                "s": 31,
+                "s": 24,
                 "c": 93,
                 "t": -3.1,
                 "p": 0,
@@ -6855,20 +6855,20 @@
       }
     },
     "curated-balwangsan-peak-cablecar": {
-      "tempC": -1.4,
-      "feelsLikeC": -5.2,
+      "tempC": -1.6,
+      "feelsLikeC": -5.4,
       "windMs": 2.5,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -6924,7 +6924,7 @@
               },
               {
                 "h": "22:00",
-                "s": 29,
+                "s": 21,
                 "c": 93,
                 "t": -3.5,
                 "p": 0,
@@ -6932,7 +6932,7 @@
               },
               {
                 "h": "23:00",
-                "s": 36,
+                "s": 29,
                 "c": 93,
                 "t": -3.1,
                 "p": 0,
@@ -7344,20 +7344,20 @@
       }
     },
     "curated-alpensia-ski-resort": {
-      "tempC": -1.4,
-      "feelsLikeC": -5.2,
+      "tempC": -1.6,
+      "feelsLikeC": -5.4,
       "windMs": 2.5,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 91,
+      "humidityPct": 90,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -7413,7 +7413,7 @@
               },
               {
                 "h": "22:00",
-                "s": 24,
+                "s": 16,
                 "c": 93,
                 "t": -3.5,
                 "p": 0,
@@ -7421,7 +7421,7 @@
               },
               {
                 "h": "23:00",
-                "s": 31,
+                "s": 24,
                 "c": 93,
                 "t": -3.1,
                 "p": 0,
@@ -7833,20 +7833,20 @@
       }
     },
     "curated-high1-ski-resort": {
-      "tempC": -1.5,
-      "feelsLikeC": -5.6,
-      "windMs": 2.9,
+      "tempC": -1.2,
+      "feelsLikeC": -5.2,
+      "windMs": 2.8,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 88,
+      "humidityPct": 86,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 3,
         "bortleLabelKo": "시골 암흑하늘",
@@ -8232,17 +8232,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "20:00~23:00",
-            "score": 34,
-            "cloudPct": 97,
-            "tempC": -5.2,
+            "timeRange": "04:00~05:00",
+            "score": 36,
+            "cloudPct": 90,
+            "tempC": -2.3,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 0,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -8310,7 +8310,7 @@
               },
               {
                 "h": "04:00",
-                "s": 29,
+                "s": 36,
                 "c": 90,
                 "t": -2.3,
                 "p": 0,
@@ -8322,20 +8322,20 @@
       }
     },
     "curated-phoenix-pyeongchang-ski": {
-      "tempC": 0.3,
-      "feelsLikeC": -3.2,
+      "tempC": 0.9,
+      "feelsLikeC": -2.7,
       "windMs": 1.9,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 80,
+      "humidityPct": 75,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -8811,20 +8811,20 @@
       }
     },
     "curated-vivaldi-park-ski": {
-      "tempC": -1.1,
-      "feelsLikeC": -4.9,
-      "windMs": 0.9,
+      "tempC": 1.8,
+      "feelsLikeC": -1.7,
+      "windMs": 1.2,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 48,
-      "conditionKo": "맑음",
-      "conditionEn": "Clear",
-      "icon": "clear",
+      "humidityPct": 54,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -9280,7 +9280,7 @@
               },
               {
                 "h": "03:00",
-                "s": 24,
+                "s": 31,
                 "c": 98,
                 "t": 0.3,
                 "p": 0,
@@ -9288,7 +9288,7 @@
               },
               {
                 "h": "04:00",
-                "s": 23,
+                "s": 30,
                 "c": 98,
                 "t": -0.1,
                 "p": 0,
@@ -9300,20 +9300,20 @@
       }
     },
     "curated-welli-hilli-park-ski": {
-      "tempC": 0.2,
-      "feelsLikeC": -2.9,
-      "windMs": 0.9,
+      "tempC": 0.8,
+      "feelsLikeC": -2.7,
+      "windMs": 1.3,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 75,
+      "humidityPct": 67,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -9789,20 +9789,20 @@
       }
     },
     "curated-elysian-gangchon-ski": {
-      "tempC": -0.4,
-      "feelsLikeC": -3.8,
-      "windMs": 0.5,
+      "tempC": 3.2,
+      "feelsLikeC": 0.2,
+      "windMs": 0.6,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 50,
+      "humidityPct": 58,
       "conditionKo": "맑음",
       "conditionEn": "Clear",
       "icon": "clear",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 5,
         "bortleLabelKo": "교외 하늘",
@@ -10266,7 +10266,7 @@
               },
               {
                 "h": "04:00",
-                "s": 16,
+                "s": 23,
                 "c": 98,
                 "t": -0.9,
                 "p": 0,
@@ -10277,510 +10277,21 @@
         ]
       }
     },
-    "curated-seoraksan-daecheongbong": {
-      "tempC": -8.3,
-      "feelsLikeC": -12.5,
-      "windMs": 2,
-      "precipMm": 0,
-      "snowfallCm": 0,
-      "precipTypeKo": "눈",
-      "precipTypeEn": "Snow",
-      "humidityPct": 91,
-      "conditionKo": "눈",
-      "conditionEn": "Snow",
-      "icon": "snow",
-      "provider": "Open-Meteo",
-      "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
-      "astro": {
-        "bortle": 2,
-        "bortleLabelKo": "최상급 암흑하늘",
-        "bortleLabelEn": "Truly Dark Sky",
-        "tonightScore": 71,
-        "tonightGradeKo": "좋음",
-        "tonightGradeEn": "Good",
-        "tonightCloudPct": 50,
-        "tonightTimeRange": "04:00~05:00",
-        "moonPct": 86,
-        "moonEmoji": "🌔",
-        "moonPhaseKo": "상현망간달",
-        "moonPhaseEn": "Waxing Gibbous",
-        "bestWindow": {
-          "date": "2026-12-21",
-          "dateLabelKo": "12/21(월)",
-          "dateLabelEn": "Mon 12/21",
-          "timeRange": "04:00~05:00",
-          "score": 94
-        },
-        "nightlyForecast": [
-          {
-            "date": "2026-12-20",
-            "dateLabelKo": "12/20(일)",
-            "dateLabelEn": "Sun 12/20",
-            "timeRange": "04:00~05:00",
-            "score": 71,
-            "cloudPct": 50,
-            "tempC": -10.9,
-            "moonPct": 86,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "좋음",
-            "gradeEn": "Good",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 39,
-                "c": 90,
-                "t": -9.5,
-                "p": 0.1,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 39,
-                "c": 90,
-                "t": -9.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 39,
-                "c": 90,
-                "t": -9.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 37,
-                "c": 94,
-                "t": -9.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 35,
-                "c": 100,
-                "t": -9.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 35,
-                "c": 100,
-                "t": -9.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 34,
-                "c": 100,
-                "t": -9.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 36,
-                "c": 97,
-                "t": -10.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 71,
-                "c": 50,
-                "t": -10.9,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-21",
-            "dateLabelKo": "12/21(월)",
-            "dateLabelEn": "Mon 12/21",
-            "timeRange": "04:00~05:00",
-            "score": 94,
-            "cloudPct": 0,
-            "tempC": -11.3,
-            "moonPct": 92,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "최적",
-            "gradeEn": "Prime",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 78,
-                "c": 5,
-                "t": -10.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 79,
-                "c": 3,
-                "t": -10.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 78,
-                "c": 5,
-                "t": -10.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 78,
-                "c": 4,
-                "t": -10.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 78,
-                "c": 3,
-                "t": -10.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 79,
-                "c": 2,
-                "t": -11,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 77,
-                "c": 5,
-                "t": -11.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 78,
-                "c": 4,
-                "t": -11.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 94,
-                "c": 0,
-                "t": -11.3,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-22",
-            "dateLabelKo": "12/22(화)",
-            "dateLabelEn": "Tue 12/22",
-            "timeRange": "20:00~23:00",
-            "score": 80,
-            "cloudPct": 1,
-            "tempC": -8.2,
-            "moonPct": 97,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "좋음",
-            "gradeEn": "Good",
-            "bestSlotIdx": 0,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 80,
-                "c": 0,
-                "t": -8.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 80,
-                "c": 1,
-                "t": -8.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 79,
-                "c": 2,
-                "t": -8.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 78,
-                "c": 4,
-                "t": -8.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 75,
-                "c": 9,
-                "t": -8.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 66,
-                "c": 28,
-                "t": -8.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 56,
-                "c": 51,
-                "t": -8.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 51,
-                "c": 63,
-                "t": -8.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 43,
-                "c": 81,
-                "t": -9.6,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-23",
-            "dateLabelKo": "12/23(수)",
-            "dateLabelEn": "Wed 12/23",
-            "timeRange": "23:00~02:00",
-            "score": 61,
-            "cloudPct": 37,
-            "tempC": -7.9,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 3,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 48,
-                "c": 70,
-                "t": -6.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 49,
-                "c": 66,
-                "t": -6.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 54,
-                "c": 54,
-                "t": -7.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 61,
-                "c": 38,
-                "t": -7.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 63,
-                "c": 32,
-                "t": -7.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 59,
-                "c": 42,
-                "t": -8.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 50,
-                "c": 61,
-                "t": -9.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 44,
-                "c": 75,
-                "t": -9.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 41,
-                "c": 80,
-                "t": -10.5,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-24",
-            "dateLabelKo": "12/24(목)",
-            "dateLabelEn": "Thu 12/24",
-            "timeRange": "03:00~05:00",
-            "score": 37,
-            "cloudPct": 88,
-            "tempC": -10.1,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "흐림",
-            "gradeEn": "Poor",
-            "bestSlotIdx": 7,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 33,
-                "c": 98,
-                "t": -11.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 33,
-                "c": 100,
-                "t": -12.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 33,
-                "c": 100,
-                "t": -11.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 34,
-                "c": 100,
-                "t": -11,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 34,
-                "c": 100,
-                "t": -10.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 35,
-                "c": 99,
-                "t": -9.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 36,
-                "c": 97,
-                "t": -9.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 38,
-                "c": 93,
-                "t": -9.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 35,
-                "c": 82,
-                "t": -10.6,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          }
-        ]
-      }
-    },
     "curated-seoraksan-sogongwon-cablecar": {
-      "tempC": 0.1,
-      "feelsLikeC": -3.3,
+      "tempC": 0.4,
+      "feelsLikeC": -3,
       "windMs": 2.1,
-      "precipMm": 0,
+      "precipMm": 0.1,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 88,
+      "humidityPct": 91,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -11255,21 +10766,999 @@
         ]
       }
     },
-    "curated-taebaeksan-cheonjedan": {
-      "tempC": -6.3,
-      "feelsLikeC": -10.8,
-      "windMs": 3,
+    "curated-seoraksan-daecheongbong": {
+      "tempC": -8.1,
+      "feelsLikeC": -12.4,
+      "windMs": 2.2,
       "precipMm": 0,
       "snowfallCm": 0,
-      "precipTypeKo": "눈",
-      "precipTypeEn": "Snow",
-      "humidityPct": 95,
-      "conditionKo": "눈",
-      "conditionEn": "Snow",
-      "icon": "snow",
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 92,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
+      "astro": {
+        "bortle": 2,
+        "bortleLabelKo": "최상급 암흑하늘",
+        "bortleLabelEn": "Truly Dark Sky",
+        "tonightScore": 71,
+        "tonightGradeKo": "좋음",
+        "tonightGradeEn": "Good",
+        "tonightCloudPct": 50,
+        "tonightTimeRange": "04:00~05:00",
+        "moonPct": 86,
+        "moonEmoji": "🌔",
+        "moonPhaseKo": "상현망간달",
+        "moonPhaseEn": "Waxing Gibbous",
+        "bestWindow": {
+          "date": "2026-12-21",
+          "dateLabelKo": "12/21(월)",
+          "dateLabelEn": "Mon 12/21",
+          "timeRange": "04:00~05:00",
+          "score": 94
+        },
+        "nightlyForecast": [
+          {
+            "date": "2026-12-20",
+            "dateLabelKo": "12/20(일)",
+            "dateLabelEn": "Sun 12/20",
+            "timeRange": "04:00~05:00",
+            "score": 71,
+            "cloudPct": 50,
+            "tempC": -10.9,
+            "moonPct": 86,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "좋음",
+            "gradeEn": "Good",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 32,
+                "c": 90,
+                "t": -9.5,
+                "p": 0.1,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 39,
+                "c": 90,
+                "t": -9.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 39,
+                "c": 90,
+                "t": -9.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 37,
+                "c": 94,
+                "t": -9.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 35,
+                "c": 100,
+                "t": -9.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 35,
+                "c": 100,
+                "t": -9.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 34,
+                "c": 100,
+                "t": -9.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 36,
+                "c": 97,
+                "t": -10.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 71,
+                "c": 50,
+                "t": -10.9,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "dateLabelKo": "12/21(월)",
+            "dateLabelEn": "Mon 12/21",
+            "timeRange": "04:00~05:00",
+            "score": 94,
+            "cloudPct": 0,
+            "tempC": -11.3,
+            "moonPct": 92,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "최적",
+            "gradeEn": "Prime",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 78,
+                "c": 5,
+                "t": -10.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 79,
+                "c": 3,
+                "t": -10.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 78,
+                "c": 5,
+                "t": -10.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 78,
+                "c": 4,
+                "t": -10.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 78,
+                "c": 3,
+                "t": -10.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 79,
+                "c": 2,
+                "t": -11,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 77,
+                "c": 5,
+                "t": -11.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 78,
+                "c": 4,
+                "t": -11.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 94,
+                "c": 0,
+                "t": -11.3,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "dateLabelKo": "12/22(화)",
+            "dateLabelEn": "Tue 12/22",
+            "timeRange": "20:00~23:00",
+            "score": 80,
+            "cloudPct": 1,
+            "tempC": -8.2,
+            "moonPct": 97,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "좋음",
+            "gradeEn": "Good",
+            "bestSlotIdx": 0,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 80,
+                "c": 0,
+                "t": -8.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 80,
+                "c": 1,
+                "t": -8.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 79,
+                "c": 2,
+                "t": -8.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 78,
+                "c": 4,
+                "t": -8.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 75,
+                "c": 9,
+                "t": -8.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 66,
+                "c": 28,
+                "t": -8.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 56,
+                "c": 51,
+                "t": -8.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 51,
+                "c": 63,
+                "t": -8.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 43,
+                "c": 81,
+                "t": -9.6,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "dateLabelKo": "12/23(수)",
+            "dateLabelEn": "Wed 12/23",
+            "timeRange": "23:00~02:00",
+            "score": 61,
+            "cloudPct": 37,
+            "tempC": -7.9,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 3,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 48,
+                "c": 70,
+                "t": -6.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 49,
+                "c": 66,
+                "t": -6.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 54,
+                "c": 54,
+                "t": -7.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 61,
+                "c": 38,
+                "t": -7.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 63,
+                "c": 32,
+                "t": -7.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 59,
+                "c": 42,
+                "t": -8.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 50,
+                "c": 61,
+                "t": -9.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 44,
+                "c": 75,
+                "t": -9.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 41,
+                "c": 80,
+                "t": -10.5,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-24",
+            "dateLabelKo": "12/24(목)",
+            "dateLabelEn": "Thu 12/24",
+            "timeRange": "04:00~05:00",
+            "score": 42,
+            "cloudPct": 82,
+            "tempC": -10.6,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "흐림",
+            "gradeEn": "Poor",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 33,
+                "c": 98,
+                "t": -11.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 33,
+                "c": 100,
+                "t": -12.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 33,
+                "c": 100,
+                "t": -11.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 34,
+                "c": 100,
+                "t": -11,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 34,
+                "c": 100,
+                "t": -10.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 35,
+                "c": 99,
+                "t": -9.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 36,
+                "c": 97,
+                "t": -9.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 38,
+                "c": 93,
+                "t": -9.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 42,
+                "c": 82,
+                "t": -10.6,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "curated-odaesan-woljeongsa": {
+      "tempC": -0.7,
+      "feelsLikeC": -4.7,
+      "windMs": 2.9,
+      "precipMm": 0,
+      "snowfallCm": 0,
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 87,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
+      "provider": "Open-Meteo",
+      "providerEn": "Open-Meteo",
+      "observedAt": "2026-12-20T13:30+09:00",
+      "astro": {
+        "bortle": 3,
+        "bortleLabelKo": "시골 암흑하늘",
+        "bortleLabelEn": "Rural Dark Sky",
+        "tonightScore": 54,
+        "tonightGradeKo": "보통",
+        "tonightGradeEn": "Fair",
+        "tonightCloudPct": 63,
+        "tonightTimeRange": "02:00~05:00",
+        "moonPct": 86,
+        "moonEmoji": "🌔",
+        "moonPhaseKo": "상현망간달",
+        "moonPhaseEn": "Waxing Gibbous",
+        "bestWindow": {
+          "date": "2026-12-21",
+          "dateLabelKo": "12/21(월)",
+          "dateLabelEn": "Mon 12/21",
+          "timeRange": "04:00~05:00",
+          "score": 90
+        },
+        "nightlyForecast": [
+          {
+            "date": "2026-12-20",
+            "dateLabelKo": "12/20(일)",
+            "dateLabelEn": "Sun 12/20",
+            "timeRange": "02:00~05:00",
+            "score": 54,
+            "cloudPct": 63,
+            "tempC": -4.9,
+            "moonPct": 86,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 6,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 58,
+                "c": 45,
+                "t": -2.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 54,
+                "c": 52,
+                "t": -3.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 49,
+                "c": 64,
+                "t": -3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 46,
+                "c": 70,
+                "t": -3.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 37,
+                "c": 90,
+                "t": -3.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 46,
+                "c": 70,
+                "t": -4.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 56,
+                "c": 50,
+                "t": -4.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 58,
+                "c": 44,
+                "t": -5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 48,
+                "c": 96,
+                "t": -5.1,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "dateLabelKo": "12/21(월)",
+            "dateLabelEn": "Mon 12/21",
+            "timeRange": "04:00~05:00",
+            "score": 90,
+            "cloudPct": 4,
+            "tempC": -7.2,
+            "moonPct": 92,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "최적",
+            "gradeEn": "Prime",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 78,
+                "c": 2,
+                "t": -6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 77,
+                "c": 3,
+                "t": -6.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 79,
+                "c": 0,
+                "t": -6.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 78,
+                "c": 0,
+                "t": -6.7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 78,
+                "c": 0,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 78,
+                "c": 0,
+                "t": -7,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 76,
+                "c": 5,
+                "t": -6.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 76,
+                "c": 4,
+                "t": -7.1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 90,
+                "c": 4,
+                "t": -7.2,
+                "p": 0,
+                "mu": false
+              }
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "dateLabelKo": "12/22(화)",
+            "dateLabelEn": "Tue 12/22",
+            "timeRange": "20:00~23:00",
+            "score": 75,
+            "cloudPct": 5,
+            "tempC": -5,
+            "moonPct": 97,
+            "moonEmoji": "🌔",
+            "moonPhaseKo": "상현망간달",
+            "moonPhaseEn": "Waxing Gibbous",
+            "gradeKo": "좋음",
+            "gradeEn": "Good",
+            "bestSlotIdx": 0,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 77,
+                "c": 1,
+                "t": -4.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 75,
+                "c": 5,
+                "t": -5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 72,
+                "c": 10,
+                "t": -5.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 70,
+                "c": 14,
+                "t": -5.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 69,
+                "c": 17,
+                "t": -5.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 62,
+                "c": 32,
+                "t": -5.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 57,
+                "c": 43,
+                "t": -5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 48,
+                "c": 63,
+                "t": -4.4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 42,
+                "c": 77,
+                "t": -3.6,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "dateLabelKo": "12/23(수)",
+            "dateLabelEn": "Wed 12/23",
+            "timeRange": "04:00~05:00",
+            "score": 61,
+            "cloudPct": 32,
+            "tempC": -4,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "보통",
+            "gradeEn": "Fair",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 54,
+                "c": 48,
+                "t": -0.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 55,
+                "c": 48,
+                "t": -0.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 58,
+                "c": 41,
+                "t": -0.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 59,
+                "c": 38,
+                "t": -0.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 59,
+                "c": 36,
+                "t": -1,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 59,
+                "c": 37,
+                "t": -1.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 58,
+                "c": 39,
+                "t": -1.5,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 58,
+                "c": 39,
+                "t": -2.2,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 61,
+                "c": 32,
+                "t": -4,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          },
+          {
+            "date": "2026-12-24",
+            "dateLabelKo": "12/24(목)",
+            "dateLabelEn": "Thu 12/24",
+            "timeRange": "04:00~05:00",
+            "score": 38,
+            "cloudPct": 89,
+            "tempC": -2.4,
+            "moonPct": 100,
+            "moonEmoji": "🌕",
+            "moonPhaseKo": "보름달",
+            "moonPhaseEn": "Full Moon",
+            "gradeKo": "흐림",
+            "gradeEn": "Poor",
+            "bestSlotIdx": 8,
+            "slots": [
+              {
+                "h": "20:00",
+                "s": 35,
+                "c": 98,
+                "t": -3.6,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "21:00",
+                "s": 34,
+                "c": 100,
+                "t": -4,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "22:00",
+                "s": 34,
+                "c": 100,
+                "t": -3.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "23:00",
+                "s": 33,
+                "c": 100,
+                "t": -3.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "00:00",
+                "s": 33,
+                "c": 100,
+                "t": -2.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "01:00",
+                "s": 33,
+                "c": 98,
+                "t": -2.3,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "02:00",
+                "s": 35,
+                "c": 95,
+                "t": -1.9,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "03:00",
+                "s": 37,
+                "c": 92,
+                "t": -1.8,
+                "p": 0,
+                "mu": true
+              },
+              {
+                "h": "04:00",
+                "s": 38,
+                "c": 89,
+                "t": -2.4,
+                "p": 0,
+                "mu": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "curated-taebaeksan-cheonjedan": {
+      "tempC": -5.9,
+      "feelsLikeC": -10.5,
+      "windMs": 3.2,
+      "precipMm": 0,
+      "snowfallCm": 0,
+      "precipTypeKo": "없음",
+      "precipTypeEn": "None",
+      "humidityPct": 97,
+      "conditionKo": "구름 조금",
+      "conditionEn": "Partly Cloudy",
+      "icon": "partly",
+      "provider": "Open-Meteo",
+      "providerEn": "Open-Meteo",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 2,
         "bortleLabelKo": "최상급 암흑하늘",
@@ -11745,20 +12234,20 @@
       }
     },
     "curated-anbandegi-stargazing": {
-      "tempC": -3.5,
-      "feelsLikeC": -7.6,
+      "tempC": -3.4,
+      "feelsLikeC": -7.5,
       "windMs": 2.6,
       "precipMm": 0,
       "snowfallCm": 0,
       "precipTypeKo": "없음",
       "precipTypeEn": "None",
-      "humidityPct": 96,
+      "humidityPct": 92,
       "conditionKo": "구름 조금",
       "conditionEn": "Partly Cloudy",
       "icon": "partly",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 2,
         "bortleLabelKo": "최상급 암흑하늘",
@@ -12144,17 +12633,17 @@
             "date": "2026-12-24",
             "dateLabelKo": "12/24(목)",
             "dateLabelEn": "Thu 12/24",
-            "timeRange": "01:00~04:00",
-            "score": 40,
-            "cloudPct": 89,
-            "tempC": -3.5,
+            "timeRange": "04:00~05:00",
+            "score": 44,
+            "cloudPct": 81,
+            "tempC": -4.3,
             "moonPct": 100,
             "moonEmoji": "🌕",
             "moonPhaseKo": "보름달",
             "moonPhaseEn": "Full Moon",
             "gradeKo": "흐림",
             "gradeEn": "Poor",
-            "bestSlotIdx": 5,
+            "bestSlotIdx": 8,
             "slots": [
               {
                 "h": "20:00",
@@ -12222,7 +12711,7 @@
               },
               {
                 "h": "04:00",
-                "s": 37,
+                "s": 44,
                 "c": 81,
                 "t": -4.3,
                 "p": 0,
@@ -12234,20 +12723,20 @@
       }
     },
     "curated-gyeongpo-beach-gangneung": {
-      "tempC": 2.4,
-      "feelsLikeC": -2.6,
-      "windMs": 6.2,
-      "precipMm": 1.1,
+      "tempC": 3.9,
+      "feelsLikeC": -1.7,
+      "windMs": 7.4,
+      "precipMm": 0.3,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 96,
+      "humidityPct": 90,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 6,
         "bortleLabelKo": "도심 외곽 하늘",
@@ -12723,20 +13212,20 @@
       }
     },
     "curated-anmok-coffee-street-beach": {
-      "tempC": 2.4,
-      "feelsLikeC": -2.6,
-      "windMs": 6.2,
-      "precipMm": 1.1,
+      "tempC": 3.9,
+      "feelsLikeC": -1.7,
+      "windMs": 7.4,
+      "precipMm": 0.3,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 96,
+      "humidityPct": 90,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 6,
         "bortleLabelKo": "도심 외곽 하늘",
@@ -13212,20 +13701,20 @@
       }
     },
     "curated-sokcho-beach-eye": {
-      "tempC": 2.9,
+      "tempC": 3.2,
       "feelsLikeC": -2.9,
-      "windMs": 7.6,
-      "precipMm": 0.1,
+      "windMs": 8.3,
+      "precipMm": 0.3,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 90,
+      "humidityPct": 92,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 6,
         "bortleLabelKo": "도심 외곽 하늘",
@@ -13701,20 +14190,20 @@
       }
     },
     "curated-naksan-beach-yangyang": {
-      "tempC": 2.3,
-      "feelsLikeC": -2.4,
-      "windMs": 5.2,
+      "tempC": 2.9,
+      "feelsLikeC": -2.3,
+      "windMs": 6.3,
       "precipMm": 0.1,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 88,
+      "humidityPct": 91,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -14190,20 +14679,20 @@
       }
     },
     "curated-yangyang-surfyy-beach": {
-      "tempC": 2.1,
-      "feelsLikeC": -2.3,
-      "windMs": 4.7,
-      "precipMm": 0.3,
+      "tempC": 3.4,
+      "feelsLikeC": -2.4,
+      "windMs": 7.6,
+      "precipMm": 0.2,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 94,
+      "humidityPct": 90,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -14679,20 +15168,20 @@
       }
     },
     "curated-jumunjin-breakwater": {
-      "tempC": 1.7,
-      "feelsLikeC": -3.1,
-      "windMs": 5.5,
-      "precipMm": 0.7,
+      "tempC": 3.2,
+      "feelsLikeC": -1.9,
+      "windMs": 6.4,
+      "precipMm": 0.1,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 96,
+      "humidityPct": 92,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 5,
         "bortleLabelKo": "교외 하늘",
@@ -15168,20 +15657,20 @@
       }
     },
     "curated-chuam-candlestick-rock": {
-      "tempC": 6.2,
-      "feelsLikeC": 0,
-      "windMs": 8.6,
-      "precipMm": 0.4,
+      "tempC": 5,
+      "feelsLikeC": 0.8,
+      "windMs": 4.7,
+      "precipMm": 0.7,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 78,
+      "humidityPct": 83,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 5,
         "bortleLabelKo": "교외 하늘",
@@ -15277,7 +15766,7 @@
               },
               {
                 "h": "03:00",
-                "s": 38,
+                "s": 46,
                 "c": 40,
                 "t": 5,
                 "p": 0,
@@ -15657,20 +16146,20 @@
       }
     },
     "curated-jeongdongjin-beach": {
-      "tempC": 4.5,
-      "feelsLikeC": 1.2,
-      "windMs": 2.8,
-      "precipMm": 1,
+      "tempC": 3.3,
+      "feelsLikeC": -2.2,
+      "windMs": 7.3,
+      "precipMm": 0.8,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 81,
+      "humidityPct": 96,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 5,
         "bortleLabelKo": "교외 하늘",
@@ -15750,7 +16239,7 @@
               },
               {
                 "h": "01:00",
-                "s": 45,
+                "s": 38,
                 "c": 53,
                 "t": 4.8,
                 "p": 0.1,
@@ -16146,20 +16635,20 @@
       }
     },
     "curated-goseong-beach-live": {
-      "tempC": 2.3,
-      "feelsLikeC": -2.8,
-      "windMs": 5.9,
-      "precipMm": 0.1,
+      "tempC": 2.5,
+      "feelsLikeC": -2.5,
+      "windMs": 6,
+      "precipMm": 0.2,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 89,
+      "humidityPct": 92,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -16199,7 +16688,7 @@
             "slots": [
               {
                 "h": "20:00",
-                "s": 49,
+                "s": 42,
                 "c": 58,
                 "t": 2.5,
                 "p": 0.1,
@@ -16635,20 +17124,20 @@
       }
     },
     "curated-ulsanbawi-misiryeong-live": {
-      "tempC": 0.2,
-      "feelsLikeC": -3.3,
+      "tempC": 0.4,
+      "feelsLikeC": -3,
       "windMs": 2.1,
-      "precipMm": 0,
+      "precipMm": 0.1,
       "snowfallCm": 0,
       "precipTypeKo": "비",
       "precipTypeEn": "Rain",
-      "humidityPct": 88,
+      "humidityPct": 91,
       "conditionKo": "비",
       "conditionEn": "Rain",
       "icon": "rain",
       "provider": "Open-Meteo",
       "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
+      "observedAt": "2026-12-20T13:30+09:00",
       "astro": {
         "bortle": 4,
         "bortleLabelKo": "외곽·리조트 하늘",
@@ -17115,495 +17604,6 @@
                 "s": 36,
                 "c": 85,
                 "t": -0.5,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "curated-odaesan-woljeongsa": {
-      "tempC": -0.3,
-      "feelsLikeC": -4.3,
-      "windMs": 2.9,
-      "precipMm": 0,
-      "snowfallCm": 0,
-      "precipTypeKo": "없음",
-      "precipTypeEn": "None",
-      "humidityPct": 85,
-      "conditionKo": "구름 조금",
-      "conditionEn": "Partly Cloudy",
-      "icon": "partly",
-      "provider": "Open-Meteo",
-      "providerEn": "Open-Meteo",
-      "observedAt": "2026-12-20T11:30+09:00",
-      "astro": {
-        "bortle": 3,
-        "bortleLabelKo": "시골 암흑하늘",
-        "bortleLabelEn": "Rural Dark Sky",
-        "tonightScore": 54,
-        "tonightGradeKo": "보통",
-        "tonightGradeEn": "Fair",
-        "tonightCloudPct": 63,
-        "tonightTimeRange": "02:00~05:00",
-        "moonPct": 86,
-        "moonEmoji": "🌔",
-        "moonPhaseKo": "상현망간달",
-        "moonPhaseEn": "Waxing Gibbous",
-        "bestWindow": {
-          "date": "2026-12-21",
-          "dateLabelKo": "12/21(월)",
-          "dateLabelEn": "Mon 12/21",
-          "timeRange": "04:00~05:00",
-          "score": 90
-        },
-        "nightlyForecast": [
-          {
-            "date": "2026-12-20",
-            "dateLabelKo": "12/20(일)",
-            "dateLabelEn": "Sun 12/20",
-            "timeRange": "02:00~05:00",
-            "score": 54,
-            "cloudPct": 63,
-            "tempC": -4.9,
-            "moonPct": 86,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 6,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 58,
-                "c": 45,
-                "t": -2.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 54,
-                "c": 52,
-                "t": -3.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 49,
-                "c": 64,
-                "t": -3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 46,
-                "c": 70,
-                "t": -3.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 37,
-                "c": 90,
-                "t": -3.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 46,
-                "c": 70,
-                "t": -4.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 56,
-                "c": 50,
-                "t": -4.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 58,
-                "c": 44,
-                "t": -5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 48,
-                "c": 96,
-                "t": -5.1,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-21",
-            "dateLabelKo": "12/21(월)",
-            "dateLabelEn": "Mon 12/21",
-            "timeRange": "04:00~05:00",
-            "score": 90,
-            "cloudPct": 4,
-            "tempC": -7.2,
-            "moonPct": 92,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "최적",
-            "gradeEn": "Prime",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 78,
-                "c": 2,
-                "t": -6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 77,
-                "c": 3,
-                "t": -6.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 79,
-                "c": 0,
-                "t": -6.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 78,
-                "c": 0,
-                "t": -6.7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 78,
-                "c": 0,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 78,
-                "c": 0,
-                "t": -7,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 76,
-                "c": 5,
-                "t": -6.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 76,
-                "c": 4,
-                "t": -7.1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 90,
-                "c": 4,
-                "t": -7.2,
-                "p": 0,
-                "mu": false
-              }
-            ]
-          },
-          {
-            "date": "2026-12-22",
-            "dateLabelKo": "12/22(화)",
-            "dateLabelEn": "Tue 12/22",
-            "timeRange": "20:00~23:00",
-            "score": 75,
-            "cloudPct": 5,
-            "tempC": -5,
-            "moonPct": 97,
-            "moonEmoji": "🌔",
-            "moonPhaseKo": "상현망간달",
-            "moonPhaseEn": "Waxing Gibbous",
-            "gradeKo": "좋음",
-            "gradeEn": "Good",
-            "bestSlotIdx": 0,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 77,
-                "c": 1,
-                "t": -4.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 75,
-                "c": 5,
-                "t": -5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 72,
-                "c": 10,
-                "t": -5.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 70,
-                "c": 14,
-                "t": -5.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 69,
-                "c": 17,
-                "t": -5.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 62,
-                "c": 32,
-                "t": -5.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 57,
-                "c": 43,
-                "t": -5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 48,
-                "c": 63,
-                "t": -4.4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 42,
-                "c": 77,
-                "t": -3.6,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-23",
-            "dateLabelKo": "12/23(수)",
-            "dateLabelEn": "Wed 12/23",
-            "timeRange": "04:00~05:00",
-            "score": 61,
-            "cloudPct": 32,
-            "tempC": -4,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "보통",
-            "gradeEn": "Fair",
-            "bestSlotIdx": 8,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 54,
-                "c": 48,
-                "t": -0.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 55,
-                "c": 48,
-                "t": -0.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 58,
-                "c": 41,
-                "t": -0.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 59,
-                "c": 38,
-                "t": -0.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 59,
-                "c": 36,
-                "t": -1,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 59,
-                "c": 37,
-                "t": -1.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 58,
-                "c": 39,
-                "t": -1.5,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 58,
-                "c": 39,
-                "t": -2.2,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 61,
-                "c": 32,
-                "t": -4,
-                "p": 0,
-                "mu": true
-              }
-            ]
-          },
-          {
-            "date": "2026-12-24",
-            "dateLabelKo": "12/24(목)",
-            "dateLabelEn": "Thu 12/24",
-            "timeRange": "01:00~04:00",
-            "score": 35,
-            "cloudPct": 95,
-            "tempC": -2,
-            "moonPct": 100,
-            "moonEmoji": "🌕",
-            "moonPhaseKo": "보름달",
-            "moonPhaseEn": "Full Moon",
-            "gradeKo": "흐림",
-            "gradeEn": "Poor",
-            "bestSlotIdx": 5,
-            "slots": [
-              {
-                "h": "20:00",
-                "s": 35,
-                "c": 98,
-                "t": -3.6,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "21:00",
-                "s": 34,
-                "c": 100,
-                "t": -4,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "22:00",
-                "s": 34,
-                "c": 100,
-                "t": -3.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "23:00",
-                "s": 33,
-                "c": 100,
-                "t": -3.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "00:00",
-                "s": 33,
-                "c": 100,
-                "t": -2.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "01:00",
-                "s": 33,
-                "c": 98,
-                "t": -2.3,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "02:00",
-                "s": 35,
-                "c": 95,
-                "t": -1.9,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "03:00",
-                "s": 37,
-                "c": 92,
-                "t": -1.8,
-                "p": 0,
-                "mu": true
-              },
-              {
-                "h": "04:00",
-                "s": 31,
-                "c": 89,
-                "t": -2.4,
                 "p": 0,
                 "mu": true
               }
