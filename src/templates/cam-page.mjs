@@ -271,6 +271,29 @@ export function renderCamPage({
       </div>`
     : '';
 
+  const astroObsTip = (() => {
+    const c = Number(astro.tonightCloudPct ?? 0);
+    const m = Number(astro.moonPct ?? 0);
+    if (c >= 30) {
+      return isEn
+        ? 'Heavy clouds limit stargazing tonight. Check the slider for a clearer hour.'
+        : '구름이 많아 별을 보기 어렵습니다. 구름이 걷히는 시간대를 확인해 보세요.';
+    }
+    if (m >= 70) {
+      return isEn
+        ? 'The bright moon washes out the Milky Way, but bright constellations and planets look crisp.'
+        : '달이 매우 밝아 은하수는 어렵지만, 밝은 별자리와 행성 관측에는 좋습니다.';
+    }
+    if (m >= 30) {
+      return isEn
+        ? 'Decent conditions. Aim for hours after moonset for sharper, darker skies.'
+        : '적당한 조건입니다. 월몰(달이 진 뒤) 시간대를 노리면 더 선명합니다.';
+    }
+    return isEn
+      ? 'Dark skies with minimal moonlight—ideal for Milky Way viewing and astrophotography.'
+      : '달빛 영향이 적은 최적의 밤하늘입니다. 은하수·별사진 출사에 추천합니다.';
+  })();
+
   const sliderBlockHtml = initialSlot
     ? `<div class="astro-slider-box">
         <div class="astro-slider-head">
@@ -279,8 +302,8 @@ export function renderCamPage({
           )}</span>
           <span id="page-slot-score" class="astro-slider-score">${
             isEn
-              ? `${initialSlot.s}/100 (${firstNight.gradeEn})`
-              : `${initialSlot.s}점 (${firstNight.gradeKo})`
+              ? `At this hour ${initialSlot.s} (${firstNight.gradeEn})`
+              : `이 시각 ${initialSlot.s}점 (${firstNight.gradeKo})`
           }</span>
         </div>
         <input id="page-astro-range" class="astro-range-input" type="range" min="0" max="${
@@ -321,8 +344,8 @@ export function renderCamPage({
         }</strong>
         <span class="astro-score-pill">${
           isEn
-            ? `Tonight ${astro.tonightScore}/100 (${astro.tonightGradeEn})`
-            : `오늘 밤 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+            ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
+            : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
         }</span>
       </div>
       <div class="astro-meta-row">
@@ -336,6 +359,7 @@ export function renderCamPage({
           isEn ? `Night Clouds ${astro.tonightCloudPct}%` : `야간 구름량 ${astro.tonightCloudPct}%`
         }</span>
       </div>
+      <p class="astro-obs-tip">💡 ${escapeHtml(astroObsTip)}</p>
       <div class="astro-best-window">
         ${
           isEn

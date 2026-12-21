@@ -1038,6 +1038,29 @@
     return isEn ? 'Poor' : '흐림';
   }
 
+  function getAstroObsTip(cloudPct, moonPct) {
+    const c = Number(cloudPct ?? 0);
+    const m = Number(moonPct ?? 0);
+    if (c >= 30) {
+      return isEn
+        ? 'Heavy clouds limit stargazing tonight. Check the slider for a clearer hour.'
+        : '구름이 많아 별을 보기 어렵습니다. 구름이 걷히는 시간대를 확인해 보세요.';
+    }
+    if (m >= 70) {
+      return isEn
+        ? 'The bright moon washes out the Milky Way, but bright constellations and planets look crisp.'
+        : '달이 매우 밝아 은하수는 어렵지만, 밝은 별자리와 행성 관측에는 좋습니다.';
+    }
+    if (m >= 30) {
+      return isEn
+        ? 'Decent conditions. Aim for hours after moonset for sharper, darker skies.'
+        : '적당한 조건입니다. 월몰(달이 진 뒤) 시간대를 노리면 더 선명합니다.';
+    }
+    return isEn
+      ? 'Dark skies with minimal moonlight—ideal for Milky Way viewing and astrophotography.'
+      : '달빛 영향이 적은 최적의 밤하늘입니다. 은하수·별사진 출사에 추천합니다.';
+  }
+
   function renderSeasonHtml(cam) {
     const seasonText = isEn ? cam.bestSeasonEn || cam.bestSeason : cam.bestSeason;
     if (!seasonText) return '';
@@ -1086,8 +1109,8 @@
     }
     if (scoreEl) {
       scoreEl.textContent = isEn
-        ? `${slot.s}/100 (${gradeLabel(slot.s)})`
-        : `${slot.s}점 (${gradeLabel(slot.s)})`;
+        ? `At this hour ${slot.s} (${gradeLabel(slot.s)})`
+        : `이 시각 ${slot.s}점 (${gradeLabel(slot.s)})`;
     }
     if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
     if (tempEl) tempEl.textContent = `${slot.t}°C`;
@@ -1156,8 +1179,8 @@
           }</strong>
           <span class="astro-score-pill">${
             isEn
-              ? `${astro.tonightScore}/100 · ${astro.tonightGradeEn}`
-              : `오늘 밤 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+              ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
+              : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
           }</span>
         </div>
         <div class="astro-meta-row">
@@ -1167,6 +1190,7 @@
           }</span>
           <span>☁️ ${isEn ? `Clouds ${astro.tonightCloudPct}%` : `구름 ${astro.tonightCloudPct}%`}</span>
         </div>
+        <p class="astro-obs-tip">💡 ${escapeHtml(getAstroObsTip(astro.tonightCloudPct, astro.moonPct))}</p>
       </div>
     `;
   }
@@ -1203,8 +1227,8 @@
           }</strong>
           <span class="astro-score-pill">${
             isEn
-              ? `${astro.tonightScore}/100 · ${astro.tonightGradeEn}`
-              : `오늘 밤 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+              ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
+              : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
           }</span>
         </div>
         <div class="astro-meta-row">
@@ -1214,6 +1238,7 @@
           }</span>
           <span>☁️ ${isEn ? `Clouds ${astro.tonightCloudPct}%` : `구름 ${astro.tonightCloudPct}%`}</span>
         </div>
+        <p class="astro-obs-tip">💡 ${escapeHtml(getAstroObsTip(astro.tonightCloudPct, astro.moonPct))}</p>
         ${
           best
             ? `<div class="astro-best-window">${

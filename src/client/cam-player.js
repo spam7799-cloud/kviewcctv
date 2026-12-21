@@ -249,8 +249,8 @@
     }
     if (scoreEl) {
       scoreEl.textContent = isEn
-        ? `${slot.s}/100 (${gradeText(slot.s)})`
-        : `${slot.s}점 (${gradeText(slot.s)})`;
+        ? `At this hour ${slot.s} (${gradeText(slot.s)})`
+        : `이 시각 ${slot.s}점 (${gradeText(slot.s)})`;
     }
     if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
     if (tempEl) tempEl.textContent = `${slot.t}°C`;

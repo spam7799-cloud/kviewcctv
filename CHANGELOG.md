@@ -4,6 +4,14 @@
 
 ---
 
+## [v0.4.1] - 2026-12-21 (별보기 점수 라벨 명확화 및 달 밝기·구름량 기반 한 줄 관측 팁 추가)
+
+### [수정]
+- **별보기 점수 라벨 명확화 (KO/EN):** 상단 배지를 **`오늘 밤 평균 N점` / `Tonight Avg N`**, 시간대 슬라이더 점수를 **`이 시각 N점` / `At this hour N`**으로 구분해 야간 평균 점수와 단일 시각 점수 간 차이를 직관적으로 이해할 수 있게 개선 (`src/client/map-app.js`, `src/templates/cam-page.mjs`, `src/client/cam-player.js`)
+- **조건별 한 줄 관측 팁 자동 노출 (KO/EN):** 야간 구름량(30% 기준)과 달 밝기(30%/70% 기준)에 따라 4단계 맞춤 관측 코멘트(`.astro-obs-tip`)를 지도 드로어 및 상세 페이지 별보기 카드에 표시 (`src/client/map-app.js`, `src/templates/cam-page.mjs`, `src/styles/main.css`)
+
+---
+
 ## [v0.4.0] - 2026-12-21 (애드센스 심사 대비 고품질 가이드 허브 및 5종 정적 가이드 KO/EN 추가)
 
 ### [추가]
