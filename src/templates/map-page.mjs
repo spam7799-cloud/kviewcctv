@@ -261,7 +261,12 @@ export function renderMapPage({
             <span class="brand-mark" aria-hidden="true">GW</span>
             <span>${isEn ? 'Gangwon Live' : '강원 라이브'}</span>
           </div>
-          <a class="lang-switch" href="${isEn ? '/' : '/en/'}">${isEn ? '한국어' : 'EN'}</a>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a class="lang-switch" href="${isEn ? '/en/guide/' : '/guide/'}">${
+              isEn ? 'Guides' : '가이드'
+            }</a>
+            <a class="lang-switch" href="${isEn ? '/' : '/en/'}">${isEn ? '한국어' : 'EN'}</a>
+          </div>
         </div>
 
         <div class="hero-inner">

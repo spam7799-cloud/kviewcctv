@@ -90,6 +90,9 @@ export function renderLayout({
         <span>${escapeHtml(brandName)}</span>
       </a>
       <div class="header-meta">
+        <a class="header-guide-link" href="${isEn ? '/en/guide/' : '/guide/'}">${
+          isEn ? 'Guides' : '가이드'
+        }</a>
         <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(
           liveLabel
         )}</span>
@@ -112,6 +115,7 @@ export function renderLayout({
         }
       </div>
       <nav class="footer-links" aria-label="${isEn ? 'Site information' : '사이트 안내'}">
+        <a href="${isEn ? '/en/guide/' : '/guide/'}">${isEn ? 'Guides' : '가이드'}</a>
         <a href="${isEn ? '/en/about/' : '/about/'}">${isEn ? 'About & Sources' : '서비스 소개'}</a>
         <a href="${isEn ? '/en/privacy/' : '/privacy/'}">${isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
         <a href="${isEn ? '/en/terms/' : '/terms/'}">${isEn ? 'Terms of Service' : '이용약관'}</a>

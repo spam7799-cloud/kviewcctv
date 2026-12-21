@@ -19,6 +19,11 @@ import { renderMapPage } from '../src/templates/map-page.mjs';
 import { renderCamPage } from '../src/templates/cam-page.mjs';
 import { renderLayout } from '../src/templates/layout.mjs';
 import { renderInfoPage } from '../src/templates/info-pages.mjs';
+import {
+  GUIDE_SLUGS,
+  renderGuideArticlePage,
+  renderGuideHubPage,
+} from '../src/templates/guide-page.mjs';
 
 const INFO_PAGE_KEYS = ['about', 'privacy', 'terms'];
 
@@ -78,6 +83,29 @@ function buildSitemapXml(cameras, lastmod) {
       { hreflang: 'x-default', href: `${SITE_URL}/` },
     ],
   });
+
+  // 가이드 허브 및 5개 가이드 페이지 (KO & EN)
+  const guideHubKo = `${SITE_URL}/guide/`;
+  const guideHubEn = `${SITE_URL}/en/guide/`;
+  const guideHubAlts = [
+    { hreflang: 'ko', href: guideHubKo },
+    { hreflang: 'en', href: guideHubEn },
+    { hreflang: 'x-default', href: guideHubKo },
+  ];
+  urls.push({ loc: guideHubKo, lastmod, changefreq: 'weekly', priority: '0.85', alternates: guideHubAlts });
+  urls.push({ loc: guideHubEn, lastmod, changefreq: 'weekly', priority: '0.85', alternates: guideHubAlts });
+
+  for (const slug of GUIDE_SLUGS) {
+    const gKo = `${SITE_URL}/guide/${slug}/`;
+    const gEn = `${SITE_URL}/en/guide/${slug}/`;
+    const gAlts = [
+      { hreflang: 'ko', href: gKo },
+      { hreflang: 'en', href: gEn },
+      { hreflang: 'x-default', href: gKo },
+    ];
+    urls.push({ loc: gKo, lastmod, changefreq: 'weekly', priority: '0.85', alternates: gAlts });
+    urls.push({ loc: gEn, lastmod, changefreq: 'weekly', priority: '0.85', alternates: gAlts });
+  }
 
   // 기본 안내·정책 페이지 (about / privacy / terms, KO & EN)
   for (const key of INFO_PAGE_KEYS) {
@@ -303,6 +331,8 @@ async function main() {
       .slice(0, limit);
   }
 
+  const enFeaturedCameras = enrichedCameras.filter((c) => c.isFeaturedEn);
+
   for (const cam of enrichedCameras) {
     const nearest = findNearestCameras(cam, enrichedCameras, 4);
     const recommendedSpots = pickRecommendedSpots(cam, enrichedCameras, weatherById, 3);
@@ -327,14 +357,16 @@ async function main() {
     koPages += 1;
 
     if (cam.isFeaturedEn) {
+      const nearestEn = findNearestCameras(cam, enFeaturedCameras, 4);
+      const recommendedEn = pickRecommendedSpots(cam, enFeaturedCameras, weatherById, 3);
       await writeHtml(
         `en/cam/${cam.slug}/index.html`,
         renderCamPage({
           lang: 'en',
           cam,
           weather,
-          nearestCameras: nearest,
-          recommendedSpots,
+          nearestCameras: nearestEn,
+          recommendedSpots: recommendedEn,
           weatherById,
           onlineCount,
           totalCount,
@@ -347,7 +379,62 @@ async function main() {
     }
   }
 
-  // 3. 애드센스 심사 대비 기본 안내·정책 페이지 (KO & EN: about / privacy / terms)
+  // 3-A. SEO 가이드 허브 및 5종 가이드 페이지 (KO & EN 총 12개)
+  const guideUpdatedIso = weatherPayload.updatedAt || new Date().toISOString();
+  await writeHtml(
+    'guide/index.html',
+    renderGuideHubPage({
+      lang: 'ko',
+      cameras: enrichedCameras,
+      onlineCount,
+      totalCount,
+      siteUrl: SITE_URL,
+      adsenseClientId: ADSENSE_CLIENT_ID,
+    })
+  );
+  await writeHtml(
+    'en/guide/index.html',
+    renderGuideHubPage({
+      lang: 'en',
+      cameras: enrichedCameras,
+      onlineCount,
+      totalCount,
+      siteUrl: SITE_URL,
+      adsenseClientId: ADSENSE_CLIENT_ID,
+    })
+  );
+  for (const slug of GUIDE_SLUGS) {
+    await writeHtml(
+      `guide/${slug}/index.html`,
+      renderGuideArticlePage({
+        slug,
+        lang: 'ko',
+        cameras: enrichedCameras,
+        weatherById,
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+        updatedIso: guideUpdatedIso,
+      })
+    );
+    await writeHtml(
+      `en/guide/${slug}/index.html`,
+      renderGuideArticlePage({
+        slug,
+        lang: 'en',
+        cameras: enrichedCameras,
+        weatherById,
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+        updatedIso: guideUpdatedIso,
+      })
+    );
+  }
+
+  // 3-B. 애드센스 심사 대비 기본 안내·정책 페이지 (KO & EN: about / privacy / terms)
   for (const pageKey of INFO_PAGE_KEYS) {
     await writeHtml(
       `${pageKey}/index.html`,
@@ -398,7 +485,9 @@ async function main() {
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
 
   console.log(
-    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 안내/정책 6개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
+    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 가이드 ${
+      (GUIDE_SLUGS.length + 1) * 2
+    }개, 안내/정책 6개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
       VWORLD_API_KEY ? 'VWorld + OSM 자동 폴백' : 'OpenStreetMap 폴백'
     })`
   );

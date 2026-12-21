@@ -4,6 +4,25 @@
 
 ---
 
+## [v0.4.0] - 2026-12-21 (애드센스 심사 대비 고품질 가이드 허브 및 5종 정적 가이드 KO/EN 추가)
+
+### [추가]
+- **가이드 허브(`/guide/`, `/en/guide/`) 및 5종 정적 가이드(KO/EN 총 12개 페이지) 구축** (`src/templates/guide-page.mjs`, `scripts/build.mjs`):
+  1. `한국 별보기 성지 TOP 9 완벽 가이드` (`/guide/korea-stargazing-top9/`)
+  2. `강원도 겨울 운전·폭설 결빙 주의 구간 가이드` (`/guide/gangwon-winter-driving/`)
+  3. `Bortle 등급(빛공해)이란? 별보기 점수 100점 읽는 법` (`/guide/bortle-scale-guide/`)
+  4. `동해안 일출·해변·서핑 실시간 뷰 가이드` (`/guide/east-coast-sunrise-surfing/`)
+  5. `강원도 주요 스키장 실시간 설경 & 접근 도로 체크 가이드` (`/guide/gangwon-ski-season/`)
+- 각 가이드에 소제목(`h2`/`h3`), 비교 요약 표, 체크리스트, 실시간 기상·별보기 점수가 연동된 관련 거점(`/cam/{slug}/`) 카드 링크 5~9개, `Article` JSON-LD, `canonical` 및 상호 `hreflang`(`ko`/`en`/`x-default`) 자동 생성
+- `sitemap.xml`에 `/guide/`, `/en/guide/` 및 5종 가이드 KO/EN URL 12개 자동 포함
+
+### [수정]
+- 헤더·푸터·시작화면 상단에 **`가이드` / `Guides`** 네비게이션 링크 추가 (`src/templates/layout.mjs`, `src/templates/map-page.mjs`)
+- 모든 거점 상세 페이지(`/cam/{slug}/`, `/en/cam/{slug}/`) 하단에 거점 성격에 맞는 추천 가이드 배너를 역방향 연결 (`src/templates/cam-page.mjs`)
+- 가이드 전용 에디토리얼 스타일(표·체크리스트·허브 그리드·상세 배너) 추가 (`src/styles/main.css`)
+
+---
+
 ## [v0.3.9] - 2026-12-21 (전국 별보기 성지 8곳 확장 및 방문당 페이지뷰·내부 이동 UX 개선)
 
 ### [추가]

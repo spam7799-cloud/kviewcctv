@@ -6,6 +6,7 @@
  */
 
 import { escapeHtml, renderLayout } from './layout.mjs';
+import { getRecommendedGuideForCam } from './guide-page.mjs';
 import { buildFallbackAstro } from '../../scripts/lib/astro.mjs';
 
 const CATEGORY_LABELS = {
@@ -70,6 +71,16 @@ export function renderCamPage({
     : isEn
       ? 'Open-Meteo'
       : '기상청 / Open-Meteo';
+
+  const sourceAttributionLabel = isEn
+    ? displayKind === 'its'
+      ? 'MOLIT ITS Open API (Korea Road Traffic)'
+      : displayKind === 'live_embed'
+        ? 'Official YouTube Live Stream & KMA Weather'
+        : displayKind === 'official_link'
+          ? 'Official Resort Webcam & KMA Weather'
+          : 'KMA Live Weather & Dark-Sky Observation Point'
+    : cam.sourceAttribution;
 
   // 별보기·빛공해(Bortle) & 향후 5일 최적 시간대 메타 계산
   const astro =
@@ -335,10 +346,21 @@ export function renderCamPage({
       <div class="astro-5day-grid">${astro5DayHtml}</div>
       ${sliderBlockHtml}
       ${seasonBlockHtml}
-      <script id="page-astro-data" type="application/json">${JSON.stringify(nights).replace(
-        /</g,
-        '\\u003c'
-      )}</script>
+      <script id="page-astro-data" type="application/json">${JSON.stringify(
+        isEn
+          ? nights.map((n) => ({
+              date: n.date,
+              dateLabelEn: n.dateLabelEn,
+              score: n.score,
+              gradeEn: n.gradeEn,
+              timeRange: n.timeRange,
+              moonPct: n.moonPct,
+              moonEmoji: n.moonEmoji,
+              bestSlotIdx: n.bestSlotIdx,
+              slots: n.slots,
+            }))
+          : nights
+      ).replace(/</g, '\\u003c')}</script>
     </section>`;
 
   const canInline = (displayKind === 'its' || isLiveEmbed) && cam.playbackSupport === 'inline';
@@ -434,6 +456,21 @@ export function renderCamPage({
         </div>
       </div>`;
 
+  const recGuide = getRecommendedGuideForCam(cam);
+  const recGuideHref = isEn ? `/en/guide/${recGuide.slug}/` : `/guide/${recGuide.slug}/`;
+  const recGuideBannerHtml = `
+    <section class="cam-guide-banner" aria-label="${isEn ? 'Recommended Travel Guide' : '관련 추천 가이드'}">
+      <div class="cam-guide-banner__text">
+        <span class="badge badge--spot">${escapeHtml(isEn ? recGuide.badgeEn : recGuide.badgeKo)}</span>
+        <strong>${escapeHtml(isEn ? recGuide.titleEn : recGuide.titleKo)}</strong>
+        <p>${escapeHtml(isEn ? recGuide.descEn : recGuide.descKo)}</p>
+      </div>
+      <a class="btn btn-primary" href="${escapeHtml(recGuideHref)}">${
+        isEn ? 'Read Field Guide →' : '가이드 보기 →'
+      }</a>
+    </section>
+  `;
+
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -512,7 +549,7 @@ export function renderCamPage({
 
         <div style="margin-top:16px;font-size:0.82rem;color:#64748b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
           <span>${isEn ? 'Coordinates' : '위치 좌표'}: ${cam.lat}, ${cam.lng} (KMA Grid ${cam.weatherGrid?.nx ?? '-'}, ${cam.weatherGrid?.ny ?? '-'})</span>
-          <span>${isEn ? 'Source' : '출처'}: ${escapeHtml(cam.sourceAttribution)}</span>
+          <span>${isEn ? 'Source' : '출처'}: ${escapeHtml(sourceAttributionLabel)}</span>
         </div>
       </article>
 
@@ -539,7 +576,7 @@ export function renderCamPage({
             ${
               isEn
                 ? `Last check: ${escapeHtml(cam.lastChecked)}. Source: ${escapeHtml(
-                    cam.sourceAttribution
+                    sourceAttributionLabel
                   )}. Weather: ${escapeHtml(weatherProvider)} & Open-Meteo 5-day night forecast.`
                 : `최근 자동 점검: ${escapeHtml(cam.lastChecked)} · 출처: ${escapeHtml(
                     cam.sourceAttribution
@@ -549,6 +586,8 @@ export function renderCamPage({
         </div>
       </aside>
     </div>
+
+    ${recGuideBannerHtml}
 
     ${
       recommendedHtml
@@ -642,7 +681,7 @@ export function renderCamPage({
       },
       publisher: {
         '@type': 'Organization',
-        name: cam.sourceAttribution,
+        name: sourceAttributionLabel,
       },
     });
   }
