@@ -4,6 +4,22 @@
 
 ---
 
+## [v0.3.9] - 2026-12-21 (전국 별보기 성지 8곳 확장 및 방문당 페이지뷰·내부 이동 UX 개선)
+
+### [추가]
+- **전국 별보기 성지 `stargazing_only` 8곳 추가** (`data/curated-sources.json`, 기존 안반데기 포함 총 9개 전국 별보기 성지):
+  - 경북 영양 반딧불이 생태공원(`gyeongbuk`, Bortle 1), 경남 합천 황매산 정상·오토캠핑장(`gyeongnam`, Bortle 2), 충북 단양 소백산 연화봉(`chungbuk`, Bortle 2), 전북 무주 덕유산 설천봉(`jeonbuk`, Bortle 2), 제주 1100고지 휴게소(`jeju`, Bortle 2), 강원 태백 함백산 만항재(`gangwon`, Bortle 2), 강원 횡성 태기산 정상부(`gangwon`, Bortle 2), 강원 인제 조경동·아침가리(`gangwon`, Bortle 1)
+  - 영문명(`titleEn`/`nameEn`), 영문 추천 시즌(`bestSeasonEn`), 영문 지역명(`subRegionEn`) 완비 및 좌상단 전국 시/도 지역 필터 자동 노출(`전체`/`강원`/`경북`/`경남`/`충북`/`전북`/`제주`)
+- **상세 페이지 내부 순환 섹션 추가** (`scripts/build.mjs`, `src/templates/cam-page.mjs`):
+  - 모든 `/cam/{slug}/` 및 `/en/cam/{slug}/` 하단에 오늘 밤 별보기 점수 상위 **`✨ 같은 지역·주변 추천 명소 3곳`** 카드 리스트 자동 생성
+
+### [수정]
+- **지도 드로어 내부 클릭 CTA 강화** (`src/client/map-app.js`, `src/styles/main.css`):
+  - 드로어 상단·하단에 `상세 예보 · 5일 별보기 타임 보기 →` (`View Full 5-Day Forecast →`) CTA 배치
+  - 전국 지도를 부드럽게 탐색할 수 있도록 `minZoom: 6` 확장 및 강원 외 시/도 선택 시 별보기 밤하늘 모드 자동 전환 적용
+
+---
+
 ## [v0.3.8] - 2026-12-21 (INP 200ms 이하 달성을 위한 지도 인터랙션·CSS 페인트 성능 최적화)
 
 ### [수정]

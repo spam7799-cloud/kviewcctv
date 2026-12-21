@@ -120,7 +120,7 @@
   const map = L.map('cctv-map', {
     center: [37.75, 128.42],
     zoom: 9,
-    minZoom: 8,
+    minZoom: 6,
     maxZoom: 18,
     zoomControl: false, // 우하단 애플 스타일 플로팅 줌 버튼 사용
   });
@@ -1286,11 +1286,15 @@
         cam.elevationM !== null && cam.elevationM !== undefined
           ? `<span>${escapeHtml(TEXT.elevation)} ${cam.elevationM}m</span>`
           : '';
+      const detailHref =
+        isEn && cam.isFeaturedEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
       drawerSub.innerHTML = `${statusBadge} <span class="badge badge--cat">${getCategoryEmoji(
         cam.category
       )} ${escapeHtml(TEXT[cam.category] || cam.category)}</span> <span>${escapeHtml(
         region
-      )}</span> ${elevText}`;
+      )}</span> ${elevText} <a class="drawer-top-cta" href="${escapeHtml(detailHref)}">${
+        isEn ? 'View Full 5-Day Forecast →' : '상세 예보 · 5일 별보기 타임 보기 →'
+      }</a>`;
     }
 
     if (drawerWeather) {
@@ -1336,7 +1340,7 @@
     if (drawerActions) {
       drawerActions.innerHTML = `
         <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(detailHref)}">
-          ${escapeHtml(TEXT.openDetail)} &rarr;
+          ${isEn ? 'View Full 5-Day Forecast' : '상세 예보 · 5일 별보기 타임 보기'} &rarr;
         </a>
       `;
     }
@@ -1393,7 +1397,16 @@
     document.querySelectorAll('[data-region-chip]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-region-chip') === activeRegion);
     });
+    // 강원도 외 전국 별보기 성지 선택 시 카툰(강원 전용) 모드라면 별보기 밤하늘 모드로 자동 전환
+    const shouldSwitchToAstro =
+      activeRegion !== 'all' && activeRegion !== 'gangwon' && currentBaseKey === 'cartoon';
+    if (shouldSwitchToAstro) {
+      applyModeClassesImmediate('stargazing');
+    }
     yieldToNextPaint(() => {
+      if (shouldSwitchToAstro) {
+        applyBaseLayerSwitch('stargazing');
+      }
       const meta = (config.regions || []).find((r) => r.code === activeRegion);
       if (meta && Array.isArray(meta.center)) {
         map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });

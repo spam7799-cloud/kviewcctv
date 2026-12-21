@@ -284,8 +284,28 @@ async function main() {
   let koPages = 0;
   let enPages = 0;
 
+  function pickRecommendedSpots(targetCam, allList, weatherLookup, limit = 3) {
+    const others = allList.filter((c) => c.id !== targetCam.id && c.status === 'online');
+    const sameRegion = others.filter((c) => c.region === targetCam.region);
+    const pool = sameRegion.length >= limit ? sameRegion : others;
+    return [...pool]
+      .sort((a, b) => {
+        const sameA = a.region === targetCam.region ? 1 : 0;
+        const sameB = b.region === targetCam.region ? 1 : 0;
+        if (sameA !== sameB) return sameB - sameA;
+        const scoreA = weatherLookup[a.id]?.astro?.tonightScore ?? 0;
+        const scoreB = weatherLookup[b.id]?.astro?.tonightScore ?? 0;
+        if (scoreA !== scoreB) return scoreB - scoreA;
+        const bortleA = a.bortle ?? 5;
+        const bortleB = b.bortle ?? 5;
+        return bortleA - bortleB;
+      })
+      .slice(0, limit);
+  }
+
   for (const cam of enrichedCameras) {
     const nearest = findNearestCameras(cam, enrichedCameras, 4);
+    const recommendedSpots = pickRecommendedSpots(cam, enrichedCameras, weatherById, 3);
     const weather = weatherById[cam.id] || null;
 
     await writeHtml(
@@ -295,6 +315,7 @@ async function main() {
         cam,
         weather,
         nearestCameras: nearest,
+        recommendedSpots,
         weatherById,
         onlineCount,
         totalCount,
@@ -313,6 +334,7 @@ async function main() {
           cam,
           weather,
           nearestCameras: nearest,
+          recommendedSpots,
           weatherById,
           onlineCount,
           totalCount,

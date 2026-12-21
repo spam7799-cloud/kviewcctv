@@ -18,6 +18,7 @@ export function renderCamPage({
   cam,
   weather,
   nearestCameras,
+  recommendedSpots = [],
   weatherById,
   onlineCount,
   totalCount,
@@ -182,6 +183,35 @@ export function renderCamPage({
         <div class="cam-card-meta">
           <span>${escapeHtml(nearTemp)}</span>
           ${nearBadge}
+        </div>
+      </a>`;
+    })
+    .join('');
+
+  const recommendedHtml = recommendedSpots
+    .map((spot) => {
+      const sw = weatherById[spot.id];
+      const spotHref =
+        isEn && spot.isFeaturedEn ? `/en/cam/${spot.slug}/` : `/cam/${spot.slug}/`;
+      const spotName = isEn ? spot.titleEn : spot.titleKo;
+      const spotSub = isEn
+        ? spot.subRegionEn || spot.regionEn || spot.region
+        : spot.subRegion || spot.region;
+      const spotTemp = sw ? `${sw.tempC}°C` : '-';
+      const spotBortle = sw?.astro?.bortle ?? spot.bortle ?? 4;
+      const spotScore = sw?.astro?.tonightScore ?? '-';
+      return `
+      <a class="cam-card" href="${escapeHtml(spotHref)}">
+        <div class="cam-card-meta">
+          <span>${escapeHtml(spotSub)}</span>
+          <span class="badge badge--spot">✨ B${spotBortle} · ${spotScore}${isEn ? '/100' : '점'}</span>
+        </div>
+        <h3 class="cam-card-title">${escapeHtml(spotName)}</h3>
+        <div class="cam-card-meta">
+          <span>${escapeHtml(spotTemp)}</span>
+          <span style="font-size:0.78rem;font-weight:700;color:#0071e3;">${
+            isEn ? 'View 5-Day Forecast →' : '5일 예보 보기 →'
+          }</span>
         </div>
       </a>`;
     })
@@ -519,6 +549,26 @@ export function renderCamPage({
         </div>
       </aside>
     </div>
+
+    ${
+      recommendedHtml
+        ? `<section style="margin-top:36px;" aria-labelledby="recommended-heading">
+      <h2 id="recommended-heading" class="section-heading">
+        ${isEn ? '✨ Top 3 Recommended Spots (Same Region & Nearby)' : '✨ 같은 지역·주변 추천 명소 3곳'}
+      </h2>
+      <p class="section-desc">
+        ${
+          isEn
+            ? 'Highest-scoring stargazing and live weather destinations to explore next.'
+            : '오늘 밤 별보기 점수와 관측 조건이 좋은 주변 추천 명소를 이어서 확인해 보세요.'
+        }
+      </p>
+      <div class="cam-grid">
+        ${recommendedHtml}
+      </div>
+    </section>`
+        : ''
+    }
 
     <section style="margin-top:36px;" aria-labelledby="nearby-heading">
       <h2 id="nearby-heading" class="section-heading">
