@@ -4,6 +4,22 @@
 
 ---
 
+## [v0.3.8] - 2026-12-21 (INP 200ms 이하 달성을 위한 지도 인터랙션·CSS 페인트 성능 최적화)
+
+### [수정]
+- **지도 모드·필터 클릭 즉각 반응 및 메인 스레드 양보** (`src/client/map-app.js`):
+  - `yieldToNextPaint()`(`requestAnimationFrame` + `setTimeout(..., 0)`)를 도입해 카툰/별보기/실제 모드 스위치 및 지역·카테고리·거점 유형 필터 클릭 시 버튼 활성 UI가 먼저 페인트된 뒤 Leaflet 레이어·마커·오버레이 작업을 다음 프레임으로 양보
+  - 마커 캐시(`markerCache`) + `#cctv-map.map-tone--stargazing` CSS 토글(`.pill-mode-normal` / `.pill-mode-astro`)로 모드 전환 시 81개 마커 재생성(0회) 제거, 필터 전환 시 `clusterGroup.addLayers()` 일괄 추가 및 `chunkedLoading: true` 적용
+  - Bortle 1~3 오버레이 그룹 지역별 캐싱, `clusterGroup` 단일 위임 클릭 리스너(81개 → 1개), `resize` `{ passive: true }` + 디바운스 적용
+- **마커 클릭 & 드로어 2단계 렌더링** (`src/client/map-app.js`):
+  - 마커 클릭 시 드로어 뼈대(제목·배지·현재 기온·오늘 밤 별보기 점수)를 즉시 페인트하고, 5일 예보 리스트·시간대 슬라이더·시즌 바·스트림 마운트는 `requestAnimationFrame` 이후에 채워 클릭 지연 최소화
+  - `drawerAstro` 날짜/슬라이더 이벤트 리스너를 단일 위임 리스너로 통합해 중복 등록 제거
+- **CSS 페인트·GPU 합성 부하 축소** (`src/styles/main.css`):
+  - `.bortle-halo` 순수 `radial-gradient` + `contain: layout paint style` + `pointer-events: none` 정리, `.stargazing-legend`에 `pointer-events: none` 및 `opacity`/`transform` 전환 적용
+  - 슬라이딩 드로어(`.cam-drawer`), 클러스터(`.glass-cluster`), 히어로 오버레이(`.hero-overlay`)의 과도한 `backdrop-filter: blur(22px)`·`box-shadow` 및 타일 `filter` 트랜지션을 경량화하고, 드로어 개폐 애니메이션을 `translate3d` + `opacity` 전용으로 최적화
+
+---
+
 ## [v0.3.7] - 2026-12-19 (대표 공식 라이브·웹캠 추가, 자동 헬스체크·폴백 및 상단 퀵 필터 도입)
 
 ### [추가]

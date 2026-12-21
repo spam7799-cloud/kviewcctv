@@ -198,51 +198,78 @@
   let lastRealTileKey = hasVworldKey ? 'vworldBase' : 'osm';
   let activeBaseLayer = cartoonOverlay.addTo(map);
   const bortleOverlayGroup = L.layerGroup();
+  let bortleBuiltRegion = null;
+  let pendingYieldTimer = null;
+  let pendingYieldRaf = null;
+
+  /**
+   * 클릭 직후 버튼 활성(Active) UI가 먼저 페인트되도록 무거운 작업을 다음 프레임으로 양보한다.
+   */
+  function yieldToNextPaint(task) {
+    if (pendingYieldRaf !== null) {
+      cancelAnimationFrame(pendingYieldRaf);
+      pendingYieldRaf = null;
+    }
+    if (pendingYieldTimer !== null) {
+      clearTimeout(pendingYieldTimer);
+      pendingYieldTimer = null;
+    }
+    pendingYieldRaf = requestAnimationFrame(() => {
+      pendingYieldRaf = null;
+      pendingYieldTimer = setTimeout(() => {
+        pendingYieldTimer = null;
+        task();
+      }, 0);
+    });
+  }
 
   const starfieldVeil = document.getElementById('starfield-veil');
   const stargazingLegend = document.getElementById('stargazing-legend');
 
-  function renderBortleOverlays() {
-    bortleOverlayGroup.clearLayers();
+  function renderBortleOverlays(forceRebuild = false) {
     if (!isStargazingMode) {
       if (map.hasLayer(bortleOverlayGroup)) map.removeLayer(bortleOverlayGroup);
       return;
     }
 
-    const darkSpots = allCameras.filter(
-      (cam) =>
-        (activeRegion === 'all' || cam.region === activeRegion) &&
-        (Number(cam.bortle || 9) <= 3 || Boolean(cam.stargazingSpot))
-    );
+    if (forceRebuild || bortleBuiltRegion !== activeRegion) {
+      bortleOverlayGroup.clearLayers();
+      const darkSpots = allCameras.filter(
+        (cam) =>
+          (activeRegion === 'all' || cam.region === activeRegion) &&
+          (Number(cam.bortle || 9) <= 3 || Boolean(cam.stargazingSpot))
+      );
 
-    for (const cam of darkSpots) {
-      const isPrime = Number(cam.bortle || 4) <= 2;
-      // 1) Leaflet L.circle 암흑하늘 구역
-      L.circle([cam.lat, cam.lng], {
-        radius: isPrime ? 15500 : 11000,
-        color: isPrime ? '#fde047' : '#818cf8',
-        weight: 1.2,
-        opacity: isPrime ? 0.55 : 0.4,
-        dashArray: '4 6',
-        fillColor: isPrime ? '#4f46e5' : '#38bdf8',
-        fillOpacity: isPrime ? 0.24 : 0.16,
-        interactive: false,
-      }).addTo(bortleOverlayGroup);
+      for (const cam of darkSpots) {
+        const isPrime = Number(cam.bortle || 4) <= 2;
+        // 1) Leaflet L.circle 암흑하늘 구역
+        L.circle([cam.lat, cam.lng], {
+          radius: isPrime ? 15500 : 11000,
+          color: isPrime ? '#fde047' : '#818cf8',
+          weight: 1.2,
+          opacity: isPrime ? 0.55 : 0.4,
+          dashArray: '4 6',
+          fillColor: isPrime ? '#4f46e5' : '#38bdf8',
+          fillOpacity: isPrime ? 0.22 : 0.14,
+          interactive: false,
+        }).addTo(bortleOverlayGroup);
 
-      // 2) 부드러운 방사형 별빛 그라데이션 오버레이
-      L.marker([cam.lat, cam.lng], {
-        interactive: false,
-        keyboard: false,
-        zIndexOffset: -500,
-        icon: L.divIcon({
-          className: 'bortle-halo-wrap',
-          html: `<div class="bortle-halo ${
-            isPrime ? 'bortle-halo--prime' : 'bortle-halo--rural'
-          }"></div>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0],
-        }),
-      }).addTo(bortleOverlayGroup);
+        // 2) 순수 radial-gradient 방사형 별빛 오버레이 (blur 필터 없음)
+        L.marker([cam.lat, cam.lng], {
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: -500,
+          icon: L.divIcon({
+            className: 'bortle-halo-wrap',
+            html: `<div class="bortle-halo ${
+              isPrime ? 'bortle-halo--prime' : 'bortle-halo--rural'
+            }"></div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+          }),
+        }).addTo(bortleOverlayGroup);
+      }
+      bortleBuiltRegion = activeRegion;
     }
 
     if (!map.hasLayer(bortleOverlayGroup)) {
@@ -250,7 +277,10 @@
     }
   }
 
-  function syncModeUI(baseKey) {
+  /**
+   * 1단계(즉시): 버튼 활성 UI + 루트 CSS 클래스만 전환해 INP를 최소화한다.
+   */
+  function applyModeClassesImmediate(baseKey) {
     const isCartoon = baseKey === 'cartoon';
     const isAstro = baseKey === 'stargazing';
     isStargazingMode = isAstro;
@@ -286,13 +316,13 @@
     document.querySelectorAll('[data-tile-option]').forEach((btn) => {
       btn.classList.toggle('is-selected', btn.getAttribute('data-tile-option') === baseKey);
     });
-
-    renderBortleOverlays();
-    if (allCameras.length > 0) {
-      renderMarkers();
-    }
   }
-  syncModeUI('cartoon');
+
+  function syncModeUI(baseKey) {
+    applyModeClassesImmediate(baseKey);
+    renderBortleOverlays();
+  }
+  applyModeClassesImmediate('cartoon');
 
   let vworldConsecutiveErrors = 0;
   let vworldFallbackTriggered = false;
@@ -307,7 +337,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
   }
 
-  function switchToTile(key) {
+  function applyBaseLayerSwitch(key) {
     if (key === 'cartoon' || key === 'stargazing') {
       const targetOverlay = key === 'stargazing' ? cartoonNightOverlay : cartoonOverlay;
       if (activeBaseLayer !== targetOverlay) {
@@ -315,7 +345,7 @@
         activeBaseLayer = targetOverlay.addTo(map);
       }
       currentBaseKey = key;
-      syncModeUI(key);
+      renderBortleOverlays();
       return;
     }
 
@@ -327,7 +357,7 @@
       }
       currentBaseKey = 'osm';
       lastRealTileKey = 'osm';
-      syncModeUI('osm');
+      renderBortleOverlays();
       showToast(TEXT.vworldNoKey);
       return;
     }
@@ -338,7 +368,15 @@
     }
     currentBaseKey = key;
     lastRealTileKey = key;
-    syncModeUI(key);
+    renderBortleOverlays();
+  }
+
+  function switchToTile(key) {
+    const resolvedKey =
+      key === 'cartoon' || key === 'stargazing' || tileLayers[key] ? key : 'osm';
+    // 버튼 활성 UI 및 CSS 모드 클래스를 먼저 페인트하고, 무거운 레이어·오버레이 전환은 다음 프레임으로 양보
+    applyModeClassesImmediate(resolvedKey);
+    yieldToNextPaint(() => applyBaseLayerSwitch(key));
   }
 
   ['vworldBase', 'vworldWhite', 'vworldSat'].forEach((vKey) => {
@@ -360,24 +398,31 @@
     });
   });
 
-  // 글래스모피즘 파스텔 / 밤하늘 별빛 클러스터 마커
+  // 글래스모피즘 파스텔 / 밤하늘 별빛 클러스터 마커 (CSS 클래스 토글로 모드 전환 시 재생성 불필요)
   const clusterGroup = L.markerClusterGroup({
     maxClusterRadius: 48,
     showCoverageOnHover: false,
     spiderfyOnMaxZoom: true,
+    chunkedLoading: true,
     iconCreateFunction: (cluster) => {
       const count = cluster.getChildCount();
-      const cls = isStargazingMode ? 'glass-cluster glass-cluster--astro' : 'glass-cluster';
-      const icon = isStargazingMode ? '✨' : '📷';
       return L.divIcon({
         className: 'glass-cluster-wrap',
-        html: `<div class="${cls}"><span class="glass-cluster__icon" aria-hidden="true">${icon}</span><span>${count}</span></div>`,
+        html: `<div class="glass-cluster"><span class="glass-cluster__icon glass-cluster__icon--normal" aria-hidden="true">📷</span><span class="glass-cluster__icon glass-cluster__icon--astro" aria-hidden="true">✨</span><span>${count}</span></div>`,
         iconSize: [0, 0],
         iconAnchor: [0, 0],
       });
     },
   });
+  // 마커별 개별 리스너 등록 대신 클러스터 그룹 단일 위임 클릭 리스너 사용
+  clusterGroup.on('click', (evt) => {
+    const cam = evt.layer?._camData;
+    if (cam) openDrawer(cam);
+  });
   map.addLayer(clusterGroup);
+
+  // 마커 인스턴스 캐시 (필터 전환 시 DOM·마커 재생성 최소화)
+  const markerCache = new Map();
 
   function loadHlsLibrary() {
     if (window.Hls) return Promise.resolve(window.Hls);
@@ -463,51 +508,34 @@
 
   function createPillMarkerIcon(cam, w) {
     const kind = getDisplayKind(cam);
+    const astro = w?.astro;
+    const bortle = astro?.bortle ?? cam.bortle ?? 4;
+    const score = astro?.tonightScore ?? 50;
+    const astroTierCls =
+      score >= 80
+        ? 'pill-marker--astro-prime'
+        : score >= 62
+          ? 'pill-marker--astro-good'
+          : 'pill-marker--astro-fair';
+    const scoreSuffix = isEn ? '' : '점';
+    const astroLeadIcon =
+      kind === 'its' ? '🎥' : kind === 'live_embed' ? '📺' : kind === 'official_link' ? '🔗' : '✨';
 
-    if (isStargazingMode) {
-      const astro = w?.astro;
-      const bortle = astro?.bortle ?? cam.bortle ?? 4;
-      const score = astro?.tonightScore ?? 50;
-      const tierCls =
-        score >= 80
-          ? 'pill-marker--astro-prime'
-          : score >= 62
-            ? 'pill-marker--astro-good'
-            : 'pill-marker--astro-fair';
-      const scoreSuffix = isEn ? '' : '점';
-      const leadIcon =
-        kind === 'its' ? '🎥' : kind === 'live_embed' ? '📺' : kind === 'official_link' ? '🔗' : '✨';
-
-      return L.divIcon({
-        className: 'pill-marker-wrap',
-        html: `<div class="pill-marker pill-marker--astro ${tierCls}" aria-label="${escapeHtml(
-          isEn ? cam.titleEn : cam.titleKo
-        )}">
-          <span aria-hidden="true">${leadIcon}</span>
-          <span class="pill-marker__bortle">B${bortle}</span>
-          <span style="opacity:0.45;">·</span>
-          <span class="pill-marker__score">${score}${scoreSuffix}</span>
-        </div>`,
-        iconSize: [0, 0],
-        iconAnchor: [0, 0],
-      });
-    }
-
-    let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot`;
+    let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot ${astroTierCls}`;
     let leadHtml = '<span class="pill-marker__cam" aria-hidden="true">✨</span>';
     if (cam.status === 'offline') {
-      cls = 'pill-marker pill-marker--offline';
+      cls = `pill-marker pill-marker--offline ${astroTierCls}`;
       leadHtml = '<span class="pill-marker__cam" aria-hidden="true">🎥</span>';
     } else if (kind === 'its') {
-      cls = `pill-marker pill-marker--${cam.category}`;
+      cls = `pill-marker pill-marker--${cam.category} ${astroTierCls}`;
       leadHtml =
         '<span class="pill-marker__dot" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🎥</span>';
     } else if (kind === 'live_embed') {
-      cls = `pill-marker pill-marker--${cam.category} pill-marker--live`;
+      cls = `pill-marker pill-marker--${cam.category} pill-marker--live ${astroTierCls}`;
       leadHtml =
         '<span class="pill-marker__dot pill-marker__dot--live" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">📺</span>';
     } else if (kind === 'official_link') {
-      cls = `pill-marker pill-marker--${cam.category} pill-marker--link`;
+      cls = `pill-marker pill-marker--${cam.category} pill-marker--link ${astroTierCls}`;
       leadHtml =
         '<span class="pill-marker__dot pill-marker__dot--link" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🔗</span>';
     }
@@ -522,14 +550,62 @@
       html: `<div class="${cls}" aria-label="${escapeHtml(
         isEn ? cam.titleEn : cam.titleKo
       )}">
-        ${leadHtml}
-        <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
-        <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
-        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+        <span class="pill-mode-normal">
+          ${leadHtml}
+          <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
+          <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
+          ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+        </span>
+        <span class="pill-mode-astro">
+          <span aria-hidden="true">${astroLeadIcon}</span>
+          <span class="pill-marker__bortle">B${bortle}</span>
+          <span style="opacity:0.45;">·</span>
+          <span class="pill-marker__score">${score}${scoreSuffix}</span>
+        </span>
       </div>`,
       iconSize: [0, 0],
       iconAnchor: [0, 0],
     });
+  }
+
+  function getOrCreateMarker(cam) {
+    const cached = markerCache.get(cam.id);
+    if (cached) return cached;
+
+    const w = weatherMap[cam.id];
+    const title = isEn ? cam.titleEn : cam.titleKo;
+    const kind = getDisplayKind(cam);
+    const typePrefix =
+      kind === 'its'
+        ? isEn
+          ? '🎥 Road CCTV · '
+          : '🎥 도로 CCTV · '
+        : kind === 'live_embed'
+          ? isEn
+            ? '📺 Official Live · '
+            : '📺 공식 라이브 · '
+          : kind === 'official_link'
+            ? isEn
+              ? '🔗 Official Webcam · '
+              : '🔗 공식 웹캠 · '
+            : isEn
+              ? '✨ Weather/Stars · '
+              : '✨ 날씨·별보기 · ';
+    const tipTemp = w ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C` : '';
+    const tipAstro = w?.astro
+      ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
+      : '';
+
+    const marker = L.marker([cam.lat, cam.lng], {
+      icon: createPillMarkerIcon(cam, w),
+    });
+    marker._camData = cam;
+    marker.bindTooltip(`${typePrefix}${escapeHtml(title)}${tipTemp}${tipAstro}`, {
+      direction: 'top',
+      offset: [0, -18],
+    });
+    markerCache.set(cam.id, marker);
+    return marker;
   }
 
   function matchesBaseFilter(cam) {
@@ -588,41 +664,13 @@
       }
     }
 
-    for (const cam of visible) {
-      const w = weatherMap[cam.id];
-      const title = isEn ? cam.titleEn : cam.titleKo;
-      const kind = getDisplayKind(cam);
-      const typePrefix =
-        kind === 'its'
-          ? isEn
-            ? '🎥 Road CCTV · '
-            : '🎥 도로 CCTV · '
-          : kind === 'live_embed'
-            ? isEn
-              ? '📺 Official Live · '
-              : '📺 공식 라이브 · '
-            : kind === 'official_link'
-              ? isEn
-                ? '🔗 Official Webcam · '
-                : '🔗 공식 웹캠 · '
-              : isEn
-                ? '✨ Weather/Stars · '
-                : '✨ 날씨·별보기 · ';
-      const tipExtra = isStargazingMode && w?.astro
-        ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
-        : w
-          ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C`
-          : '';
-
-      const marker = L.marker([cam.lat, cam.lng], {
-        icon: createPillMarkerIcon(cam, w),
-      });
-      marker.bindTooltip(`${typePrefix}${escapeHtml(title)}${tipExtra}`, {
-        direction: 'top',
-        offset: [0, -18],
-      });
-      marker.on('click', () => openDrawer(cam));
-      clusterGroup.addLayer(marker);
+    const batch = new Array(visible.length);
+    for (let i = 0; i < visible.length; i += 1) {
+      batch[i] = getOrCreateMarker(visible[i]);
+    }
+    // addLayers() 일괄 추가로 클러스터 재계산 횟수를 81회 -> 1회로 축소
+    if (batch.length > 0) {
+      clusterGroup.addLayers(batch);
     }
 
     const counterEl = document.getElementById('visible-cam-count');
@@ -1016,14 +1064,123 @@
     `;
   }
 
-  function renderAstroBlock(cam, w) {
+  // 드로어 별보기 슬라이더용 상태 (단일 위임 리스너로 중복 등록 방지)
+  let drawerAstroNights = [];
+  let drawerAstroSelectedDay = 0;
+
+  function updateDrawerSlotView(dayIdx, slotIdx) {
+    const night = drawerAstroNights[dayIdx];
+    const slots = Array.isArray(night?.slots) && night.slots.length ? night.slots : [];
+    if (!night || !slots.length) return;
+    const safeIdx = Math.max(0, Math.min(slots.length - 1, slotIdx));
+    const slot = slots[safeIdx];
+
+    const labelEl = document.getElementById('drawer-slot-label');
+    const scoreEl = document.getElementById('drawer-slot-score');
+    const cloudEl = document.getElementById('drawer-slot-cloud');
+    const tempEl = document.getElementById('drawer-slot-temp');
+    const moonEl = document.getElementById('drawer-slot-moon');
+
+    if (labelEl) {
+      labelEl.textContent = `${isEn ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
+    }
+    if (scoreEl) {
+      scoreEl.textContent = isEn
+        ? `${slot.s}/100 (${gradeLabel(slot.s)})`
+        : `${slot.s}점 (${gradeLabel(slot.s)})`;
+    }
+    if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
+    if (tempEl) tempEl.textContent = `${slot.t}°C`;
+    if (moonEl) {
+      const moonStatus = slot.mu
+        ? isEn
+          ? `Up ${night.moonPct}%`
+          : `${night.moonPct}% 월출`
+        : isEn
+          ? 'Moonset (Dark)'
+          : '월몰(달 없음)';
+      moonEl.textContent = `${night.moonEmoji || '🌙'} ${moonStatus}`;
+    }
+  }
+
+  function selectDrawerAstroDay(dayIdx) {
+    drawerAstroSelectedDay = dayIdx;
+    const night = drawerAstroNights[dayIdx];
+    const slots = Array.isArray(night?.slots) ? night.slots : [];
+    drawerAstro?.querySelectorAll('[data-drawer-astro-day]').forEach((btn) => {
+      btn.classList.toggle(
+        'is-active',
+        Number(btn.getAttribute('data-drawer-astro-day')) === dayIdx
+      );
+    });
+    const rangeEl = document.getElementById('drawer-astro-range');
+    const ticksEl = document.getElementById('drawer-slider-ticks');
+    if (rangeEl && slots.length) {
+      const defaultIdx = Math.min(slots.length - 1, night.bestSlotIdx || 0);
+      rangeEl.max = String(slots.length - 1);
+      rangeEl.value = String(defaultIdx);
+      if (ticksEl) {
+        const first = slots[0].h;
+        const mid = slots[Math.floor(slots.length / 2)].h;
+        const last = slots[slots.length - 1].h;
+        ticksEl.innerHTML = `<span>${first}</span><span>${mid}</span><span>${last}</span>`;
+      }
+      updateDrawerSlotView(dayIdx, defaultIdx);
+    }
+  }
+
+  drawerAstro?.addEventListener('click', (evt) => {
+    const btn = evt.target.closest?.('[data-drawer-astro-day]');
+    if (!btn) return;
+    selectDrawerAstroDay(Number(btn.getAttribute('data-drawer-astro-day')));
+  });
+
+  drawerAstro?.addEventListener('input', (evt) => {
+    if (evt.target?.id === 'drawer-astro-range') {
+      updateDrawerSlotView(drawerAstroSelectedDay, Number(evt.target.value));
+    }
+  });
+
+  function renderAstroSkeleton(w) {
     if (!drawerAstro) return;
     const astro = w?.astro;
     if (!astro) {
       drawerAstro.innerHTML = '';
       return;
     }
+    drawerAstro.innerHTML = `
+      <div class="astro-card">
+        <div class="astro-card-header">
+          <strong style="font-size:0.86rem;">✨ ${
+            isEn ? `Stargazing · Bortle ${astro.bortle}` : `별보기 · 빛공해 Bortle ${astro.bortle}`
+          }</strong>
+          <span class="astro-score-pill">${
+            isEn
+              ? `${astro.tonightScore}/100 · ${astro.tonightGradeEn}`
+              : `오늘 밤 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+          }</span>
+        </div>
+        <div class="astro-meta-row">
+          <span>${escapeHtml(isEn ? astro.bortleLabelEn : astro.bortleLabelKo)}</span>
+          <span>${astro.moonEmoji || '🌙'} ${
+            isEn ? `Moon ${astro.moonPct}%` : `달 밝기 ${astro.moonPct}%`
+          }</span>
+          <span>☁️ ${isEn ? `Clouds ${astro.tonightCloudPct}%` : `구름 ${astro.tonightCloudPct}%`}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAstroBlock(cam, w) {
+    if (!drawerAstro) return;
+    const astro = w?.astro;
+    if (!astro) {
+      drawerAstroNights = [];
+      drawerAstro.innerHTML = '';
+      return;
+    }
     const nights = Array.isArray(astro.nightlyForecast) ? astro.nightlyForecast : [];
+    drawerAstroNights = nights;
     const best = astro.bestWindow;
 
     const daysHtml = nights
@@ -1094,91 +1251,23 @@
       </div>
     `;
 
-    if (nights.length === 0) return;
-
-    const rangeEl = document.getElementById('drawer-astro-range');
-    const ticksEl = document.getElementById('drawer-slider-ticks');
-    const labelEl = document.getElementById('drawer-slot-label');
-    const scoreEl = document.getElementById('drawer-slot-score');
-    const cloudEl = document.getElementById('drawer-slot-cloud');
-    const tempEl = document.getElementById('drawer-slot-temp');
-    const moonEl = document.getElementById('drawer-slot-moon');
-
-    let selectedDayIdx = 0;
-
-    function updateSlotView(dayIdx, slotIdx) {
-      const night = nights[dayIdx];
-      const slots = Array.isArray(night?.slots) && night.slots.length ? night.slots : [];
-      if (!night || !slots.length) return;
-      const safeIdx = Math.max(0, Math.min(slots.length - 1, slotIdx));
-      const slot = slots[safeIdx];
-
-      if (labelEl) {
-        labelEl.textContent = `${isEn ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
-      }
-      if (scoreEl) {
-        scoreEl.textContent = isEn
-          ? `${slot.s}/100 (${gradeLabel(slot.s)})`
-          : `${slot.s}점 (${gradeLabel(slot.s)})`;
-      }
-      if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
-      if (tempEl) tempEl.textContent = `${slot.t}°C`;
-      if (moonEl) {
-        const moonStatus = slot.mu
-          ? isEn
-            ? `Up ${night.moonPct}%`
-            : `${night.moonPct}% 월출`
-          : isEn
-            ? 'Moonset (Dark)'
-            : '월몰(달 없음)';
-        moonEl.textContent = `${night.moonEmoji || '🌙'} ${moonStatus}`;
-      }
+    if (nights.length > 0) {
+      selectDrawerAstroDay(0);
     }
-
-    function selectDay(dayIdx) {
-      selectedDayIdx = dayIdx;
-      const night = nights[dayIdx];
-      const slots = Array.isArray(night?.slots) ? night.slots : [];
-      drawerAstro.querySelectorAll('[data-drawer-astro-day]').forEach((btn) => {
-        btn.classList.toggle(
-          'is-active',
-          Number(btn.getAttribute('data-drawer-astro-day')) === dayIdx
-        );
-      });
-      if (rangeEl && slots.length) {
-        const defaultIdx = Math.min(slots.length - 1, night.bestSlotIdx || 0);
-        rangeEl.max = String(slots.length - 1);
-        rangeEl.value = String(defaultIdx);
-        if (ticksEl) {
-          const first = slots[0].h;
-          const mid = slots[Math.floor(slots.length / 2)].h;
-          const last = slots[slots.length - 1].h;
-          ticksEl.innerHTML = `<span>${first}</span><span>${mid}</span><span>${last}</span>`;
-        }
-        updateSlotView(dayIdx, defaultIdx);
-      }
-    }
-
-    drawerAstro.querySelectorAll('[data-drawer-astro-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectDay(Number(btn.getAttribute('data-drawer-astro-day')));
-      });
-    });
-
-    rangeEl?.addEventListener('input', () => {
-      updateSlotView(selectedDayIdx, Number(rangeEl.value));
-    });
-
-    selectDay(0);
   }
 
+  let drawerOpenSeq = 0;
+
   function openDrawer(cam) {
+    drawerOpenSeq += 1;
+    const seq = drawerOpenSeq;
     const title = isEn ? cam.titleEn : cam.titleKo;
     const region = isEn
       ? cam.subRegionEn || cam.regionEn || cam.region
       : cam.subRegion || cam.region;
     const w = weatherMap[cam.id];
 
+    // 1단계(즉시 페인트): 제목·배지·현재 기온·오늘 밤 별보기 점수 뼈대만 먼저 렌더링 후 드로어 오픈
     if (drawerTitle) drawerTitle.textContent = title;
     if (drawerSub) {
       const kind = getDisplayKind(cam);
@@ -1252,20 +1341,29 @@
       `;
     }
 
-    renderAstroBlock(cam, w);
-    renderAffiliateBlock(cam);
-
-    if (drawerAttribution) {
-      drawerAttribution.textContent = `${TEXT.attributionPrefix}: ${
-        cam.sourceAttribution
-      } · ${TEXT.weatherPrefix}: ${w ? (isEn ? w.providerEn : w.provider) : '-'}`;
+    renderAstroSkeleton(w);
+    teardownPlayer();
+    if (drawerPlayer) {
+      drawerPlayer.innerHTML = `<div class="player-fallback"><p>${escapeHtml(
+        isEn ? 'Preparing live view...' : '실시간 화면을 준비하고 있습니다...'
+      )}</p></div>`;
     }
 
     drawerEl?.classList.add('is-open');
     drawerEl?.setAttribute('aria-hidden', 'false');
 
-    // 클릭 시에만 스트림/Embed 지연 로드
-    mountLazyStream(cam, w);
+    // 2단계(다음 프레임): 5일 별보기 예보·슬라이더·시즌 바·스트림 마운트를 비동기 실행해 클릭 지연을 최소화
+    requestAnimationFrame(() => {
+      if (seq !== drawerOpenSeq) return;
+      renderAstroBlock(cam, w);
+      renderAffiliateBlock(cam);
+      if (drawerAttribution) {
+        drawerAttribution.textContent = `${TEXT.attributionPrefix}: ${
+          cam.sourceAttribution
+        } · ${TEXT.weatherPrefix}: ${w ? (isEn ? w.providerEn : w.provider) : '-'}`;
+      }
+      mountLazyStream(cam, w);
+    });
   }
 
   drawerCloseBtn?.addEventListener('click', closeDrawer);
@@ -1276,18 +1374,33 @@
     }
   });
 
+  // 뷰포트 리사이즈 디바운스 + passive 옵션으로 스크롤/리사이즈 jank 방지
+  let resizeTimer = null;
+  window.addEventListener(
+    'resize',
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        map.invalidateSize({ animate: false });
+      }, 160);
+    },
+    { passive: true }
+  );
+
   // 전국 확장 콤팩트 지역 필터 (칩 또는 셀렉트)
   function applyRegionFilter(code) {
     activeRegion = code || 'all';
     document.querySelectorAll('[data-region-chip]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-region-chip') === activeRegion);
     });
-    const meta = (config.regions || []).find((r) => r.code === activeRegion);
-    if (meta && Array.isArray(meta.center)) {
-      map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });
-    }
-    renderBortleOverlays();
-    renderMarkers();
+    yieldToNextPaint(() => {
+      const meta = (config.regions || []).find((r) => r.code === activeRegion);
+      if (meta && Array.isArray(meta.center)) {
+        map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });
+      }
+      renderBortleOverlays();
+      renderMarkers();
+    });
   }
 
   document.querySelectorAll('[data-region-chip]').forEach((btn) => {
@@ -1301,25 +1414,25 @@
     applyRegionFilter(regionSelect.value);
   });
 
-  // 카테고리 필터 칩
+  // 카테고리 필터 칩: 활성 UI 즉시 반영 -> 마커 갱신 다음 프레임 양보
   document.querySelectorAll('[data-category-chip]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.getAttribute('data-category-chip') || 'all';
       document
         .querySelectorAll('[data-category-chip]')
         .forEach((el) => el.classList.toggle('is-active', el === btn));
-      renderMarkers();
+      yieldToNextPaint(renderMarkers);
     });
   });
 
-  // 거점 유형 퀵 필터 칩 (전체 / 도로 CCTV / 공식 라이브 / 공식 웹캠 / 날씨·별보기)
+  // 거점 유형 퀵 필터 칩: 활성 UI 즉시 반영 -> 마커 갱신 다음 프레임 양보
   document.querySelectorAll('[data-kind-chip]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeKind = btn.getAttribute('data-kind-chip') || 'all';
       document
         .querySelectorAll('[data-kind-chip]')
         .forEach((el) => el.classList.toggle('is-active', el === btn));
-      renderMarkers();
+      yieldToNextPaint(renderMarkers);
     });
   });
 
