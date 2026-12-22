@@ -1,0 +1,11 @@
+{
+  "name": "kviewmap",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "kviewmap.com", "custom_domain": true },
+    { "pattern": "www.kviewmap.com", "custom_domain": true }
+  ]
+}
