@@ -459,6 +459,13 @@ export function renderCamPage({
         data-source-kind="${escapeHtml(displayKind)}"
         data-playback-support="${escapeHtml(cam.playbackSupport)}"
         data-stream-url="${escapeHtml(cam.liveUrl || cam.streamUrl)}"
+        data-its-name="${escapeHtml(
+          (() => {
+            if (cam.sourceType !== 'hls') return '';
+            const m = String(cam.sourceAttribution || '').match(/국토교통부 ITS \((.+)\)/);
+            return m && m[1] ? m[1].trim() : cam.titleKo || '';
+          })()
+        )}"
         data-embed-id="${escapeHtml(cam.embedId || '')}"
         data-bortle="${bortle}"
         data-title="${escapeHtml(name)}"

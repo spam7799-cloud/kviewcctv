@@ -74,13 +74,9 @@ export default {
 
       const cache = caches.default;
       const cacheKey = new Request(`${url.origin}/api/live-streams`, { method: 'GET' });
-      const bypassCache = url.searchParams.get('refresh') === '1';
-
-      if (!bypassCache) {
-        const cached = await cache.match(cacheKey);
-        if (cached) {
-          return cached;
-        }
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        return cached;
       }
 
       const apiKey = (env.ITS_API_KEY || '').trim();

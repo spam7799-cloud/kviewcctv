@@ -12,7 +12,8 @@
   const sourceType = root.dataset.sourceType || 'external';
   const sourceKind = root.dataset.sourceKind || '';
   const playbackSupport = root.dataset.playbackSupport || 'external';
-  const streamUrl = root.dataset.streamUrl || '';
+  let streamUrl = root.dataset.streamUrl || '';
+  const itsName = root.dataset.itsName || '';
   const embedId = root.dataset.embedId || '';
   const bortle = root.dataset.bortle || '4';
   const title = root.dataset.title || 'CCTV Live';
@@ -154,6 +155,21 @@
       if (loadBtn) {
         loadBtn.disabled = true;
         loadBtn.textContent = isEn ? 'Connecting stream...' : '실시간 스트림 연결 중...';
+      }
+
+      // 2시간 엣지 캐시된 최신 ITS HLS 토큰 조회 (실패 시 기존 streamUrl 유지)
+      if (itsName) {
+        try {
+          const liveRes = await fetch('/api/live-streams');
+          if (liveRes.ok) {
+            const liveJson = await liveRes.json();
+            if (liveJson?.byName?.[itsName]) {
+              streamUrl = liveJson.byName[itsName];
+            }
+          }
+        } catch {
+          // ignore
+        }
       }
 
       const video = document.createElement('video');

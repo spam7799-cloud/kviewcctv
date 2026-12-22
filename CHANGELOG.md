@@ -4,6 +4,17 @@
 
 ---
 
+## [v0.4.4] - 2026-12-22 (Cloudflare Worker `/api/live-streams` 24시간 무인 ITS 토큰 자동 갱신 도입)
+
+### [추가]
+- **Cloudflare Worker 동적 ITS 토큰 엔드포인트 (`/api/live-streams`) 구축** (`src/worker/index.js`, `wrangler.jsonc`):
+  - 영상 바이트 프록시 없이 국토부 ITS 최신 HTTPS HLS URL 맵만 **2시간 Cloudflare 엣지 캐시(TTL 7,200초)**로 반환 (월 0원, PC 전원이 꺼져 있어도 24시간 365일 최신 토큰 자동 유지)
+  - `ITS_API_KEY`는 Cloudflare Worker Secret으로만 주입해 프론트엔드 번들 노출 원천 차단
+- **지도·상세 페이지 자동 최신 토큰 연동** (`src/client/map-app.js`, `src/client/cam-player.js`, `src/templates/cam-page.mjs`):
+  - 지도 진입 및 정적 상세 페이지 재생 시 `/api/live-streams`에서 최신 HLS URL을 자동 병합해 토큰 만료 오류를 영구 해소
+
+---
+
 ## [v0.4.3] - 2026-12-22 (전체 사이트 안정성 감사 반영: HLS 자동 복구·최신 세그먼트 검증·CI 충돌 방지·드로어 헤더 고정)
 
 ### [수정]

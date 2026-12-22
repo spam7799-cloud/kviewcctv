@@ -1538,6 +1538,32 @@
     });
   });
 
+  function extractItsName(cam) {
+    if (!cam || cam.sourceType !== 'hls') return null;
+    const attr = String(cam.sourceAttribution || '');
+    const m = attr.match(/국토교통부 ITS \((.+)\)/);
+    if (m && m[1]) return m[1].trim();
+    return cam.titleKo || null;
+  }
+
+  async function applyFreshItsTokens() {
+    try {
+      const res = await fetch('/api/live-streams');
+      if (!res.ok) return;
+      const payload = await res.json();
+      const byName = payload?.byName;
+      if (!byName || typeof byName !== 'object') return;
+      for (const cam of allCameras) {
+        const key = extractItsName(cam);
+        if (key && byName[key]) {
+          cam.streamUrl = byName[key];
+        }
+      }
+    } catch {
+      // 정적 cameras.json의 기본 streamUrl 그대로 사용
+    }
+  }
+
   // 초기 데이터 로드
   async function init() {
     try {
@@ -1554,6 +1580,8 @@
         healthStatusMap = hsPayload?.byId || {};
       }
       renderMarkers();
+      // 2시간 엣지 캐시된 최신 ITS HLS 토큰을 백그라운드로 즉시 병합
+      applyFreshItsTokens();
 
       // URL 해시(#map) 또는 ?cam=slug 직접 진입 지원
       const params = new URLSearchParams(window.location.search);
