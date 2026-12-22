@@ -541,6 +541,16 @@ async function main() {
 
   const curatedNormalized = normalizeCurated(curatedRaw, existingById);
   const itsCameras = await fetchItsCameras();
+
+  // 안전장치: ITS_API_KEY가 설정되어 있는데 해외 IP 차단·일시 장애로 0건 수집되면 기존 실시간 도로 CCTV 목록을 절대 덮어쓰지 않음
+  const hadExistingHls = existingCameras.some((c) => c.sourceType === 'hls' && c.streamUrl);
+  if (ITS_API_KEY && itsCameras.length === 0 && hadExistingHls) {
+    console.warn(
+      '[collect] ⚠️ ITS API 수집 결과가 0건입니다(해외 IP 차단 또는 일시 장애). 기존 data/cameras.json의 실시간 도로 CCTV 목록을 보존합니다.'
+    );
+    return;
+  }
+
   const finalCameras = mergeAndDeduplicate(
     curatedNormalized,
     itsCameras,
