@@ -125,10 +125,10 @@
     zoomControl: false, // 우하단 애플 스타일 플로팅 줌 버튼 사용
   });
 
-  // 1단계: 강원도 실제 위경도(Web Mercator)에 맞춘 카툰/일러스트 SVG 오버레이
+  // 1단계: 한반도 전역 + 제주도 실제 위경도(Web Mercator)에 맞춘 카툰/일러스트 SVG 오버레이
   const CARTOON_BOUNDS = [
-    [35.8, 125.0],
-    [39.8, 131.6],
+    [32.0, 123.5],
+    [40.5, 132.5],
   ];
   const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg', CARTOON_BOUNDS, {
     interactive: false,

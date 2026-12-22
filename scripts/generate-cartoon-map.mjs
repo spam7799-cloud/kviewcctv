@@ -17,14 +17,14 @@ const OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon
 const NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map-night.svg');
 
 export const CARTOON_BOUNDS = {
-  south: 35.8,
-  north: 39.8,
-  west: 125.0,
-  east: 131.6,
+  south: 32.0,
+  north: 40.5,
+  west: 123.5,
+  east: 132.5,
 };
 
-const WIDTH = 2600;
-const HEIGHT = 2000;
+const WIDTH = 2800;
+const HEIGHT = 3200;
 
 function mercY(lat) {
   const rad = (lat * Math.PI) / 180;
@@ -151,12 +151,8 @@ function cuteLabel(lat, lng, text, size = 20, color = '#64748b') {
   <text x="${x}" y="${y}" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="${size}" font-weight="700" fill="${color}" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">${text}</text>`;
 }
 
-// 한반도 중부~동해안 큰 대륙 실루엣 (서쪽 경기도·충북·경북 포함, 동쪽은 실제 동해안 해안선)
+// 대한민국 한반도 전체 둥글둥글한 카툰 해안선 (북단 DMZ -> 동해안 -> 남해안 -> 서해안)
 const MAINLAND_COORDS = [
-  [40.0, 124.8],
-  [40.0, 127.6],
-  [39.25, 127.85],
-  [38.82, 128.18],
   [38.58, 128.39], // 고성 북단
   [38.38, 128.51], // 고성 간성
   [38.20, 128.61], // 속초 해변
@@ -168,10 +164,51 @@ const MAINLAND_COORDS = [
   [37.54, 129.13], // 동해 묵호
   [37.46, 129.18], // 추암·삼척
   [37.31, 129.27], // 삼척 근덕
-  [37.14, 129.37], // 울진 경계
-  [36.55, 129.45],
-  [35.6, 129.55],
-  [35.6, 124.8],
+  [37.14, 129.37], // 울진 북
+  [36.70, 129.45], // 울진·영덕
+  [36.32, 129.38], // 영덕 남
+  [36.04, 129.55], // 포항 호미곶
+  [35.54, 129.43], // 울산
+  [35.16, 129.16], // 부산 해운대
+  [35.04, 128.90], // 부산 가덕도
+  [34.86, 128.43], // 통영·거제
+  [34.74, 127.74], // 여수
+  [34.58, 127.25], // 고흥
+  [34.36, 126.60], // 해남 땅끝
+  [34.78, 126.35], // 목포
+  [35.38, 126.42], // 영광·고창
+  [35.72, 126.52], // 부안 변산
+  [36.02, 126.68], // 군산·서천
+  [36.42, 126.46], // 보령
+  [36.78, 126.15], // 태안 안면도
+  [37.02, 126.58], // 당진·아산만
+  [37.46, 126.60], // 인천
+  [37.75, 126.48], // 강화
+  [37.92, 126.75], // 파주·임진각
+  [38.22, 127.14], // 철원
+  [38.30, 127.60], // 화천 북
+  [38.34, 128.05], // 양구 북
+];
+
+// 제주도 카툰 실루엣
+const JEJU_COORDS = [
+  [33.54, 126.53], // 제주시 북
+  [33.52, 126.80], // 구좌
+  [33.42, 126.93], // 성산
+  [33.27, 126.78], // 표선
+  [33.22, 126.55], // 서귀포
+  [33.23, 126.27], // 대정·모슬포
+  [33.35, 126.17], // 한경·협재
+  [33.48, 126.32], // 애월
+];
+
+// 울릉도 카툰 실루엣
+const ULLEUNG_COORDS = [
+  [37.54, 130.85],
+  [37.51, 130.92],
+  [37.46, 130.89],
+  [37.47, 130.80],
+  [37.52, 130.79],
 ];
 
 // 강원특별자치도(강원도) 실제 경계 기반 둥글둥글한 카툰 실루엣
@@ -276,26 +313,31 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     </filter>
   </defs>
 
-  <!-- 1. 파스텔 동해 배경 -->
-  <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#oceanGrad)" />
+  <!-- 1. 배경 투명 처리 (지도 컨테이너의 바다/밤하늘 그라데이션과 경계선 없이 자연스럽게 연결) -->
 
-  <!-- 2. 바다 물결 & 아기자기한 돛단배 -->
-  ${cuteWave(38.45, 129.15, 1.05)}
-  ${cuteWave(38.22, 129.55, 0.95)}
-  ${cuteWave(37.98, 129.25, 1.1)}
-  ${cuteWave(37.75, 129.68, 1.0)}
-  ${cuteWave(37.48, 129.62, 1.05)}
-  ${cuteWave(37.18, 129.85, 0.95)}
-  ${cuteWave(38.62, 129.68, 0.9)}
-  ${cuteBoat(37.92, 129.42, 1.15)}
-  ${cuteBoat(37.38, 129.75, 0.95)}
+  <!-- 2. 동해·서해·남해 바다 물결 & 아기자기한 돛단배 -->
+  ${cuteWave(38.45, 129.15, 0.95)}
+  ${cuteWave(38.05, 129.65, 0.95)}
+  ${cuteWave(37.48, 129.85, 1.0)}
+  ${cuteWave(36.45, 130.15, 0.95)}
+  ${cuteWave(34.25, 128.25, 0.95)}
+  ${cuteWave(33.75, 127.45, 0.9)}
+  ${cuteWave(35.85, 125.45, 0.95)}
+  ${cuteWave(37.15, 125.25, 0.9)}
+  ${cuteBoat(37.92, 129.42, 1.0)}
+  ${cuteBoat(34.05, 127.15, 0.9)}
 
-  <!-- 3. 해안선 얕은 바다 파스텔 테두리 (Glow) -->
+  <!-- 3. 한반도·제주도·울릉도 해안선 얕은 바다 파스텔 테두리 (Glow) -->
   <path d="${smoothPath(MAINLAND_COORDS, true, 0.22)}" fill="none" stroke="#e4f7ff" stroke-width="26" stroke-linejoin="round" opacity="0.9" />
   <path d="${smoothPath(MAINLAND_COORDS, true, 0.22)}" fill="none" stroke="#93d5ef" stroke-width="6" stroke-linejoin="round" opacity="0.45" />
+  <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="none" stroke="#e4f7ff" stroke-width="22" stroke-linejoin="round" opacity="0.9" />
+  <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="none" stroke="#93d5ef" stroke-width="5" stroke-linejoin="round" opacity="0.45" />
+  <path d="${smoothPath(ULLEUNG_COORDS, true, 0.3)}" fill="none" stroke="#e4f7ff" stroke-width="14" stroke-linejoin="round" opacity="0.85" />
 
-  <!-- 4. 주변 시·도(경기/충북/경북) 은은한 크림 배경 -->
+  <!-- 4. 대한민국 본토·제주도·울릉도 따뜻한 크림 육지 -->
   <path d="${smoothPath(MAINLAND_COORDS, true, 0.22)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="3" />
+  <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" filter="url(#softShadow)" />
+  <path d="${smoothPath(ULLEUNG_COORDS, true, 0.3)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="2.5" />
 
   <!-- 5. 강원특별자치도 메인 일러스트 실루엣 -->
   <path d="${smoothPath(GANGWON_COORDS, true, 0.25)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
@@ -325,12 +367,16 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     <path d="${smoothPath(DONGHAE_HWY, false, 0.25)}" stroke="#eff6ff" stroke-width="1.8" stroke-dasharray="9 9" />
   </g>
 
-  <!-- 8. 귀여운 눈 덮인 산 일러스트 (설악산·오대산·대관령·태백산) -->
-  ${cuteMountain(38.15, 128.43, 1.12, '#86c5a3')}
-  ${cuteMountain(37.79, 128.54, 0.96, '#8ec9a8')}
-  ${cuteMountain(37.65, 128.73, 1.0, '#81bfa0')}
-  ${cuteMountain(37.13, 128.88, 1.08, '#87c4a5')}
-  ${cuteMountain(37.44, 128.77, 0.82, '#9ad0b3')}
+  <!-- 8. 귀여운 눈 덮인 산 일러스트 (강원 + 전국 별보기 성지: 소백산·영양·덕유산·황매산·한라산) -->
+  ${cuteMountain(38.15, 128.43, 0.88, '#86c5a3')}
+  ${cuteMountain(37.79, 128.54, 0.78, '#8ec9a8')}
+  ${cuteMountain(37.65, 128.73, 0.82, '#81bfa0')}
+  ${cuteMountain(37.13, 128.88, 0.85, '#87c4a5')}
+  ${cuteMountain(36.95, 128.46, 0.76, '#8ec9a8')}
+  ${cuteMountain(36.68, 129.15, 0.72, '#9ad0b3')}
+  ${cuteMountain(35.86, 127.75, 0.82, '#86c5a3')}
+  ${cuteMountain(35.50, 127.97, 0.78, '#8ec9a8')}
+  ${cuteMountain(33.38, 126.53, 0.82, '#81bfa0')}
 
   <!-- 9. 스키장·고원 주변 아기자기한 침엽수 & 눈송이 -->
   ${cutePine(37.82, 127.64, 0.95)}
@@ -349,16 +395,22 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${cuteSnowflake(37.23, 128.94, 0.9)}
   ${cuteSnowflake(37.86, 128.48, 0.8)}
 
-  <!-- 10. 부드러운 파스텔 지역 라벨 -->
-  ${cuteLabel(37.90, 127.73, '춘천', 19, '#6b7280')}
-  ${cuteLabel(37.34, 127.92, '원주', 19, '#6b7280')}
-  ${cuteLabel(37.48, 128.46, '평창', 20, '#52796f')}
-  ${cuteLabel(37.76, 128.90, '강릉', 20, '#0369a1')}
-  ${cuteLabel(38.22, 128.57, '속초', 19, '#0369a1')}
-  ${cuteLabel(38.08, 128.61, '양양', 18, '#0369a1')}
-  ${cuteLabel(37.52, 129.10, '동해', 18, '#0369a1')}
-  ${cuteLabel(37.18, 128.98, '태백', 18, '#52796f')}
-  ${cuteLabel(37.70, 129.52, '동 해  ·  East Sea', 22, '#0284c7')}
+  <!-- 10. 부드러운 파스텔 지역 라벨 (강원 + 전국 주요 도시/바다) -->
+  ${cuteLabel(37.90, 127.73, '춘천', 18, '#6b7280')}
+  ${cuteLabel(37.34, 127.92, '원주', 18, '#6b7280')}
+  ${cuteLabel(37.48, 128.46, '평창', 18, '#52796f')}
+  ${cuteLabel(37.76, 128.90, '강릉', 18, '#0369a1')}
+  ${cuteLabel(38.22, 128.57, '속초', 17, '#0369a1')}
+  ${cuteLabel(37.18, 128.98, '태백', 17, '#52796f')}
+  ${cuteLabel(37.56, 126.98, '서울', 22, '#6b7280')}
+  ${cuteLabel(36.35, 127.38, '대전', 20, '#6b7280')}
+  ${cuteLabel(35.87, 128.60, '대구', 20, '#6b7280')}
+  ${cuteLabel(35.16, 126.85, '광주', 20, '#6b7280')}
+  ${cuteLabel(35.18, 129.07, '부산', 21, '#0369a1')}
+  ${cuteLabel(33.12, 126.53, '제주 · 한라산', 20, '#52796f')}
+  ${cuteLabel(37.55, 130.05, '동 해 · East Sea', 22, '#0284c7')}
+  ${cuteLabel(36.15, 125.15, '서 해 · West Sea', 21, '#0284c7')}
+  ${cuteLabel(34.10, 128.15, '남 해 · South Sea', 21, '#0284c7')}
 </svg>
 `;
 
@@ -375,11 +427,11 @@ const nightSvg = svg
   .replace('#eef6e4', '#14223e')
   .replace('stop-color="#ffffff" stop-opacity="0.92"', 'stop-color="#314a7c" stop-opacity="0.72"')
   .replace('stop-color="#eff8ff" stop-opacity="0.72"', 'stop-color="#1e345c" stop-opacity="0.55"')
-  .replace('fill="#f2efe6" stroke="#d9d4c7"', 'fill="#101a32" stroke="#223254"')
-  .replace('stroke="#e4f7ff"', 'stroke="#1e3a6d"')
-  .replace('stroke="#93d5ef"', 'stroke="#38bdf8"')
-  .replace('stroke="#9ac8a7"', 'stroke="#4f6da8"')
-  .replace('stroke="#d8eefc"', 'stroke="#60a5fa"')
+  .replace(/fill="#f2efe6" stroke="#d9d4c7"/g, 'fill="#101a32" stroke="#223254"')
+  .replace(/stroke="#e4f7ff"/g, 'stroke="#1e3a6d"')
+  .replace(/stroke="#93d5ef"/g, 'stroke="#38bdf8"')
+  .replace(/stroke="#9ac8a7"/g, 'stroke="#4f6da8"')
+  .replace(/stroke="#d8eefc"/g, 'stroke="#60a5fa"')
   .replace(/fill="#86c5a3"/g, 'fill="#263d66"')
   .replace(/fill="#8ec9a8"/g, 'fill="#2a436e"')
   .replace(/fill="#81bfa0"/g, 'fill="#23395e"')
