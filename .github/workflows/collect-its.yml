@@ -2,8 +2,8 @@ name: ITS Camera List Sync (Daily / Manual)
 
 on:
   schedule:
-    # 하루 1회 18:00 UTC (한국시간 새벽 03:00) 실행 — 월 약 60건 호출로 ITS 무료 한도(월 1,000건) 보호
-    - cron: '0 18 * * *'
+    # 6시간마다 실행 (일 4회 × 2건 = 월 약 240건 — ITS 무료 한도 월 1,000건 내 토큰 만료 방지)
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -52,3 +52,10 @@ jobs:
           git add data/cameras.json
           git commit -m "chore(data): sync MOLIT ITS CCTV camera list"
           git push
+
+      - name: Deploy fresh dist to Cloudflare Workers (when token configured)
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx -y cf deploy dist

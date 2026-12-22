@@ -4,6 +4,16 @@
 
 ---
 
+## [v0.4.2] - 2026-12-22 (ITS 토큰 갱신 주기 개선, 자동 배포 연동 및 별보기 카드 줄바꿈 수정)
+
+### [수정]
+- **별보기 카드 줄바꿈 깨짐 수정** (`src/styles/main.css`, `src/client/map-app.js`, `src/templates/cam-page.mjs`, `src/client/cam-player.js`):
+  - `.astro-card-header`·`.astro-score-pill`·`.astro-slot-stat strong`에 `white-space: nowrap` 적용 및 `월몰(달 없음)` → `달 없음` 간결화로 `Bortle 4`, `오늘 밤 평균 N점 (등급)`, `달 없음`이 한 줄로 깔끔하게 표시되도록 교정
+- **ITS 스트림 토큰 만료 방지 및 Cloudflare 자동 배포 단계 추가** (`.github/workflows/collect-its.yml`, `.github/workflows/healthcheck.yml`):
+  - ITS 재수집 주기를 6시간(`0 */6 * * *`, 월 약 240회)으로 조정해 스트림 토큰 만료를 방지하고, `CLOUDFLARE_API_TOKEN` 등록 시 `kviewmap.com` 자동 배포가 함께 실행되도록 보강
+
+---
+
 ## [v0.4.1] - 2026-12-21 (별보기 점수 라벨 명확화 및 달 밝기·구름량 기반 한 줄 관측 팁 추가)
 
 ### [수정]

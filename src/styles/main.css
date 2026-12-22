@@ -1057,20 +1057,28 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
   margin-bottom: 10px;
+}
+
+.astro-card-header strong {
+  white-space: nowrap;
+  font-size: 0.82rem !important;
 }
 
 .astro-score-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: rgba(250, 204, 21, 0.18);
   color: #fde047;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .astro-meta-row {
@@ -1204,9 +1212,10 @@ a:hover {
 
 .astro-slot-stat strong {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #f8fafc;
   margin-top: 1px;
+  white-space: nowrap;
 }
 
 /* 장기 연중 추천 시즌 배지 */

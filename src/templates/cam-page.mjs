@@ -325,8 +325,8 @@ export function renderCamPage({
             ? `Up ${firstNight.moonPct}%`
             : `${firstNight.moonPct}% 월출`
           : isEn
-            ? 'Moonset (Dark)'
-            : '월몰(달 없음)'
+            ? 'Moonset'
+            : '달 없음'
       }</strong></div>
         </div>
       </div>`
