@@ -1414,6 +1414,7 @@ a:hover {
 }
 
 .drawer-header {
+  flex-shrink: 0;
   padding: 16px 18px 14px;
   border-bottom: 1px solid var(--border);
   display: flex;

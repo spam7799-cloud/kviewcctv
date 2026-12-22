@@ -64,14 +64,31 @@
       showWeatherFallback();
       return;
     }
+    const isHls = sourceType === 'hls' && playbackSupport === 'inline';
     root.innerHTML = `
       <div class="player-fallback">
         <p>${msg}</p>
-        <a class="btn btn-primary" href="${streamUrl}" target="_blank" rel="noopener noreferrer nofollow">
-          ${isEn ? 'Open Official Live Stream' : '공식 실시간 영상 열기 (새 창)'} &nearr;
-        </a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+          ${
+            isHls
+              ? `<button type="button" id="page-retry-hls-btn" class="btn btn-primary">🔄 ${
+                  isEn ? 'Retry Stream' : '다시 연결'
+                }</button>`
+              : ''
+          }
+          <a class="btn ${isHls ? 'btn-outline' : 'btn-primary'}" href="${streamUrl}" target="_blank" rel="noopener noreferrer nofollow">
+            ${isEn ? 'Open Official Live Stream' : '공식 실시간 영상 열기 (새 창)'} &nearr;
+          </a>
+        </div>
       </div>
     `;
+    const retryBtn = document.getElementById('page-retry-hls-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        started = false;
+        startPlayback();
+      });
+    }
   }
 
   let started = false;
@@ -166,20 +183,31 @@
         root.innerHTML = '';
         root.appendChild(video);
         const hls = new Hls({ lowLatencyMode: true, maxBufferLength: 15 });
+        let retriedNetwork = false;
+        let retriedMedia = false;
         hls.loadSource(streamUrl);
         hls.attachMedia(video);
         hls.on(Hls.Events.MANIFEST_PARSED, () => {
           video.play().catch(() => {});
         });
         hls.on(Hls.Events.ERROR, (_e, data) => {
-          if (data?.fatal) {
-            hls.destroy();
-            showFallback(
-              isEn
-                ? 'Stream temporarily offline or token expired.'
-                : '스트림이 일시 중단되었거나 토큰이 만료되었습니다.'
-            );
+          if (!data?.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !retriedNetwork) {
+            retriedNetwork = true;
+            hls.startLoad();
+            return;
           }
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !retriedMedia) {
+            retriedMedia = true;
+            hls.recoverMediaError();
+            return;
+          }
+          hls.destroy();
+          showFallback(
+            isEn
+              ? 'Stream temporarily offline or token expired.'
+              : '스트림이 일시 중단되었거나 토큰이 만료되었습니다.'
+          );
         });
       } catch {
         showFallback(

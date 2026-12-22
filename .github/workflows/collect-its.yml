@@ -2,8 +2,8 @@ name: ITS Camera List Sync (Daily / Manual)
 
 on:
   schedule:
-    # 6시간마다 실행 (일 4회 × 2건 = 월 약 240건 — ITS 무료 한도 월 1,000건 내 토큰 만료 방지)
-    - cron: '0 */6 * * *'
+    # 매 6시간 15분 실행 (healthcheck.yml 정각 실행과 분산, 일 4회 × 2건 = 월 약 240건)
+    - cron: '15 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ concurrency:
 jobs:
   collect-its:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,6 +52,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cameras.json
           git commit -m "chore(data): sync MOLIT ITS CCTV camera list"
+          git pull --rebase --autostash origin main
           git push
 
       - name: Deploy fresh dist to Cloudflare Workers (when token configured)

@@ -4,6 +4,16 @@
 
 ---
 
+## [v0.4.3] - 2026-12-22 (전체 사이트 안정성 감사 반영: HLS 자동 복구·최신 세그먼트 검증·CI 충돌 방지·드로어 헤더 고정)
+
+### [수정]
+- **HLS 헬스체크 오탐(404) 제거** (`scripts/healthcheck.mjs`): 라이브 슬라이딩 윈도우에서 만료 직전인 첫 세그먼트 대신 **최신 세그먼트(`length - 1`)**를 검증하고 `404` 시 `Range GET`으로 1회 재시도하도록 개선
+- **HLS 재생 자동 복구 & `🔄 다시 연결` 버튼 + 데이터 캐시 재검증** (`src/client/map-app.js`, `src/client/cam-player.js`): 일시적 네트워크/미디어 오류 시 `startLoad()` / `recoverMediaError()`로 1회 자동 복구하고, 폴백 화면에 즉시 재시도 버튼 추가 및 `/data/*.json` `cache: 'no-cache'` 적용
+- **CI/CD 안정성 강화** (`.github/workflows/collect-its.yml`, `.github/workflows/healthcheck.yml`): `collect-its.yml` 실행 시각을 `15 */6 * * *`로 분산, `timeout-minutes: 10` 추가, 푸시 전 `git pull --rebase --autostash origin main`으로 동시 커밋 충돌 방지
+- **드로어 헤더 잘림 방지** (`src/styles/main.css`): `.drawer-header`에 `flex-shrink: 0`을 추가해 본문 길이에 관계없이 상단 제목 영역이 고정되도록 개선
+
+---
+
 ## [v0.4.2] - 2026-12-22 (ITS 토큰 갱신 주기 개선, 자동 배포 연동 및 별보기 카드 줄바꿈 수정)
 
 ### [수정]

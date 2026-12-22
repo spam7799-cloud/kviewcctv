@@ -99,7 +99,8 @@ function parseM3u8(body, baseUrl) {
   return {
     valid: mediaSegments.length > 0,
     isMaster: false,
-    firstSegmentUrl: mediaSegments[0] || null,
+    // 라이브 슬라이딩 윈도우에서 가장 오래된 [0]은 요청 중 만료(404)될 수 있으므로 최신 세그먼트를 우선 검증
+    firstSegmentUrl: mediaSegments[mediaSegments.length - 1] || null,
     reason: mediaSegments.length > 0 ? 'media-playlist' : 'no-media-segments',
   };
 }
@@ -113,8 +114,8 @@ async function probeSegment(segmentUrl) {
     if (headRes.status === 200 || headRes.status === 206) {
       return { ok: true, detail: `segment-head-${headRes.status}` };
     }
-    // 일부 CDN은 HEAD를 차단(403/405/501)하므로 Range GET으로 재시도
-    if ([403, 405, 501].includes(headRes.status)) {
+    // 일부 CDN은 HEAD를 차단(403/405/501)하거나 회전 중 404를 반환하므로 Range GET으로 1회 재시도
+    if ([403, 404, 405, 501].includes(headRes.status)) {
       const rangeRes = await fetchWithTimeout(segmentUrl, {
         method: 'GET',
         headers: { Range: 'bytes=0-1024' },

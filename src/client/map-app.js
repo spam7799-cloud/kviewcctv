@@ -827,18 +827,32 @@
     `;
   }
 
-  function renderExternalFallback(cam, message) {
+  function renderExternalFallback(cam, message, w = null) {
     if (!drawerPlayer) return;
+    const isHls = cam.sourceType === 'hls' && cam.playbackSupport === 'inline';
     drawerPlayer.innerHTML = `
       <div class="player-fallback">
         <p>${escapeHtml(message)}</p>
-        <a class="btn btn-primary" href="${escapeHtml(
-          cam.liveUrl || cam.streamUrl
-        )}" target="_blank" rel="noopener noreferrer nofollow">
-          ${escapeHtml(TEXT.openExternal)} &nearr;
-        </a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+          ${
+            isHls
+              ? `<button type="button" id="drawer-retry-hls-btn" class="btn btn-primary">🔄 ${
+                  isEn ? 'Retry Stream' : '다시 연결'
+                }</button>`
+              : ''
+          }
+          <a class="btn ${isHls ? 'btn-outline' : 'btn-primary'}" href="${escapeHtml(
+            cam.liveUrl || cam.streamUrl
+          )}" target="_blank" rel="noopener noreferrer nofollow">
+            ${escapeHtml(TEXT.openExternal)} &nearr;
+          </a>
+        </div>
       </div>
     `;
+    const retryBtn = document.getElementById('drawer-retry-hls-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => mountLazyStream(cam, w));
+    }
   }
 
   async function mountLazyStream(cam, w) {
@@ -961,16 +975,27 @@
         drawerPlayer.appendChild(video);
         const hls = new Hls({ lowLatencyMode: true, maxBufferLength: 15 });
         activeHlsInstance = hls;
+        let retriedNetwork = false;
+        let retriedMedia = false;
         hls.loadSource(cam.streamUrl);
         hls.attachMedia(video);
         hls.on(Hls.Events.MANIFEST_PARSED, () => {
           video.play().catch(() => {});
         });
         hls.on(Hls.Events.ERROR, (_evt, data) => {
-          if (data?.fatal) {
-            teardownPlayer();
-            renderExternalFallback(cam, TEXT.hlsError);
+          if (!data?.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !retriedNetwork) {
+            retriedNetwork = true;
+            hls.startLoad();
+            return;
           }
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !retriedMedia) {
+            retriedMedia = true;
+            hls.recoverMediaError();
+            return;
+          }
+          teardownPlayer();
+          renderExternalFallback(cam, TEXT.hlsError, w);
         });
       } catch {
         renderExternalFallback(cam, TEXT.hlsError);
@@ -1517,9 +1542,9 @@
   async function init() {
     try {
       const [camRes, weatherRes, healthRes] = await Promise.all([
-        fetch('/data/cameras.json'),
-        fetch('/data/weather.json'),
-        fetch('/data/health-status.json').catch(() => null),
+        fetch('/data/cameras.json', { cache: 'no-cache' }),
+        fetch('/data/weather.json', { cache: 'no-cache' }),
+        fetch('/data/health-status.json', { cache: 'no-cache' }).catch(() => null),
       ]);
       allCameras = await camRes.json();
       const weatherPayload = await weatherRes.json();
