@@ -4,6 +4,14 @@
 
 ---
 
+## [v0.4.8] - 2026-12-25 (Cloudflare 접속기록·Web Vitals 자동 분석 CLI 세팅)
+
+### [추가]
+- **Cloudflare Analytics 자동 분석 스크립트** (`scripts/cf-analytics.mjs`, `npm run analytics`):
+  - 최소 권한 읽기 전용 API 토큰(`CLOUDFLARE_ANALYTICS_TOKEN`, `.env` 전용)으로 최근 N일간 Zone HTTP 트래픽(일별 요청·캐시율·국가·상태코드)과 Web Analytics RUM(실제 페이지뷰·방문수·인기 페이지·유입 경로·기기·Core Web Vitals LCP/INP/CLS)을 1초 만에 조회·분석
+
+---
+
 ## [v0.4.7] - 2026-12-25 (배포 후 무인 라이브 사이트 자동 감시 및 장애 이슈·이메일 알림 도입)
 
 ### [추가]
