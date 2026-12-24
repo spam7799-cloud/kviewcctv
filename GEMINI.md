@@ -33,4 +33,9 @@
 1. **`CHANGELOG.md` 선행 업데이트:** 의미 있는 기능 추가·수정·보안 개선이나 배포 전에는 반드시 프로젝트 루트의 `CHANGELOG.md`를 먼저 업데이트한다. 시맨틱 버저닝(`v0.x.0`)과 카테고리(`[추가]`, `[수정]`, `[보안]`, `[데이터/자동화]`)를 사용해 한글로 간결하게 기록한다.
 2. **한글 Git 커밋 컨벤션:** 작업 단위가 끝날 때마다 변경 내용을 일반인도 이해하기 쉬운 한글 커밋 메시지로 명확히 기록한다. 접두어는 `feat:`, `fix:`, `chore:`, `docs:`를 사용한다. (예: `feat: 기상청 초단기실황 API 연동 및 Open-Meteo 폴백 보강`)
 3. **마일스톤 Git 태그(`v0.x.0`) 및 안전한 롤백:** MVP 완성, ITS API 실제 연동, 첫 Cloudflare Pages 배포 등 주요 마일스톤에서는 Git 태그(`v0.1.0`, `v0.2.0` 등)를 제안하거나 생성한다. 이전 안정 버전으로 롤백할 때는 커밋 히스토리를 파괴하는 `git reset --hard` 대신 히스토리가 보존되는 `git revert` 또는 태그 기준 복원(`git checkout v0.x.0 -- .` 후 새 커밋)을 우선 사용하며, 실행 전 대상 태그와 변경 범위를 먼저 요약 보고한다.
-4. **커밋 전 민감 파일 및 키 유출 점검 필수:** 모든 `git commit` 실행 전 `git status` 및 `git diff --cached`를 확인해 `.env`, `.env.*`, `dist/`, 실제 API 키 문자열(`VWORLD_API_KEY`, `KMA_API_KEY`, `ITS_API_KEY`)이 스테이징되지 않았는지 반드시 검증한다. `.env.example`에는 항상 빈 템플릿만 유지한다.
+4. **커밋 전 민감 파일 및 키 유출 점검 필수:** 모든 `git commit` 실행 전 `git status` 및 `git diff --cached`를 확인해 `.env`, `.env.*`, `dist/`, 실제 API 키 문자열(`VWORLD_API_KEY`, `KMA_API_KEY`, `ITS_API_KEY`, `CLOUDFLARE_ANALYTICS_TOKEN`)이 스테이징되지 않았는지 반드시 검증한다. `.env.example`에는 항상 빈 템플릿만 유지한다.
+
+## 7. 무인 운영 감시·검색엔진·접속기록 분석 정책
+- **검색엔진 소유 확인:** `NAVER_SITE_VERIFICATION` 등 검색엔진 소유 확인 메타태그는 환경변수(`GitHub Variables` + `.env`)로 주입해 모든 정적 페이지에 자동 유지한다.
+- **배포 후 무인 감시:** `healthcheck.yml` 배포 직후 `scripts/site-monitor.mjs`를 자동 실행하고, 이상 시 `site-alert` 이슈 자동 생성(이메일 알림)·복구 시 자동 종료를 유지한다.
+- **접속기록 분석:** 로컬 `.env`의 읽기 전용 `CLOUDFLARE_ANALYTICS_TOKEN`과 `npm run analytics`(`scripts/cf-analytics.mjs`)로 트래픽·유입 경로·Core Web Vitals를 수시 점검한다.
