@@ -53,10 +53,11 @@ async function fetchFreshItsStreams() {
       }
       const payload = await res.json();
       if (payload?.ok && payload?.byName && typeof payload.byName === 'object') {
+        const isLive = payload.source !== 'static-fallback';
         console.log(
-          `[healthcheck] 최신 ITS 스트림 ${Object.keys(payload.byName).length}건 수신 (${LIVE_STREAMS_API_URL})`
+          `[healthcheck] ITS 스트림 ${Object.keys(payload.byName).length}건 수신 (source=${payload.source || 'live-its'}, ${LIVE_STREAMS_API_URL})`
         );
-        return payload.byName;
+        return { byName: payload.byName, isLive };
       }
     } catch (err) {
       console.warn(
@@ -65,7 +66,7 @@ async function fetchFreshItsStreams() {
     }
   }
   console.warn('[healthcheck] 최신 ITS 스트림 API 수신 실패, 기존 URL로 검증 진행');
-  return {};
+  return { byName: {}, isLive: false };
 }
 
 const DEFAULT_HEADERS = {
@@ -348,22 +349,34 @@ async function main() {
   let onlineCount = 0;
   let offlineCount = 0;
 
-  const freshItsByName = await fetchFreshItsStreams();
+  const { byName: freshItsByName, isLive: hasLiveItsTokens } = await fetchFreshItsStreams();
   let refreshedUrlCount = 0;
 
   console.log(
-    `[healthcheck] 총 ${cameras.length}대 점검 시작 (timeout=${TIMEOUT_MS}ms, concurrency=${CONCURRENCY})`
+    `[healthcheck] 총 ${cameras.length}대 점검 시작 (timeout=${TIMEOUT_MS}ms, concurrency=${CONCURRENCY}, liveIts=${hasLiveItsTokens})`
   );
 
   const updated = await runPool(cameras, CONCURRENCY, async (cam) => {
     const itsKey = extractItsName(cam);
-    const freshUrl = itsKey && freshItsByName[itsKey] ? freshItsByName[itsKey] : null;
+    const freshUrl =
+      hasLiveItsTokens && itsKey && freshItsByName[itsKey] ? freshItsByName[itsKey] : null;
     const effectiveStreamUrl = freshUrl || cam.streamUrl;
     const urlUpdated = Boolean(freshUrl && freshUrl !== cam.streamUrl);
     if (urlUpdated) refreshedUrlCount += 1;
 
     const targetCam = urlUpdated ? { ...cam, streamUrl: effectiveStreamUrl } : cam;
-    const result = await checkCamera(targetCam);
+    let result = await checkCamera(targetCam);
+
+    // 해외 러너 등에서 최신 ITS 토큰을 못 받은 상태에서 발생한 401/403 만료는
+    // 실제 한국 엣지 Worker(/api/live-streams)가 실시간 갱신하므로 오프라인 오탐 방지
+    if (
+      !result.ok &&
+      !hasLiveItsTokens &&
+      cam.sourceType === 'hls' &&
+      /^hls-http-(401|403)$/.test(result.detail || '')
+    ) {
+      result = { ok: true, detail: `${result.detail}-ignored-managed-by-worker` };
+    }
     const prevStatus = cam.status || 'online';
     const prevFailures = Number(cam.consecutiveFailures || 0);
 

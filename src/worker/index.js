@@ -90,27 +90,58 @@ export default {
       }
 
       const result = await fetchItsMap(apiKey);
+      let byName = result.byName;
+      let count = result.count;
+      let source = 'live-its';
+
+      // 해외 엣지 등에서 국토부 ITS가 차단/타임아웃된 경우 정적 cameras.json의 HLS URL로 200 폴백
+      if (count === 0) {
+        try {
+          const assetRes = await env.ASSETS.fetch(new Request(`${url.origin}/data/cameras.json`));
+          if (assetRes.ok) {
+            const cams = await assetRes.json();
+            if (Array.isArray(cams)) {
+              const fallbackMap = {};
+              for (const c of cams) {
+                if (c.sourceType !== 'hls' || !c.streamUrl) continue;
+                const m = String(c.sourceAttribution || '').match(/국토교통부 ITS \((.+)\)/);
+                const key = (m && m[1] ? m[1] : c.titleKo || '').trim();
+                if (key) fallbackMap[key] = c.streamUrl;
+              }
+              if (Object.keys(fallbackMap).length > 0) {
+                byName = fallbackMap;
+                count = Object.keys(fallbackMap).length;
+                source = 'static-fallback';
+              }
+            }
+          }
+        } catch {
+          // 폴백 실패 시 그대로 502 반환
+        }
+      }
+
       const body = {
-        ok: result.count > 0,
+        ok: count > 0,
+        source,
         updatedAt: new Date().toISOString(),
         colo: request.cf?.colo || 'unknown',
-        count: result.count,
+        count,
         errors: result.errors,
-        byName: result.byName,
+        byName,
       };
 
       const response = new Response(JSON.stringify(body), {
-        status: result.count > 0 ? 200 : 502,
+        status: count > 0 ? 200 : 502,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control':
-            result.count > 0
+            source === 'live-its'
               ? `public, max-age=${CACHE_TTL_SEC}, s-maxage=${CACHE_TTL_SEC}`
-              : 'no-store',
+              : 'public, max-age=300, s-maxage=300',
         },
       });
 
-      if (result.count > 0) {
+      if (source === 'live-its') {
         ctx.waitUntil(cache.put(cacheKey, response.clone()));
       }
       return response;

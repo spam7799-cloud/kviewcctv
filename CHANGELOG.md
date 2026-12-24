@@ -12,6 +12,8 @@
 - **장애 자동 알림 & 복구 시 자동 종료** (`.github/workflows/healthcheck.yml`):
   - 2시간마다 배포 직후 `site-monitor.mjs`를 자동 실행하고, 이상 감지 시 `site-alert` 라벨의 GitHub Issue를 자동 생성(중복 방지, 가입 이메일로 즉시 알림)
   - 다음 점검에서 정상 복구가 확인되면 열린 장애 이슈에 복구 리포트를 남기고 자동 종료
+- **해외 엣지 폴백 및 오탐 방지** (`src/worker/index.js`, `scripts/healthcheck.mjs`):
+  - 해외 Cloudflare 엣지에서 국토부 ITS가 타임아웃될 경우 502 대신 배포된 정적 자산 기반 `static-fallback`(`200 OK`)을 반환하고, 해외 러너에서 발생한 단순 `401/403` 토큰 만료로 도로 CCTV가 오프라인 오탐되지 않도록 보호
 
 ---
 

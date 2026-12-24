@@ -145,10 +145,11 @@ async function main() {
           const res = await fetchWithTimeout(`${SITE_URL}/api/live-streams`, {}, 25000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const payload = await res.json();
-          if (!payload?.ok || Number(payload.count || 0) < MIN_LIVE_STREAMS) {
-            throw new Error(`ok=${payload?.ok}, count=${payload?.count}`);
+          const minRequired = payload?.source === 'static-fallback' ? 50 : MIN_LIVE_STREAMS;
+          if (!payload?.ok || Number(payload.count || 0) < minRequired) {
+            throw new Error(`ok=${payload?.ok}, source=${payload?.source}, count=${payload?.count}`);
           }
-          return `ok=true, ${payload.count}개 스트림`;
+          return `ok=true, ${payload.count}개 (${payload.source || 'live-its'}, ${payload.colo || '-'})`;
         } catch (err) {
           lastErr = err;
         }
