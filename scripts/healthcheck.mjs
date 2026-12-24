@@ -30,6 +30,43 @@ const DRY_RUN = args.has('--dry-run');
 const SKIP_NOOP_WRITE = args.has('--skip-noop-write');
 const TIMEOUT_MS = Number(process.env.HEALTHCHECK_TIMEOUT_MS || 8000);
 const CONCURRENCY = Number(process.env.HEALTHCHECK_CONCURRENCY || 5);
+const LIVE_STREAMS_API_URL =
+  process.env.LIVE_STREAMS_API_URL || 'https://kviewmap.com/api/live-streams';
+
+function extractItsName(cam) {
+  if (!cam || cam.sourceType !== 'hls') return null;
+  const attr = String(cam.sourceAttribution || '');
+  const m = attr.match(/국토교통부 ITS \((.+)\)/);
+  if (m && m[1]) return m[1].trim();
+  return cam.titleKo || null;
+}
+
+async function fetchFreshItsStreams() {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(LIVE_STREAMS_API_URL, { method: 'GET' }, 25000);
+      if (!res.ok) {
+        console.warn(
+          `[healthcheck] 최신 ITS 스트림 API 응답 실패 (attempt=${attempt}, HTTP ${res.status})`
+        );
+        continue;
+      }
+      const payload = await res.json();
+      if (payload?.ok && payload?.byName && typeof payload.byName === 'object') {
+        console.log(
+          `[healthcheck] 최신 ITS 스트림 ${Object.keys(payload.byName).length}건 수신 (${LIVE_STREAMS_API_URL})`
+        );
+        return payload.byName;
+      }
+    } catch (err) {
+      console.warn(
+        `[healthcheck] 최신 ITS 스트림 API 호출 오류 (attempt=${attempt}, ${err.message || err})`
+      );
+    }
+  }
+  console.warn('[healthcheck] 최신 ITS 스트림 API 수신 실패, 기존 URL로 검증 진행');
+  return {};
+}
 
 const DEFAULT_HEADERS = {
   'User-Agent':
@@ -311,12 +348,22 @@ async function main() {
   let onlineCount = 0;
   let offlineCount = 0;
 
+  const freshItsByName = await fetchFreshItsStreams();
+  let refreshedUrlCount = 0;
+
   console.log(
     `[healthcheck] 총 ${cameras.length}대 점검 시작 (timeout=${TIMEOUT_MS}ms, concurrency=${CONCURRENCY})`
   );
 
   const updated = await runPool(cameras, CONCURRENCY, async (cam) => {
-    const result = await checkCamera(cam);
+    const itsKey = extractItsName(cam);
+    const freshUrl = itsKey && freshItsByName[itsKey] ? freshItsByName[itsKey] : null;
+    const effectiveStreamUrl = freshUrl || cam.streamUrl;
+    const urlUpdated = Boolean(freshUrl && freshUrl !== cam.streamUrl);
+    if (urlUpdated) refreshedUrlCount += 1;
+
+    const targetCam = urlUpdated ? { ...cam, streamUrl: effectiveStreamUrl } : cam;
+    const result = await checkCamera(targetCam);
     const prevStatus = cam.status || 'online';
     const prevFailures = Number(cam.consecutiveFailures || 0);
 
@@ -334,7 +381,7 @@ async function main() {
       // 1회 실패 시에는 기존 status 유지 (플래핑 방지)
     }
 
-    const changed = nextStatus !== prevStatus || nextFailures !== prevFailures;
+    const changed = nextStatus !== prevStatus || nextFailures !== prevFailures || urlUpdated;
     if (changed) stateChangedCount += 1;
 
     if (nextStatus === 'online') onlineCount += 1;
@@ -347,6 +394,7 @@ async function main() {
 
     return {
       ...cam,
+      streamUrl: effectiveStreamUrl,
       status: nextStatus,
       consecutiveFailures: nextFailures,
       lastChecked: nowIso,
@@ -354,7 +402,7 @@ async function main() {
   });
 
   console.log(
-    `[healthcheck] 완료: 온라인 ${onlineCount}대 / 오프라인 ${offlineCount}대 / 상태변동 ${stateChangedCount}건`
+    `[healthcheck] 완료: 온라인 ${onlineCount}대 / 오프라인 ${offlineCount}대 / URL갱신 ${refreshedUrlCount}대 / 상태변동 ${stateChangedCount}건`
   );
 
   if (DRY_RUN) {

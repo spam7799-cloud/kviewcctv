@@ -1553,11 +1553,19 @@
       const payload = await res.json();
       const byName = payload?.byName;
       if (!byName || typeof byName !== 'object') return;
+      let recoveredCount = 0;
       for (const cam of allCameras) {
         const key = extractItsName(cam);
         if (key && byName[key]) {
           cam.streamUrl = byName[key];
+          if (cam.status !== 'online') {
+            cam.status = 'online';
+            recoveredCount += 1;
+          }
         }
+      }
+      if (recoveredCount > 0) {
+        renderMarkers();
       }
     } catch {
       // 정적 cameras.json의 기본 streamUrl 그대로 사용

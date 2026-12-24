@@ -18,47 +18,49 @@ async function fetchItsMap(apiKey) {
   const byName = {};
   const errors = [];
 
-  for (const roadType of ['ex', 'its']) {
-    const params = new URLSearchParams({
-      apiKey,
-      type: roadType,
-      cctvType: '4',
-      minX: GANGWON_BBOX.minX,
-      maxX: GANGWON_BBOX.maxX,
-      minY: GANGWON_BBOX.minY,
-      maxY: GANGWON_BBOX.maxY,
-      getType: 'json',
-    });
-
-    const endpoint = `https://openapi.its.go.kr:9443/cctvInfo?${params.toString()}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
-    try {
-      const res = await fetch(endpoint, {
-        signal: controller.signal,
-        headers: { Accept: 'application/json' },
+  await Promise.all(
+    ['ex', 'its'].map(async (roadType) => {
+      const params = new URLSearchParams({
+        apiKey,
+        type: roadType,
+        cctvType: '4',
+        minX: GANGWON_BBOX.minX,
+        maxX: GANGWON_BBOX.maxX,
+        minY: GANGWON_BBOX.minY,
+        maxY: GANGWON_BBOX.maxY,
+        getType: 'json',
       });
-      clearTimeout(timer);
-      if (!res.ok) {
-        errors.push(`${roadType}:http-${res.status}`);
-        continue;
-      }
-      const payload = await res.json();
-      const rows = payload?.response?.data || payload?.data || [];
-      if (!Array.isArray(rows)) continue;
 
-      for (const item of rows) {
-        const name = String(item.cctvname || '').trim();
-        const url = String(item.cctvurl || '').trim();
-        if (name && url.startsWith('https://')) {
-          byName[name] = url;
+      const endpoint = `https://openapi.its.go.kr:9443/cctvInfo?${params.toString()}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(endpoint, {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+        clearTimeout(timer);
+        if (!res.ok) {
+          errors.push(`${roadType}:http-${res.status}`);
+          return;
         }
+        const payload = await res.json();
+        const rows = payload?.response?.data || payload?.data || [];
+        if (!Array.isArray(rows)) return;
+
+        for (const item of rows) {
+          const name = String(item.cctvname || '').trim();
+          const url = String(item.cctvurl || '').trim();
+          if (name && url.startsWith('https://')) {
+            byName[name] = url;
+          }
+        }
+      } catch (err) {
+        clearTimeout(timer);
+        errors.push(`${roadType}:${err?.name || 'error'}:${err?.message || ''}`);
       }
-    } catch (err) {
-      clearTimeout(timer);
-      errors.push(`${roadType}:${err?.name || 'error'}:${err?.message || ''}`);
-    }
-  }
+    })
+  );
 
   return { byName, count: Object.keys(byName).length, errors };
 }
