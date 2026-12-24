@@ -4,6 +4,17 @@
 
 ---
 
+## [v0.4.7] - 2026-12-25 (배포 후 무인 라이브 사이트 자동 감시 및 장애 이슈·이메일 알림 도입)
+
+### [추가]
+- **프로덕션 라이브 자동 감시 스크립트** (`scripts/site-monitor.mjs`, `npm run monitor`):
+  - 핵심 페이지(`/`, `/en/`, `/guide/`, `/sitemap.xml`, `/cam/daegwallyeong-pass/`) `200 OK`, `www → 루트 301` 리다이렉트, 도로 CCTV 온라인 수(≥40대), 기상 데이터 갱신 신선도(8시간 이내), `/api/live-streams` 정상 응답을 자동 검증
+- **장애 자동 알림 & 복구 시 자동 종료** (`.github/workflows/healthcheck.yml`):
+  - 2시간마다 배포 직후 `site-monitor.mjs`를 자동 실행하고, 이상 감지 시 `site-alert` 라벨의 GitHub Issue를 자동 생성(중복 방지, 가입 이메일로 즉시 알림)
+  - 다음 점검에서 정상 복구가 확인되면 열린 장애 이슈에 복구 리포트를 남기고 자동 종료
+
+---
+
 ## [v0.4.6] - 2026-12-25 (도로 CCTV 헬스체크 최신 ITS 토큰 연동 및 클라이언트 자동 복구)
 
 ### [수정]
