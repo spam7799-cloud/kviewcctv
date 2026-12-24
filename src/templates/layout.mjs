@@ -58,6 +58,11 @@ export function renderLayout({
       )}" crossorigin="anonymous"></script>`
     : '';
 
+  const naverVerify = (process.env.NAVER_SITE_VERIFICATION || '').trim();
+  const naverVerifyMeta = naverVerify
+    ? `<meta name="naver-site-verification" content="${escapeHtml(naverVerify)}" />`
+    : '';
+
   return `<!doctype html>
 <html lang="${isEn ? 'en' : 'ko'}">
 <head>
@@ -66,6 +71,7 @@ export function renderLayout({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="robots" content="index, follow" />
+  ${naverVerifyMeta}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   ${alternateLinks}
   <meta property="og:type" content="website" />

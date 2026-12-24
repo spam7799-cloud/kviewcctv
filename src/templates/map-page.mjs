@@ -314,6 +314,21 @@ export function renderMapPage({
               ${quickCardsHtml}
             </div>
           </div>
+
+          <nav class="hero-guide-strip" aria-label="${isEn ? 'Featured Guides' : '추천 여행·별보기 가이드'}">
+            <a class="hero-guide-chip" href="${isEn ? '/en/guide/korea-stargazing-top9/' : '/guide/korea-stargazing-top9/'}">✨ ${
+              isEn ? 'Korea Stargazing TOP 9' : '한국 별보기 성지 TOP 9'
+            }</a>
+            <a class="hero-guide-chip" href="${isEn ? '/en/guide/gangwon-winter-driving/' : '/guide/gangwon-winter-driving/'}">❄️ ${
+              isEn ? 'Winter Driving & Snow' : '겨울 운전·결빙 가이드'
+            }</a>
+            <a class="hero-guide-chip" href="${isEn ? '/en/guide/bortle-scale-guide/' : '/guide/bortle-scale-guide/'}">🔭 ${
+              isEn ? 'Bortle Score Guide' : '별보기 점수·Bortle 읽는 법'
+            }</a>
+            <a class="hero-guide-chip hero-guide-chip--all" href="${isEn ? '/en/guide/' : '/guide/'}">${
+              isEn ? 'All Guides →' : '가이드 전체 →'
+            }</a>
+          </nav>
         </div>
       </section>
 
@@ -410,6 +425,11 @@ export function renderMapPage({
           <span aria-hidden="true">📋</span>
           <span id="visible-cam-count">${isEn ? `${onlineCount} cams` : `목록 (${onlineCount})`}</span>
         </a>
+
+        <a class="glass-pill tool-pill-btn" href="${isEn ? '/en/guide/' : '/guide/'}">
+          <span aria-hidden="true">📖</span>
+          <span>${isEn ? 'Guides' : '가이드'}</span>
+        </a>
       </div>
 
       <!-- Floating Bottom-Right: Cartoon / Stargazing / Real Mode Switch + Zoom -->
@@ -466,6 +486,54 @@ export function renderMapPage({
         <p id="drawer-attribution" style="margin:0;font-size:0.74rem;color:#64748b;"></p>
       </div>
     </aside>
+
+    <!-- Below-the-Fold Featured Guides Section -->
+    <section class="container hub-guides-section" aria-labelledby="hub-guides-heading">
+      <div class="hub-guides-head">
+        <div>
+          <h2 id="hub-guides-heading" class="section-heading">
+            ${isEn ? 'Essential Travel, Winter Driving & Stargazing Guides' : '출발 전 꼭 보는 별보기·겨울 운전·여행 가이드'}
+          </h2>
+          <p class="section-desc">
+            ${
+              isEn
+                ? 'Practical tips paired with live CCTV, KMA weather, and Bortle dark-sky forecasts.'
+                : '실시간 CCTV와 기상청 날씨, Bortle 빛공해 점수를 100% 활용하는 현장 가이드 5편을 모았습니다.'
+            }
+          </p>
+        </div>
+        <a class="hub-guides-all" href="${isEn ? '/en/guide/' : '/guide/'}">${
+          isEn ? 'View All Guides →' : '전체 가이드 보기 →'
+        }</a>
+      </div>
+      <div class="hub-guide-grid">
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/korea-stargazing-top9/' : '/guide/korea-stargazing-top9/'}">
+          <span class="hub-guide-badge">✨ ${isEn ? 'Stargazing' : '별보기 성지'}</span>
+          <h3>${isEn ? 'Korea Stargazing TOP 9 (Bortle 1–2)' : '한국 별보기 성지 TOP 9 완벽 가이드'}</h3>
+          <p>${isEn ? 'Milky Way seasons, parking & cold-weather prep for 9 dark-sky spots.' : '안반데기·영양·황매산·제주 1100고지 은하수 시즌과 출사 팁'}</p>
+        </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/gangwon-winter-driving/' : '/guide/gangwon-winter-driving/'}">
+          <span class="hub-guide-badge">❄️ ${isEn ? 'Winter Road' : '겨울 운전'}</span>
+          <h3>${isEn ? 'Gangwon Winter Driving & Black Ice' : '강원도 겨울 운전·폭설 결빙 주의 구간'}</h3>
+          <p>${isEn ? 'Pre-departure pass checks for Daegwallyeong, Misiryeong & Yeongdong Expy.' : '대관령·미시령·영동고속도로 결빙 시간대와 월동장구 체크리스트'}</p>
+        </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/bortle-scale-guide/' : '/guide/bortle-scale-guide/'}">
+          <span class="hub-guide-badge">🔭 ${isEn ? 'Astro Guide' : '관측 입문'}</span>
+          <h3>${isEn ? 'Bortle Scale & Stargazing Score 100' : 'Bortle 빛공해 등급 & 별보기 점수 읽는 법'}</h3>
+          <p>${isEn ? 'How Bortle 1–9, moon phase, and cloud cover shape night-sky visibility.' : '빛공해 단계 차이와 달 밝기·구름량으로 출사 타이밍 잡는 법'}</p>
+        </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/east-coast-sunrise-surfing/' : '/guide/east-coast-sunrise-surfing/'}">
+          <span class="hub-guide-badge">🌊 ${isEn ? 'East Coast' : '동해안'}</span>
+          <h3>${isEn ? 'East Coast Sunrise & Surfing Cams' : '동해안 일출·해변·서핑 실시간 뷰 가이드'}</h3>
+          <p>${isEn ? 'Check waves and sunrise skies across Gangneung, Yangyang, Sokcho & Goseong.' : '강릉·양양·속초·고성 바다 파도와 일출 날씨 확인 포인트'}</p>
+        </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/gangwon-ski-season/' : '/guide/gangwon-ski-season/'}">
+          <span class="hub-guide-badge">🎿 ${isEn ? 'Ski Season' : '스키 시즌'}</span>
+          <h3>${isEn ? 'Gangwon Ski Resorts & Access Roads' : '강원도 주요 스키장 설경 & 접근 도로 가이드'}</h3>
+          <p>${isEn ? 'Live slopes, snowfall, and highway status for Yongpyong, Alpensia & High1.' : '용평·알펜시아·하이원 출발 전 도로·적설·날씨 체크 요령'}</p>
+        </a>
+      </div>
+    </section>
 
     <!-- Below-the-Fold SEO Hub Directory -->
     <section class="container" aria-labelledby="hub-directory-heading">

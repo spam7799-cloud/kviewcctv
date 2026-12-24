@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.4.9] - 2026-12-25 (메인·모바일 가이드 노출 강화 및 네이버 서치어드바이저 소유 확인 지원)
+
+### [추가]
+- **메인·모바일 가이드 유입 동선 강화** (`src/templates/map-page.mjs`, `src/styles/main.css`):
+  - 시작화면 인기 거점 아래 추천 가이드 칩 3종 + 전체보기 링크 배치
+  - 지도 좌하단 플로팅 바에 `📖 가이드` 바로가기 버튼 추가
+  - 하단 SEO 허브 최상단에 5개 핵심 가이드 카드 그리드 섹션 신설 (KO/EN 완벽 분리)
+- **네이버 서치어드바이저 소유 확인 지원** (`src/templates/layout.mjs`, `.github/workflows/healthcheck.yml`, `.env.example`):
+  - `NAVER_SITE_VERIFICATION` 환경변수 설정 시 전체 페이지 `<head>`에 `<meta name="naver-site-verification" ... />` 자동 삽입
+
+---
+
 ## [v0.4.8] - 2026-12-25 (Cloudflare 접속기록·Web Vitals 자동 분석 CLI 세팅)
 
 ### [추가]

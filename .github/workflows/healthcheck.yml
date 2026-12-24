@@ -40,6 +40,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://kviewmap.com' }}
           VWORLD_API_KEY: ${{ secrets.VWORLD_API_KEY }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
+          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
         run: node scripts/build.mjs
 
       - name: Commit and push only when data files changed
