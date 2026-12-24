@@ -2282,3 +2282,32 @@ a:hover {
     font-size: 0.74rem;
   }
 }
+
+/* ============================================================
+   v0.5.0: 인기 거점 상세 페이지 현장 방문·주차·날씨 팁 카드
+   ============================================================ */
+.spot-local-tips {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.spot-local-tips-title {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.spot-local-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: #334155;
+}

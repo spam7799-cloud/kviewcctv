@@ -479,10 +479,26 @@ async function main() {
     })
   );
 
-  // 4. sitemap.xml & robots.txt
+  // 4. sitemap.xml, robots.txt & Cloudflare _headers (정적 자산 장기 캐시)
   const lastmod = weatherPayload.updatedAt || new Date().toISOString();
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), buildSitemapXml(cameras, lastmod), 'utf8');
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
+  await fs.writeFile(
+    path.join(DIST_DIR, '_headers'),
+    [
+      '/*',
+      '  X-Content-Type-Options: nosniff',
+      '  Referrer-Policy: strict-origin-when-cross-origin',
+      '',
+      '/assets/*',
+      '  Cache-Control: public, max-age=86400, stale-while-revalidate=604800',
+      '',
+      '/data/*',
+      '  Cache-Control: public, max-age=300, stale-while-revalidate=600',
+      '',
+    ].join('\n'),
+    'utf8'
+  );
 
   console.log(
     `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 가이드 ${

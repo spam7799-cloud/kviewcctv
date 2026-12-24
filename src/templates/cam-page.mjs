@@ -14,6 +14,153 @@ const CATEGORY_LABELS = {
   en: { road: 'Road & Pass', ski: 'Ski Resort', mountain: 'Mountain & Snow', coast: 'East Coast Beach' },
 };
 
+const SPOT_LOCAL_TIPS = {
+  'anbandegi-stargazing': {
+    ko: {
+      title: '안반데기 별보기 · 주차 · 접근 체크포인트',
+      points: [
+        '해발 1,100m 고랭지 배추밭 능선으로 평지보다 기온이 6~8°C 낮고 바람이 강합니다. 여름철에도 바람막이와 담요, 겨울철에는 완전 방한 복장이 필수입니다.',
+        '멍에전망대 주차장 진입로는 야간에 가로등이 거의 없고 겨울철 결빙 구간이 잦으므로 출발 전 대관령·강릉 기온과 강수 여부를 반드시 확인하세요.',
+        '은하수 관측은 5~9월 월몰 이후(달 밝기 30% 미만, 구름량 20% 이하)가 최적이며, 현장에서는 전조등·손전등을 최소화하는 별보기 에티켓을 지켜야 합니다.',
+      ],
+    },
+    en: {
+      title: 'Anbandegi Stargazing, Parking & Access Tips',
+      points: [
+        'At 1,100 m elevation, Anbandegi is typically 6–8°C colder and much windier than coastal Gangneung. Bring a windproof jacket even in summer and full winter gear from Nov to Mar.',
+        'The mountain access road to Meonge Observatory has minimal lighting and frequent winter black ice; check nearby Daegwallyeong road conditions before driving up.',
+        'Best Milky Way visibility runs May–September on low-moon nights (<30% illumination) with under 20% cloud cover. Dim headlights near the parking lot.',
+      ],
+    },
+  },
+  'balwangsan-peak-cablecar': {
+    ko: {
+      title: '발왕산 정상(1,458m) 케이블카 · 설경 체크포인트',
+      points: [
+        '발왕산 정상 기온은 용평 리조트 베이스보다 5~7°C 이상 낮고 체감온도가 급격히 떨어집니다. 강풍 시 케이블카 운행이 일시 중단될 수 있으니 풍속을 꼭 확인하세요.',
+        '눈이 내린 다음 날 맑은 오전에는 스카이워크 일대에 상고대(눈꽃)가 가장 선명하게 피어납니다.',
+        '모나 용평 리조트 드래곤프라자에서 케이블카로 편도 약 18분 소요되며, 무료 대형 주차장을 이용할 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'Balwangsan Peak (1,458 m) Cable Car & Snow Tips',
+      points: [
+        'Summit temperatures average 5–7°C colder than the Yongpyong base, and strong gusts can temporarily pause cable car operations—check wind speed before visiting.',
+        'Clear mornings right after snowfall offer the best hoarfrost (snow-flower) views from the Skywalk.',
+        'The 18-minute gondola departs from Dragon Plaza at Mona Yongpyong Resort, with spacious on-site parking.',
+      ],
+    },
+  },
+  'daegwallyeong-sheep-ranch': {
+    ko: {
+      title: '대관령 양떼목장 방문 · 복장 · 주차 팁',
+      points: [
+        '해발 850m 능선 산책로는 나무 그늘과 바람막이가 적어 실제 기온보다 체감온도가 훨씬 낮습니다. 겨울철 눈길에는 방수 등산화나 아이젠 착용을 권장합니다.',
+        '영동고속도로 대관령IC에서 차량 5~10분 거리이며, 폭설 직후에는 대관령IC 실시간 CCTV로 제설 상태를 먼저 확인하면 안전합니다.',
+        '맑은 날 오후에는 설원과 백두대간 능선 조망이 뛰어나며, 야간에는 인근 안반데기·대관령 고개와 연계해 별보기 코스로도 인기가 높습니다.',
+      ],
+    },
+    en: {
+      title: 'Daegwallyeong Sheep Ranch Visit & Gear Tips',
+      points: [
+        'The exposed 850 m ridge trail feels much colder than the air temperature due to wind chill. Waterproof boots or microspikes are recommended after snowfall.',
+        'Located 5–10 minutes from Daegwallyeong IC on the Yeongdong Expressway; check the nearby Daegwallyeong IC live road CCTV after heavy snow.',
+        'Clear winter afternoons offer sweeping snowy ridge views, and nearby passes are popular for evening stargazing.',
+      ],
+    },
+  },
+  'daegwallyeong-pass': {
+    ko: {
+      title: '대관령 고개 실시간 도로 · 겨울 결빙 주의 팁',
+      points: [
+        '영동고속도로 및 옛 대관령 고개는 강원 영서와 영동의 기상 경계 지점으로, 평창 쪽이 맑아도 강릉 방면 내리막에서 급격한 눈보라·안개가 발생할 수 있습니다.',
+        '기온이 0°C 전후이거나 새벽 04~08시 사이에는 교량과 터널 출구 부근에 블랙아이스가 형성되기 쉬우니 실시간 CCTV 노면 상태를 꼭 확인하세요.',
+        '강설 예보 시 스노우체인·윈터타이어를 준비하고, 급제동 대신 엔진브레이크를 사용해 서행 운전하는 것이 안전합니다.',
+      ],
+    },
+    en: {
+      title: 'Daegwallyeong Pass Live Road & Winter Driving Tips',
+      points: [
+        'Daegwallyeong sits on the weather divide between inland Pyeongchang and coastal Gangneung—heavy snow or fog can appear suddenly on the eastern descent.',
+        'Black ice frequently forms near bridges and tunnel exits around 0°C, especially between 04:00 and 08:00. Check the live road CCTV surface before departure.',
+        'Carry snow chains or winter tires during snow advisories and use engine braking on steep descents.',
+      ],
+    },
+  },
+  'yeongdong-daegwallyeong-ic': {
+    ko: {
+      title: '영동고속도로 대관령IC 진입 · 스키장/목장 이동 팁',
+      points: [
+        '용평·알펜시아 스키장, 삼양라운드힐, 대관령 양떼목장으로 진입하는 핵심 관문으로 겨울 주말 오전(08~11시)과 오후(16~19시) 정체가 잦습니다.',
+        '폭설 시 IC 진출입 램프와 지방도 456호선 구간이 빠르게 결빙될 수 있으므로 실시간 도로 CCTV와 현재 강설량을 함께 확인하세요.',
+        '인근 횡계 시내에서 주유·월동장구 점검을 마친 뒤 고지대 명소로 이동하면 한파 대비에 유리합니다.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Daegwallyeong IC Access Tips',
+      points: [
+        'Main highway gateway to Yongpyong, Alpensia, and Daegwallyeong ranches; expect winter weekend traffic between 08:00–11:00 and 16:00–19:00.',
+        'Exit ramps and Local Road 456 freeze quickly during snowfall—verify live CCTV pavement conditions before exiting.',
+        'Refuel and check winter gear in nearby Hoenggye town before heading up to higher mountain roads.',
+      ],
+    },
+  },
+  'hangyeryeong-pass': {
+    ko: {
+      title: '설악산 한계령(44번 국도) 주행 · 조망 팁',
+      points: [
+        '해발 920m 급경사·급커브가 연속되는 산악 도로로, 짙은 안개나 적설 시 시야 확보가 어렵습니다. 출발 전 실시간 도로 CCTV로 노면과 안개 유무를 확인하세요.',
+        '한계령 휴게소 주차장은 설악산 서북능선과 남설악 계곡을 한눈에 조망할 수 있는 대표 포인트이며, 기온이 평지보다 크게 낮습니다.',
+        '겨울 폭설 시 일시 통제될 수 있으므로 대안 경로인 서울양양고속도로 인제양양터널 구간 CCTV도 함께 참고하세요.',
+      ],
+    },
+    en: {
+      title: 'Hangyeryeong Pass (Route 44) Driving & View Tips',
+      points: [
+        'Steep switchbacks at 920 m elevation frequently experience dense mountain fog and icy corners—check the live CCTV before taking Route 44.',
+        'Hangyeryeong Rest Area offers dramatic views of Seoraksan’s ridges, with noticeably colder wind chill than Inje or Yangyang.',
+        'During heavy snowstorms, check the Seoul–Yangyang Expressway (Inje Tunnel) as a safer alternative route.',
+      ],
+    },
+  },
+  'ulsanbawi-misiryeong-live': {
+    ko: {
+      title: '울산바위 · 미시령 관통도로 실시간 확인 팁',
+      points: [
+        '미시령터널 요금소 방향 공식 라이브를 통해 설악산 울산바위의 구름·안개·적설 상태를 실시간으로 확인할 수 있습니다.',
+        '미시령 구간은 영동 지역 대표 강풍 지대(양간지풍)로, 풍속이 10m/s 이상일 때는 차선 이탈에 주의하며 서행해야 합니다.',
+        '속초·고성 방면 여행 시 미시령 옛길은 겨울 결빙·통제가 잦으므로 미시령 관통도로(터널) 이용을 권장합니다.',
+      ],
+    },
+    en: {
+      title: 'Ulsanbawi Rock & Misiryeong Tunnel Live Tips',
+      points: [
+        'Use the official Misiryeong Tollgate live stream to check real-time cloud cover, fog, and snow on Seoraksan’s iconic Ulsanbawi Rock.',
+        'Misiryeong is known for strong mountain crosswinds—watch wind speed and keep both hands on the wheel when gusts exceed 10 m/s.',
+        'In winter, take the Misiryeong Tunnel rather than the old mountain pass, which is prone to ice closures.',
+      ],
+    },
+  },
+  'elysian-gangchon-ski': {
+    ko: {
+      title: '엘리시안 강촌 스키장 접근 · 설질 확인 팁',
+      points: [
+        '경춘선 전철 및 ITX-청춘 백양리역에서 무료 셔틀로 바로 연결되어 서울·수도권에서 자차 없이도 당일치기·야간 스키 방문이 편리합니다.',
+        '낮 기온이 영상으로 올라가는 날에는 오후 슬로프 설질이 부드러워지므로, 야간 정설 직후 시간대와 현재 기온을 확인하면 좋습니다.',
+        '자차 이동 시 서울양양고속도로 강촌IC 인근 도로 결빙 및 주말 귀경 정체를 주변 도로 CCTV로 미리 체크하세요.',
+      ],
+    },
+    en: {
+      title: 'Elysian Gangchon Ski Access & Snow Tips',
+      points: [
+        'Directly accessible via ITX-Cheongchun or Gyeongchun Line to Baegyang-ri Station with a free resort shuttle—ideal for day trips from Seoul.',
+        'On mild afternoons above 0°C, snow softens quickly; check temperatures and aim for freshly groomed night-ski sessions.',
+        'If driving, monitor nearby Seoul–Yangyang Expressway road CCTVs for weekend return traffic and winter patches.',
+      ],
+    },
+  },
+};
+
 export function renderCamPage({
   lang = 'ko',
   cam,
@@ -502,6 +649,16 @@ export function renderCamPage({
     </section>
   `;
 
+  const localTip = SPOT_LOCAL_TIPS[cam.slug]?.[isEn ? 'en' : 'ko'] || null;
+  const localTipsHtml = localTip
+    ? `<section class="spot-local-tips" aria-label="${escapeHtml(localTip.title)}">
+        <h2 class="spot-local-tips-title">🧭 ${escapeHtml(localTip.title)}</h2>
+        <ul class="spot-local-tips-list">
+          ${localTip.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+        </ul>
+      </section>`
+    : '';
+
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -577,6 +734,8 @@ export function renderCamPage({
             <div class="weather-stat"><span class="label">${isEn ? 'Precip / Snow' : '강수·적설'}</span><span class="value">${escapeHtml(precipStr)}</span></div>
           </div>
         </section>
+
+        ${localTipsHtml}
 
         <div style="margin-top:16px;font-size:0.82rem;color:#64748b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
           <span>${isEn ? 'Coordinates' : '위치 좌표'}: ${cam.lat}, ${cam.lng} (KMA Grid ${cam.weatherGrid?.nx ?? '-'}, ${cam.weatherGrid?.ny ?? '-'})</span>
