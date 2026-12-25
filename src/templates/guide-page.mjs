@@ -958,10 +958,13 @@ export function renderGuideArticlePage({
   const isEn = lang === 'en';
   const koUrl = `${siteUrl}/guide/${slug}/`;
   const enUrl = `${siteUrl}/en/guide/${slug}/`;
+  const hasZhTw = slug === 'busan-live-weather-guide';
+  const zhUrl = `${siteUrl}/zh-tw/guide/${slug}/`;
   const canonicalUrl = isEn ? enUrl : koUrl;
   const alternates = [
     { hreflang: 'ko', href: koUrl },
     { hreflang: 'en', href: enUrl },
+    ...(hasZhTw ? [{ hreflang: 'zh-Hant', href: zhUrl }] : []),
     { hreflang: 'x-default', href: koUrl },
   ];
 
@@ -1062,6 +1065,7 @@ export function renderGuideArticlePage({
     onlineCount,
     totalCount,
     switchLangHref: isEn ? `/guide/${slug}/` : `/en/guide/${slug}/`,
+    extraLangLinks: hasZhTw ? [{ label: '繁體中文', href: `/zh-tw/guide/${slug}/` }] : [],
     adsenseClientId,
     bodyHtml,
   });

@@ -9,6 +9,7 @@ import { escapeHtml, renderLayout } from './layout.mjs';
 import { getRecommendedGuideForCam } from './guide-page.mjs';
 import { buildFallbackAstro } from '../../scripts/lib/astro.mjs';
 import { SPOT_LOCAL_TIPS } from '../data/spot-local-tips.mjs';
+import { ZH_TW_BUSAN_SPOTS } from '../data/zh-tw-busan.mjs';
 
 const CATEGORY_LABELS = {
   ko: { road: '도로·고개', ski: '스키장', mountain: '산악·설경', coast: '동해안·해변' },
@@ -112,10 +113,13 @@ export function renderCamPage({
   const enUrl = `${siteUrl}/en/cam/${cam.slug}/`;
   const canonicalUrl = isEn ? enUrl : koUrl;
 
+  const hasZhTw = Boolean(ZH_TW_BUSAN_SPOTS[cam.slug]);
+  const zhTwUrl = `${siteUrl}/zh-tw/cam/${cam.slug}/`;
   const alternates = cam.isFeaturedEn
     ? [
         { hreflang: 'ko', href: koUrl },
         { hreflang: 'en', href: enUrl },
+        ...(hasZhTw ? [{ hreflang: 'zh-Hant', href: zhTwUrl }] : []),
         { hreflang: 'x-default', href: koUrl },
       ]
     : [{ hreflang: 'ko', href: koUrl }];
@@ -834,6 +838,7 @@ export function renderCamPage({
     onlineCount,
     totalCount,
     switchLangHref,
+    extraLangLinks: hasZhTw ? [{ label: '繁體中文', href: `/zh-tw/cam/${cam.slug}/` }] : [],
     adsenseClientId,
     bodyHtml,
     extraScripts: '<script src="/assets/cam-player.js" defer></script>',

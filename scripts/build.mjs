@@ -25,6 +25,8 @@ import {
   renderGuideHubPage,
 } from '../src/templates/guide-page.mjs';
 import { EN_FEATURED_OVERRIDES } from '../src/data/en-featured-overrides.mjs';
+import { ZH_TW_BUSAN_GUIDE, ZH_TW_BUSAN_SPOTS } from '../src/data/zh-tw-busan.mjs';
+import { renderZhTwBusanGuidePage, renderZhTwCamPage } from '../src/templates/zh-tw-pages.mjs';
 
 const INFO_PAGE_KEYS = ['about', 'privacy', 'terms'];
 
@@ -99,13 +101,19 @@ function buildSitemapXml(cameras, lastmod) {
   for (const slug of GUIDE_SLUGS) {
     const gKo = `${SITE_URL}/guide/${slug}/`;
     const gEn = `${SITE_URL}/en/guide/${slug}/`;
+    const hasZh = slug === ZH_TW_BUSAN_GUIDE.slug;
+    const gZh = `${SITE_URL}/zh-tw/guide/${slug}/`;
     const gAlts = [
       { hreflang: 'ko', href: gKo },
       { hreflang: 'en', href: gEn },
+      ...(hasZh ? [{ hreflang: 'zh-Hant', href: gZh }] : []),
       { hreflang: 'x-default', href: gKo },
     ];
     urls.push({ loc: gKo, lastmod, changefreq: 'weekly', priority: '0.85', alternates: gAlts });
     urls.push({ loc: gEn, lastmod, changefreq: 'weekly', priority: '0.85', alternates: gAlts });
+    if (hasZh) {
+      urls.push({ loc: gZh, lastmod, changefreq: 'weekly', priority: '0.85', alternates: gAlts });
+    }
   }
 
   // 기본 안내·정책 페이지 (about / privacy / terms, KO & EN)
@@ -124,10 +132,13 @@ function buildSitemapXml(cameras, lastmod) {
   for (const cam of cameras) {
     const koUrl = `${SITE_URL}/cam/${cam.slug}/`;
     const enUrl = `${SITE_URL}/en/cam/${cam.slug}/`;
+    const hasZh = Boolean(ZH_TW_BUSAN_SPOTS[cam.slug]);
+    const zhUrl = `${SITE_URL}/zh-tw/cam/${cam.slug}/`;
     const alts = cam.isFeaturedEn
       ? [
           { hreflang: 'ko', href: koUrl },
           { hreflang: 'en', href: enUrl },
+          ...(hasZh ? [{ hreflang: 'zh-Hant', href: zhUrl }] : []),
           { hreflang: 'x-default', href: koUrl },
         ]
       : [];
@@ -143,6 +154,16 @@ function buildSitemapXml(cameras, lastmod) {
     if (cam.isFeaturedEn) {
       urls.push({
         loc: enUrl,
+        lastmod: cam.lastChecked || lastmod,
+        changefreq: 'hourly',
+        priority: '0.8',
+        alternates: alts,
+      });
+    }
+
+    if (hasZh) {
+      urls.push({
+        loc: zhUrl,
         lastmod: cam.lastChecked || lastmod,
         changefreq: 'hourly',
         priority: '0.8',
@@ -437,6 +458,39 @@ async function main() {
     );
   }
 
+  // 3-A. 번체 중국어(/zh-tw/) 부산 7곳 + 부산 가이드 1편 (총 8페이지)
+  const busanCameras = enrichedCameras.filter((c) => Boolean(ZH_TW_BUSAN_SPOTS[c.slug]));
+  let zhTwPages = 0;
+  for (const cam of busanCameras) {
+    await writeHtml(
+      `zh-tw/cam/${cam.slug}/index.html`,
+      renderZhTwCamPage({
+        cam,
+        weather: weatherById[cam.id] || null,
+        busanCameras,
+        weatherById,
+        onlineCount,
+        totalCount,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    zhTwPages += 1;
+  }
+  await writeHtml(
+    `zh-tw/guide/${ZH_TW_BUSAN_GUIDE.slug}/index.html`,
+    renderZhTwBusanGuidePage({
+      busanCameras,
+      weatherById,
+      onlineCount,
+      totalCount,
+      siteUrl: SITE_URL,
+      adsenseClientId: ADSENSE_CLIENT_ID,
+      updatedIso: guideUpdatedIso,
+    })
+  );
+  zhTwPages += 1;
+
   // 3-B. 애드센스 심사 대비 기본 안내·정책 페이지 (KO & EN: about / privacy / terms)
   for (const pageKey of INFO_PAGE_KEYS) {
     await writeHtml(
@@ -504,7 +558,7 @@ async function main() {
   );
 
   console.log(
-    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, 가이드 ${
+    `[build] dist/ 생성 완료: KO 상세 ${koPages}개, EN 핵심 상세 ${enPages}개, ZH-TW 부산 ${zhTwPages}개, 가이드 ${
       (GUIDE_SLUGS.length + 1) * 2
     }개, 안내/정책 6개, 지도 2개, sitemap.xml & robots.txt (기본 타일: ${
       VWORLD_API_KEY ? 'VWorld + OSM 자동 폴백' : 'OpenStreetMap 폴백'

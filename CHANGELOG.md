@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.6.5] - 2026-12-25 (대만 관광객 타깃 번체 중국어 `/zh-tw/` 부산 7곳 + 부산 가이드 1편 파일럿 추가)
+
+### [추가]
+- **번체 중국어(`/zh-tw/`) 부산 집중 파일럿 8페이지 구축** (`src/data/zh-tw-busan.mjs`, `src/templates/zh-tw-pages.mjs`, `scripts/build.mjs`):
+  - 부산 핵심 거점 7곳(`/zh-tw/cam/{slug}/`) + 부산 날씨·관광 가이드 1편(`/zh-tw/guide/busan-live-weather-guide/`)을 대만 현지 정통 번체 중국어(간체자 0건)로 생성
+  - 각 페이지에 `<html lang="zh-Hant-TW">`, `og:locale="zh_TW"`, 대만 현지 어투 현장 팁, FAQ 3문 3답 및 `FAQPage` JSON-LD 출력
+- **3개 언어 상호 SEO & 선택적 언어 전환 UI** (`src/templates/layout.mjs`, `src/templates/cam-page.mjs`, `src/templates/guide-page.mjs`):
+  - 부산 8개 페이지의 KO/EN/ZH-TW 간 상호 `hreflang`(`ko`, `en`, `zh-Hant`, `x-default`), `canonical`, `sitemap.xml` 반영
+  - `繁體中文` 언어 전환 버튼은 번체 페이지가 존재하는 부산 거점 및 부산 가이드에서만 깔끔하게 노출
+
+---
+
 ## [v0.6.4] - 2026-12-25 (서울 풍경·계절 특화 랜드마크 6곳 KO/EN 확장 및 서울 전용 가이드 추가)
 
 ### [추가]

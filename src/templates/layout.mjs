@@ -23,18 +23,35 @@ export function renderLayout({
   onlineCount = 0,
   totalCount = 0,
   switchLangHref = '/en/',
+  extraLangLinks = [],
   adsenseClientId = '',
   hideHeader = false,
   bodyHtml = '',
   extraScripts = '',
 }) {
   const isEn = lang === 'en';
-  const brandName = isEn ? 'Gangwon Live CCTV' : '강원도 실시간 CCTV 지도';
-  const homeHref = isEn ? '/en/' : '/';
-  const switchLabel = isEn ? '한국어' : 'EN';
-  const liveLabel = isEn
-    ? `${onlineCount}/${totalCount} Online`
-    : `실시간 온라인 ${onlineCount}/${totalCount}`;
+  const isZhTw = lang === 'zh-tw';
+  const htmlLang = isZhTw ? 'zh-Hant-TW' : isEn ? 'en' : 'ko';
+  const ogLocale = isZhTw ? 'zh_TW' : isEn ? 'en_US' : 'ko_KR';
+  const brandName = isZhTw
+    ? 'Kviewmap 韓國即時天氣地圖'
+    : isEn
+      ? 'Gangwon Live CCTV'
+      : '강원도 실시간 CCTV 지도';
+  const homeHref = isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/' : '/';
+  const switchLabel = isZhTw ? 'EN' : isEn ? '한국어' : 'EN';
+  const liveLabel = isZhTw
+    ? `${onlineCount} 處即時觀測中`
+    : isEn
+      ? `${onlineCount}/${totalCount} Online`
+      : `실시간 온라인 ${onlineCount}/${totalCount}`;
+
+  const extraLangHtml = (extraLangLinks || [])
+    .map(
+      (lnk) =>
+        `<a class="lang-switch" href="${escapeHtml(lnk.href)}">${escapeHtml(lnk.label)}</a>`
+    )
+    .join('');
 
   const alternateLinks = alternates
     .map(
@@ -64,7 +81,7 @@ export function renderLayout({
     : '';
 
   return `<!doctype html>
-<html lang="${isEn ? 'en' : 'ko'}">
+<html lang="${htmlLang}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -75,7 +92,7 @@ export function renderLayout({
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   ${alternateLinks}
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="${isEn ? 'en_US' : 'ko_KR'}" />
+  <meta property="og:locale" content="${ogLocale}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
@@ -96,12 +113,13 @@ export function renderLayout({
         <span>${escapeHtml(brandName)}</span>
       </a>
       <div class="header-meta">
-        <a class="header-guide-link" href="${isEn ? '/en/guide/' : '/guide/'}">${
-          isEn ? 'Guides' : '가이드'
-        }</a>
+        <a class="header-guide-link" href="${
+          isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/guide/' : '/guide/'
+        }">${isZhTw ? '釜山攻略' : isEn ? 'Guides' : '가이드'}</a>
         <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(
           liveLabel
         )}</span>
+        ${extraLangHtml}
         <a class="lang-switch" href="${escapeHtml(switchLangHref)}">${escapeHtml(switchLabel)}</a>
       </div>
     </div>
@@ -115,22 +133,26 @@ export function renderLayout({
       <div>
         <strong>${escapeHtml(brandName)}</strong> &middot;
         ${
-          isEn
-            ? 'Live Gangwon winter road, mountain snow, ski resort & East Coast CCTV map.'
-            : '강원도 겨울 도로·설경·스키장·산악·동해안 실시간 CCTV 지도 & 날씨 서비스'
+          isZhTw
+            ? '韓國即時天氣、釜山景點風速與旅遊攻略服務'
+            : isEn
+              ? 'Live Gangwon winter road, mountain snow, ski resort & East Coast CCTV map.'
+              : '강원도 겨울 도로·설경·스키장·산악·동해안 실시간 CCTV 지도 & 날씨 서비스'
         }
       </div>
-      <nav class="footer-links" aria-label="${isEn ? 'Site information' : '사이트 안내'}">
-        <a href="${isEn ? '/en/guide/' : '/guide/'}">${isEn ? 'Guides' : '가이드'}</a>
-        <a href="${isEn ? '/en/about/' : '/about/'}">${isEn ? 'About & Sources' : '서비스 소개'}</a>
-        <a href="${isEn ? '/en/privacy/' : '/privacy/'}">${isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
-        <a href="${isEn ? '/en/terms/' : '/terms/'}">${isEn ? 'Terms of Service' : '이용약관'}</a>
+      <nav class="footer-links" aria-label="${isZhTw ? '網站資訊' : isEn ? 'Site information' : '사이트 안내'}">
+        <a href="${isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/guide/' : '/guide/'}">${isZhTw ? '釜山攻略' : isEn ? 'Guides' : '가이드'}</a>
+        <a href="${isZhTw ? '/en/about/' : isEn ? '/en/about/' : '/about/'}">${isZhTw ? 'About' : isEn ? 'About & Sources' : '서비스 소개'}</a>
+        <a href="${isZhTw ? '/en/privacy/' : isEn ? '/en/privacy/' : '/privacy/'}">${isZhTw ? 'Privacy' : isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
+        <a href="${isZhTw ? '/en/terms/' : isEn ? '/en/terms/' : '/terms/'}">${isZhTw ? 'Terms' : isEn ? 'Terms of Service' : '이용약관'}</a>
       </nav>
       <div style="flex-basis:100%;">
         ${
-          isEn
-            ? 'Data Sources: MOLIT ITS Open API, KMA / Open-Meteo, KNPS, YouTube, VWorld / OpenStreetMap.'
-            : '데이터 출처: 국토교통부 ITS, 기상청 / Open-Meteo, 국립공원공단, YouTube, VWorld / OpenStreetMap'
+          isZhTw
+            ? '資料來源：韓國氣象廳（KMA）、Open-Meteo、韓國國土交通部 ITS、VWorld / OpenStreetMap。'
+            : isEn
+              ? 'Data Sources: MOLIT ITS Open API, KMA / Open-Meteo, KNPS, YouTube, VWorld / OpenStreetMap.'
+              : '데이터 출처: 국토교통부 ITS, 기상청 / Open-Meteo, 국립공원공단, YouTube, VWorld / OpenStreetMap'
         }
       </div>
     </div>
