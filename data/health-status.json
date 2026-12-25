@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T13:26:39.978Z",
+  "checkedAt": "2026-12-25T19:40:50.563Z",
   "summary": {
     "total": 17,
     "online": 17,
@@ -20,7 +20,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +34,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -48,7 +48,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
@@ -62,7 +62,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -76,7 +76,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -90,7 +90,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +104,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -118,7 +118,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
@@ -132,7 +132,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
@@ -146,7 +146,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "CZUh-qbGvsM"
     },
@@ -160,7 +160,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +174,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +188,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -202,7 +202,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -216,7 +216,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -230,7 +230,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -244,7 +244,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-25T13:26:39.978Z",
+      "checkedAt": "2026-12-25T19:40:50.563Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }
