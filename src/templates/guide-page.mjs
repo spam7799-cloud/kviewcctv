@@ -11,6 +11,7 @@ export const GUIDE_SLUGS = [
   'korea-stargazing-top9',
   'jeju-live-weather-guide',
   'busan-live-weather-guide',
+  'seoul-seasonal-weather-guide',
   'gangwon-winter-driving',
   'bortle-scale-guide',
   'east-coast-sunrise-surfing',
@@ -86,6 +87,27 @@ const GUIDE_META = {
       'taejongdae',
       'gijang-osiria-skyline-luge',
       'dadaepo-beach',
+    ],
+  },
+  'seoul-seasonal-weather-guide': {
+    slug: 'seoul-seasonal-weather-guide',
+    badgeKo: '🏙️ 서울 사계절·야경',
+    badgeEn: '🏙️ Seoul Seasons',
+    titleKo: '서울 실시간 날씨·벚꽃·단풍·설경·야경 랜드마크 체크 가이드',
+    titleEn: 'Seoul Live Weather Guide: Cherry Blossoms, Autumn Foliage, Snow & Night Views',
+    descKo:
+      '남산 N서울타워·롯데월드타워 전망대 가시거리 확인법, 석촌호수 벚꽃·경복궁 단풍·설경·반포 한강공원 무지개분수·북한산 백운대 계절별 추천 코스와 날씨 체크 팁을 정리했습니다.',
+    descEn:
+      'Check observatory visibility at Namsan Tower and Lotte World Tower, plus seasonal weather tips for Seokchon Lake cherry blossoms, Gyeongbokgung Palace snow, Banpo Fountain, and Bukhansan.',
+    readMinKo: '5분 읽기',
+    readMinEn: '5 min read',
+    relatedSlugs: [
+      'namsan-seoul-tower',
+      'banpo-hangang-park',
+      'bukhansan-baegundae',
+      'gyeongbokgung-palace',
+      'seokchon-lake-lotte-tower',
+      'bugak-skyway-pavilion',
     ],
   },
   'gangwon-winter-driving': {
@@ -186,6 +208,9 @@ export function getRecommendedGuideForCam(cam) {
   }
   if (cam.region === 'busan') {
     return GUIDE_META['busan-live-weather-guide'];
+  }
+  if (cam.region === 'seoul') {
+    return GUIDE_META['seoul-seasonal-weather-guide'];
   }
   if (cam.stargazingSpot || Number(cam.bortle || 9) <= 2) {
     return GUIDE_META['korea-stargazing-top9'];
@@ -468,6 +493,66 @@ function getGuideBodyHtml(slug, isEn) {
           <li><strong>바람 약한 날 야외 어트랙션 집중 배치:</strong> 송도 해상케이블카·기장 스카이라인 루지·블루라인파크는 24/48시간 패스 중 가장 맑고 바람이 약한 날에 몰아서 이용하는 것이 유리합니다.</li>
           <li><strong>비·강풍 시 실내 대안 코스 확보:</strong> 갑작스러운 해안 비 소식에는 센텀시티 스파랜드·아쿠아리움·뮤지엄원 등 지하철 2호선 실내 코스로 유연하게 전환하세요.</li>
           <li><strong>해안가 바람막이 지참:</strong> 서면 도심보다 태종대·송도·기장 해안가는 체감온도가 3~5°C 낮으므로 사계절 가벼운 방풍 외투가 유용합니다.</li>
+        </ul>
+      `;
+  }
+
+  if (slug === 'seoul-seasonal-weather-guide') {
+    return isEn
+      ? `
+        <p class="guide-lead">Seoul transforms dramatically across all four seasons—from April cherry blossoms at Seokchon Lake and golden October foliage at Gyeongbokgung to snowy granite peaks on Bukhansan. Checking live cloud cover, wind, and temperature before heading out makes every skyline and palace view count.</p>
+
+        <h2>1. Observatory Visibility: Namsan Tower vs. Lotte World Tower</h2>
+        <p>Both <strong>Namsan N Seoul Tower</strong> and the 123rd-floor <strong>Lotte World Tower (Seoul Sky)</strong> rely heavily on clear air and low cloud ceilings. The sharpest panoramic views occur right after rain or on crisp northwest-wind evenings. Before buying tickets, check Kviewmap’s live cloud percentage and precipitation.</p>
+
+        <h2>2. Seoul’s Top 6 Landmarks by Season</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Season</th><th>Top Landmarks</th><th>What to Check Before Going</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Spring (Apr)</td><td>Seokchon Lake · Namsan · Gyeongbokgung</td><td>Wind gusts (petals drop fast after rain/wind)</td></tr>
+              <tr><td>Summer–Early Fall (May–Oct)</td><td>Banpo Hangang Park · Bugak Skyway</td><td>Evening wind &amp; rain for Banpo Rainbow Fountain</td></tr>
+              <tr><td>Autumn (Late Oct–Early Nov)</td><td>Bukhansan Baegundae · Gyeongbokgung · Namsan</td><td>Summit chill (5–6°C colder on Bukhansan)</td></tr>
+              <tr><td>Winter (Dec–Feb)</td><td>Gyeongbokgung Snow · Bukhansan · Namsan Night View</td><td>Fresh snow &amp; icy trails (crampons for Bukhansan)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Practical Weather Checklist for Seoul Travelers</h2>
+        <ul class="guide-checklist">
+          <li><strong>Time Your Observatory Visit:</strong> Aim for 30 minutes before sunset on low-cloud days to catch both daylight and neon city lights in one ticket.</li>
+          <li><strong>Prepare an Indoor Pivot:</strong> If rain interrupts outdoor walks at Seokchon Lake or Gyeongbokgung, Jamsil (Lotte World Mall) and Jongno (National Museum / palaces’ indoor halls) are steps away.</li>
+          <li><strong>Dress in Layers:</strong> Elevated spots like Namsan, Bugak Skyway, and Bukhansan feel noticeably colder and windier than street level in Myeongdong or Gangnam.</li>
+        </ul>
+      `
+      : `
+        <p class="guide-lead">서울은 4월 석촌호수 벚꽃, 5~10월 반포 한강공원 무지개분수, 10~11월 북한산·경복궁 단풍, 12~2월 고궁 설경까지 계절에 따라 전혀 다른 풍경을 보여 줍니다. 출발 전 전망대 가시거리와 구름량·풍속을 확인하면 헛걸음 없이 최고의 서울 풍경을 만날 수 있습니다.</p>
+
+        <h2>1. 남산 N서울타워 · 롯데월드타워 전망대 가시거리 확인법</h2>
+        <p><strong>남산 N서울타워</strong>와 123층 <strong>롯데월드타워 서울스카이</strong>는 비가 그친 직후나 북서풍이 불어오는 맑은 저녁에 시정이 가장 선명합니다. 반면 구름이 낮게 깔리거나 강수·안개가 낀 날은 도심 조망이 가려지므로, Kviewmap에서 현재 구름량과 강수 여부를 먼저 확인한 뒤 입장권을 예매하는 것이 현명합니다.</p>
+
+        <h2>2. 계절별 서울 랜드마크 추천 코스 요약</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>계절</th><th>추천 랜드마크</th><th>출발 전 필수 체크</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>봄 (4월 벚꽃)</td><td>석촌호수 · 남산 · 경복궁</td><td>비·강풍 여부 (강풍·우천 시 낙화 빠름)</td></tr>
+              <tr><td>초여름~초가을 (4~10월)</td><td>반포 한강공원 · 북악스카이웨이</td><td>저녁 풍속·강수 (무지개분수 가동 여부)</td></tr>
+              <tr><td>가을 (10월 말~11월 초)</td><td>북한산 백운대 · 경복궁 · 남산</td><td>북한산 정상 체감온도 (도심보다 5~6°C 낮음)</td></tr>
+              <tr><td>겨울 (12~2월 설경·야경)</td><td>경복궁 설경 · 북한산 · 남산/팔각정</td><td>적설량 및 북한산 암반 결빙 (아이젠 필수)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 서울 랜드마크 방문 실전 체크리스트</h2>
+        <ul class="guide-checklist">
+          <li><strong>일몰 30분 전 전망대 입장:</strong> 구름량이 적은 날 일몰 직전에 올라가면 서울의 주간 조망·노을·야경을 한 번에 감상할 수 있습니다.</li>
+          <li><strong>우천 시 실내 대안 코스:</strong> 석촌호수는 잠실 롯데월드몰·아쿠아리움과 바로 연결되고, 경복궁은 국립고궁박물관·국립현대미술관이 인접해 비가 와도 일정을 유연하게 바꿀 수 있습니다.</li>
+          <li><strong>고지대 방풍 외투 준비:</strong> 남산·북악스카이웨이 팔각정·북한산은 명동·강남 도심보다 바람이 세고 기온이 낮으므로 얇은 겉옷을 챙기세요.</li>
         </ul>
       `;
   }

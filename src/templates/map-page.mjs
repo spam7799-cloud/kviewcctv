@@ -542,6 +542,11 @@ export function renderMapPage({
           <h3>${isEn ? 'Busan Weather: Haeundae, Sky Capsule & Drone Show' : '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드'}</h3>
           <p>${isEn ? 'Wind checks for Songdo Cable Car, Gwangalli Drone Show & Visit Busan Pass.' : '송도 케이블카·광안리 드론쇼 풍속 체크 및 해운대·태종대·다대포 팁'}</p>
         </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/seoul-seasonal-weather-guide/' : '/guide/seoul-seasonal-weather-guide/'}">
+          <span class="hub-guide-badge">🏙️ ${isEn ? 'Seoul Seasons' : '서울 사계절·야경'}</span>
+          <h3>${isEn ? 'Seoul Weather: Blossoms, Foliage, Snow & Night Views' : '서울 실시간 날씨·벚꽃·단풍·설경·야경 가이드'}</h3>
+          <p>${isEn ? 'Observatory visibility at Namsan & Lotte Tower, Gyeongbokgung & Bukhansan.' : '남산·롯데타워 가시거리, 경복궁·반포 한강공원·북한산·북악팔각정 팁'}</p>
+        </a>
       </div>
     </section>
 

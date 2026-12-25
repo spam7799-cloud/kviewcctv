@@ -1326,6 +1326,15 @@
           : '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드',
       };
     }
+    if (cam.region === 'seoul') {
+      return {
+        href: `${prefix}/seoul-seasonal-weather-guide/`,
+        badge: isEn ? '🏙️ Seoul Guide' : '🏙️ 서울 사계절·야경 가이드',
+        title: isEn
+          ? 'Seoul Weather: Blossoms, Foliage, Snow & Night Views'
+          : '서울 실시간 날씨·벚꽃·단풍·설경·야경 가이드',
+      };
+    }
     const isStarSpot =
       cam.stargazingSpot ||
       cam.streamType === 'stargazing_only' ||

@@ -1059,4 +1059,114 @@ export const SPOT_LOCAL_TIPS = {
       ],
     },
   },
+
+  // ===== v0.6.4 서울 풍경·계절 특화 랜드마크 6곳 현장 팁 =====
+  'namsan-seoul-tower': {
+    ko: {
+      title: '남산 N서울타워 · 가시거리·접근·계절 팁',
+      points: [
+        '명동역(4호선)에서 남산 케이블카를 타거나 충무로·동대입구역에서 01A·01B 남산순환버스를 타면 정상 광장까지 가장 편하게 오를 수 있습니다.',
+        '비 온 다음 날이나 북서풍이 부는 맑은 날에 가시거리가 가장 뛰어나며, 미세먼지·안개가 짙은 날은 전망대 시야가 흐려질 수 있으니 기상 요약과 구름량을 먼저 확인하세요.',
+        '4월 초 벚꽃 산책로와 10월 말~11월 초 단풍길이 유명하며, 정상부는 도심보다 2~3°C 낮고 바람이 강하니 겉옷을 챙기세요.',
+      ],
+    },
+    en: {
+      title: 'Namsan N Seoul Tower Visibility & Access Tips',
+      points: [
+        'Take Namsan Cable Car from Myeongdong (Line 4) or Namsan Shuttle Bus 01A/01B from Chungmuro or Dongguk Univ. Station straight to the summit.',
+        'Clearest panoramic views happen right after rain or on crisp northwest-wind days; check cloud cover and fog before purchasing observatory tickets.',
+        'Peak cherry blossoms bloom in early April and autumn leaves peak late Oct–early Nov; pack an extra layer for summit evening breezes.',
+      ],
+    },
+  },
+  'banpo-hangang-park': {
+    ko: {
+      title: '반포 한강공원 · 달빛무지개분수·피크닉 팁',
+      points: [
+        '지하철 3·7·9호선 고속터미널역(8-1번 출구) 또는 9호선 신반포역에서 도보 12~15분 거리로 외국인 여행객도 쉽게 찾을 수 있습니다.',
+        '4~10월 저녁 운영되는 반포대교 달빛무지개분수는 강풍이나 비가 오면 가동이 중단되므로 방문 전 풍속과 강수 여부를 꼭 확인하세요.',
+        '해가 지면 강변 바람으로 체감온도가 빠르게 내려가니 피크닉 돗자리와 함께 가벼운 담요나 바람막이를 준비하면 쾌적합니다.',
+      ],
+    },
+    en: {
+      title: 'Banpo Hangang Park & Rainbow Fountain Tips',
+      points: [
+        'A 12–15 minute walk from Express Bus Terminal Station (Lines 3, 7, 9, Exit 8-1) or Sinbanpo Station (Line 9).',
+        'The Banpo Bridge Moonlight Rainbow Fountain (Apr–Oct evenings) pauses in rain or strong river winds—check live wind and precipitation first.',
+        'Riverfront air cools quickly after sunset; bring a light windbreaker or picnic blanket even on mild spring and autumn evenings.',
+      ],
+    },
+  },
+  'bukhansan-baegundae': {
+    ko: {
+      title: '북한산 백운대(836m) · 등산 접근·결빙 주의 팁',
+      points: [
+        '우이신설선 북한산우이역에서 도선사 방향 셔틀/택시로 백운대 탐방지원센터까지 이동하면 최단 코스(왕복 약 3~4시간)로 정상에 오를 수 있습니다.',
+        '정상 직전 화강암 암반 구간은 비·눈·서리가 내리면 매우 미끄러우므로 12~2월 겨울 산행 시 아이젠과 방풍 장갑이 필수입니다.',
+        '서울 도심보다 기온이 5~6°C 낮고 정상 돌풍이 강하므로 출발 전 풍속·강수량을 꼭 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Bukhansan Baegundae Peak (836 m) Hiking Tips',
+      points: [
+        'Take the Ui LRT to Bukhansan Ui Station, then a short taxi/bus to Baegundae Trailhead for the fastest 3–4 hour round-trip summit hike.',
+        'The final granite slab section with steel cables gets very slippery in rain, frost, or snow—wear grippy boots and bring crampons from Dec to Feb.',
+        'Summit air runs 5–6°C colder than downtown Seoul with strong gusts; check live wind speed before starting.',
+      ],
+    },
+  },
+  'gyeongbokgung-palace': {
+    ko: {
+      title: '경복궁 · 광화문 사계절 방문·한복·설경 팁',
+      points: [
+        '지하철 3호선 경복궁역(5번 출구) 또는 5호선 광화문역 바로 앞이며, 매주 화요일은 정기 휴궁일이므로 일정을 미리 확인하세요.',
+        '눈이 내린 겨울 아침에는 기와지붕과 경회루 설경이 압도적이며, 4월 벚꽃·10월 말~11월 초 향원정 단풍 시즌에도 방문객이 몰립니다.',
+        '넓은 야외 마당을 걸어야 하므로 여름엔 양산·생수, 겨울 한복 체험 시에는 안에 얇은 보온 내의와 핫팩을 챙기면 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Gyeongbokgung Palace Seasonal Visit & Hanbok Tips',
+      points: [
+        'Steps from Gyeongbokgung Station (Line 3, Exit 5) or Gwanghwamun Station (Line 5); note that the palace is closed every Tuesday.',
+        'Fresh winter snowfall creates magical tiled-roof views at Gyeonghoeru Pavilion, while April blossoms and late-Oct foliage are peak photo seasons.',
+        'The open palace courtyards offer little shade or wind shelter—pack sun protection in summer and thermal layers under Hanbok in winter.',
+      ],
+    },
+  },
+  'seokchon-lake-lotte-tower': {
+    ko: {
+      title: '석촌호수 · 롯데월드타워 서울스카이 가시거리 팁',
+      points: [
+        '지하철 2·8호선 잠실역(2·3·10번 출구)과 바로 연결되어 비가 오는 날에도 롯데월드몰·아쿠아리움 등 실내 코스로 쉽게 전환할 수 있습니다.',
+        '123층 서울스카이 전망대는 구름이 낮게 깔리거나 안개·미세먼지가 심한 날 가시거리가 크게 줄어들므로 입장 전 구름량과 강수 여부를 확인하세요.',
+        '4월 초 석촌호수 벚꽃축제는 서울 최고 인기 명소로, 혼잡을 피하려면 평일 오전 9시 이전 방문을 추천합니다.',
+      ],
+    },
+    en: {
+      title: 'Seokchon Lake & Lotte World Tower Visibility Tips',
+      points: [
+        'Directly connected to Jamsil Station (Lines 2 & 8), making it easy to pivot indoors to Lotte World Mall or Aquarium if it rains.',
+        'Low clouds and haze can limit visibility from the 123rd-floor Seoul Sky Observatory—check live cloud cover and weather before buying tickets.',
+        'Seokchon Lake is Seoul’s premier early-April cherry blossom walk; visit before 09:00 on weekdays for quieter photos.',
+      ],
+    },
+  },
+  'bugak-skyway-pavilion': {
+    ko: {
+      title: '북악스카이웨이 팔각정 · 서울 파노라마 야경 팁',
+      points: [
+        '남산과 북한산, 서울 도심 야경을 360도로 조망할 수 있는 대표 드라이브 명소로, 팔각정 공영주차장을 이용할 수 있습니다.',
+        '대중교통 이용 시 한성대입구역(4호선)에서 1111·2112번 버스로 성북동 방면 이동 후 택시로 10분이면 정상에 도착합니다.',
+        '해발 342m 산 능선이라 야간 체감온도가 도심보다 훨씬 낮고 겨울철 도로 결빙 위험이 있으니 강수·기온을 미리 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Bugak Skyway Pavilion Panoramic Night View Tips',
+      points: [
+        'Offers sweeping 360-degree views of Namsan, Bukhansan, and downtown Seoul; public parking is available right at the summit pavilion.',
+        'Without a car, take a 10-minute taxi from Hansung Univ. Station (Line 4) or Gyeongbokgung Station up the scenic ridge road.',
+        'At 342 m elevation, evening breezes feel noticeably colder than downtown—check winter temperatures for icy road patches.',
+      ],
+    },
+  },
 };

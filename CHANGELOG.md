@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.6.4] - 2026-12-25 (서울 풍경·계절 특화 랜드마크 6곳 KO/EN 확장 및 서울 전용 가이드 추가)
+
+### [추가]
+- **서울 지역 필터 및 핵심 랜드마크 6곳 추가** (`scripts/lib/regions.mjs`, `data/curated-sources.json`, `data/cameras.json`):
+  - `seoul`(서울 / Seoul) 지역 코드 신설 및 풍경·계절 특화 6곳 등록 (`남산 N서울타워`, `반포 한강공원`, `북한산 백운대`, `경복궁·광화문`, `석촌호수·롯데월드타워`, `북악스카이웨이 팔각정`)
+  - 6곳 모두 국·영문 상세 페이지, 기상청/Open-Meteo 실황·5일 예보, 상호 `hreflang`, `sitemap.xml` 자동 반영 (총 110개 거점, 77개 EN 거점)
+- **서울 6곳 KO/EN 현장 팁 + FAQ 3문 3답 + `FAQPage` JSON-LD** (`src/data/spot-local-tips.mjs`):
+  - 전망대 가시거리·반포 무지개분수·북한산 결빙·경복궁 휴궁일·외국인 지하철/버스 접근성 팁 및 FAQ 리치 스니펫 추가 (전체 팁/FAQ 거점 **64곳**)
+- **서울 계절·날씨 전용 가이드 추가 (KO/EN)** (`src/templates/guide-page.mjs`, `src/templates/map-page.mjs`, `src/client/map-app.js`):
+  - `/guide/seoul-seasonal-weather-guide/` 및 `/en/guide/seoul-seasonal-weather-guide/` 신설, 전망대 가시거리 확인법·사계절 추천 코스 표·서울 6개 거점 내부 링크 및 드로어 자동 추천 연결
+
+---
+
 ## [v0.6.3] - 2026-12-25 (부산 핵심 오션뷰·관광 거점 7곳 KO/EN 확장 및 부산 전용 가이드 추가)
 
 ### [추가]
