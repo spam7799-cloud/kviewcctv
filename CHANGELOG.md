@@ -4,6 +4,17 @@
 
 ---
 
+## [v0.7.3] - 2026-12-26 (공식 문의 이메일 `contact@kviewmap.com` 단일 상수화 및 전 페이지 일괄 반영)
+
+### [추가]
+- **공식 문의 이메일 단일 상수화 및 전 언어 푸터·정책 페이지 통일** (`src/templates/layout.mjs`, `src/templates/info-pages.mjs`, `README.md`):
+  - `CONTACT_EMAIL = 'contact@kviewmap.com'` 단일 상수로 통합 관리하고, KO/EN/ZH-TW 공통 푸터 및 `/about/`, `/privacy/`, `/terms/` (KO/EN) 전체에 클릭 가능한 `mailto:contact@kviewmap.com` 링크 반영
+  - `README.md`에 Cloudflare Email Routing 포워딩 구조 메모 추가 (개인 이메일 완전 비공개 유지)
+- **구조화 데이터(`Organization` + `contactPoint`) 보강** (`src/templates/map-page.mjs`):
+  - 메인 페이지 JSON-LD `@graph`에 `Organization` 및 `contactPoint`(`email: "contact@kviewmap.com"`, `contactType: "customer support"`) 추가
+
+---
+
 ## [v0.7.2] - 2026-12-25 (공공기관 공식 웹캠 추가, 전체 영상 표준 출처 바 일괄 통일 및 통합 Soft-Fail 헬스체크)
 
 ### [추가]

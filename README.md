@@ -163,3 +163,9 @@ git checkout main
 
 > **주의:** 커밋 전에는 항상 `git status`로 `.env` 등 API 키 파일이 스테이징되지 않았는지 확인하세요.
 
+---
+
+## 공식 문의 이메일 운영 (Cloudflare Email Routing)
+- 사이트 전체 공식 문의 이메일은 `contact@kviewmap.com`으로 단일 통일되어 있으며, **Cloudflare Email Routing**을 통해 운영자 개인 메일로 안전하게 포워딩됩니다. (운영자 개인 메일 주소는 코드·설정·문서에 비공개 유지)
+
+

@@ -3,6 +3,8 @@
  * 공통 HTML 셸, SEO 메타 태그, canonical/hreflang, JSON-LD, 헤더·푸터 렌더링
  */
 
+export const CONTACT_EMAIL = 'contact@kviewmap.com';
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -95,7 +97,10 @@ export function renderLayout({
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EKV%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/assets/kviewmap-logo-light.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" />
   <link rel="stylesheet" href="/assets/main.css" />
   ${extraHead}
   ${adsenseScript}
@@ -108,7 +113,7 @@ export function renderLayout({
       : `<header class="site-header">
     <div class="header-inner">
       <a class="brand" href="${homeHref}">
-        <span class="brand-mark" aria-hidden="true">KV</span>
+        <img class="brand-logo-img" src="/assets/kviewmap-logo-light.svg" alt="" width="30" height="30" aria-hidden="true" />
         <span>${escapeHtml(brandName)}</span>
       </a>
       <div class="header-meta">
@@ -144,6 +149,13 @@ export function renderLayout({
         <a href="${isZhTw ? '/en/about/' : isEn ? '/en/about/' : '/about/'}">${isZhTw ? 'About' : isEn ? 'About & Sources' : '서비스 소개'}</a>
         <a href="${isZhTw ? '/en/privacy/' : isEn ? '/en/privacy/' : '/privacy/'}">${isZhTw ? 'Privacy' : isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
         <a href="${isZhTw ? '/en/terms/' : isEn ? '/en/terms/' : '/terms/'}">${isZhTw ? 'Terms' : isEn ? 'Terms of Service' : '이용약관'}</a>
+        <a href="mailto:${CONTACT_EMAIL}">${
+          isZhTw
+            ? `聯絡我們：${CONTACT_EMAIL}`
+            : isEn
+              ? `Contact: ${CONTACT_EMAIL}`
+              : `문의: ${CONTACT_EMAIL}`
+        }</a>
       </nav>
       <div style="flex-basis:100%;">
         ${

@@ -3,7 +3,7 @@
  * 애플(Apple) 스타일 미니멀 시작화면 + 플로팅 글래스 지도 UI (KO / EN)
  */
 
-import { escapeHtml, renderLayout } from './layout.mjs';
+import { CONTACT_EMAIL, escapeHtml, renderLayout } from './layout.mjs';
 import { getRegionMeta, normalizeRegionCode } from '../../scripts/lib/regions.mjs';
 
 function getWeatherEmoji(w) {
@@ -258,7 +258,7 @@ export function renderMapPage({
       }">
         <div class="hero-top-bar">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">KV</span>
+            <img class="brand-logo-img" src="/assets/kviewmap-logo-light.svg" alt="" width="30" height="30" aria-hidden="true" />
             <span>Kviewmap</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -337,7 +337,7 @@ export function renderMapPage({
         <button id="back-to-hero-btn" type="button" class="glass-pill home-pill-btn" title="${
           isEn ? 'Back to Start Screen' : '시작화면으로 돌아가기'
         }">
-          <span class="brand-mark" style="width:24px;height:24px;font-size:0.68rem;border-radius:999px;" aria-hidden="true">KV</span>
+          <img class="brand-logo-img brand-logo-img--sm" src="/assets/kviewmap-logo-light.svg" alt="" width="24" height="24" aria-hidden="true" />
           <span>${isEn ? 'Home' : '홈'}</span>
         </button>
 
@@ -574,13 +574,29 @@ export function renderMapPage({
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: isEn
-      ? 'Kviewmap · Korea Live Weather, CCTV & Travel Map'
-      : 'Kviewmap · 대한민국 실시간 날씨·CCTV·별보기 지도',
-    url: pageUrl,
-    inLanguage: isEn ? 'en' : 'ko',
-    description,
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: isEn
+          ? 'Kviewmap · Korea Live Weather, CCTV & Travel Map'
+          : 'Kviewmap · 대한민국 실시간 날씨·CCTV·별보기 지도',
+        url: pageUrl,
+        inLanguage: isEn ? 'en' : 'ko',
+        description,
+      },
+      {
+        '@type': 'Organization',
+        name: 'Kviewmap',
+        url: siteUrl,
+        email: CONTACT_EMAIL,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: CONTACT_EMAIL,
+          contactType: 'customer support',
+          availableLanguage: ['Korean', 'English', 'Chinese'],
+        },
+      },
+    ],
   };
 
   return renderLayout({

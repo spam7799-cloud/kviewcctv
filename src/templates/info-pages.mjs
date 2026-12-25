@@ -3,7 +3,9 @@
  * 애드센스 심사 및 사용자 신뢰 확보용 기본 정적 페이지(about / privacy / terms, KO & EN)
  */
 
-import { renderLayout } from './layout.mjs';
+import { CONTACT_EMAIL, renderLayout } from './layout.mjs';
+
+const CONTACT_MAILTO_HTML = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
 
 const PAGE_DEFS = {
   about: {
@@ -31,7 +33,7 @@ const PAGE_DEFS = {
         </ul>
 
         <h2>3. 업데이트 주기 및 문의</h2>
-        <p>스트림 상태 점검과 기상 정보는 약 2시간 주기로 자동 갱신되며, 공공 도로 CCTV 목록 동기화는 하루 1회 수행됩니다. 잘못된 위치·깨진 링크 제보 또는 권리자 삭제 요청은 서비스 운영 이메일(<code>contact@kviewmap.com</code>)로 문의해 주세요.</p>
+        <p>스트림 상태 점검과 기상 정보는 약 2시간 주기로 자동 갱신되며, 공공 도로 CCTV 목록 동기화는 하루 1회 수행됩니다. 잘못된 위치·깨진 링크 제보, 제휴 또는 권리자 삭제 요청은 공식 운영 이메일(${CONTACT_MAILTO_HTML})로 문의해 주세요.</p>
       `,
     },
     en: {
@@ -58,7 +60,7 @@ const PAGE_DEFS = {
         </ul>
 
         <h2>3. Contact</h2>
-        <p>For broken link reports, source updates, or takedown requests, contact <code>contact@kviewmap.com</code>.</p>
+        <p>For broken link reports, source updates, partnerships, or takedown requests, contact ${CONTACT_MAILTO_HTML}.</p>
       `,
     },
   },
@@ -88,7 +90,7 @@ const PAGE_DEFS = {
         <p>본 서비스에는 공식 CCTV 제공 기관(국토교통부 ITS, 국립공원공단, 각 스키장·지자체, YouTube) 및 겨울 월동용품·숙소 제휴 사이트로 연결되는 외부 링크가 포함될 수 있습니다. 외부 사이트로 이동한 뒤의 개인정보 처리는 해당 사이트의 개인정보처리방침이 적용됩니다.</p>
 
         <h2>5. 시행일 및 문의처</h2>
-        <p>본 방침은 2026년 12월 17일부터 시행됩니다. 개인정보 관련 문의는 <code>contact@kviewmap.com</code>로 연락해 주시기 바랍니다.</p>
+        <p>본 방침은 2026년 12월 17일부터 시행됩니다. 개인정보 보호책임자 및 관련 문의는 공식 이메일(${CONTACT_MAILTO_HTML})로 연락해 주시기 바랍니다.</p>
       `,
     },
     en: {
@@ -116,7 +118,7 @@ const PAGE_DEFS = {
         <p>Pages contain links to official webcam providers (MOLIT ITS, KNPS, YouTube, ski resorts) and contextual partner links (winter gear, nearby hotels). We are not responsible for the privacy practices of external websites.</p>
 
         <h2>5. Effective Date &amp; Contact</h2>
-        <p>Effective December 17, 2026. Privacy inquiries: <code>contact@kviewmap.com</code>.</p>
+        <p>Effective December 17, 2026. Privacy &amp; data officer inquiries: ${CONTACT_MAILTO_HTML}.</p>
       `,
     },
   },
@@ -143,8 +145,8 @@ const PAGE_DEFS = {
         <h2>4. 광고 및 제휴 수익 고지</h2>
         <p>서비스 내 일부 링크(겨울 월동용품, 주변 숙소 추천 등)에는 제휴 마케팅 링크가 포함될 수 있으며, 이를 통해 이용자가 구매·예약 시 서비스 운영자에게 일정 수수료가 지급될 수 있습니다.</p>
 
-        <h2>5. 약관 변경</h2>
-        <p>본 약관은 2026년 12월 17일부터 적용되며, 운영 정책 또는 법령 변경에 따라 사전 고지 후 개정될 수 있습니다.</p>
+        <h2>5. 약관 변경 및 문의</h2>
+        <p>본 약관은 2026년 12월 17일부터 적용되며, 운영 정책 또는 법령 변경에 따라 사전 고지 후 개정될 수 있습니다. 약관·저작권·출처 관련 문의는 ${CONTACT_MAILTO_HTML}로 연락해 주세요.</p>
       `,
     },
     en: {
@@ -169,8 +171,8 @@ const PAGE_DEFS = {
         <h2>4. Advertising &amp; Affiliate Disclosure</h2>
         <p>This site may display advertisements and contextual affiliate links (such as winter driving equipment or nearby accommodations). Purchases or bookings made through partner links may earn a small commission at no additional cost to you.</p>
 
-        <h2>5. Effective Date</h2>
-        <p>Effective December 17, 2026.</p>
+        <h2>5. Effective Date &amp; Contact</h2>
+        <p>Effective December 17, 2026. For terms, attribution, or copyright inquiries, email ${CONTACT_MAILTO_HTML}.</p>
       `,
     },
   },
