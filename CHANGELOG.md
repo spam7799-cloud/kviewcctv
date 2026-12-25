@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.6.1] - 2026-12-25 (외국인 수요 핵심 거점 20곳 영문 페이지 확장 · 총 56개 EN 거점 구축)
+
+### [추가]
+- **외국인 인기 거점 20곳 영문(`/en/cam/{slug}/`) 확장** (`src/data/en-featured-overrides.mjs`, `scripts/build.mjs`):
+  - 기존 36개 → **56개 영문 거점**으로 확대 (정동진 일출·추암 촛대바위·주문진 도깨비 방파제·진부IC·평창IC·둔내IC·진부령·동홍천IC·양양 인구/망상/동해/옥계·강촌·남춘천·춘천·면온·속사·양양JC·인제양양터널·물치천교)
+  - `data/cameras.json`과 분리된 독립 오버라이드 파일로 관리해 `npm run collect` 및 2시간 자동화 실행 시 덮어쓰기 원천 방지
+  - 국·영문 상호 `hreflang`(`ko`/`en`/`x-default`), `canonical`, `sitemap.xml` 신규 영문 URL 20개 및 `/en/`·`/en/guide/` 내부 링크 자동 연결
+- **신규 20곳 국·영문 실전 현장 팁 + FAQ 3문 3답 + `FAQPage` JSON-LD 자동 생성** (`src/data/spot-local-tips.mjs`, `src/templates/guide-page.mjs`):
+  - 총 43개 주요 거점에 KO/EN 현장 팁, `<details>` FAQ 아코디언, `FAQPage` JSON-LD 구축 (`dist/en/` 한글 잔여 문구 0건)
+
+---
+
 ## [v0.6.0] - 2026-12-25 (데스크톱 전환 UX 강화, 주요 거점 15곳 현장 팁 추가, FAQ 아코디언 & FAQPage JSON-LD 도입)
 
 ### [추가]

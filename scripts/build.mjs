@@ -24,6 +24,7 @@ import {
   renderGuideArticlePage,
   renderGuideHubPage,
 } from '../src/templates/guide-page.mjs';
+import { EN_FEATURED_OVERRIDES } from '../src/data/en-featured-overrides.mjs';
 
 const INFO_PAGE_KEYS = ['about', 'privacy', 'terms'];
 
@@ -210,8 +211,10 @@ async function main() {
   }
   const healthById = healthStatusPayload.byId || {};
 
-  // 각 카메라에 최종 표시 유형(displayKind) 및 헬스 상태(liveHealthStatus) 결합
-  const enrichedCameras = cameras.map((cam) => {
+  // 각 카메라에 영문 확장 오버라이드 + 최종 표시 유형(displayKind) 및 헬스 상태(liveHealthStatus) 결합
+  const enrichedCameras = cameras.map((rawCam) => {
+    const enOverride = EN_FEATURED_OVERRIDES[rawCam.slug] || null;
+    const cam = enOverride ? { ...rawCam, ...enOverride } : rawCam;
     const kind =
       cam.sourceKind ||
       (cam.sourceType === 'hls'
@@ -481,7 +484,7 @@ async function main() {
 
   // 4. sitemap.xml, robots.txt & Cloudflare _headers (정적 자산 장기 캐시)
   const lastmod = weatherPayload.updatedAt || new Date().toISOString();
-  await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), buildSitemapXml(cameras, lastmod), 'utf8');
+  await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), buildSitemapXml(enrichedCameras, lastmod), 'utf8');
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
   await fs.writeFile(
     path.join(DIST_DIR, '_headers'),

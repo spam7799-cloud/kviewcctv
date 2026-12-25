@@ -423,4 +423,366 @@ export const SPOT_LOCAL_TIPS = {
       ],
     },
   },
+
+  // ===== v0.6.1 신규 영문 확장 20곳 현장 팁 =====
+  'jeongdongjin-beach': {
+    ko: {
+      title: '강릉 정동진 해변 · 모래시계공원 일출 방문 팁',
+      points: [
+        'KTX 정동진역에서 도보 2분 거리에 바다와 모래시계공원이 펼쳐져 자차 없이도 일출 여행이 가능합니다.',
+        '겨울철 일출은 오전 7시 30분 전후이며, 해돋이 직전 해변 바람이 강하므로 패딩·모자·장갑을 챙기는 것이 좋습니다.',
+        '수평선 구름 여부에 따라 일출 가시성이 달라지므로 출발 전 구름량과 강수 여부를 꼭 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Jeongdongjin Sunrise Beach & KTX Access Tips',
+      points: [
+        'Just a 2-minute walk from Jeongdongjin KTX Station, making it one of South Korea’s easiest car-free sunrise destinations from Seoul.',
+        'Winter sunrise occurs around 07:30—coastal winds feel sharp before dawn, so bring a warm coat, gloves, and beanie.',
+        'Horizon cloud cover makes or breaks the sunrise view; check live coastal weather and cloud percentage before heading out.',
+      ],
+    },
+  },
+  'chuam-candlestick-rock': {
+    ko: {
+      title: '동해 추암 촛대바위 · 출렁다리 일출 체크포인트',
+      points: [
+        '애국가 첫 소절 배경으로 유명한 동해안 대표 기암괴석 일출 명소이며, 출렁다리와 해안 산책로가 잘 정비되어 있습니다.',
+        '추암해변 공영주차장이 무료로 넓게 운영되며, KTX 동해역이나 묵호역에서 택시로 10~15분이면 도착합니다.',
+        '강풍이나 파도가 높은 날에는 출렁다리 통행이 일시 제한될 수 있으니 방문 전 풍속을 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Chuam Candlestick Rock & Suspension Bridge Tips',
+      points: [
+        'Famous for the dramatic sea stack featured in South Korea’s national anthem, paired with a scenic ocean suspension bridge.',
+        'Free public parking sits right by the trailhead, or take a 10–15 minute taxi from Donghae or Mukho KTX Station.',
+        'High winds or rough swells can temporarily close the suspension bridge—check live wind speed before visiting.',
+      ],
+    },
+  },
+  'jumunjin-breakwater': {
+    ko: {
+      title: '강릉 주문진 방파제(도깨비 촬영지) · 수산시장 팁',
+      points: [
+        '드라마 도깨비 촬영지로 국내외 여행객이 연중 찾는 명소이며, 인근 주문진 수산시장과 영진해변·BTS 버스정류장을 함께 둘러보기 좋습니다.',
+        '파도가 높은 날에는 방파제 위로 너울이 넘칠 수 있으므로 풍속과 기상 특보를 확인하고 안전거리를 유지하세요.',
+        '주말 낮에는 방파제 앞 공영주차장이 혼잡하므로 오전 일찍 방문하거나 인근 영진해변 방면 주차장을 활용하면 편리합니다.',
+      ],
+    },
+    en: {
+      title: 'Jumunjin Breakwater (Goblin Drama Spot) Visit Tips',
+      points: [
+        'Iconic filming location of the K-drama Goblin, easily combined with Jumunjin Seafood Market and the nearby BTS Bus Stop at Hyangho Beach.',
+        'On windy days, ocean swells can splash over the stone pier—check live wind speed and keep a safe distance from breaking waves.',
+        'Parking fills up on weekend afternoons; visit in the morning for softer light and shorter photo queues.',
+      ],
+    },
+  },
+  'yeongdong-jinbu-ic': {
+    ko: {
+      title: '영동고속도로 진부IC · 오대산·KTX 진부역 팁',
+      points: [
+        '오대산 월정사·선재길과 KTX 진부(오대산)역으로 연결되는 핵심 고속도로 진출입로입니다.',
+        '겨울철 눈이 내리면 진부IC~월정사 국도 6호선 구간이 빠르게 쌓이므로 실시간 CCTV와 현재 기온을 미리 확인하세요.',
+        '가을 단풍(10월 중하순)과 겨울 설경 시즌 주말 오전에는 정체가 잦아 이른 출발이 유리합니다.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Jinbu IC (Odaesan & KTX) Tips',
+      points: [
+        'Primary highway exit for Odaesan National Park (Woljeongsa Fir Forest) and Jinbu KTX Station.',
+        'Route 6 between Jinbu IC and Woljeongsa accumulates snow rapidly in winter—check live CCTV pavement conditions before driving.',
+        'Expect weekend delays during peak October foliage and snowy winter mornings; depart early for smooth parking.',
+      ],
+    },
+  },
+  'yeongdong-pyeongchang-ic': {
+    ko: {
+      title: '영동고속도로 평창IC · 장평·휘닉스 방면 팁',
+      points: [
+        '평창 장평터미널, 휘닉스 평창, 봉평 메밀꽃밭 방면으로 진입할 때 이용하는 영동고속도로 주요 IC입니다.',
+        '고지대 분지 특성상 야간 복사냉각이 심해 영하 10°C 이하 한파와 새벽 안개가 자주 발생합니다.',
+        '폭설 시 영동고속도로 정체가 시작되는 지점이므로 실시간 도로 CCTV로 차량 흐름과 제설 상태를 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Pyeongchang IC Driving Tips',
+      points: [
+        'Key highway gateway to Bongpyeong, Jangpyeong, and Phoenix Pyeongchang ski and mountain resorts.',
+        'Highland valley nights drop below -10°C with frequent early-morning fog and frost on highway ramps.',
+        'Monitor this live road CCTV during winter weekends to gauge snow removal and expressway traffic flow.',
+      ],
+    },
+  },
+  'yeongdong-dunnae-ic': {
+    ko: {
+      title: '영동고속도로 둔내IC · 웰리힐리파크·태기산 팁',
+      points: [
+        '횡성 웰리힐리파크 스키장과 태기산 은하수 명소로 올라가는 가장 빠른 고속도로 관문입니다.',
+        '둔내IC 진출 후 스키장과 고갯길 방면은 경사가 있으므로 겨울철 눈 예보 시 스노우체인이나 윈터타이어를 권장합니다.',
+        '인근 둔내 시내에서 식사·주유를 마친 뒤 야간 별보기나 스키 일정으로 이동하기 편리합니다.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Dunnae IC (Welli Hilli & Taegisan) Tips',
+      points: [
+        'Fastest expressway exit for Welli Hilli Park Ski Resort and Hoengseong Taegisan stargazing.',
+        'Roads climbing from Dunnae IC toward ski slopes and mountain ridges get slippery during snowfall—winter tires are recommended.',
+        'Stock up on fuel and warm supplies in Dunnae town before heading up for night stargazing.',
+      ],
+    },
+  },
+  'jinburyeong-pass': {
+    ko: {
+      title: '국도 46호선 진부령 정상(520m) · 고성·인제 팁',
+      points: [
+        '강원 북부 인제와 고성(화진포·송지호)을 잇는 대표 산악 고갯길로, 겨울철 전국 최고 수준의 적설량을 기록하는 구간입니다.',
+        '강설·안개가 잦아 시야가 급격히 줄어들 수 있으므로 출발 전 실시간 도로 CCTV로 노면 적설 상태를 반드시 확인하세요.',
+        '인근 알프스마을·소똥령 트레킹이나 고성 해변 드라이브 시 계절별 방풍·방한 복장을 준비하는 것이 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Jinburyeong Pass (Route 46) Snow & Scenic Drive Tips',
+      points: [
+        'Scenic northern mountain pass linking Inje with Goseong’s quiet beaches; one of Korea’s heaviest snowfall zones in winter.',
+        'Dense mountain fog and sudden snow squalls can reduce visibility fast—check the live road CCTV before crossing.',
+        'Pack warm windproof layers if combining the pass drive with Goseong coastal stops.',
+      ],
+    },
+  },
+  'seoul-yangyang-donghongcheon-ic': {
+    ko: {
+      title: '서울양양고속도로 동홍천IC · 비발디파크 방면 팁',
+      points: [
+        '홍천 비발디파크 스키장·오션월드와 인제·속초 방면 중간 거점으로 주말·성수기 교통량이 매우 많습니다.',
+        '겨울철 터널 구간이 많아 터널 출구 결빙과 급정거에 주의해야 하며, 출발 전 실시간 CCTV로 정체 여부를 확인하세요.',
+        '인근 홍천휴게소에서 차량 월동 상태와 기상 변화를 점검하기 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Seoul–Yangyang Expy Donghongcheon IC Tips',
+      points: [
+        'Major highway hub for Hongcheon Vivaldi Park Ski World and onward travel toward Seoraksan and Yangyang.',
+        'Frequent mountain tunnels create sudden light and ice transitions at exits—check live CCTV for congestion and snow.',
+        'Expect heavy westbound return traffic on Sunday afternoons during ski and summer beach seasons.',
+      ],
+    },
+  },
+  'its-ex-189s36p': {
+    ko: {
+      title: '동해고속도로 양양 인구 · 서핑 해변 구간 팁',
+      points: [
+        '양양 인구해변·죽도해변 서핑 타운 바로 옆을 지나는 동해고속도로 구간으로, 동해안 날씨와 안개 유무를 빠르게 확인할 수 있습니다.',
+        '서핑 성수기(5~10월) 주말에는 인구·죽도 해변 진입로가 혼잡하므로 오전 일찍 도착하는 것이 유리합니다.',
+        '동해안 특유의 돌풍과 너울 변화를 기상 요약의 풍속 정보와 함께 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Donghae Expy Ingu & Yangyang Surf Corridor Tips',
+      points: [
+        'Runs right beside Ingu and Jukdo Beaches—the heart of Korea’s surf culture—offering a live view of East Coast skies and fog.',
+        'Weekend beach parking fills quickly from May to October; arrive in the morning for smoother access.',
+        'Pair this live road view with live wind speed to check coastal gusts and surfing conditions.',
+      ],
+    },
+  },
+  'its-ex-189pvox': {
+    ko: {
+      title: '동해고속도로 망상해변 구간 · 오토캠핑 팁',
+      points: [
+        '동해 망상해수욕장과 망상오토캠핑리조트 인근 해안 고속도로 구간으로, 바다 안개와 강수 현황을 실시간 확인할 수 있습니다.',
+        '넓은 백사장과 캠핑장이 있어 가족 여행객이 많으며, 겨울철에도 한적한 동해 바다 산책 코스로 인기가 높습니다.',
+        '강풍 예보 시 캠핑 타프·텐트 고정과 해안도로 횡풍 운전에 유의하세요.',
+      ],
+    },
+    en: {
+      title: 'Donghae Expy Mangsang Beach Corridor Tips',
+      points: [
+        'Coastal highway stretch next to Mangsang Beach and Auto Camping Resort, useful for checking sea mist and rain.',
+        'Wide sandy shores attract campers in summer and quiet ocean walks in winter.',
+        'Watch crosswind speeds along the coastal highway and secure camping gear on breezy days.',
+      ],
+    },
+  },
+  'its-ex-189oyy0': {
+    ko: {
+      title: '동해고속도로 동해시 · 묵호·추암 진입 팁',
+      points: [
+        '동해시 묵호등대, 도째비골 스카이밸리, 추암 촛대바위로 이동하는 핵심 해안 관문입니다.',
+        '겨울철 동해안 습설이 내릴 때 노면 적설 여부를 실시간 CCTV로 가장 먼저 확인할 수 있는 구간입니다.',
+        'KTX 동해역·묵호역 이용객도 현지 강수·풍속 정보를 통해 해안 관광 일정을 조율하기 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Donghae City & Mukho/Chuam Coastal Gateway Tips',
+      points: [
+        'Main highway access to Mukho Lighthouse, Dojjaebigol Sky Valley, and Chuam Candlestick Rock.',
+        'Check this live CCTV during East Coast wet-snow events to see real-time road conditions.',
+        'KTX rail travelers arriving at Mukho or Donghae Station can also use the live weather card to plan coastal walks.',
+      ],
+    },
+  },
+  'its-ex-189ruy4': {
+    ko: {
+      title: '동해고속도로 옥계해변 · 해안 드라이브 팁',
+      points: [
+        '강릉 옥계해변과 정동진·동해시를 잇는 동해고속도로 구간으로, 동해안 해안 도로의 기상 변화를 한눈에 확인할 수 있습니다.',
+        '옥계휴게소는 동해 바다 전망이 뛰어난 인기 쉼터로 드라이브 중 휴식하기 좋습니다.',
+        '동해안 강풍·폭설 특보 시 실시간 CCTV로 시정과 노면 상태를 먼저 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Donghae Expy Okgye Beach & Ocean Rest Area Tips',
+      points: [
+        'Scenic coastal corridor linking Jeongdongjin and Donghae; Okgye Rest Area is famous for panoramic East Sea views.',
+        'Ideal live checkpoint for coastal fog, rain, or sudden winter snow bands rolling off the ocean.',
+        'Allow extra travel time on holiday mornings when sunrise traffic peaks along the coast.',
+      ],
+    },
+  },
+  'its-ex-pzux7n': {
+    ko: {
+      title: '서울양양고속도로 강촌 · 엘리시안 스키 관문 팁',
+      points: [
+        '춘천 강촌 레일바이크, 엘리시안 강촌 스키장, 북한강 드라이브 코스로 진입하는 핵심 구간입니다.',
+        '강변과 산악 지형이 맞닿아 새벽 물안개와 겨울 서리·결빙이 잦으므로 출발 전 실시간 CCTV를 확인하세요.',
+        '주말 오후 서울 방면 귀경 정체가 심한 구간이므로 출발 시간 분산이 유리합니다.',
+      ],
+    },
+    en: {
+      title: 'Seoul–Yangyang Expy Gangchon Gateway Tips',
+      points: [
+        'Direct highway access to Gangchon Rail Park, Elysian Gangchon Ski Resort, and scenic Bukhangang River drives.',
+        'River valley mist and morning frost are common—check live CCTV visibility before early departures.',
+        'Sunday afternoon westbound traffic toward Seoul gets heavy; consider leaving before 15:00 or taking the ITX train.',
+      ],
+    },
+  },
+  'its-ex-ok3bxc': {
+    ko: {
+      title: '서울양양고속도로 남춘천 · 남이섬 방면 팁',
+      points: [
+        '남이섬, 제이드가든, 김유정역 등 외국인 인기 관광지로 향하는 주요 고속도로 분기 구간입니다.',
+        '춘천 분지 특성상 일교차가 크고 가을·겨울 오전 안개가 짙게 끼는 날이 많습니다.',
+        '주말 나들이 시간대 정체 여부를 실시간 도로 CCTV로 미리 확인하면 이동 시간을 아낄 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'South Chuncheon & Nami Island Gateway Tips',
+      points: [
+        'Key highway approach for international favorites including Nami Island, Jade Garden, and Kim Yu-jeong Rail Park.',
+        'Chuncheon’s lake basin sees thick autumn and winter morning fog—check visibility on the live CCTV.',
+        'For stress-free weekends, compare highway traffic here against the ITX-Cheongchun train schedule.',
+      ],
+    },
+  },
+  'its-ex-16hzzj8': {
+    ko: {
+      title: '중앙고속도로 춘천 · 호반의 도시 진입 팁',
+      points: [
+        '춘천 시내, 삼악산 호수케이블카, 의암호 스카이워크, 닭갈비 골목으로 진입하는 중앙고속도로 종점 구간입니다.',
+        '겨울철 강변 체감온도가 낮으므로 호수 케이블카 탑승 전 풍속과 기온을 꼭 확인하세요.',
+        '강원 내륙 여행 시 원주·홍천·춘천 구간의 실시간 기상·노면 기준점으로 활용하기 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Jungang Expy Chuncheon City Gateway Tips',
+      points: [
+        'Gateway into Chuncheon’s Samaksan Lake Cable Car, Uiamho Skywalk, and famous Dakgalbi dining districts.',
+        'Lakeside winds drop wind chill sharply in winter—check live wind speed before riding the Samaksan cable car.',
+        'Useful live weather and road benchmark for inland Gangwon road trips.',
+      ],
+    },
+  },
+  'its-ex-1fylr2c': {
+    ko: {
+      title: '영동고속도로 면온 · 휘닉스 평창 리조트 팁',
+      points: [
+        '휘닉스 평창 스키장·블루캐니언과 차량 5분 거리에 위치한 영동고속도로 핵심 진출 구간입니다.',
+        '해발 600m 이상 고지대라 서울에 비가 와도 면온 일대는 눈으로 바뀌는 경우가 많으니 실시간 CCTV를 꼭 확인하세요.',
+        '겨울 주말 야간 스키 종료 시간대(21~23시)에는 노면 결빙에 주의해 서행 운전하세요.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Myeonon (Phoenix Pyeongchang) Tips',
+      points: [
+        'Just 5 minutes from Phoenix Pyeongchang Ski Resort—the most accurate live road check before your ski trip.',
+        'Above 600 m elevation, rain in Seoul frequently turns into snow here; verify live pavement conditions before driving.',
+        'Watch for black ice when departing after night-ski sessions between 21:00 and 23:00.',
+      ],
+    },
+  },
+  'its-ex-1fymxfz': {
+    ko: {
+      title: '영동고속도로 속사 · 계방산·오대산 관문 팁',
+      points: [
+        '겨울 눈꽃 산행 성지 계방산(운두령)과 오대산 이승복기념관·방아다리약수로 진입하는 영동고속도로 관문입니다.',
+        '강원도 내에서도 손꼽히는 한파·다설 지역으로, 12~2월 계방산 산행 시 아이젠·스패츠·방풍 의류가 필수입니다.',
+        '출발 전 실시간 도로 CCTV로 속사IC 일대 적설량과 시정을 확인하면 안전한 산행·드라이브에 도움이 됩니다.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Soksa (Gyebangsan & Odaesan) Tips',
+      points: [
+        'Gateway to Gyebangsan Mountain (Unduryeong Pass), one of Korea’s top winter snow-flower hiking peaks.',
+        'Among Gangwon’s coldest and snowiest valleys—crampons, gaiters, and windproof shells are essential from Dec to Feb.',
+        'Check this live CCTV for snowfall depth and road visibility before heading up toward Unduryeong.',
+      ],
+    },
+  },
+  jc: {
+    ko: {
+      title: '서울양양고속도로 양양JC · 속초·양양 분기점 팁',
+      points: [
+        '서울양양고속도로와 동해고속도로가 만나는 핵심 분기점으로, 속초·설악산(북쪽)과 강릉·하조대(남쪽) 이동의 기준점입니다.',
+        '연휴·주말에는 양양JC 일대 합류 구간이 정체될 수 있어 실시간 CCTV로 소통 상태를 확인하면 경로 선택에 유리합니다.',
+        '인제양양터널을 빠져나온 직후 동해안 강풍·폭설 변화를 가장 먼저 확인할 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'Yangyang JC (Sokcho & East Coast Junction) Tips',
+      points: [
+        'Major highway interchange connecting Seoul–Yangyang Expy with Donghae Expy toward Sokcho/Seoraksan (north) and Gangneung (south).',
+        'Check live traffic flow here during holiday weekends before choosing coastal local roads or the expressway.',
+        'Great checkpoint to spot sudden coastal wind or snow changes right after exiting the Inje–Yangyang Tunnel.',
+      ],
+    },
+  },
+  '115115': {
+    ko: {
+      title: '인제양양터널(11km) · 영서·영동 기상 경계 팁',
+      points: [
+        '대한민국 최장 도로 터널(10.96km)로, 백두대간을 관통하며 터널 입구(인제)와 출구(양양)의 날씨가 완전히 달라지는 대표 구간입니다.',
+        '터널 진입 전후로 급격한 강설·안개·강풍이 나타날 수 있으므로 실시간 CCTV로 양양 방면 출구 기상을 미리 확인하세요.',
+        '장대 터널 특성상 졸음운전 예방과 앞차 간 안전거리 확보, 전조등 점등이 필수입니다.',
+      ],
+    },
+    en: {
+      title: 'Inje–Yangyang Tunnel (Korea’s Longest 11 km Tunnel) Tips',
+      points: [
+        'South Korea’s longest road tunnel (10.96 km) cutting beneath the Baekdudaegan range—weather often flips completely between the Inje and Yangyang portals.',
+        'Check this live CCTV to see whether snow, fog, or coastal rain awaits on the Yangyang side.',
+        'Keep headlights on, maintain safe following distance, and stay alert throughout the 10-minute tunnel drive.',
+      ],
+    },
+  },
+  'its-ex-1v7pq65': {
+    ko: {
+      title: '동해고속도로 물치천교 · 낙산·속초 진입 팁',
+      points: [
+        '양양 낙산사·낙산해변과 속초 대포항·설악산 입구 사이를 잇는 동해안 핵심 고속도로 구간입니다.',
+        '일출 명소 낙산사·물치항 인근의 구름량과 강수, 동해안 바람 상태를 출발 전 실시간으로 확인하기 좋습니다.',
+        '주말·연휴에는 속초 방면 나들목 정체가 잦으므로 실시간 CCTV로 차량 흐름을 미리 체크하세요.',
+      ],
+    },
+    en: {
+      title: 'Donghae Expy Mulchi Bridge (Naksan & Sokcho) Tips',
+      points: [
+        'Scenic coastal bridge linking Naksansa Temple and Naksan Beach with Sokcho’s Daepo Port and Seoraksan entrance.',
+        'Ideal live checkpoint for sunrise cloud cover, rain, and coastal wind before visiting Naksansa or Sokcho.',
+        'Monitor weekend traffic toward Sokcho IC on the live CCTV to avoid peak bottlenecks.',
+      ],
+    },
+  },
 };
