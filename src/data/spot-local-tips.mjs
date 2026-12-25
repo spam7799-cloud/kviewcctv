@@ -1,0 +1,426 @@
+/**
+ * src/data/spot-local-tips.mjs
+ *
+ * 주요 거점 23곳(기존 8곳 + 신규 15곳)의 국·영문 실전 현장 팁 데이터.
+ * data/cameras.json과 분리되어 있어 npm run collect 실행 시 덮어쓰이지 않는다.
+ */
+
+export const SPOT_LOCAL_TIPS = {
+  // ===== 기존 인기 거점 8곳 =====
+  'anbandegi-stargazing': {
+    ko: {
+      title: '안반데기 별보기 · 주차 · 접근 체크포인트',
+      points: [
+        '해발 1,100m 고랭지 배추밭 능선으로 평지보다 기온이 6~8°C 낮고 바람이 강합니다. 여름철에도 바람막이와 담요, 겨울철에는 완전 방한 복장이 필수입니다.',
+        '멍에전망대 주차장 진입로는 야간에 가로등이 거의 없고 겨울철 결빙 구간이 잦으므로 출발 전 대관령·강릉 기온과 강수 여부를 반드시 확인하세요.',
+        '은하수 관측은 5~9월 월몰 이후(달 밝기 30% 미만, 구름량 20% 이하)가 최적이며, 현장에서는 전조등·손전등을 최소화하는 별보기 에티켓을 지켜야 합니다.',
+      ],
+    },
+    en: {
+      title: 'Anbandegi Stargazing, Parking & Access Tips',
+      points: [
+        'At 1,100 m elevation, Anbandegi is typically 6–8°C colder and much windier than coastal Gangneung. Bring a windproof jacket even in summer and full winter gear from Nov to Mar.',
+        'The mountain access road to Meonge Observatory has minimal lighting and frequent winter black ice; check nearby Daegwallyeong road conditions before driving up.',
+        'Best Milky Way visibility runs May–September on low-moon nights (<30% illumination) with under 20% cloud cover. Dim headlights near the parking lot.',
+      ],
+    },
+  },
+  'balwangsan-peak-cablecar': {
+    ko: {
+      title: '발왕산 정상(1,458m) 케이블카 · 설경 체크포인트',
+      points: [
+        '발왕산 정상 기온은 용평 리조트 베이스보다 5~7°C 이상 낮고 체감온도가 급격히 떨어집니다. 강풍 시 케이블카 운행이 일시 중단될 수 있으니 풍속을 꼭 확인하세요.',
+        '눈이 내린 다음 날 맑은 오전에는 스카이워크 일대에 상고대(눈꽃)가 가장 선명하게 피어납니다.',
+        '모나 용평 리조트 드래곤프라자에서 케이블카로 편도 약 18분 소요되며, 무료 대형 주차장을 이용할 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'Balwangsan Peak (1,458 m) Cable Car & Snow Tips',
+      points: [
+        'Summit temperatures average 5–7°C colder than the Yongpyong base, and strong gusts can temporarily pause cable car operations—check wind speed before visiting.',
+        'Clear mornings right after snowfall offer the best hoarfrost (snow-flower) views from the Skywalk.',
+        'The 18-minute gondola departs from Dragon Plaza at Mona Yongpyong Resort, with spacious on-site parking.',
+      ],
+    },
+  },
+  'daegwallyeong-sheep-ranch': {
+    ko: {
+      title: '대관령 양떼목장 방문 · 복장 · 주차 팁',
+      points: [
+        '해발 850m 능선 산책로는 나무 그늘과 바람막이가 적어 실제 기온보다 체감온도가 훨씬 낮습니다. 겨울철 눈길에는 방수 등산화나 아이젠 착용을 권장합니다.',
+        '영동고속도로 대관령IC에서 차량 5~10분 거리이며, 폭설 직후에는 대관령IC 실시간 CCTV로 제설 상태를 먼저 확인하면 안전합니다.',
+        '맑은 날 오후에는 설원과 백두대간 능선 조망이 뛰어나며, 야간에는 인근 안반데기·대관령 고개와 연계해 별보기 코스로도 인기가 높습니다.',
+      ],
+    },
+    en: {
+      title: 'Daegwallyeong Sheep Ranch Visit & Gear Tips',
+      points: [
+        'The exposed 850 m ridge trail feels much colder than the air temperature due to wind chill. Waterproof boots or microspikes are recommended after snowfall.',
+        'Located 5–10 minutes from Daegwallyeong IC on the Yeongdong Expressway; check the nearby Daegwallyeong IC live road CCTV after heavy snow.',
+        'Clear winter afternoons offer sweeping snowy ridge views, and nearby passes are popular for evening stargazing.',
+      ],
+    },
+  },
+  'daegwallyeong-pass': {
+    ko: {
+      title: '대관령 고개 실시간 도로 · 겨울 결빙 주의 팁',
+      points: [
+        '영동고속도로 및 옛 대관령 고개는 강원 영서와 영동의 기상 경계 지점으로, 평창 쪽이 맑아도 강릉 방면 내리막에서 급격한 눈보라·안개가 발생할 수 있습니다.',
+        '기온이 0°C 전후이거나 새벽 04~08시 사이에는 교량과 터널 출구 부근에 블랙아이스가 형성되기 쉬우니 실시간 CCTV 노면 상태를 꼭 확인하세요.',
+        '강설 예보 시 스노우체인·윈터타이어를 준비하고, 급제동 대신 엔진브레이크를 사용해 서행 운전하는 것이 안전합니다.',
+      ],
+    },
+    en: {
+      title: 'Daegwallyeong Pass Live Road & Winter Driving Tips',
+      points: [
+        'Daegwallyeong sits on the weather divide between inland Pyeongchang and coastal Gangneung—heavy snow or fog can appear suddenly on the eastern descent.',
+        'Black ice frequently forms near bridges and tunnel exits around 0°C, especially between 04:00 and 08:00. Check the live road CCTV surface before departure.',
+        'Carry snow chains or winter tires during snow advisories and use engine braking on steep descents.',
+      ],
+    },
+  },
+  'yeongdong-daegwallyeong-ic': {
+    ko: {
+      title: '영동고속도로 대관령IC 진입 · 스키장/목장 이동 팁',
+      points: [
+        '용평·알펜시아 스키장, 삼양라운드힐, 대관령 양떼목장으로 진입하는 핵심 관문으로 겨울 주말 오전(08~11시)과 오후(16~19시) 정체가 잦습니다.',
+        '폭설 시 IC 진출입 램프와 지방도 456호선 구간이 빠르게 결빙될 수 있으므로 실시간 도로 CCTV와 현재 강설량을 함께 확인하세요.',
+        '인근 횡계 시내에서 주유·월동장구 점검을 마친 뒤 고지대 명소로 이동하면 한파 대비에 유리합니다.',
+      ],
+    },
+    en: {
+      title: 'Yeongdong Expy Daegwallyeong IC Access Tips',
+      points: [
+        'Main highway gateway to Yongpyong, Alpensia, and Daegwallyeong ranches; expect winter weekend traffic between 08:00–11:00 and 16:00–19:00.',
+        'Exit ramps and Local Road 456 freeze quickly during snowfall—verify live CCTV pavement conditions before exiting.',
+        'Refuel and check winter gear in nearby Hoenggye town before heading up to higher mountain roads.',
+      ],
+    },
+  },
+  'hangyeryeong-pass': {
+    ko: {
+      title: '설악산 한계령(44번 국도) 주행 · 조망 팁',
+      points: [
+        '해발 920m 급경사·급커브가 연속되는 산악 도로로, 짙은 안개나 적설 시 시야 확보가 어렵습니다. 출발 전 실시간 도로 CCTV로 노면과 안개 유무를 확인하세요.',
+        '한계령 휴게소 주차장은 설악산 서북능선과 남설악 계곡을 한눈에 조망할 수 있는 대표 포인트이며, 기온이 평지보다 크게 낮습니다.',
+        '겨울 폭설 시 일시 통제될 수 있으므로 대안 경로인 서울양양고속도로 인제양양터널 구간 CCTV도 함께 참고하세요.',
+      ],
+    },
+    en: {
+      title: 'Hangyeryeong Pass (Route 44) Driving & View Tips',
+      points: [
+        'Steep switchbacks at 920 m elevation frequently experience dense mountain fog and icy corners—check the live CCTV before taking Route 44.',
+        'Hangyeryeong Rest Area offers dramatic views of Seoraksan’s ridges, with noticeably colder wind chill than Inje or Yangyang.',
+        'During heavy snowstorms, check the Seoul–Yangyang Expressway (Inje Tunnel) as a safer alternative route.',
+      ],
+    },
+  },
+  'ulsanbawi-misiryeong-live': {
+    ko: {
+      title: '울산바위 · 미시령 관통도로 실시간 확인 팁',
+      points: [
+        '미시령터널 요금소 방향 공식 라이브를 통해 설악산 울산바위의 구름·안개·적설 상태를 실시간으로 확인할 수 있습니다.',
+        '미시령 구간은 영동 지역 대표 강풍 지대(양간지풍)로, 풍속이 10m/s 이상일 때는 차선 이탈에 주의하며 서행해야 합니다.',
+        '속초·고성 방면 여행 시 미시령 옛길은 겨울 결빙·통제가 잦으므로 미시령 관통도로(터널) 이용을 권장합니다.',
+      ],
+    },
+    en: {
+      title: 'Ulsanbawi Rock & Misiryeong Tunnel Live Tips',
+      points: [
+        'Use the official Misiryeong Tollgate live stream to check real-time cloud cover, fog, and snow on Seoraksan’s iconic Ulsanbawi Rock.',
+        'Misiryeong is known for strong mountain crosswinds—watch wind speed and keep both hands on the wheel when gusts exceed 10 m/s.',
+        'In winter, take the Misiryeong Tunnel rather than the old mountain pass, which is prone to ice closures.',
+      ],
+    },
+  },
+  'elysian-gangchon-ski': {
+    ko: {
+      title: '엘리시안 강촌 스키장 접근 · 설질 확인 팁',
+      points: [
+        '경춘선 전철 및 ITX-청춘 백양리역에서 무료 셔틀로 바로 연결되어 서울·수도권에서 자차 없이도 당일치기·야간 스키 방문이 편리합니다.',
+        '낮 기온이 영상으로 올라가는 날에는 오후 슬로프 설질이 부드러워지므로, 야간 정설 직후 시간대와 현재 기온을 확인하면 좋습니다.',
+        '자차 이동 시 서울양양고속도로 강촌IC 인근 도로 결빙 및 주말 귀경 정체를 주변 도로 CCTV로 미리 체크하세요.',
+      ],
+    },
+    en: {
+      title: 'Elysian Gangchon Ski Access & Snow Tips',
+      points: [
+        'Directly accessible via ITX-Cheongchun or Gyeongchun Line to Baegyang-ri Station with a free resort shuttle—ideal for day trips from Seoul.',
+        'On mild afternoons above 0°C, snow softens quickly; check temperatures and aim for freshly groomed night-ski sessions.',
+        'If driving, monitor nearby Seoul–Yangyang Expressway road CCTVs for weekend return traffic and winter patches.',
+      ],
+    },
+  },
+
+  // ===== v0.6.0 신규 보강 주요 거점 15곳 =====
+  'yeongyang-firefly-park': {
+    ko: {
+      title: '영양 반딧불이 생태공원 · 국제밤하늘보호공원 방문 팁',
+      points: [
+        '아시아 최초 국제밤하늘보호공원(Bortle 1급)으로, 국내에서 은하수와 성운이 가장 선명하게 관측되는 최상급 암흑하늘 거점입니다.',
+        '수비면 생태공원 주차장은 무료 이용이 가능하며, 야간에는 천문대·생태공원 주변 차량 전조등과 실내등을 반드시 꺼야 합니다.',
+        '5~9월(특히 8~9월 반딧불이 출현기 및 여름 은하수 시즌)이 최고 인기이며, 산간 분지 특성상 야간 이슬과 큰 일교차에 대비해 방수 겉옷과 렌즈 히터를 준비하세요.',
+      ],
+    },
+    en: {
+      title: 'Yeongyang Firefly Eco Park (International Dark Sky Park) Tips',
+      points: [
+        'Asia’s first IDA-designated International Dark Sky Park (Bortle 1), offering Korea’s crispest Milky Way and deep-sky visibility.',
+        'Free parking is available at the eco park lot; switch off headlights and use red-light headlamps only after sunset.',
+        'May–September is prime season for the Milky Way and fireflies. Pack dew heaters and warm layers for sudden mountain valley temperature drops.',
+      ],
+    },
+  },
+  'hapcheon-hwangmaesan': {
+    ko: {
+      title: '합천 황매산 정상·오토캠핑장 별보기 · 주차 팁',
+      points: [
+        '정상 바로 아래 해발 850m 주차장까지 차량으로 올라갈 수 있어, 도보 부담 없이 탁 트인 남쪽 지평선 은하수를 감상할 수 있습니다.',
+        '4~5월 철쭉 시즌과 10~11월 억새 시즌 주말에는 정상 주차장이 조기 만차되므로 일몰 1~2시간 전 도착을 권장합니다.',
+        '능선 개방 지대라 바람이 매우 강하므로 삼각대 무게추와 바람막이·핫팩을 챙기고, 겨울철에는 진입로 결빙 여부를 꼭 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Hapcheon Hwangmaesan Summit & Stargazing Tips',
+      points: [
+        'Paved roads reach the 850 m summit parking area, giving effortless access to wide southern Milky Way horizons.',
+        'During royal azalea (Apr–May) and silver grass (Oct–Nov) weekends, parking fills early—arrive 1–2 hours before sunset.',
+        'Strong ridge winds are common year-round; weight your tripod, pack windproof layers, and check for winter road ice.',
+      ],
+    },
+  },
+  'danyang-sobaeksan-yeonhwabong': {
+    ko: {
+      title: '단양 소백산 연화봉 · 죽령 접근 · 관측 팁',
+      points: [
+        '해발 1,383m 능선에 소백산천문대가 자리한 국내 대표 고지대 관측 권역으로, 투명도가 높은 맑은 날 별빛이 압도적입니다.',
+        '죽령탐방지원센터 주차장에서 포장 임도를 따라 도보 약 2시간 30분 소요되며, 국립공원 야간 산행 규정과 입산 통제 시간을 사전에 확인해야 합니다.',
+        '소백산은 사계절 강풍과 급변하는 운무로 유명하므로 겨울철 아이젠·스패츠·방풍 재킷과 예비 배터리를 반드시 지참하세요.',
+      ],
+    },
+    en: {
+      title: 'Sobaeksan Yeonhwabong & Jungnyeong Access Tips',
+      points: [
+        'Home to the Sobaeksan Optical Astronomy Observatory at 1,383 m, known for crystal-clear high-altitude night skies.',
+        'The paved service road from Jungnyeong Trailhead takes about 2.5 hours on foot; verify National Park entry hours and night-hiking rules beforehand.',
+        'Sobaeksan is famous for biting ridge winds and fast-moving clouds—pack windproof gear, traction cleats in winter, and spare batteries.',
+      ],
+    },
+  },
+  'muju-deogyusan-seolcheonbong': {
+    ko: {
+      title: '무주 덕유산 설천봉 곤도라 · 눈꽃·별보기 팁',
+      points: [
+        '무주덕유산리조트 관광곤도라로 해발 1,520m 설천봉까지 약 15분 만에 오를 수 있으며, 겨울 눈꽃 시즌 주말에는 사전 온라인 예약이 필수입니다.',
+        '정상부는 리조트 하단보다 7~9°C 이상 낮고 돌풍이 잦아 강풍 시 곤도라가 조기 종료될 수 있으므로 출발 전 풍속과 기온을 꼭 확인하세요.',
+        '향적봉 대피소 구간은 설경과 겨울 별자리가 뛰어나며, 눈길 산행 시 아이젠과 등산 스틱이 안전에 큰 도움이 됩니다.',
+      ],
+    },
+    en: {
+      title: 'Muju Deogyusan Seolcheonbong Gondola & Snow Tips',
+      points: [
+        'The resort gondola reaches 1,520 m Seolcheonbong in 15 minutes; advance online booking is strongly advised on winter weekends.',
+        'Summit temperatures run 7–9°C colder than the base, and high winds can halt gondola service—check live wind speed before going.',
+        'Microspikes and trekking poles are essential for icy steps between Seolcheonbong and Hyangjeokbong Peak.',
+      ],
+    },
+  },
+  'jeju-1100-altitude': {
+    ko: {
+      title: '제주 1100고지 휴게소 · 1100도로 결빙·별보기 팁',
+      points: [
+        '한라산 중턱 해발 1,100m에 위치해 제주시·서귀포시보다 기온이 훨씬 낮고, 겨울철 눈이 내리면 1100도로가 가장 먼저 통제되거나 체인 의무 구간이 됩니다.',
+        '휴게소 주차장은 무료이며 맑은 밤에는 북쪽 한라산 능선과 남쪽 은하수를 동시에 감상할 수 있는 제주 최고 별보기 포인트입니다.',
+        '제주 특유의 잦은 산간 안개와 구름 변화가 빠르므로 출발 직전 5일 야간 구름량 슬라이더와 강수 여부를 반드시 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Jeju 1100 Altitude Rest Area & Stargazing Tips',
+      points: [
+        'At 1,100 m on Hallasan’s flank, winter snow frequently triggers Road 1100 traffic restrictions or mandatory tire chains—check weather before driving.',
+        'Free parking at the rest area offers one of Jeju’s darkest, easiest-to-reach spots for Milky Way and winter constellation viewing.',
+        'Mountain fog rolls in quickly on Jeju; review the hourly cloud-cover slider right before heading up.',
+      ],
+    },
+  },
+  'taebaek-hambaeksan-manhangjae': {
+    ko: {
+      title: '태백 함백산 만항재(1,330m) · 국내 최고 포장 고개 팁',
+      points: [
+        '대한민국에서 차량으로 오를 수 있는 가장 높은 포장도로 고개(1,330m)로, 여름 야생화·은하수와 겨울 상고대·설경 명소로 손꼽힙니다.',
+        '만항재 정상 쉼터와 산상의 화원 인근에 무료 주차 공간이 마련되어 있으며, 야간에는 기온이 영하권으로 빠르게 떨어지니 보온 장비를 충분히 챙기세요.',
+        '겨울철 정선 고한·태백 방면 오르막은 적설량과 결빙 지속 기간이 길어 윈터타이어나 스노우체인 준비가 필수입니다.',
+      ],
+    },
+    en: {
+      title: 'Taebaek Hambaeksan Manhangjae (1,330 m) Pass Tips',
+      points: [
+        'Korea’s highest paved mountain pass accessible by car (1,330 m), famed for summer wildflowers, dark-sky Milky Way views, and winter hoarfrost.',
+        'Free parking is available near the summit rest area; temperatures plunge rapidly after sunset, so bring extra thermal layers.',
+        'Snow and ice linger longer on the Gohan–Taebaek climb—winter tires or snow chains are strongly recommended from Dec to Mar.',
+      ],
+    },
+  },
+  'hoengseong-taegisan': {
+    ko: {
+      title: '횡성 태기산 정상부 · 풍력발전기·은하수 차박 팁',
+      points: [
+        '수도권에서 영동고속도로 둔내IC를 거쳐 2시간 내외로 접근할 수 있어, 주말 은하수·풍력발전기 야경 출사지로 인기가 높습니다.',
+        '양구두미재(해발 980m) 정상 부근에서 임도 초입 주차 후 도보 이동이 안전하며, 겨울철 폭설·결빙 시 일반 승용차의 임도 진입은 피해야 합니다.',
+        '능선 바람이 매우 거세 체감온도가 급감하므로 방풍 텐트·핫팩·여분 보조배터리를 넉넉히 준비하세요.',
+      ],
+    },
+    en: {
+      title: 'Hoengseong Taegisan Wind Turbines & Stargazing Tips',
+      points: [
+        'About 2 hours from Seoul via Dunnae IC on the Yeongdong Expressway, popular for night-sky photography with ridge wind turbines.',
+        'Park safely near Yanggudumijae Pass (980 m) and walk the upper ridge; avoid driving standard 2WD sedans onto icy forest tracks in winter.',
+        'High ridge gusts drop wind chill dramatically—pack heavy windbreakers, hand warmers, and spare camera batteries.',
+      ],
+    },
+  },
+  'inje-jokyeongdong-achimgari': {
+    ko: {
+      title: '인제 조경동 · 아침가리 최상급 암흑하늘 탐방 팁',
+      points: [
+        '강원도 내에서도 인공 불빛이 거의 닿지 않는 Bortle 1급 오지 계곡으로, 맑은 밤하늘 별 밀도와 은하수 대비가 최상급입니다.',
+        '방동약수~조경동교 일대는 산간 비포장·협소 구간이 많아 일몰 전 진입해 주차 위치를 확보하는 것이 안전하며, 야간 야생동물 출현에 주의하세요.',
+        '계곡 특성상 습도와 새벽 안개가 잦으므로 카메라 결로 방지 핫팩과 방수 돗자리, 긴급 대비 식수·보온복을 챙기는 것이 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Inje Jokyeongdong & Achimgari Dark-Sky Valley Tips',
+      points: [
+        'One of Gangwon’s rarest Bortle 1 dark-sky valleys with virtually zero urban light glow and extraordinary Milky Way contrast.',
+        'Narrow mountain roads near Bangdong Mineral Spring are best navigated before dusk; watch for wildlife and secure parking early.',
+        'Valley humidity causes heavy overnight dew and morning mist—bring lens warmers, waterproof groundsheets, and warm layers.',
+      ],
+    },
+  },
+  'yongpyong-resort-dragon-plaza': {
+    ko: {
+      title: '모나 용평 스키장 드래곤프라자 · 슬로프 이용 팁',
+      points: [
+        '국내 최장 스키 시즌(11월 말~3월 말)을 운영하는 대표 리조트로, 공식 웹캠 링크와 현재 기온·풍속을 함께 보면 상단 슬로프 컨디션을 정확히 파악할 수 있습니다.',
+        '주말 오전(08:30~10:30)에는 대관령IC~리조트 진입로와 주차장이 혼잡하므로 이른 출발이나 평창역 KTX 셔틀 이용이 편리합니다.',
+        '레인보우·골드 상단 슬로프는 베이스보다 바람이 훨씬 강하므로 넥워머·고글·방풍 장갑을 반드시 착용하세요.',
+      ],
+    },
+    en: {
+      title: 'Mona Yongpyong Ski Resort Dragon Plaza Tips',
+      points: [
+        'Korea’s longest-running ski season (late Nov–late Mar); pair the official slope webcam with live temperature and wind speed to gauge upper-run snow.',
+        'Weekend mornings (08:30–10:30) see heavy traffic from Daegwallyeong IC—arrive early or take the free shuttle from Jinbu (Odaesan) KTX Station.',
+        'Upper Rainbow and Gold slopes are significantly windier than the base; pack a neck gaiter, goggles, and insulated gloves.',
+      ],
+    },
+  },
+  'high1-ski-resort': {
+    ko: {
+      title: '정선 하이원 리조트 스키장 · 설질·접근 팁',
+      points: [
+        '마운틴탑(1,340m)에서 이어지는 완만한 초보자 장거리 슬로프와 파우더 설질이 강점이며, 강풍 시 마운틴 곤도라 운행 여부를 미리 확인해야 합니다.',
+        '태백·정선 고지대 국도(38번 국도)는 겨울 폭설 시 결빙 구간이 길게 이어지므로 출발 전 인근 도로 CCTV와 강설량을 반드시 확인하세요.',
+        '마운틴 콘도·밸리 콘도 주차장 외에 고한역·사북역 무료 셔틀을 활용하면 눈길 운전 부담을 줄일 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'Jeongseon High1 Ski Resort Snow & Access Tips',
+      points: [
+        'Famed for dry high-altitude snow and scenic beginner runs from Mountain Top (1,340 m); check wind speed for gondola operation.',
+        'Route 38 through Jeongseon and Taebaek often stays icy after snowstorms—check nearby road CCTVs and snowfall before driving.',
+        'Free resort shuttles connect Gohan and Sabuk train stations directly to Mountain and Valley bases.',
+      ],
+    },
+  },
+  'alpensia-ski-resort': {
+    ko: {
+      title: '평창 알펜시아 리조트 스키장 · 실시간 라이브 팁',
+      points: [
+        '공식 유튜브 라이브를 통해 슬로프 적설 상태와 리프트 대기 줄, 안개 유무를 출발 전 실시간으로 확인할 수 있습니다.',
+        '해발 700m 평창 대관령 분지에 위치해 가족 단위·초중급 스키어에게 적합하며, 인근 대관령IC에서 차량 5분 거리로 접근성이 뛰어납니다.',
+        '야간 스키 시간대에는 기온이 영하 10°C 이하로 떨어지는 날이 많으므로 방한 이너웨어와 핫팩을 준비하세요.',
+      ],
+    },
+    en: {
+      title: 'Pyeongchang Alpensia Ski Resort Live View Tips',
+      points: [
+        'Check the official YouTube live stream to inspect slope snow coverage, lift lines, and fog before heading out.',
+        'Located at 700 m elevation just 5 minutes from Daegwallyeong IC, ideal for families and beginner-to-intermediate skiers.',
+        'Night-ski temperatures frequently drop below -10°C—dress in thermal base layers and bring hand warmers.',
+      ],
+    },
+  },
+  'gyeongpo-beach-gangneung': {
+    ko: {
+      title: '강릉 경포·강문해변 실시간 바다 · 일출 팁',
+      points: [
+        '공식 유튜브 라이브로 동해 파도 높이, 해무(바다 안개), 수평선 구름 상태를 실시간 확인한 뒤 일출·산책 일정을 잡을 수 있습니다.',
+        '경포해변·강문해변 공영주차장이 해안도로를 따라 넓게 분포해 있으나, 연말연시·주말 일출 시간대에는 일출 40분 전 도착이 안전합니다.',
+        '겨울철 동해안은 기온이 영서보다 높더라도 바닷바람으로 체감온도가 낮으니 모자와 방풍 외투를 챙기세요.',
+      ],
+    },
+    en: {
+      title: 'Gangneung Gyeongpo & Gangmun Beach Live Tips',
+      points: [
+        'Watch the official live camera to check East Sea wave height, sea fog, and horizon clouds before heading out for sunrise.',
+        'Public beachside parking is plentiful, but arrive at least 40 minutes before sunrise on weekends and holidays.',
+        'Even when coastal air feels milder than the mountains, brisk ocean winds make a windproof coat and beanie essential.',
+      ],
+    },
+  },
+  'yangyang-surfyy-beach': {
+    ko: {
+      title: '양양 하조대 · 서피비치 파도·바람 확인 팁',
+      points: [
+        '동해안 대표 서핑 거점으로, 출발 전 현재 풍속·풍향과 기온을 확인하면 파도 컨디션과 수트 두께 선택에 도움이 됩니다.',
+        '전용 주차장과 하조대 해수욕장 공영주차장을 이용할 수 있으며, 여름 성수기 주말에는 오전 10시 이전 입차가 수월합니다.',
+        '비수기·겨울철에도 일출과 탁 트인 에메랄드빛 바다 조망이 뛰어나 드라이브 코스로 인기가 높습니다.',
+      ],
+    },
+    en: {
+      title: 'Yangyang Hajodae & Surfyy Beach Wave Tips',
+      points: [
+        'Korea’s premier East Coast surf hub—check live wind speed and air temperature to plan swell conditions and wetsuit thickness.',
+        'On-site and Hajodae public parking fill quickly on summer weekends; aim to arrive before 10:00.',
+        'In winter and off-season, the beach remains a scenic sunrise and coastal-drive stop with crystal-clear water.',
+      ],
+    },
+  },
+  'seoraksan-sogongwon-cablecar': {
+    ko: {
+      title: '설악산 소공원 · 권금성 케이블카 방문 팁',
+      points: [
+        '권금성 케이블카는 현장 선착순 발권(온라인 예매 불가)이며, 설악산 특유의 강풍 시 운행이 수시로 중단되므로 방문 전 풍속 확인이 필수입니다.',
+        '소공원 주차장은 단풍·눈꽃 시즌 주말 오전 8시 이전에 만차되는 경우가 많아 속초 시내버스(7번·7-1번) 이용이나 이른 방문을 권장합니다.',
+        '비선대·울산바위 방면 탐방 시 계곡 그늘 구간은 봄철까지 잔설과 얼음이 남아 있으므로 아이젠을 챙기면 안전합니다.',
+      ],
+    },
+    en: {
+      title: 'Seoraksan Sogongwon & Cable Car Visit Tips',
+      points: [
+        'Gwongeumseong Cable Car tickets are sold on-site only (first-come, first-served), and high winds frequently suspend service—check wind speed first.',
+        'Sogongwon parking often fills before 08:00 on peak autumn and winter weekends; consider Sokcho city buses 7 or 7-1.',
+        'Shaded valley trails toward Biseondae and Ulsanbawi stay icy well into spring—carry lightweight traction cleats.',
+      ],
+    },
+  },
+  'misiryeong-tunnel-pass': {
+    ko: {
+      title: '미시령 관통도로(터널) 실시간 도로 · 강풍 주의 팁',
+      points: [
+        '인제와 속초·고성을 잇는 최단 루트로, 터널 통과 전후로 영서와 영동의 날씨가 극명하게 바뀌는 경우가 많습니다.',
+        '속초 방면 내리막 구간은 5% 이상 급경사와 강풍(양간지풍)이 겹치므로 실시간 CCTV로 노면 적설·안개 상태를 확인하고 저단 기어로 감속 주행하세요.',
+        '폭설 예보 시 미시령 옛길은 통제될 수 있으니 반드시 미시령 관통도로(터널) 또는 서울양양고속도로를 이용하세요.',
+      ],
+    },
+    en: {
+      title: 'Misiryeong Tunnel Pass Live Road & Wind Tips',
+      points: [
+        'The fastest link between Inje and Sokcho/Goseong—weather often shifts abruptly from sunny inland to snowy or foggy coastal skies at the tunnel exit.',
+        'The steep eastern descent toward Sokcho faces strong crosswinds; inspect live road CCTV and use lower gears for speed control.',
+        'Use the tunnel route or Seoul–Yangyang Expressway during snow advisories, as the old Misiryeong Pass frequently closes.',
+      ],
+    },
+  },
+};

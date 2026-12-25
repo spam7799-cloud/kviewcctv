@@ -158,6 +158,29 @@ async function main() {
     })
   );
 
+  // 6. FAQPage JSON-LD 출력 및 유효성 확인
+  checks.push(
+    await runCheck('FAQPage JSON-LD (리치 스니펫)', async () => {
+      const res = await fetchWithTimeout(`${SITE_URL}/cam/anbandegi-stargazing/?${bust}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const html = await res.text();
+      const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+      if (!scripts.length) throw new Error('JSON-LD 스크립트 없음');
+      let faqCount = 0;
+      for (const m of scripts) {
+        const parsed = JSON.parse(m[1]);
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const n of nodes) {
+          if (n?.['@type'] === 'FAQPage' && Array.isArray(n.mainEntity)) {
+            faqCount = n.mainEntity.length;
+          }
+        }
+      }
+      if (faqCount < 3) throw new Error(`FAQPage 항목 부족 (${faqCount}건)`);
+      return `FAQPage 유효 (Q&A ${faqCount}건)`;
+    })
+  );
+
   const failed = checks.filter((c) => !c.ok);
   const nowKst = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
 

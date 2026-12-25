@@ -1306,6 +1306,58 @@
     }
   }
 
+  function getDrawerRecommendedGuide(cam) {
+    const prefix = isEn ? '/en/guide' : '/guide';
+    const isStarSpot =
+      cam.stargazingSpot ||
+      cam.streamType === 'stargazing_only' ||
+      (Number(cam.bortle || 9) <= 3 && cam.category === 'mountain');
+
+    if (isStarSpot) {
+      return {
+        href: `${prefix}/korea-stargazing-top9/`,
+        badge: isEn ? '✨ Stargazing Guide' : '✨ 별보기 가이드',
+        title: isEn
+          ? 'Korea Stargazing TOP 9 (Bortle 1–2 & Milky Way Tips)'
+          : '한국 별보기 성지 TOP 9 완벽 가이드 (은하수·주차 팁)',
+      };
+    }
+    if (cam.category === 'road') {
+      return {
+        href: `${prefix}/gangwon-winter-driving/`,
+        badge: isEn ? '❄️ Driving Guide' : '❄️ 겨울 운전 가이드',
+        title: isEn
+          ? 'Gangwon Winter Driving & Black Ice Checklist'
+          : '강원도 겨울 운전·폭설 결빙 주의 구간 체크리스트',
+      };
+    }
+    if (cam.category === 'ski') {
+      return {
+        href: `${prefix}/gangwon-ski-season/`,
+        badge: isEn ? '🎿 Ski Guide' : '🎿 스키 시즌 가이드',
+        title: isEn
+          ? 'Gangwon Ski Resorts & Access Road Guide'
+          : '강원도 주요 스키장 설경 & 접근 도로 가이드',
+      };
+    }
+    if (cam.category === 'coast') {
+      return {
+        href: `${prefix}/east-coast-sunrise-surfing/`,
+        badge: isEn ? '🌊 East Coast Guide' : '🌊 동해안 가이드',
+        title: isEn
+          ? 'East Coast Sunrise, Beach & Surfing Live Guide'
+          : '동해안 일출·해변·서핑 실시간 뷰 가이드',
+      };
+    }
+    return {
+      href: `${prefix}/bortle-scale-guide/`,
+      badge: isEn ? '🔭 Astro Guide' : '🔭 관측 가이드',
+      title: isEn
+        ? 'How to Read Bortle Scale & Stargazing Score 100'
+        : 'Bortle 빛공해 등급 & 별보기 점수 100점 읽는 법',
+    };
+  }
+
   let drawerOpenSeq = 0;
 
   function openDrawer(cam) {
@@ -1343,7 +1395,7 @@
       )} ${escapeHtml(TEXT[cam.category] || cam.category)}</span> <span>${escapeHtml(
         region
       )}</span> ${elevText} <a class="drawer-top-cta" href="${escapeHtml(detailHref)}">${
-        isEn ? 'View Full 5-Day Forecast →' : '상세 예보 · 5일 별보기 타임 보기 →'
+        isEn ? 'View Full Forecast & Local Tips →' : '상세 예보 · 현장 방문 팁 보기 →'
       }</a>`;
     }
 
@@ -1387,10 +1439,16 @@
 
     const detailHref =
       isEn && cam.isFeaturedEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
+    const recGuide = getDrawerRecommendedGuide(cam);
     if (drawerActions) {
       drawerActions.innerHTML = `
-        <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(detailHref)}">
-          ${isEn ? 'View Full 5-Day Forecast' : '상세 예보 · 5일 별보기 타임 보기'} &rarr;
+        <a class="btn btn-primary drawer-bottom-cta" style="width:100%;" href="${escapeHtml(detailHref)}">
+          ${isEn ? 'View Full Forecast & Local Tips' : '상세 예보 · 현장 방문 팁 보기'} &rarr;
+        </a>
+        <a class="drawer-guide-card" href="${escapeHtml(recGuide.href)}">
+          <span class="drawer-guide-badge">${escapeHtml(recGuide.badge)}</span>
+          <span class="drawer-guide-title">${escapeHtml(recGuide.title)}</span>
+          <span class="drawer-guide-arrow" aria-hidden="true">&rarr;</span>
         </a>
       `;
     }

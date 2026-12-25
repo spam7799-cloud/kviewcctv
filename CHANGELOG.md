@@ -4,6 +4,21 @@
 
 ---
 
+## [v0.6.0] - 2026-12-25 (데스크톱 전환 UX 강화, 주요 거점 15곳 현장 팁 추가, FAQ 아코디언 & FAQPage JSON-LD 도입)
+
+### [추가]
+- **데스크톱 전환 UX & 내부 순환 강화** (`src/client/map-app.js`, `src/styles/main.css`):
+  - 데스크톱(`min-width: 768px`) 드로어 상·하단에 Primary CTA(`상세 예보 · 현장 방문 팁 보기 →` / `View Full Forecast & Local Tips →`) 강조 배치
+  - 드로어 최하단에 선택한 거점 성격(별보기·도로·스키·해변·산악)에 맞춘 추천 에디토리얼 가이드 카드 1개 자동 노출
+- **주요 거점 15곳 현장 팁 보강 및 파일 분리** (`src/data/spot-local-tips.mjs`):
+  - 기존 인기 거점 8곳 + 신규 15곳(전국 별보기 성지 8곳 + 용평·하이원·알펜시아·경포·서피비치·설악산 소공원·미시령 관통도로) 총 **23곳**의 국·영문 실전 현장 팁 구축 (`npm run collect`와 완전 분리해 덮어쓰기 방지)
+- **FAQ 3문 3답 아코디언 & `FAQPage` JSON-LD 도입** (`src/templates/cam-page.mjs`, `src/styles/main.css`):
+  - 현장 팁이 보강된 23곳 국·영문 상세 페이지에 JS 부하 0의 `<details>/<summary>` FAQ 3종 및 Google 리치 스니펫 규격 `FAQPage` JSON-LD 자동 출력
+- **라이브 스모크 테스트 항목 추가** (`scripts/site-monitor.mjs`):
+  - 기존 9개 항목에 `FAQPage JSON-LD 출력 및 문법 유효성 확인`(10번째 항목) 추가
+
+---
+
 ## [v0.5.0] - 2026-12-25 (인기 거점 8곳 현장 SEO 팁 보강 및 정적 파일 캐시 헤더 최적화)
 
 ### [추가]
