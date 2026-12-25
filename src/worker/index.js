@@ -7,14 +7,14 @@
  */
 
 const CACHE_TTL_SEC = 7200; // 2시간
-const GANGWON_BBOX = {
-  minX: '127.1',
-  maxX: '129.4',
-  minY: '37.0',
+const KOREA_BBOX = {
+  minX: '126.0',
+  maxX: '129.6',
+  minY: '33.0',
   maxY: '38.6',
 };
 
-async function fetchItsMap(apiKey) {
+async function fetchItsMap(apiKey, allowedNames = null) {
   const byName = {};
   const errors = [];
 
@@ -24,10 +24,10 @@ async function fetchItsMap(apiKey) {
         apiKey,
         type: roadType,
         cctvType: '4',
-        minX: GANGWON_BBOX.minX,
-        maxX: GANGWON_BBOX.maxX,
-        minY: GANGWON_BBOX.minY,
-        maxY: GANGWON_BBOX.maxY,
+        minX: KOREA_BBOX.minX,
+        maxX: KOREA_BBOX.maxX,
+        minY: KOREA_BBOX.minY,
+        maxY: KOREA_BBOX.maxY,
         getType: 'json',
       });
 
@@ -51,9 +51,9 @@ async function fetchItsMap(apiKey) {
         for (const item of rows) {
           const name = String(item.cctvname || '').trim();
           const url = String(item.cctvurl || '').trim();
-          if (name && url.startsWith('https://')) {
-            byName[name] = url;
-          }
+          if (!name || !url.startsWith('https://')) continue;
+          if (allowedNames && allowedNames.size > 0 && !allowedNames.has(name)) continue;
+          byName[name] = url;
         }
       } catch (err) {
         clearTimeout(timer);
@@ -89,35 +89,39 @@ export default {
         );
       }
 
-      const result = await fetchItsMap(apiKey);
+      // 현재 배포된 cameras.json에서 실제 사용 중인 HLS 카메라 명칭만 추출해 응답 크기 초경량화
+      const allowedNames = new Set();
+      const staticFallbackMap = {};
+      try {
+        const assetRes = await env.ASSETS.fetch(new Request(`${url.origin}/data/cameras.json`));
+        if (assetRes.ok) {
+          const cams = await assetRes.json();
+          if (Array.isArray(cams)) {
+            for (const c of cams) {
+              if (c.sourceType !== 'hls') continue;
+              const m = String(c.sourceAttribution || '').match(/국토교통부 ITS \((.+)\)/);
+              const key = (m && m[1] ? m[1] : c.titleKo || '').trim();
+              if (key) {
+                allowedNames.add(key);
+                if (c.streamUrl) staticFallbackMap[key] = c.streamUrl;
+              }
+            }
+          }
+        }
+      } catch {
+        // 무시
+      }
+
+      const result = await fetchItsMap(apiKey, allowedNames);
       let byName = result.byName;
       let count = result.count;
       let source = 'live-its';
 
       // 해외 엣지 등에서 국토부 ITS가 차단/타임아웃된 경우 정적 cameras.json의 HLS URL로 200 폴백
-      if (count === 0) {
-        try {
-          const assetRes = await env.ASSETS.fetch(new Request(`${url.origin}/data/cameras.json`));
-          if (assetRes.ok) {
-            const cams = await assetRes.json();
-            if (Array.isArray(cams)) {
-              const fallbackMap = {};
-              for (const c of cams) {
-                if (c.sourceType !== 'hls' || !c.streamUrl) continue;
-                const m = String(c.sourceAttribution || '').match(/국토교통부 ITS \((.+)\)/);
-                const key = (m && m[1] ? m[1] : c.titleKo || '').trim();
-                if (key) fallbackMap[key] = c.streamUrl;
-              }
-              if (Object.keys(fallbackMap).length > 0) {
-                byName = fallbackMap;
-                count = Object.keys(fallbackMap).length;
-                source = 'static-fallback';
-              }
-            }
-          }
-        } catch {
-          // 폴백 실패 시 그대로 502 반환
-        }
+      if (count === 0 && Object.keys(staticFallbackMap).length > 0) {
+        byName = staticFallbackMap;
+        count = Object.keys(staticFallbackMap).length;
+        source = 'static-fallback';
       }
 
       const body = {

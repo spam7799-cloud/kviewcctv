@@ -18,7 +18,7 @@ const SITE_URL = (process.env.SITE_URL || 'https://kviewmap.com').replace(/\/+$/
 const MIN_TOTAL_CAMERAS = Number(process.env.MONITOR_MIN_TOTAL || 80);
 const MIN_ONLINE_CAMERAS = Number(process.env.MONITOR_MIN_ONLINE || 70);
 const MIN_ONLINE_ROAD_HLS = Number(process.env.MONITOR_MIN_ROAD_HLS || 40);
-const MIN_LIVE_STREAMS = Number(process.env.MONITOR_MIN_LIVE_STREAMS || 500);
+const MIN_LIVE_STREAMS = Number(process.env.MONITOR_MIN_LIVE_STREAMS || 50);
 const MAX_WEATHER_AGE_HOURS = Number(process.env.MONITOR_MAX_WEATHER_AGE_H || 8);
 
 const args = process.argv.slice(2);

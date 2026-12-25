@@ -235,7 +235,9 @@ function isGangwonRoadCamera(name, lat, lng) {
 /**
  * 국토교통부 ITS Open API 호출 (고속도로 ex + 국도 its, cctvType=4 HTTPS HLS)
  */
-async function fetchItsCameras() {
+const KOREA_BBOX = { minX: 126.0, maxX: 129.6, minY: 33.0, maxY: 38.6 };
+
+async function fetchItsCameras(preferredNames = new Set()) {
   if (!ITS_API_KEY) {
     console.log('[collect] ITS_API_KEY가 설정되지 않아 큐레이션 데이터 기반으로 실행합니다.');
     return [];
@@ -249,10 +251,10 @@ async function fetchItsCameras() {
       apiKey: ITS_API_KEY,
       type: roadType,
       cctvType: '4', // 4: HTTPS HLS 실시간 스트리밍 (Mixed Content 안전)
-      minX: String(GANGWON_BBOX.minX),
-      maxX: String(GANGWON_BBOX.maxX),
-      minY: String(GANGWON_BBOX.minY),
-      maxY: String(GANGWON_BBOX.maxY),
+      minX: String(KOREA_BBOX.minX),
+      maxX: String(KOREA_BBOX.maxX),
+      minY: String(KOREA_BBOX.minY),
+      maxY: String(KOREA_BBOX.maxY),
       getType: 'json',
     });
 
@@ -287,7 +289,9 @@ async function fetchItsCameras() {
         const url = String(item.cctvurl || '').trim();
 
         if (!Number.isFinite(lat) || !Number.isFinite(lng) || !name || !url) continue;
-        if (!isGangwonRoadCamera(name, lat, lng)) {
+        const isPreferred = preferredNames.has(name);
+        const isGangwon = isGangwonRoadCamera(name, lat, lng);
+        if (!isGangwon && !isPreferred) {
           skippedOutside += 1;
           continue;
         }
@@ -305,7 +309,7 @@ async function fetchItsCameras() {
         collected.push({
           id: `its-${toSlug(idSeed, roadType)}`,
           slug: slugBase,
-          region: 'gangwon',
+          region: isGangwon ? 'gangwon' : 'nationwide',
           subRegion: region,
           subRegionEn: regionEn,
           regionEn,
@@ -496,6 +500,7 @@ function mergeAndDeduplicate(curatedList, itsList, existingById) {
   let addedItsCount = 0;
   for (const itsCam of sortedIts) {
     if (addedItsCount >= ITS_MAX_ADDITIONAL) break;
+    if (itsCam.region !== 'gangwon') continue;
     if (seenIds.has(itsCam.id) || usedItsIds.has(itsCam.id)) continue;
 
     const isTooClose = merged.some(
@@ -540,7 +545,12 @@ async function main() {
   const existingById = new Map(existingCameras.map((c) => [c.id, c]));
 
   const curatedNormalized = normalizeCurated(curatedRaw, existingById);
-  const itsCameras = await fetchItsCameras();
+  const preferredNames = new Set(
+    curatedRaw
+      .map((c) => String(c.preferredItsName || '').trim())
+      .filter(Boolean)
+  );
+  const itsCameras = await fetchItsCameras(preferredNames);
 
   // 안전장치: ITS_API_KEY가 설정되어 있는데 해외 IP 차단·일시 장애로 0건 수집되면 기존 실시간 도로 CCTV 목록을 절대 덮어쓰지 않음
   const hadExistingHls = existingCameras.some((c) => c.sourceType === 'hls' && c.streamUrl);

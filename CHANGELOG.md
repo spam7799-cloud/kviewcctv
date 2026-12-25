@@ -4,6 +4,17 @@
 
 ---
 
+## [v0.7.1] - 2026-12-25 (부산·서울 실시간 ITS 도로 CCTV 12대 추가 및 제주 한라산 4곳 공식 웹캠 연결)
+
+### [추가]
+- **부산·서울 실시간 인라인 HLS 도로 CCTV 12대 추가** (`data/curated-sources.json`, `scripts/collect-cameras.mjs`, `src/worker/index.js`):
+  - 부산 6대(해운대·기장 오시리아 청강2교·일광·구서·부산영업소·서부산 낙동강교) 및 서울 6대(경부선 서초·잠실 서하남·강동나들목·중랑IC·불암산TG·송파 위례) 국토부 ITS 실시간 HLS CCTV를 `preferredItsName` 1:1 정확 매칭으로 추가 (전체 실시간 도로 CCTV 57대 → **69대**)
+  - `/api/live-streams` Cloudflare Worker를 전국(`KOREA_BBOX`)으로 확장하되 등록된 HLS 카메라만 필터링해 응답 크기를 ~12KB로 초경량 유지 (월 API 호출 수 증가 0건)
+- **제주 한라산 4곳 공식 실시간 CCTV 웹캠 연결** (`data/curated-sources.json`):
+  - 한라산 어리목·성판악·윗세오름·제주 1100고지 4곳에 제주특별자치도 공식 한라산 실시간 CCTV(`https://www.jeju.go.kr/hallasan/info/info/realtime.htm`, `official_link`) 연결 (비활성 시 기상 거점 자동 폴백 지원)
+
+---
+
 ## [v0.7.0] - 2026-12-25 (전국·글로벌 Kviewmap 리브랜딩, LIVE/기상 배지 개편 및 모바일 필터 가로 스크롤 적용)
 
 ### [수정]
