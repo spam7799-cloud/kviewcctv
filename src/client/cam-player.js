@@ -15,6 +15,7 @@
   let streamUrl = root.dataset.streamUrl || '';
   const itsName = root.dataset.itsName || '';
   const embedId = root.dataset.embedId || '';
+  const embedChannelId = root.dataset.embedChannelId || '';
   const bortle = root.dataset.bortle || '4';
   const title = root.dataset.title || 'CCTV Live';
   const lang = root.dataset.lang || 'ko';
@@ -98,11 +99,15 @@
     if (started) return;
     started = true;
 
-    if (sourceType === 'youtube' && embedId) {
+    if (sourceType === 'youtube' && (embedChannelId || embedId)) {
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-        embedId
-      )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
+      iframe.src = embedChannelId
+        ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
+            embedChannelId
+          )}&autoplay=1&mute=1&rel=0&enablejsapi=1`
+        : `https://www.youtube.com/embed/${encodeURIComponent(
+            embedId
+          )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
       iframe.title = title;
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';

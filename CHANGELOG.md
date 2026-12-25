@@ -4,6 +4,21 @@
 
 ---
 
+## [v0.7.2] - 2026-12-25 (공공기관 공식 웹캠 추가, 전체 영상 표준 출처 바 일괄 통일 및 통합 Soft-Fail 헬스체크)
+
+### [추가]
+- **공공기관 공식 실시간 CCTV 웹캠 8곳 추가 연결** (`data/curated-sources.json`):
+  - 국립공원공단(KNPS) 공식 실시간 영상(`official_link`, `X-Frame-Options: SAMEORIGIN` 준수) 7곳 연결 (설악산 소공원·대청봉, 오대산 월정사, 태백산 천제단, 소백산 연화봉, 덕유산 설천봉, 북한산 백운대)
+  - 제주 한라산국립공원 공식 CCTV `jeju-1100-altitude` 추가 연결 (한라산 4곳 완성)
+- **전체 영상 소스 표준 출처 바(Attribution Bar) 일괄 통일** (`src/templates/cam-page.mjs`, `src/client/map-app.js`, `src/styles/main.css`):
+  - 기존 및 신규 전체 영상(국토부 ITS 69대·YouTube 4곳·공식 웹캠 13곳) 플레이어 하단에 언어별 표준 출처 바(`출처: 국토교통부 ITS`, `출처: {기관명} 공식 라이브 · 원문 보기 ↗` / EN `Source: ...`) 일괄 적용
+  - YouTube 라이브 `embed/live_stream?channel={CHANNEL_ID}` 우선 지원 및 클릭 지연 로드 유지
+- **통합 경량 헬스체크 & Soft-Fail 3회 연속 장애 알림** (`scripts/health-check.mjs`, `.github/workflows/healthcheck.yml`):
+  - YouTube oEmbed(`401/403`→`embed_blocked`, `404`→`offline`) 및 웹캠 `X-Frame-Options`/`CSP` 헤더 자동 분석, `consecutiveFailures` 누적 관리
+  - 일부 영상 실패 시에도 빌드·배포 무중단(Soft-Fail)으로 해당 거점만 `기상·별보기` 폴백 UI로 자동 전환하고, **3회 연속 실패(약 6시간 지속)** 시에만 알림 이슈에 보고
+
+---
+
 ## [v0.7.1] - 2026-12-25 (부산·서울 실시간 ITS 도로 CCTV 12대 추가 및 제주 한라산 4곳 공식 웹캠 연결)
 
 ### [추가]

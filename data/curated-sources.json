@@ -877,13 +877,13 @@
     "stargazingSpot": false,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "titleKo": "설악산 국립공원 소공원·권금성 설경",
     "titleEn": "Seoraksan National Park Sogongwon & Gwongeumseong",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "tags": [
       "설악산",
       "권금성",
@@ -898,12 +898,12 @@
       1,
       2
     ],
-    "officialUrl": null,
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "allowNearbyIts": false,
-    "sourceKind": "weather_spot",
-    "liveUrl": null,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "fallbackToWeather": true,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
   {
     "id": "curated-seoraksan-daecheongbong",
@@ -919,13 +919,13 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "titleKo": "설악산 대청봉·중청대피소 (해발 1,708m)",
     "titleEn": "Seoraksan Daecheongbong Peak (1,708m)",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 설악산 기상·별보기 관측",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "tags": [
       "설악산",
       "대청봉",
@@ -940,12 +940,12 @@
       1,
       2
     ],
-    "officialUrl": null,
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "allowNearbyIts": false,
-    "sourceKind": "weather_spot",
-    "liveUrl": null,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "fallbackToWeather": true,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
   {
     "id": "curated-odaesan-woljeongsa",
@@ -961,13 +961,13 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "titleKo": "오대산 국립공원 월정사 전나무숲길",
     "titleEn": "Odaesan National Park Woljeongsa Fir Forest",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 오대산 기상·별보기 관측",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "tags": [
       "오대산",
       "월정사",
@@ -983,12 +983,12 @@
       1,
       2
     ],
-    "officialUrl": null,
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "allowNearbyIts": false,
-    "sourceKind": "weather_spot",
-    "liveUrl": null,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "fallbackToWeather": true,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
   {
     "id": "curated-taebaeksan-cheonjedan",
@@ -1004,13 +1004,13 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "titleKo": "태백산 국립공원 천제단·당골 눈꽃산행",
     "titleEn": "Taebaeksan National Park Cheonjedan Peak",
     "isFeaturedEn": true,
-    "sourceAttribution": "기상청 실황 · 태백산 기상·별보기 관측",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "tags": [
       "태백산",
       "눈꽃",
@@ -1029,12 +1029,12 @@
       1,
       2
     ],
-    "officialUrl": null,
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "allowNearbyIts": false,
-    "sourceKind": "weather_spot",
-    "liveUrl": null,
+    "sourceKind": "official_link",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "fallbackToWeather": true,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
   {
     "id": "curated-daegwallyeong-sheep-ranch",
@@ -1666,18 +1666,18 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "sourceKind": "weather_spot",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "liveUrl": null,
-    "officialUrl": null,
+    "sourceKind": "official_link",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "embedChannelId": null,
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": null,
-    "sourceAttribution": "기상청 실황 · 천문 별보기 성지 관측 포인트",
+    "verifiedAt": "2026-12-25T06:05:00.000Z",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "id": "curated-danyang-sobaeksan-yeonhwabong",
     "slug": "danyang-sobaeksan-yeonhwabong",
     "region": "chungbuk",
@@ -1715,18 +1715,18 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "sourceKind": "weather_spot",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "liveUrl": null,
-    "officialUrl": null,
+    "sourceKind": "official_link",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "embedChannelId": null,
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": null,
-    "sourceAttribution": "기상청 실황 · 천문 별보기 성지 관측 포인트",
+    "verifiedAt": "2026-12-25T06:05:00.000Z",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
     "id": "curated-muju-deogyusan-seolcheonbong",
     "slug": "muju-deogyusan-seolcheonbong",
     "region": "jeonbuk",
@@ -1762,18 +1762,18 @@
     "stargazingSpot": true,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "sourceKind": "weather_spot",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "liveUrl": null,
-    "officialUrl": null,
+    "sourceKind": "official_link",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.jeju.go.kr/hallasan/info/info/realtime.htm",
+    "liveUrl": "https://www.jeju.go.kr/hallasan/info/info/realtime.htm",
+    "officialUrl": "https://www.jeju.go.kr/hallasan/info/info/realtime.htm",
     "embedId": null,
     "embedChannelId": null,
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": null,
-    "sourceAttribution": "기상청 실황 · 천문 별보기 성지 관측 포인트",
+    "verifiedAt": "2026-12-25T06:05:00.000Z",
+    "sourceAttribution": "제주특별자치도 한라산국립공원 공식 CCTV · 기상청 실황",
     "id": "curated-jeju-1100-altitude",
     "slug": "jeju-1100-altitude",
     "region": "jeju",
@@ -1988,10 +1988,23 @@
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T01:40:00.000Z",
     "sourceAttribution": "제주특별자치도 한라산국립공원 공식 CCTV · 기상청 실황",
-    "tags": ["제주", "한라산", "어리목", "설경", "등산"],
+    "tags": [
+      "제주",
+      "한라산",
+      "어리목",
+      "설경",
+      "등산"
+    ],
     "bestSeason": "12~2월 (설경) / 5~6월 (철쭉) / 10월 (단풍)",
     "bestSeasonEn": "Dec–Feb (Snow) / May–Jun (Azaleas) / Oct (Autumn Foliage)",
-    "bestMonths": [12, 1, 2, 5, 6, 10]
+    "bestMonths": [
+      12,
+      1,
+      2,
+      5,
+      6,
+      10
+    ]
   },
   {
     "id": "curated-hallasan-seongpanak",
@@ -2022,10 +2035,29 @@
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T01:40:00.000Z",
     "sourceAttribution": "제주특별자치도 한라산국립공원 공식 CCTV · 기상청 실황",
-    "tags": ["제주", "한라산", "성판악", "백록담", "눈꽃"],
+    "tags": [
+      "제주",
+      "한라산",
+      "성판악",
+      "백록담",
+      "눈꽃"
+    ],
     "bestSeason": "연중 (백록담 등반·겨울 눈꽃)",
     "bestSeasonEn": "Year-round (Baengnokdam Summit & Winter Snow)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-hallasan-witseoreum",
@@ -2056,10 +2088,21 @@
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T01:40:00.000Z",
     "sourceAttribution": "제주특별자치도 한라산국립공원 공식 CCTV · 기상청 실황",
-    "tags": ["제주", "한라산", "윗세오름", "상고대", "설경"],
+    "tags": [
+      "제주",
+      "한라산",
+      "윗세오름",
+      "상고대",
+      "설경"
+    ],
     "bestSeason": "12~2월 (상고대·설경) / 6월 (산철쭉)",
     "bestSeasonEn": "Dec–Feb (Hoarfrost & Snow) / Jun (Royal Azaleas)",
-    "bestMonths": [12, 1, 2, 6]
+    "bestMonths": [
+      12,
+      1,
+      2,
+      6
+    ]
   },
   {
     "id": "curated-seongsan-ilchulbong",
@@ -2090,10 +2133,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 제주 동부 해안 기상 관측 포인트",
-    "tags": ["제주", "성산일출봉", "일출", "유채꽃"],
+    "tags": [
+      "제주",
+      "성산일출봉",
+      "일출",
+      "유채꽃"
+    ],
     "bestSeason": "연중 (일출·유채꽃 3~4월)",
     "bestSeasonEn": "Year-round (Sunrise & Mar–Apr Canola Flowers)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-hyeopjae-beach",
@@ -2124,10 +2185,21 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 제주 서부 해변 기상 관측 포인트",
-    "tags": ["제주", "협재해수욕장", "비양도", "일몰", "에메랄드바다"],
+    "tags": [
+      "제주",
+      "협재해수욕장",
+      "비양도",
+      "일몰",
+      "에메랄드바다"
+    ],
     "bestSeason": "6~9월 (에메랄드 바다·일몰)",
     "bestSeasonEn": "Jun–Sep (Emerald Water & Biyangdo Sunset)",
-    "bestMonths": [6, 7, 8, 9]
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ]
   },
   {
     "id": "curated-hamdeok-beach",
@@ -2158,10 +2230,20 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 제주 북부 해변 기상 관측 포인트",
-    "tags": ["제주", "함덕해수욕장", "서우봉", "야간산책"],
+    "tags": [
+      "제주",
+      "함덕해수욕장",
+      "서우봉",
+      "야간산책"
+    ],
     "bestSeason": "6~9월 (물놀이·야간 산책)",
     "bestSeasonEn": "Jun–Sep (Swimming, Kayaking & Evening Walks)",
-    "bestMonths": [6, 7, 8, 9]
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ]
   },
   {
     "id": "curated-seopjikoji",
@@ -2192,10 +2274,22 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 제주 동부 해안 기상 관측 포인트",
-    "tags": ["제주", "섭지코지", "유채꽃", "억새", "해안산책"],
+    "tags": [
+      "제주",
+      "섭지코지",
+      "유채꽃",
+      "억새",
+      "해안산책"
+    ],
     "bestSeason": "3~5월 (유채꽃) / 10~11월 (억새)",
     "bestSeasonEn": "Mar–May (Canola Blooms) / Oct–Nov (Silver Grass)",
-    "bestMonths": [3, 4, 5, 10, 11]
+    "bestMonths": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
   },
   {
     "id": "curated-jungmun-saekdal-beach",
@@ -2226,10 +2320,20 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 제주 남부 해변 기상 관측 포인트",
-    "tags": ["제주", "중문색달해변", "서핑", "서귀포"],
+    "tags": [
+      "제주",
+      "중문색달해변",
+      "서핑",
+      "서귀포"
+    ],
     "bestSeason": "6~9월 (서핑·파도)",
     "bestSeasonEn": "Jun–Sep (Surfing Swells & Resort Beach)",
-    "bestMonths": [6, 7, 8, 9]
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ]
   },
   {
     "id": "curated-haeundae-beach",
@@ -2260,10 +2364,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 해안 기상 관측 포인트",
-    "tags": ["부산", "해운대", "해수욕장", "엑스더스카이"],
+    "tags": [
+      "부산",
+      "해운대",
+      "해수욕장",
+      "엑스더스카이"
+    ],
     "bestSeason": "6~9월 (해수욕) / 연중 (해변 산책·전망대)",
     "bestSeasonEn": "Jun–Sep (Beach Season) / Year-round (Boardwalk & Observatory)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-cheongsapo-blueline-park",
@@ -2294,10 +2416,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 해운대 해안 기상 관측 포인트",
-    "tags": ["부산", "청사포", "블루라인파크", "스카이캡슐"],
+    "tags": [
+      "부산",
+      "청사포",
+      "블루라인파크",
+      "스카이캡슐"
+    ],
     "bestSeason": "연중 (스카이캡슐·일몰 포토존)",
     "bestSeasonEn": "Year-round (Sky Capsule & Sunset Ocean Photo Spot)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-gwangalli-beach",
@@ -2328,10 +2468,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 광안리 해안 기상 관측 포인트",
-    "tags": ["부산", "광안리", "광안대교", "드론쇼"],
+    "tags": [
+      "부산",
+      "광안리",
+      "광안대교",
+      "드론쇼"
+    ],
     "bestSeason": "연중 (광안대교 야경·토요일 드론쇼)",
     "bestSeasonEn": "Year-round (Bridge Night View & Saturday Drone Show)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-songdo-marine-cable-car",
@@ -2362,10 +2520,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 송도 해안 기상 관측 포인트",
-    "tags": ["부산", "송도", "해상케이블카", "암남공원"],
+    "tags": [
+      "부산",
+      "송도",
+      "해상케이블카",
+      "암남공원"
+    ],
     "bestSeason": "연중 (해상 뷰·강풍 시 운행 확인 필수)",
     "bestSeasonEn": "Year-round (Ocean Gondola — Check Wind Speed First)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-taejongdae",
@@ -2396,10 +2572,23 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 영도 해안 기상 관측 포인트",
-    "tags": ["부산", "태종대", "영도", "수국", "해안트레킹"],
+    "tags": [
+      "부산",
+      "태종대",
+      "영도",
+      "수국",
+      "해안트레킹"
+    ],
     "bestSeason": "4~6월 (수국) / 9~11월 (해안 트레킹)",
     "bestSeasonEn": "Apr–Jun (Hydrangeas) / Sep–Nov (Coastal Cliff Walk)",
-    "bestMonths": [4, 5, 6, 9, 10, 11]
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ]
   },
   {
     "id": "curated-gijang-osiria-skyline-luge",
@@ -2430,10 +2619,26 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 기장 해안 기상 관측 포인트",
-    "tags": ["부산", "기장", "오시리아", "스카이라인루지", "해동용궁사"],
+    "tags": [
+      "부산",
+      "기장",
+      "오시리아",
+      "스카이라인루지",
+      "해동용궁사"
+    ],
     "bestSeason": "3~11월 (야외 루지·해동용궁사 인근)",
     "bestSeasonEn": "Mar–Nov (Outdoor Luge & Seaside Temple Visits)",
-    "bestMonths": [3, 4, 5, 6, 7, 8, 9, 10, 11]
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
   },
   {
     "id": "curated-dadaepo-beach",
@@ -2464,10 +2669,28 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 부산 다대포 해안 기상 관측 포인트",
-    "tags": ["부산", "다대포", "일몰", "낙조분수"],
+    "tags": [
+      "부산",
+      "다대포",
+      "일몰",
+      "낙조분수"
+    ],
     "bestSeason": "연중 (부산 대표 일몰·꿈의 낙조분수)",
     "bestSeasonEn": "Year-round (Busan’s Best Sunset & Musical Fountain)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-namsan-seoul-tower",
@@ -2498,10 +2721,30 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 서울 남산 기상 관측 포인트",
-    "tags": ["서울", "남산", "N서울타워", "벚꽃", "단풍", "야경"],
+    "tags": [
+      "서울",
+      "남산",
+      "N서울타워",
+      "벚꽃",
+      "단풍",
+      "야경"
+    ],
     "bestSeason": "4월 (벚꽃) / 10~11월 (단풍) / 연중 (야경)",
     "bestSeasonEn": "Apr (Cherry Blossoms) / Oct–Nov (Foliage) / Year-round (Night View)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-banpo-hangang-park",
@@ -2511,7 +2754,7 @@
     "subRegionEn": "Seocho, Seoul",
     "category": "coast",
     "lat": 37.5103,
-    "lng": 126.9960,
+    "lng": 126.996,
     "elevationM": 15,
     "bortle": 9,
     "stargazingSpot": false,
@@ -2532,10 +2775,24 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 서울 한강 기상 관측 포인트",
-    "tags": ["서울", "반포한강공원", "무지개분수", "피크닉", "야경"],
+    "tags": [
+      "서울",
+      "반포한강공원",
+      "무지개분수",
+      "피크닉",
+      "야경"
+    ],
     "bestSeason": "4~10월 (무지개분수·야경·피크닉)",
     "bestSeasonEn": "Apr–Oct (Rainbow Fountain, Night Views & Picnic)",
-    "bestMonths": [4, 5, 6, 7, 8, 9, 10]
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
   },
   {
     "id": "curated-bukhansan-baegundae",
@@ -2545,17 +2802,17 @@
     "subRegionEn": "Gangbuk, Seoul",
     "category": "mountain",
     "lat": 37.6587,
-    "lng": 126.9780,
+    "lng": 126.978,
     "elevationM": 836,
     "bortle": 7,
     "stargazingSpot": false,
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
-    "sourceKind": "weather_spot",
-    "playbackSupport": "stargazing_only",
-    "streamUrl": "",
-    "liveUrl": null,
-    "officialUrl": null,
+    "sourceKind": "official_link",
+    "playbackSupport": "external",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "서울 북한산 백운대 정상 (해발 836m)",
@@ -2564,12 +2821,24 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": null,
-    "sourceAttribution": "기상청 실황 · 북한산 국립공원 기상 관측 포인트",
-    "tags": ["서울", "북한산", "백운대", "단풍", "설경등산"],
+    "verifiedAt": "2026-12-25T06:05:00.000Z",
+    "sourceAttribution": "국립공원공단 공식 실시간 영상 · 기상청 실황",
+    "tags": [
+      "서울",
+      "북한산",
+      "백운대",
+      "단풍",
+      "설경등산"
+    ],
     "bestSeason": "10~11월 (단풍) / 12~2월 (설경 등산)",
     "bestSeasonEn": "Oct–Nov (Autumn Foliage) / Dec–Feb (Winter Snow Hiking)",
-    "bestMonths": [10, 11, 12, 1, 2]
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-gyeongbokgung-palace",
@@ -2579,7 +2848,7 @@
     "subRegionEn": "Jongno, Seoul",
     "category": "mountain",
     "lat": 37.5796,
-    "lng": 126.9770,
+    "lng": 126.977,
     "elevationM": 38,
     "bortle": 9,
     "stargazingSpot": false,
@@ -2600,10 +2869,24 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 서울 종로 기상 관측 포인트",
-    "tags": ["서울", "경복궁", "광화문", "한복", "벚꽃", "설경"],
+    "tags": [
+      "서울",
+      "경복궁",
+      "광화문",
+      "한복",
+      "벚꽃",
+      "설경"
+    ],
     "bestSeason": "4월 (벚꽃) / 10~11월 (단풍) / 12~2월 (설경)",
     "bestSeasonEn": "Apr (Blossoms) / Oct–Nov (Foliage) / Dec–Feb (Palace Snow)",
-    "bestMonths": [4, 10, 11, 12, 1, 2]
+    "bestMonths": [
+      4,
+      10,
+      11,
+      12,
+      1,
+      2
+    ]
   },
   {
     "id": "curated-seokchon-lake-lotte-tower",
@@ -2634,10 +2917,29 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 서울 잠실 기상 관측 포인트",
-    "tags": ["서울", "석촌호수", "롯데월드타워", "서울스카이", "벚꽃"],
+    "tags": [
+      "서울",
+      "석촌호수",
+      "롯데월드타워",
+      "서울스카이",
+      "벚꽃"
+    ],
     "bestSeason": "4월 (벚꽃 명소) / 연중 (전망대 가시거리)",
     "bestSeasonEn": "Apr (Cherry Blossoms) / Year-round (Observatory Visibility)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-bugak-skyway-pavilion",
@@ -2668,10 +2970,29 @@
     "fallbackToWeather": true,
     "verifiedAt": null,
     "sourceAttribution": "기상청 실황 · 서울 북악산 기상 관측 포인트",
-    "tags": ["서울", "북악스카이웨이", "팔각정", "야경", "드라이브"],
+    "tags": [
+      "서울",
+      "북악스카이웨이",
+      "팔각정",
+      "야경",
+      "드라이브"
+    ],
     "bestSeason": "연중 (서울 야경·드라이브 명소)",
     "bestSeasonEn": "Year-round (Panoramic Seoul Night Views & Drive)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-haeundae-expy-cctv",
@@ -2703,10 +3024,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([부산울산선] 해운대)",
-    "tags": ["부산", "해운대", "실시간CCTV", "고속도로"],
+    "tags": [
+      "부산",
+      "해운대",
+      "실시간CCTV",
+      "고속도로"
+    ],
     "bestSeason": "연중 (해운대·기장 진입 도로 실시간 확인)",
     "bestSeasonEn": "Year-round (Live Haeundae & Gijang Highway Check)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-gijang-osiria-cctv",
@@ -2738,10 +3077,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([부산울산선] 청강2교)",
-    "tags": ["부산", "기장", "오시리아", "실시간CCTV"],
+    "tags": [
+      "부산",
+      "기장",
+      "오시리아",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (기장·해동용궁사·루지 접근 도로 확인)",
     "bestSeasonEn": "Year-round (Live Gijang & Osiria Access Road)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-ilgwang-coast-cctv",
@@ -2773,10 +3130,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([부산울산선] 일광)",
-    "tags": ["부산", "일광", "기장", "실시간CCTV"],
+    "tags": [
+      "부산",
+      "일광",
+      "기장",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (동부산 해안 기상·도로 실시간 확인)",
     "bestSeasonEn": "Year-round (East Busan Coastal Highway Live Check)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-guseo-gateway-cctv",
@@ -2808,10 +3183,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([경부선] 구서)",
-    "tags": ["부산", "경부고속도로", "구서", "실시간CCTV"],
+    "tags": [
+      "부산",
+      "경부고속도로",
+      "구서",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (부산 도심 진입 교통·날씨 확인)",
     "bestSeasonEn": "Year-round (Main Gyeongbu Highway Entry into Busan)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-tollgate-cctv",
@@ -2843,10 +3236,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([경부선] 부산영업소)",
-    "tags": ["부산", "부산요금소", "경부고속도로", "실시간CCTV"],
+    "tags": [
+      "부산",
+      "부산요금소",
+      "경부고속도로",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (부산 관문 정체·기상 실시간 확인)",
     "bestSeasonEn": "Year-round (Busan Main Tollgate Traffic & Weather)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-busan-nakdong-bridge-cctv",
@@ -2878,10 +3289,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([남해2지선] 서부산 낙동강교(종점))",
-    "tags": ["부산", "낙동강교", "김해공항방면", "실시간CCTV"],
+    "tags": [
+      "부산",
+      "낙동강교",
+      "김해공항방면",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (김해공항·서부산·다대포 방면 확인)",
     "bestSeasonEn": "Year-round (Gimhae Airport & West Busan Corridor)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-seocho-gyeongbu-cctv",
@@ -2913,10 +3342,29 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([경부선] 서초)",
-    "tags": ["서울", "서초", "강남", "경부고속도로", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "서초",
+      "강남",
+      "경부고속도로",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (서울 강남·반포 방면 실시간 도로 확인)",
     "bestSeasonEn": "Year-round (Gangnam & Banpo Live Highway View)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-seohanam-jamsil-cctv",
@@ -2948,10 +3396,29 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([수도권제1순환선] 서하남)",
-    "tags": ["서울", "잠실", "송파", "서하남", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "잠실",
+      "송파",
+      "서하남",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (잠실·석촌호수·올림픽공원 인근 확인)",
     "bestSeasonEn": "Year-round (Near Jamsil & Seokchon Lake)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-gangdong-ic-cctv",
@@ -2983,10 +3450,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([세종포천선] 강동나들목)",
-    "tags": ["서울", "강동", "한강동부", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "강동",
+      "한강동부",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (서울 동부·한강 교량 기상 확인)",
     "bestSeasonEn": "Year-round (East Seoul & Han River Corridor)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-jungnang-ic-cctv",
@@ -3018,10 +3503,28 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([구리포천선] 중랑IC교)",
-    "tags": ["서울", "중랑", "북부", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "중랑",
+      "북부",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (서울 동북부 도로·강설 실시간 확인)",
     "bestSeasonEn": "Year-round (Northeast Seoul Live Road & Weather)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-bulamsan-tg-cctv",
@@ -3053,10 +3556,29 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([수도권제1순환선] 불암산TG)",
-    "tags": ["서울", "노원", "불암산", "북한산방면", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "노원",
+      "불암산",
+      "북한산방면",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (서울 북부 산간·겨울 눈 확인)",
     "bestSeasonEn": "Year-round (North Seoul Mountain & Snow Check)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   },
   {
     "id": "curated-seoul-wirye-ring-cctv",
@@ -3088,9 +3610,27 @@
     "fallbackToWeather": false,
     "verifiedAt": null,
     "sourceAttribution": "국토교통부 ITS ([수도권제1순환선] 위례)",
-    "tags": ["서울", "송파", "위례", "실시간CCTV"],
+    "tags": [
+      "서울",
+      "송파",
+      "위례",
+      "실시간CCTV"
+    ],
     "bestSeason": "연중 (서울 남동부 도로·기상 실시간 확인)",
     "bestSeasonEn": "Year-round (Southeast Seoul Live Highway Check)",
-    "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
   }
 ]

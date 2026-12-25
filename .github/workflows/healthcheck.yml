@@ -30,6 +30,9 @@ jobs:
       - name: Run deep stream healthcheck (HLS segments & YouTube Live)
         run: node scripts/healthcheck.mjs --skip-noop-write
 
+      - name: Run official live & webcam lightweight healthcheck (Soft-Fail)
+        run: node scripts/health-check.mjs --alert-file /tmp/stream-alert.md
+
       - name: Fetch latest weather metadata (KMA or Open-Meteo fallback)
         env:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
@@ -45,14 +48,14 @@ jobs:
 
       - name: Commit and push only when data files changed
         run: |
-          if git diff --quiet data/cameras.json data/weather.json; then
+          if git diff --quiet data/cameras.json data/weather.json data/health-status.json; then
             echo "No data changes detected; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/cameras.json data/weather.json
-          git commit -m "chore(data): update CCTV healthcheck & weather metadata"
+          git add data/cameras.json data/weather.json data/health-status.json
+          git commit -m "chore(data): update CCTV healthcheck, live status & weather metadata"
           git pull --rebase --autostash origin main
           git push
 
@@ -81,6 +84,9 @@ jobs:
             const report = fs.existsSync('/tmp/monitor-report.md')
               ? fs.readFileSync('/tmp/monitor-report.md', 'utf8')
               : '리포트 파일이 생성되지 않았습니다.';
+            const streamAlert = fs.existsSync('/tmp/stream-alert.md')
+              ? fs.readFileSync('/tmp/stream-alert.md', 'utf8')
+              : '';
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const alertLabel = 'site-alert';
 
@@ -91,8 +97,9 @@ jobs:
               labels: alertLabel,
             });
 
-            if (outcome !== 'success') {
-              const body = `${report}\n\n- 실행 로그: ${runUrl}\n- 이 이슈는 다음 정기 점검에서 모든 항목이 정상으로 복구되면 자동으로 닫힙니다.`;
+            if (outcome !== 'success' || streamAlert) {
+              const combined = streamAlert ? `${report}\n\n---\n\n${streamAlert}` : report;
+              const body = `${combined}\n\n- 실행 로그: ${runUrl}\n- 이 이슈는 다음 정기 점검에서 모든 항목이 정상으로 복구되면 자동으로 닫힙니다.`;
               if (openIssues.length > 0) {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
@@ -109,7 +116,9 @@ jobs:
                   labels: [alertLabel],
                 });
               }
-              core.setFailed('Live production site smoke test failed.');
+              if (outcome !== 'success') {
+                core.setFailed('Live production site smoke test failed.');
+              }
             } else if (openIssues.length > 0) {
               for (const issue of openIssues) {
                 await github.rest.issues.createComment({

@@ -409,8 +409,8 @@ export function renderCamPage({
   const officialLinkBtn = webcamTargetUrl
     ? `<a class="btn btn-primary" style="margin-top:8px;" href="${escapeHtml(
         webcamTargetUrl
-      )}" target="_blank" rel="noopener noreferrer nofollow">${
-        isEn ? '🔗 Open Official Webcam' : '🔗 공식 웹캠 페이지 열기'
+      )}" target="_blank" rel="noopener noreferrer">${
+        isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'
       } &nearr;</a>`
     : '';
 
@@ -421,6 +421,48 @@ export function renderCamPage({
           : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 기상청 실황 날씨·별보기 정보로 자동 전환되었습니다.'
       }</div>`
     : '';
+
+  // 모든 영상 소스(ITS 69대 + YouTube 4곳 + 공식 웹캠) 아래 표준 출처 바 일괄 생성
+  const providerNameKo = String(cam.sourceAttribution || '공식 기관')
+    .replace(/\s*\(.+?\)\s*/g, '')
+    .split('·')[0]
+    .trim();
+  const providerNameEn =
+    displayKind === 'its'
+      ? 'MOLIT ITS'
+      : String(sourceAttributionLabel || 'Official Provider')
+          .replace(/Official Live|Official Webcam|Official/gi, '')
+          .split('·')[0]
+          .trim() || 'Official Provider';
+  const sourceLinkUrl =
+    displayKind === 'its'
+      ? ''
+      : cam.liveUrl ||
+        cam.officialUrl ||
+        (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
+
+  const attributionBarHtml = isStargazingOnly
+    ? ''
+    : displayKind === 'its'
+      ? `<div class="player-attribution-bar">
+          <span>${isEn ? 'Source: MOLIT ITS' : '출처: 국토교통부 ITS'}</span>
+        </div>`
+      : `<div class="player-attribution-bar">
+          <span>${
+            isEn
+              ? `Source: ${escapeHtml(providerNameEn)} Official Live`
+              : `출처: ${escapeHtml(providerNameKo)} 공식 라이브`
+          }</span>
+          ${
+            sourceLinkUrl
+              ? `<a href="${escapeHtml(
+                  sourceLinkUrl
+                )}" target="_blank" rel="noopener noreferrer">${
+                  isEn ? 'Watch on Source' : '원문 보기'
+                } &nearr;</a>`
+              : ''
+          }
+        </div>`;
 
   const playerBlockHtml = isStargazingOnly
     ? `<div class="player-shell">
@@ -434,10 +476,10 @@ export function renderCamPage({
           ${fallbackNoticeHtml}
           <p>${
             isEn
-              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination. Check nearby 🎥 Road CCTV or 📺 Official Live cards below.`
-              : `기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 영상은 아래 🎥 도로 CCTV 또는 📺 공식 라이브 카드에서 확인하세요.`
+              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination. Check nearby LIVE CAM cards below.`
+              : `기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 영상은 아래 주변 LIVE 영상 카드에서 확인하세요.`
           }</p>
-          ${cam.officialUrl && !isLiveFallback ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(cam.officialUrl)}" target="_blank" rel="noopener noreferrer nofollow">${isEn ? 'Official Site Info' : '공식 홈페이지 안내'} &nearr;</a>` : ''}
+          ${cam.officialUrl && !isLiveFallback ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(cam.officialUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'} &nearr;</a>` : ''}
         </div>
       </div>`
     : isOfficialLink
@@ -446,17 +488,18 @@ export function renderCamPage({
             <div style="font-size:2.1rem;">🔗</div>
             <h3>${
               isEn
-                ? 'Official Webcam Page'
-                : '공식 웹캠 페이지 안내'
+                ? 'Official Public / Resort Live Webcam'
+                : '공식 기관·리조트 실시간 웹캠'
             }</h3>
             <p>${
               isEn
-                ? 'This resort provides its official multi-angle live webcams directly on its own website. Open the official page below while checking live KMA weather here.'
-                : '리조트 공식 홈페이지에서 슬로프·정상 실시간 웹캠을 직접 제공하고 있습니다. 아래 버튼으로 공식 웹캠을 확인하실 수 있습니다.'
+                ? 'To respect official embed policies, view the live video directly on the provider website below while checking live KMA weather and forecasts here.'
+                : '공식 기관·리조트의 외부 임베드 정책을 준수해 공식 사이트로 바로 연결합니다. 실시간 기상청 날씨·풍속·예보는 이 페이지에서 함께 확인하세요.'
             }</p>
             ${officialLinkBtn}
           </div>
-        </div>`
+        </div>
+        ${attributionBarHtml}`
       : `<div
         id="static-cam-player"
         class="player-shell"
@@ -472,6 +515,7 @@ export function renderCamPage({
           })()
         )}"
         data-embed-id="${escapeHtml(cam.embedId || '')}"
+        data-embed-channel-id="${escapeHtml(cam.embedChannelId || '')}"
         data-bortle="${bortle}"
         data-title="${escapeHtml(name)}"
         data-lang="${lang}"
@@ -644,6 +688,7 @@ export function renderCamPage({
         <p class="detail-summary">${escapeHtml(description)}</p>
 
         ${playerBlockHtml}
+        ${!isStargazingOnly && !isOfficialLink ? attributionBarHtml : ''}
 
         ${astroSectionHtml}
 

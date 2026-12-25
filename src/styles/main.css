@@ -2485,3 +2485,33 @@ a:hover {
     width: max-content;
   }
 }
+
+/* ============================================================
+   v0.7.2: 전체 영상 소스 표준 출처 바 (Attribution Bar)
+   ============================================================ */
+.player-attribution-bar {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.player-attribution-bar a {
+  color: #0071e3;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.player-attribution-bar a:hover {
+  text-decoration: underline;
+}

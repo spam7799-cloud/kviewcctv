@@ -855,11 +855,72 @@
     }
   }
 
+  function updateDrawerAttributionBar(cam, kind) {
+    let bar = document.getElementById('drawer-source-bar');
+    if (!bar && drawerPlayer && drawerPlayer.parentNode) {
+      bar = document.createElement('div');
+      bar.id = 'drawer-source-bar';
+      bar.className = 'player-attribution-bar';
+      drawerPlayer.insertAdjacentElement('afterend', bar);
+    }
+    if (!bar) return;
+
+    if (kind === 'weather_spot') {
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+      return;
+    }
+
+    bar.style.display = 'flex';
+    if (kind === 'its') {
+      bar.innerHTML = `<span>${isEn ? 'Source: MOLIT ITS' : '출처: 국토교통부 ITS'}</span>`;
+      return;
+    }
+
+    const providerKo = String(cam.sourceAttribution || '공식 기관')
+      .replace(/\s*\(.+?\)\s*/g, '')
+      .split('·')[0]
+      .trim();
+    const providerEn =
+      String(cam.sourceAttribution || '').includes('국립공원공단')
+        ? 'KNPS'
+        : String(cam.sourceAttribution || '').includes('한라산')
+          ? 'Hallasan National Park'
+          : String(cam.sourceAttribution || '').includes('용평')
+            ? 'Mona Yongpyong'
+            : String(cam.sourceAttribution || '').includes('알펜시아')
+              ? 'Alpensia'
+              : String(cam.sourceAttribution || '').includes('고성')
+                ? 'Goseong County'
+                : String(cam.sourceAttribution || '').includes('미시령')
+                  ? 'Misiryeong Tunnel'
+                  : 'Official Provider';
+    const srcUrl =
+      cam.liveUrl ||
+      cam.officialUrl ||
+      (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
+    bar.innerHTML = `
+      <span>${
+        isEn
+          ? `Source: ${escapeHtml(providerEn)} Official Live`
+          : `출처: ${escapeHtml(providerKo)} 공식 라이브`
+      }</span>
+      ${
+        srcUrl
+          ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${
+              isEn ? 'Watch on Source' : '원문 보기'
+            } &nearr;</a>`
+          : ''
+      }
+    `;
+  }
+
   async function mountLazyStream(cam, w) {
     teardownPlayer();
     if (!drawerPlayer) return;
 
     const kind = getDisplayKind(cam);
+    updateDrawerAttributionBar(cam, kind);
 
     if (kind === 'weather_spot') {
       renderWeatherSpotHero(cam, w, isLiveFallbackSpot(cam));
@@ -871,18 +932,18 @@
       drawerPlayer.innerHTML = `
         <div class="stargazing-only-hero">
           <div style="font-size:1.65rem;">🔗</div>
-          <h3>${isEn ? 'Official Webcam Page' : '공식 웹캠 페이지 안내'}</h3>
+          <h3>${isEn ? 'Official Public / Resort Webcam' : '공식 기관·리조트 실시간 웹캠'}</h3>
           <p>${
             isEn
-              ? 'This resort streams official slope webcams on its website. Open the official webcam page below while checking live KMA weather here.'
-              : '리조트 공식 홈페이지에서 실시간 슬로프·정상 웹캠을 직접 제공합니다. 아래 버튼으로 바로 확인하실 수 있습니다.'
+              ? 'View the official live video on the provider website below while checking live KMA weather and forecasts here.'
+              : '외부 임베드 정책을 준수해 공식 사이트로 바로 연결합니다. 실시간 기상청 날씨·풍속은 아래에서 함께 확인하세요.'
           }</p>
           ${
             targetUrl
               ? `<a class="btn btn-primary" style="margin-top:6px;font-size:0.82rem;padding:8px 15px;" href="${escapeHtml(
                   targetUrl
-                )}" target="_blank" rel="noopener noreferrer nofollow">${
-                  isEn ? '🔗 Open Official Webcam' : '🔗 공식 웹캠 열기'
+                )}" target="_blank" rel="noopener noreferrer">${
+                  isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'
                 } &nearr;</a>`
               : ''
           }
@@ -891,11 +952,15 @@
       return;
     }
 
-    if (kind === 'live_embed' && cam.embedId) {
+    if (kind === 'live_embed' && (cam.embedChannelId || cam.embedId)) {
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-        cam.embedId
-      )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
+      iframe.src = cam.embedChannelId
+        ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
+            cam.embedChannelId
+          )}&autoplay=1&mute=1&rel=0&enablejsapi=1`
+        : `https://www.youtube.com/embed/${encodeURIComponent(
+            cam.embedId
+          )}?autoplay=1&mute=1&rel=0&enablejsapi=1`;
       iframe.title = isEn ? cam.titleEn : cam.titleKo;
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
