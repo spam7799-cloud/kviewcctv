@@ -30,7 +30,7 @@ export function renderCamPage({
   enableAffiliate = false,
 }) {
   const isEn = lang === 'en';
-  const siteBrand = isEn ? 'Gangwon Live' : '강원 라이브';
+  const siteBrand = 'Kviewmap';
   const name = isEn ? cam.titleEn : cam.titleKo;
   const subRegion = isEn
     ? cam.subRegionEn || cam.regionEn || cam.region
@@ -587,7 +587,7 @@ export function renderCamPage({
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Gangwon Live Map' : '강원 실시간 지도'}</a>
+      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Kviewmap Korea Map' : 'Kviewmap 실시간 지도'}</a>
       <span>/</span>
       <span>${escapeHtml(catLabel)}</span>
       <span>/</span>
@@ -611,20 +611,20 @@ export function renderCamPage({
             ${
               isStargazingOnly
                 ? isEn
-                  ? '✨ Weather & Stars'
-                  : '✨ 날씨·별보기 거점'
+                  ? 'WEATHER'
+                  : '기상·별보기'
                 : isLiveEmbed
                   ? isEn
-                    ? '📺 Official Live'
-                    : '📺 공식 라이브'
+                    ? 'LIVE CAM · Official Live'
+                    : 'LIVE 영상 · 공식 라이브'
                   : isOfficialLink
                     ? isEn
-                      ? '🔗 Official Webcam'
-                      : '🔗 공식 웹캠'
+                      ? 'LIVE CAM · Official Webcam'
+                      : 'LIVE 영상 · 공식 웹캠'
                     : cam.status === 'online'
                       ? isEn
-                        ? '🎥 Road CCTV'
-                        : '🎥 도로 CCTV'
+                        ? 'LIVE CAM · Road CCTV'
+                        : 'LIVE 영상 · 도로 CCTV'
                       : isEn
                         ? 'Offline'
                         : '오프라인'

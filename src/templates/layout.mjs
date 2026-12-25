@@ -34,10 +34,8 @@ export function renderLayout({
   const htmlLang = isZhTw ? 'zh-Hant-TW' : isEn ? 'en' : 'ko';
   const ogLocale = isZhTw ? 'zh_TW' : isEn ? 'en_US' : 'ko_KR';
   const brandName = isZhTw
-    ? 'Kviewmap 韓國即時天氣地圖'
-    : isEn
-      ? 'Gangwon Live CCTV'
-      : '강원도 실시간 CCTV 지도';
+    ? 'Kviewmap 韓國即時天氣・景點風速地圖'
+    : 'Kviewmap';
   const homeHref = isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/' : '/';
   const switchLabel = isZhTw ? 'EN' : isEn ? '한국어' : 'EN';
   const liveLabel = isZhTw
@@ -97,6 +95,7 @@ export function renderLayout({
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EKV%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/main.css" />
   ${extraHead}
   ${adsenseScript}
@@ -109,7 +108,7 @@ export function renderLayout({
       : `<header class="site-header">
     <div class="header-inner">
       <a class="brand" href="${homeHref}">
-        <span class="brand-mark" aria-hidden="true">GW</span>
+        <span class="brand-mark" aria-hidden="true">KV</span>
         <span>${escapeHtml(brandName)}</span>
       </a>
       <div class="header-meta">
@@ -136,8 +135,8 @@ export function renderLayout({
           isZhTw
             ? '韓國即時天氣、釜山景點風速與旅遊攻略服務'
             : isEn
-              ? 'Live Gangwon winter road, mountain snow, ski resort & East Coast CCTV map.'
-              : '강원도 겨울 도로·설경·스키장·산악·동해안 실시간 CCTV 지도 & 날씨 서비스'
+              ? 'Korea Live Weather, CCTV & Travel Map (Gangwon, Jeju, Busan, Seoul & Dark-Sky Spots).'
+              : '대한민국 실시간 날씨·CCTV·별보기 지도 (강원·제주·부산·서울·전국 별보기 성지)'
         }
       </div>
       <nav class="footer-links" aria-label="${isZhTw ? '網站資訊' : isEn ? 'Site information' : '사이트 안내'}">

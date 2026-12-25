@@ -1400,16 +1400,16 @@
     if (drawerTitle) drawerTitle.textContent = title;
     if (drawerSub) {
       const kind = getDisplayKind(cam);
-      let statusBadge = `<span class="badge badge--spot">${isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기'}</span>`;
+      let statusBadge = `<span class="badge badge--spot">${isEn ? 'WEATHER' : '기상·별보기'}</span>`;
       if (kind === 'its') {
         statusBadge =
           cam.status === 'online'
-            ? `<span class="badge badge--online">${isEn ? '🎥 Road CCTV' : '🎥 도로 CCTV'}</span>`
+            ? `<span class="badge badge--online">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`
             : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`;
       } else if (kind === 'live_embed') {
-        statusBadge = `<span class="badge badge--live">${isEn ? '📺 Official Live' : '📺 공식 라이브'}</span>`;
+        statusBadge = `<span class="badge badge--live">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
       } else if (kind === 'official_link') {
-        statusBadge = `<span class="badge badge--link">${isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠'}</span>`;
+        statusBadge = `<span class="badge badge--link">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
       }
       const elevText =
         cam.elevationM !== null && cam.elevationM !== undefined

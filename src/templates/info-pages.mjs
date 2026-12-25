@@ -8,12 +8,12 @@ import { renderLayout } from './layout.mjs';
 const PAGE_DEFS = {
   about: {
     ko: {
-      title: '서비스 소개 및 데이터 출처 안내 | 강원도 실시간 CCTV 지도',
+      title: '서비스 소개 및 데이터 출처 안내 | Kviewmap',
       description:
-        '강원도 겨울 도로·설경·스키장·산악·동해안 실시간 CCTV 지도 & 날씨 서비스의 운영 목적, 데이터 출처 및 자동 점검 기준을 안내합니다.',
+        'Kviewmap(대한민국 실시간 날씨·CCTV·별보기 지도)의 운영 목적, 강원·제주·부산·서울 커버리지, 데이터 출처 및 자동 점검 기준을 안내합니다.',
       heading: '서비스 소개 및 데이터 출처 안내',
       body: `
-        <p><strong>강원도 실시간 CCTV 지도</strong>는 겨울철 대관령·미시령·한계령 등 주요 고갯길과 고속도로, 설악산·오대산·태백산 설경, 평창·정선·홍천 스키장, 강릉·속초·양양 동해안 해변의 실시간 영상과 기상 정보를 한눈에 확인할 수 있도록 만든 무료 공공 정보 큐레이션 웹서비스입니다.</p>
+        <p><strong>Kviewmap(대한민국 실시간 날씨·CCTV·별보기 지도)</strong>은 강원도 주요 고갯길·고속도로 실시간 CCTV와 스키장·설경, 제주 한라산·해변, 부산 오션뷰·드론쇼·케이블카, 서울 사계절 랜드마크, 전국 별보기 성지의 실시간 날씨·풍속·관측 점수를 한 지도에서 확인할 수 있도록 만든 무료 공공 정보 큐레이션 웹서비스입니다.</p>
 
         <h2>1. 핵심 운영 원칙</h2>
         <ul>
@@ -35,12 +35,12 @@ const PAGE_DEFS = {
       `,
     },
     en: {
-      title: 'About & Data Sources | Gangwon Live CCTV Map',
+      title: 'About & Data Sources | Kviewmap',
       description:
-        'Learn about Gangwon Live CCTV Map, our real-time winter road, mountain snow, ski resort, and beach webcam curation, health checks, and official data sources.',
+        'Learn about Kviewmap (Korea Live Weather, CCTV & Travel Map), covering Gangwon, Jeju, Busan, Seoul, and dark-sky stargazing spots with official KMA and MOLIT data.',
       heading: 'About & Official Data Sources',
       body: `
-        <p><strong>Gangwon Live CCTV Map</strong> is a free public webcam and weather aggregation service covering Gangwon Province, South Korea—including mountain passes (Daegwallyeong, Misiryeong, Hangyeryeong), national parks (Seoraksan, Odaesan, Taebaeksan), ski resorts (Yongpyong, Alpensia, High1, Phoenix, Vivaldi), and East Coast beaches.</p>
+        <p><strong>Kviewmap</strong> is a free public live webcam, weather, and stargazing aggregation map covering South Korea—including Gangwon mountain passes &amp; ski resorts, Jeju Island &amp; Hallasan trails, Busan beaches &amp; coastal attractions, Seoul seasonal landmarks, and Bortle 1–2 dark-sky sanctuaries.</p>
 
         <h2>1. How It Works</h2>
         <ul>
@@ -64,12 +64,12 @@ const PAGE_DEFS = {
   },
   privacy: {
     ko: {
-      title: '개인정보처리방침 | 강원도 실시간 CCTV 지도',
+      title: '개인정보처리방침 | Kviewmap',
       description:
-        '강원도 실시간 CCTV 지도 서비스의 개인정보처리방침, 쿠키 및 Google AdSense 제3자 광고 정책, 외부 링크 안내를 제공합니다.',
+        'Kviewmap(대한민국 실시간 날씨·CCTV·별보기 지도) 서비스의 개인정보처리방침, 쿠키 및 Google AdSense 제3자 광고 정책, 외부 링크 안내를 제공합니다.',
       heading: '개인정보처리방침',
       body: `
-        <p><strong>강원도 실시간 CCTV 지도</strong>(이하 "서비스")는 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」 및 관련 법령을 준수합니다.</p>
+        <p><strong>Kviewmap</strong>(이하 "서비스")는 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」 및 관련 법령을 준수합니다.</p>
 
         <h2>1. 수집하는 개인정보 항목</h2>
         <p>본 서비스는 회원가입, 로그인, 댓글, 별도의 백엔드 데이터베이스를 운영하지 않으며, 이용자의 이름·이메일·전화번호 등 <strong>어떠한 개인정보도 직접 수집하거나 저장하지 않습니다.</strong></p>
@@ -92,12 +92,12 @@ const PAGE_DEFS = {
       `,
     },
     en: {
-      title: 'Privacy Policy | Gangwon Live CCTV Map',
+      title: 'Privacy Policy | Kviewmap',
       description:
-        'Privacy Policy for Gangwon Live CCTV Map covering zero account data collection, hosting logs, cookies, and Google AdSense third-party advertising.',
+        'Privacy Policy for Kviewmap covering zero account data collection, hosting logs, cookies, and Google AdSense third-party advertising.',
       heading: 'Privacy Policy',
       body: `
-        <p><strong>Gangwon Live CCTV Map</strong> ("the Service") respects your privacy and operates as a static informational website without user accounts.</p>
+        <p><strong>Kviewmap</strong> ("the Service") respects your privacy and operates as a static informational website without user accounts.</p>
 
         <h2>1. No Direct Personal Data Collection</h2>
         <p>We do not require registration or login, do not maintain a user database, and do not directly collect or store personally identifiable information such as names, emails, or phone numbers.</p>
@@ -122,13 +122,13 @@ const PAGE_DEFS = {
   },
   terms: {
     ko: {
-      title: '이용약관 | 강원도 실시간 CCTV 지도',
+      title: '이용약관 | Kviewmap',
       description:
-        '강원도 실시간 CCTV 지도 서비스 이용약관, 실시간 영상·기상 정보의 참고용 면책 조항 및 저작권 안내입니다.',
+        'Kviewmap(대한민국 실시간 날씨·CCTV·별보기 지도) 서비스 이용약관, 실시간 영상·기상 정보의 참고용 면책 조항 및 저작권 안내입니다.',
       heading: '이용약관',
       body: `
         <h2>1. 목적</h2>
-        <p>본 약관은 <strong>강원도 실시간 CCTV 지도</strong>(이하 "서비스")가 제공하는 실시간 CCTV 위치·영상 링크 및 기상 요약 정보의 이용 조건과 책임 범위를 규정합니다.</p>
+        <p>본 약관은 <strong>Kviewmap</strong>(이하 "서비스")가 제공하는 실시간 CCTV 위치·영상 링크 및 전국 기상·별보기 요약 정보의 이용 조건과 책임 범위를 규정합니다.</p>
 
         <h2>2. 정보의 성격 및 면책 조항</h2>
         <ul>
@@ -148,13 +148,13 @@ const PAGE_DEFS = {
       `,
     },
     en: {
-      title: 'Terms of Service | Gangwon Live CCTV Map',
+      title: 'Terms of Service | Kviewmap',
       description:
-        'Terms of Service, safety disclaimer for live road/mountain/weather data, copyright attribution, and affiliate disclosure for Gangwon Live CCTV Map.',
+        'Terms of Service, safety disclaimer for live road/mountain/weather data, copyright attribution, and affiliate disclosure for Kviewmap.',
       heading: 'Terms of Service',
       body: `
         <h2>1. Service Scope</h2>
-        <p><strong>Gangwon Live CCTV Map</strong> provides a free map directory of publicly accessible live webcam links and weather summaries across Gangwon Province, South Korea.</p>
+        <p><strong>Kviewmap</strong> provides a free map directory of publicly accessible live webcam links, weather summaries, and stargazing forecasts across South Korea.</p>
 
         <h2>2. Informational Purpose &amp; Safety Disclaimer</h2>
         <ul>
@@ -195,7 +195,7 @@ export function renderInfoPage({
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Gangwon CCTV Map' : '강원도 CCTV 지도'}</a>
+      <a href="${isEn ? '/en/' : '/'}">${isEn ? 'Kviewmap Korea Map' : 'Kviewmap 실시간 지도'}</a>
       <span>/</span>
       <span>${def.heading}</span>
     </nav>
@@ -204,7 +204,7 @@ export function renderInfoPage({
       ${def.body}
       <div style="margin-top:28px;">
         <a class="btn btn-outline" href="${isEn ? '/en/' : '/'}">&larr; ${
-          isEn ? 'Back to Interactive CCTV Map' : '강원도 실시간 CCTV 지도로 돌아가기'
+          isEn ? 'Back to Kviewmap Interactive Map' : 'Kviewmap 실시간 지도로 돌아가기'
         }</a>
       </div>
     </article>

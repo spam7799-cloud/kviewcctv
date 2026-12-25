@@ -4,6 +4,20 @@
 
 ---
 
+## [v0.7.0] - 2026-12-25 (전국·글로벌 Kviewmap 리브랜딩, LIVE/기상 배지 개편 및 모바일 필터 가로 스크롤 적용)
+
+### [수정]
+- **전국·글로벌 `Kviewmap` 리브랜딩** (`src/templates/layout.mjs`, `src/templates/map-page.mjs`, `src/templates/cam-page.mjs`, `src/templates/info-pages.mjs`, `scripts/build.mjs`):
+  - 로고 마크를 `GW` → **`KV`**로 변경하고 `KV` SVG 파비콘 추가
+  - 공식 사이트명 및 `WebSite` JSON-LD 통일: KO `Kviewmap · 대한민국 실시간 날씨·CCTV·별보기 지도` / EN `Kviewmap · Korea Live Weather, CCTV & Travel Map` / ZH-TW `Kviewmap 韓國即時天氣・景點風速地圖`
+  - 메인 히어로 문구(`대한민국의 지금, 한눈에.` / `Korea Live, At a Glance.`) 및 시작화면 인기 거점 4곳을 전국 대표 4곳(대관령·성산일출봉·해운대·남산 N서울타워)으로 개편
+  - `/about/`, `/privacy/`, `/terms/` 정책 페이지 및 `404.html` 브랜드 문구 일괄 통일 (기존 URL 슬러그·개별 거점 지역명·`hreflang` 100% 보존)
+- **`LIVE 영상` vs `기상·별보기` 배지 구분 & 모바일 필터 정돈** (`src/templates/map-page.mjs`, `src/templates/cam-page.mjs`, `src/client/map-app.js`, `src/styles/main.css`):
+  - 카드·드로어·상세 페이지 배지를 `LIVE 영상`/`LIVE CAM`과 `기상·별보기`/`WEATHER`로 명확히 구분
+  - 모바일(`max-width: 767px`) 상단 필터 바에 한 줄 가로 스크롤(`overflow-x: auto; white-space: nowrap`)을 적용해 지도 가림 해소
+
+---
+
 ## [v0.6.5] - 2026-12-25 (대만 관광객 타깃 번체 중국어 `/zh-tw/` 부산 7곳 + 부산 가이드 1편 파일럿 추가)
 
 ### [추가]

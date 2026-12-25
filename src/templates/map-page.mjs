@@ -73,11 +73,11 @@ export function renderMapPage({
 
   const pageUrl = isEn ? `${siteUrl}/en/` : `${siteUrl}/`;
   const title = isEn
-    ? 'Gangwon Live, At a Glance | Live CCTV Map & Winter Weather'
-    : '강원도의 지금, 한눈에 | 실시간 CCTV 지도 & 날씨';
+    ? 'Kviewmap · Korea Live Weather, CCTV & Travel Map'
+    : 'Kviewmap · 대한민국 실시간 날씨·CCTV·별보기 지도';
   const description = isEn
-    ? `Interactive map of ${onlineCount} live Gangwon winter webcams & KMA weather: Daegwallyeong, Seoraksan, Pyeongchang ski resorts, and East Coast beaches.`
-    : `실시간 도로·설경·스키장·해변 CCTV ${onlineCount}곳과 기상청 실시간 날씨를 지도에서 바로 확인하세요. 대관령, 미시령, 설악산, 평창 스키장, 강릉·속초 해변.`;
+    ? `Interactive Korea map of ${onlineCount} live road CCTVs, KMA weather, Hallasan snow, Busan coastal wind, Seoul landmarks & Bortle 1–2 dark-sky forecasts.`
+    : `강원·제주·부산·서울 실시간 도로 CCTV와 기상청 날씨, 전국 별보기 점수 ${onlineCount}곳을 한 지도에서 바로 확인하세요.`;
 
   const hubCameras = isEn ? cameras.filter((c) => c.isFeaturedEn) : cameras;
 
@@ -117,35 +117,35 @@ export function renderMapPage({
             .join('')}
         </select>`;
 
-  // 인기 거점 퀵 카드 4개 (대관령, 설악산, 평창 스키장, 강릉 해변)
+  // 전국 대표 인기 거점 퀵 카드 4개 (대관령, 성산일출봉, 해운대, 남산 N서울타워)
   const quickHubSpecs = [
     {
       slug: 'daegwallyeong-pass',
       labelKo: '대관령',
       labelEn: 'Daegwallyeong',
-      subKo: '고개·도로 설경',
-      subEn: 'Mountain Pass',
+      subKo: '강원 LIVE 도로·설경',
+      subEn: 'Gangwon LIVE Pass',
     },
     {
-      slug: 'seoraksan-sogongwon-cablecar',
-      labelKo: '설악산',
-      labelEn: 'Seoraksan',
-      subKo: '국립공원 실시간',
-      subEn: 'National Park',
+      slug: 'seongsan-ilchulbong',
+      labelKo: '성산일출봉',
+      labelEn: 'Seongsan Peak',
+      subKo: '제주 일출·기상',
+      subEn: 'Jeju Sunrise & Wind',
     },
     {
-      slug: 'yongpyong-resort-dragon-plaza',
-      labelKo: '평창 스키장',
-      labelEn: 'Pyeongchang Ski',
-      subKo: '모나 용평 슬로프',
-      subEn: 'Yongpyong Slopes',
+      slug: 'haeundae-beach',
+      labelKo: '해운대 해수욕장',
+      labelEn: 'Haeundae Beach',
+      subKo: '부산 해안·풍속',
+      subEn: 'Busan Coast & Wind',
     },
     {
-      slug: 'gyeongpo-beach-gangneung',
-      labelKo: '강릉 해변',
-      labelEn: 'Gangneung Beach',
-      subKo: '경포 동해 파도',
-      subEn: 'Gyeongpo Coast',
+      slug: 'namsan-seoul-tower',
+      labelKo: '남산 N서울타워',
+      labelEn: 'N Seoul Tower',
+      subKo: '서울 야경·가시거리',
+      subEn: 'Seoul Skyline View',
     },
   ];
 
@@ -202,23 +202,23 @@ export function renderMapPage({
         : '';
       const kind = getKind(cam);
       let statusCls = 'badge--spot';
-      let statusText = isEn ? '✨ Weather & Stars' : '✨ 날씨·별보기';
+      let statusText = isEn ? 'WEATHER' : '기상·별보기';
       if (kind === 'its') {
         statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
         statusText =
           cam.status === 'online'
             ? isEn
-              ? '🎥 Road CCTV'
-              : '🎥 도로 CCTV'
+              ? 'LIVE CAM'
+              : 'LIVE 영상'
             : isEn
               ? 'Offline'
               : '오프라인';
       } else if (kind === 'live_embed') {
         statusCls = 'badge--live';
-        statusText = isEn ? '📺 Official Live' : '📺 공식 라이브';
+        statusText = isEn ? 'LIVE CAM' : 'LIVE 영상';
       } else if (kind === 'official_link') {
         statusCls = 'badge--link';
-        statusText = isEn ? '🔗 Official Webcam' : '🔗 공식 웹캠';
+        statusText = isEn ? 'LIVE CAM' : 'LIVE 영상';
       }
 
       return `
@@ -240,7 +240,7 @@ export function renderMapPage({
   <main>
     <div class="map-stage">
       <div id="cctv-map" class="map-tone--illustrated" role="region" aria-label="${
-        isEn ? 'Gangwon CCTV Interactive Map' : '강원도 실시간 CCTV 지도'
+        isEn ? 'Kviewmap Korea Interactive Map' : 'Kviewmap 대한민국 실시간 지도'
       }"></div>
       <div id="starfield-veil" class="starfield-veil" aria-hidden="true"></div>
       <div id="stargazing-legend" class="stargazing-legend" aria-hidden="true">
@@ -254,12 +254,12 @@ export function renderMapPage({
 
       <!-- Apple-Style Minimal Landing Overlay -->
       <section id="hero-overlay" class="hero-overlay" aria-label="${
-        isEn ? 'Welcome to Gangwon Live CCTV' : '강원도 실시간 CCTV 시작화면'
+        isEn ? 'Welcome to Kviewmap' : 'Kviewmap 시작화면'
       }">
         <div class="hero-top-bar">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">GW</span>
-            <span>${isEn ? 'Gangwon Live' : '강원 라이브'}</span>
+            <span class="brand-mark" aria-hidden="true">KV</span>
+            <span>Kviewmap</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <a class="lang-switch" href="${isEn ? '/en/guide/' : '/guide/'}">${
@@ -280,12 +280,12 @@ export function renderMapPage({
           </div>
 
           <h1 class="hero-title">${
-            isEn ? 'Gangwon Live, At a Glance.' : '강원도의 지금, 한눈에.'
+            isEn ? 'Korea Live, At a Glance.' : '대한민국의 지금, 한눈에.'
           }</h1>
           <p class="hero-subtitle">${
             isEn
-              ? 'Real-time roads, snow peaks, ski slopes, and East Coast beaches with live weather on one clean map.'
-              : '실시간 도로·설경·스키장·해변 CCTV와 날씨를 지도에서 바로 확인하세요.'
+              ? 'Live road CCTVs, KMA weather, Hallasan snow, Busan coastal wind & dark-sky scores on one map.'
+              : '강원·제주·부산·서울 실시간 CCTV, 날씨, 별보기 점수를 한 지도에서 바로 확인하세요.'
           }</p>
 
           <div class="hero-metrics" aria-label="${isEn ? 'Live Summary' : '실시간 요약 지표'}">
@@ -294,7 +294,7 @@ export function renderMapPage({
               <span class="metric-value">${liveCctvCount} <span style="font-size:0.82rem;color:#64748b;font-weight:600;">/ ${totalCount}</span></span>
             </div>
             <div class="hero-metric-card">
-              <span class="metric-label">${isEn ? 'Avg. Temp' : '강원 평균 기온'}</span>
+              <span class="metric-label">${isEn ? 'Avg. Temp' : '전국 평균 기온'}</span>
               <span class="metric-value">${escapeHtml(avgTemp)}</span>
             </div>
             <div class="hero-metric-card">
@@ -337,7 +337,7 @@ export function renderMapPage({
         <button id="back-to-hero-btn" type="button" class="glass-pill home-pill-btn" title="${
           isEn ? 'Back to Start Screen' : '시작화면으로 돌아가기'
         }">
-          <span class="brand-mark" style="width:24px;height:24px;font-size:0.68rem;border-radius:999px;" aria-hidden="true">GW</span>
+          <span class="brand-mark" style="width:24px;height:24px;font-size:0.68rem;border-radius:999px;" aria-hidden="true">KV</span>
           <span>${isEn ? 'Home' : '홈'}</span>
         </button>
 
@@ -555,8 +555,8 @@ export function renderMapPage({
       <h2 id="hub-directory-heading" class="section-heading">
         ${
           isEn
-            ? `Featured Gangwon Live Webcams (${hubCameras.length} Destinations)`
-            : `강원도 전체 실시간 CCTV 거점 목록 (${hubCameras.length}곳)`
+            ? `Korea Live Webcams & Weather Destinations (${hubCameras.length} Spots)`
+            : `대한민국 전체 실시간 CCTV · 날씨 거점 목록 (${hubCameras.length}곳)`
         }
       </h2>
       <p class="section-desc">
@@ -575,7 +575,9 @@ export function renderMapPage({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: isEn ? 'Gangwon Live CCTV Map' : '강원도 실시간 CCTV 지도',
+    name: isEn
+      ? 'Kviewmap · Korea Live Weather, CCTV & Travel Map'
+      : 'Kviewmap · 대한민국 실시간 날씨·CCTV·별보기 지도',
     url: pageUrl,
     inLanguage: isEn ? 'en' : 'ko',
     description,

@@ -522,16 +522,16 @@ async function main() {
     '404.html',
     renderLayout({
       lang: 'ko',
-      title: '페이지를 찾을 수 없습니다 | 강원도 실시간 CCTV 지도',
-      description: '요청하신 CCTV 거점 페이지를 찾을 수 없습니다.',
+      title: '페이지를 찾을 수 없습니다 | Kviewmap',
+      description: '요청하신 거점 페이지를 찾을 수 없습니다.',
       canonicalUrl: `${SITE_URL}/404.html`,
       onlineCount,
       totalCount,
       switchLangHref: '/en/',
       bodyHtml: `<main class="container" style="text-align:center;padding:80px 16px;">
         <h1 class="detail-h1">404 - 페이지를 찾을 수 없습니다</h1>
-        <p class="detail-summary">삭제되었거나 주소가 변경된 CCTV 페이지입니다. 지도에서 실시간 카메라를 다시 확인해 주세요.</p>
-        <a class="btn btn-primary" href="/">강원도 실시간 CCTV 지도로 이동</a>
+        <p class="detail-summary">삭제되었거나 주소가 변경된 페이지입니다. Kviewmap 지도에서 실시간 거점을 다시 확인해 주세요.</p>
+        <a class="btn btn-primary" href="/">Kviewmap 실시간 지도로 이동</a>
       </main>`,
     })
   );

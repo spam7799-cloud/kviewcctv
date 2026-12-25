@@ -2448,3 +2448,40 @@ a:hover {
   line-height: 1.6;
   color: #334155;
 }
+
+/* ============================================================
+   v0.7.0: 모바일 상단 지역·카테고리·유형 필터 한 줄 가로 스크롤 정돈
+   ============================================================ */
+@media (max-width: 767px) {
+  .map-float-tl {
+    max-width: calc(100vw - 76px);
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .map-float-tl::-webkit-scrollbar,
+  .map-quick-filter-bar::-webkit-scrollbar,
+  .kind-pill-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-float-tl > * {
+    flex-shrink: 0;
+  }
+
+  .map-quick-filter-bar {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .kind-pill-group {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+    width: max-content;
+  }
+}
