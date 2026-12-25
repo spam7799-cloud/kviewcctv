@@ -537,6 +537,11 @@ export function renderMapPage({
           <h3>${isEn ? 'Jeju Island Weather, Hallasan Snow & Beaches' : '제주 실시간 날씨·한라산 설경·해변 완벽 가이드'}</h3>
           <p>${isEn ? 'Compare Hallasan trails, Seongsan Sunrise Peak, Hyeopjae & Jungmun weather.' : '어리목·성판악·윗세오름·성산·협재·함덕·섭지코지·중문 체크 팁'}</p>
         </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/busan-live-weather-guide/' : '/guide/busan-live-weather-guide/'}">
+          <span class="hub-guide-badge">🌊 ${isEn ? 'Busan Coast' : '부산 바다·야경'}</span>
+          <h3>${isEn ? 'Busan Weather: Haeundae, Sky Capsule & Drone Show' : '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드'}</h3>
+          <p>${isEn ? 'Wind checks for Songdo Cable Car, Gwangalli Drone Show & Visit Busan Pass.' : '송도 케이블카·광안리 드론쇼 풍속 체크 및 해운대·태종대·다대포 팁'}</p>
+        </a>
       </div>
     </section>
 

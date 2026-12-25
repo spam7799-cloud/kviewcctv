@@ -931,4 +931,132 @@ export const SPOT_LOCAL_TIPS = {
       ],
     },
   },
+
+  // ===== v0.6.3 부산 핵심 오션뷰·관광 거점 7곳 현장 팁 =====
+  'haeundae-beach': {
+    ko: {
+      title: '부산 해운대 해수욕장 · 엑스더스카이 방문 팁',
+      points: [
+        '부산 지하철 2호선 해운대역(3·5번 출구)에서 도보 8분이면 백사장에 닿으며, 동쪽 끝 LCT 건물에 부산 엑스더스카이 전망대가 위치합니다.',
+        '봄·초여름(4~6월)에는 해무(바다 안개)가 갑자기 몰려와 100층 전망대 시야가 가려질 수 있으니 출발 전 구름량과 강수 여부를 확인하세요.',
+        '겨울철에도 바닷바람을 막아줄 방풍 재킷만 챙기면 동백섬·미포 방면 해변 산책로가 쾌적합니다.',
+      ],
+    },
+    en: {
+      title: 'Haeundae Beach & Busan X the Sky Visit Tips',
+      points: [
+        'An 8-minute walk from Haeundae Metro Station (Line 2, Exits 3 or 5), with the 100-story Busan X the Sky Observatory at the eastern end.',
+        'Spring and early summer (Apr–Jun) can bring sudden sea fog that obscures observatory views—check cloud cover and visibility first.',
+        'Combine the boardwalk with Dongbaek Island and Mipo Port; bring a light windbreaker for brisk evening ocean breezes.',
+      ],
+    },
+  },
+  'cheongsapo-blueline-park': {
+    ko: {
+      title: '청사포 · 해운대 블루라인파크 스카이캡슐 이용 팁',
+      points: [
+        '미포~청사포 스카이캡슐은 주말·성수기에 1~2주 전 온라인 사전 예약이 필수이며, 일몰 30~40분 전 시간대가 가장 인기 높습니다.',
+        '청사포 다릿돌전망대와 빨간·하얀 등대 포토존은 맑은 날 오후 역광이 적고 바다 색감이 가장 선명합니다.',
+        '지하철 2호선 장산역에서 마을버스(해운대구 2번) 또는 미포 정거장에서 해변열차로 편리하게 이동할 수 있습니다.',
+      ],
+    },
+    en: {
+      title: 'Cheongsapo & Blueline Park Sky Capsule Tips',
+      points: [
+        'Book the Mipo–Cheongsapo Sky Capsule online 1–2 weeks ahead—the golden-hour slot 30–40 minutes before sunset sells out first.',
+        'Clear afternoons give the brightest ocean colors at Cheongsapo Daritdol Observatory and the famous twin red-and-white lighthouses.',
+        'Easily reached via the Haeundae Beach Train from Mipo or local green Bus 2 from Jangsan Metro Station (Line 2).',
+      ],
+    },
+  },
+  'gwangalli-beach': {
+    ko: {
+      title: '광안리 해수욕장 · 토요일 광안리 M 드론 라이트쇼 팁',
+      points: [
+        '매주 토요일 저녁 2회 진행되는 광안리 드론쇼는 강풍(풍속 8~10m/s 이상)이나 비가 오면 당일 취소·지연될 수 있으므로 출발 전 실시간 풍속·강수 확인이 필수입니다.',
+        '부산 지하철 2호선 광안역(3·5번 출구) 또는 금련산역에서 도보 10분 거리이며, 드론쇼 종료 직후에는 역 주변이 매우 혼잡합니다.',
+        '해변 중앙~민락수변공원 방면이 광안대교 정면 야경과 드론쇼 관람에 가장 좋은 포인트입니다.',
+      ],
+    },
+    en: {
+      title: 'Gwangalli Beach & Saturday Drone Show Tips',
+      points: [
+        'The free Saturday night Gwangalli M Drone Light Show can be canceled or delayed by rain or winds over 8–10 m/s—always check live wind speed before heading out.',
+        'A 10-minute walk from Gwangan or Geumnyeonsan Station (Line 2); expect crowded subway platforms right after the show.',
+        'Center beach facing Gwangan Bridge offers the sharpest unobstructed framing for both the drone show and night skyline.',
+      ],
+    },
+  },
+  'songdo-marine-cable-car': {
+    ko: {
+      title: '부산 송도 해상케이블카 · 강풍 운행 확인 팁',
+      points: [
+        '바다 위를 가로지르는 해상 케이블카 특성상 풍속이 강하거나(통상 12~15m/s 이상) 낙뢰·태풍 특보 시 운행이 중단되므로 방문 전 실시간 풍속 확인이 필수입니다.',
+        '부산역·남포동(자갈치역)에서 버스(6·26·30·71번) 또는 택시로 10~15분이면 송도베이스테이션에 도착합니다.',
+        '비짓 부산 패스(Visit Busan Pass) 이용 시 크리스탈 캐빈 왕복 혜택이 포함되는 경우가 많으며, 암남공원 스카이파크와 함께 둘러보면 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Songdo Marine Cable Car & Wind Check Tips',
+      points: [
+        'Because gondolas cross open ocean, strong gusts (typically 12–15 m/s+) or lightning can pause operations—check live wind speed before visiting.',
+        'Only 10–15 minutes by taxi or Bus 6/26/30/71 from Busan Station or Jagalchi/Nampo-dong.',
+        'Popular with Visit Busan Pass holders; pair the Crystal Cruise ride with the Amnam Park coastal suspension bridge.',
+      ],
+    },
+  },
+  'taejongdae': {
+    ko: {
+      title: '부산 태종대 · 다누비열차·수국·해안 트레킹 팁',
+      points: [
+        '순환 다누비열차는 비가 많이 오거나 결빙·강풍 시 운행이 중단될 수 있으니 방문 전 강수량과 풍속을 미리 확인하세요.',
+        '남포동·부산역에서 8·30·88·101번 시내버스로 태종대 종점까지 환승 없이 이동할 수 있습니다.',
+        '6월 태종사 수국 시즌과 맑은 가을철 영도등대 전망대에서는 날씨가 좋으면 대마도까지 조망됩니다.',
+      ],
+    },
+    en: {
+      title: 'Taejongdae Cliffs & Danubi Train Visit Tips',
+      points: [
+        'The circular Danubi Train may suspend service in heavy rain or strong winds—check live weather before heading to Yeongdo.',
+        'Direct city buses (8, 30, 88, 101) run from Busan Station and Nampo-dong straight to Taejongdae Terminal.',
+        'Visit in June for Taejongsa hydrangeas or clear autumn mornings when Tsushima Island is visible from the lighthouse.',
+      ],
+    },
+  },
+  'gijang-osiria-skyline-luge': {
+    ko: {
+      title: '기장 오시리아 · 스카이라인 루지 · 해동용궁사 팁',
+      points: [
+        '야외 트랙을 달리는 스카이라인 루지는 비가 오거나 강풍 시 운행이 제한될 수 있으므로 방문 전 강수 여부와 풍속을 확인하세요.',
+        '동해선 광역전철 오시리아역에서 도보 또는 택시 5분 거리이며, 롯데월드 어드벤처 부산과 해동용궁사를 하루 코스로 묶기 좋습니다.',
+        '바다 절벽 위 해동용궁사는 일출과 오전 시간대가 가장 한산하고 사진이 잘 나옵니다.',
+      ],
+    },
+    en: {
+      title: 'Gijang Osiria, Skyline Luge & Seaside Temple Tips',
+      points: [
+        'Skyline Luge is an open-air hillside track—check live rain and wind conditions before booking your ride.',
+        'Located 5 minutes from Osiria Station (Donghae Line), easily combined with Lotte World Busan and Haedong Yonggungsa Seaside Temple.',
+        'Visit Haedong Yonggungsa early in the morning for softer coastal light and lighter crowds.',
+      ],
+    },
+  },
+  'dadaepo-beach': {
+    ko: {
+      title: '부산 다대포 해수욕장 · 일몰·꿈의 낙조분수 팁',
+      points: [
+        '부산 지하철 1호선 다대포해수욕장역(4번 출구) 바로 앞이라 외국인 여행객도 환승 없이 부산 최고 일몰을 감상할 수 있습니다.',
+        '4~10월 저녁 운영되는 꿈의 낙조분수는 강풍·우천 시 취소될 수 있으므로 방문 전 풍속과 강수 여부를 꼭 확인하세요.',
+        '일몰 30분 전 고우니 생태길 나무 데크와 몰운대 산책로를 함께 걸으면 붉게 물드는 낙동강 하구 풍경이 일품입니다.',
+      ],
+    },
+    en: {
+      title: 'Dadaepo Beach Sunset & Musical Fountain Tips',
+      points: [
+        'Steps away from Dadaepo Beach Metro Station (Line 1, Exit 4)—the easiest metro-accessible sunset beach in Busan.',
+        'The evening Sunset Fountain of Dreams (Apr–Oct) can be canceled by rain or strong winds; verify live conditions before going.',
+        'Walk the Gouni Ecological Boardwalk 30 minutes before sunset for golden reflections over the Nakdong River estuary.',
+      ],
+    },
+  },
 };

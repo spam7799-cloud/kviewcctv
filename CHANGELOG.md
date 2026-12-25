@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.6.3] - 2026-12-25 (부산 핵심 오션뷰·관광 거점 7곳 KO/EN 확장 및 부산 전용 가이드 추가)
+
+### [추가]
+- **부산 지역 필터 및 핵심 거점 7곳 추가** (`scripts/lib/regions.mjs`, `data/curated-sources.json`, `data/cameras.json`):
+  - `busan`(부산 / Busan) 지역 코드 신설 및 핵심 거점 7곳 등록 (`해운대 해수욕장`, `청사포·해운대 블루라인파크`, `광안리 해수욕장`, `송도 해상케이블카`, `태종대`, `기장 오시리아·스카이라인 루지`, `다대포 해수욕장`)
+  - 7곳 모두 국·영문 상세 페이지, 기상청/Open-Meteo 실황·5일 예보, 상호 `hreflang`, `sitemap.xml` 자동 반영 (총 104개 거점, 71개 EN 거점)
+- **부산 7곳 KO/EN 현장 팁 + FAQ 3문 3답 + `FAQPage` JSON-LD** (`src/data/spot-local-tips.mjs`):
+  - 풍속·해무·광안리 드론쇼·송도 케이블카·스카이캡슐·외국인 지하철/버스 접근성 팁 및 FAQ 리치 스니펫 추가 (전체 팁/FAQ 거점 **58곳**)
+- **부산 전용 에디토리얼 가이드 추가 (KO/EN)** (`src/templates/guide-page.mjs`, `src/templates/map-page.mjs`, `src/client/map-app.js`):
+  - `/guide/busan-live-weather-guide/` 및 `/en/guide/busan-live-weather-guide/` 신설, 해안 풍속 영향 표·Visit Busan Pass 야외 코스 체크리스트·부산 7개 거점 내부 링크 및 드로어 자동 추천 연결
+
+---
+
 ## [v0.6.2] - 2026-12-25 (제주 핵심 거점 8곳 KO/EN 확장 및 제주 전용 가이드 1편 추가)
 
 ### [추가]

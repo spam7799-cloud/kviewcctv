@@ -10,6 +10,7 @@ import { escapeHtml, renderLayout } from './layout.mjs';
 export const GUIDE_SLUGS = [
   'korea-stargazing-top9',
   'jeju-live-weather-guide',
+  'busan-live-weather-guide',
   'gangwon-winter-driving',
   'bortle-scale-guide',
   'east-coast-sunrise-surfing',
@@ -63,6 +64,28 @@ const GUIDE_META = {
       'hamdeok-beach',
       'seopjikoji',
       'jungmun-saekdal-beach',
+    ],
+  },
+  'busan-live-weather-guide': {
+    slug: 'busan-live-weather-guide',
+    badgeKo: '🌊 부산 바다·야경',
+    badgeEn: '🌊 Busan Coast',
+    titleKo: '부산 실시간 날씨·해운대·청사포 스카이캡슐·광안리 드론쇼 체크 가이드',
+    titleEn: 'Busan Live Weather Guide: Haeundae, Sky Capsule, Songdo & Gwangalli Drone Show',
+    descKo:
+      '부산 해안가 풍속이 송도 해상케이블카와 광안리 토요일 드론쇼에 미치는 영향, 청사포 스카이캡슐 맑은 날 포토존 팁, Visit Busan Pass 야외 코스 날씨 체크리스트를 한눈에 정리했습니다.',
+    descEn:
+      'Check Busan coastal wind speeds before riding Songdo Cable Car or watching Saturday’s Gwangalli Drone Show, plus Sky Capsule photo tips and a Visit Busan Pass outdoor weather checklist.',
+    readMinKo: '5분 읽기',
+    readMinEn: '5 min read',
+    relatedSlugs: [
+      'haeundae-beach',
+      'cheongsapo-blueline-park',
+      'gwangalli-beach',
+      'songdo-marine-cable-car',
+      'taejongdae',
+      'gijang-osiria-skyline-luge',
+      'dadaepo-beach',
     ],
   },
   'gangwon-winter-driving': {
@@ -160,6 +183,9 @@ export function getRecommendedGuideForCam(cam) {
   if (!cam) return GUIDE_META['korea-stargazing-top9'];
   if (cam.region === 'jeju') {
     return GUIDE_META['jeju-live-weather-guide'];
+  }
+  if (cam.region === 'busan') {
+    return GUIDE_META['busan-live-weather-guide'];
   }
   if (cam.stargazingSpot || Number(cam.bortle || 9) <= 2) {
     return GUIDE_META['korea-stargazing-top9'];
@@ -380,6 +406,68 @@ function getGuideBodyHtml(slug, isEn) {
           <li><strong>우산 대신 방풍 재킷:</strong> 성산일출봉·섭지코지 등 해안 명소는 바람이 강해 우산이 쉽게 뒤집힙니다. 모자가 달린 방풍 외투가 가장 실용적입니다.</li>
           <li><strong>겨울 한라산 필수 장비:</strong> 12~2월 어리목·성판악·윗세오름 산행 시 아이젠·스패츠·보온병·여분 배터리를 반드시 챙기세요.</li>
           <li><strong>날씨에 따른 동선 스위칭:</strong> 동부(성산)가 흐리거나 비가 온다면 Kviewmap에서 서부(협재)·남부(중문) 기상을 확인해 맑은 쪽으로 일정을 유연하게 바꿔 보세요.</li>
+        </ul>
+      `;
+  }
+
+  if (slug === 'busan-live-weather-guide') {
+    return isEn
+      ? `
+        <p class="guide-lead">Busan’s top attractions—Songdo Marine Cable Car, Haeundae Blueline Park Sky Capsule, Gwangalli’s Saturday Drone Show, and Skyline Luge—are almost all outdoors by the sea. Checking coastal wind speed and sea fog before leaving your hotel keeps your itinerary smooth.</p>
+
+        <h2>1. How Coastal Wind Affects Busan’s Top Attractions</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Attraction</th><th>Weather Sensitivity</th><th>Live Check Tip</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gwangalli M Drone Show (Sat)</td><td>High — rain or winds 8–10 m/s+ can cancel</td><td>Check Gwangalli wind &amp; rain 2 hours before showtime</td></tr>
+              <tr><td>Songdo Marine Cable Car</td><td>High — ocean gusts 12–15 m/s+ pause service</td><td>Verify Songdo wind speed before taking Bus/Taxi</td></tr>
+              <tr><td>Cheongsapo Sky Capsule</td><td>Medium — bright clear skies boost ocean colors</td><td>Pick golden-hour slots on low-cloud afternoons</td></tr>
+              <tr><td>Gijang Skyline Luge &amp; Taejongdae</td><td>Medium — heavy rain pauses outdoor tracks/train</td><td>Swap to indoor museums/malls if rain exceeds 3 mm/h</td></tr>
+              <tr><td>Dadaepo Beach &amp; Sunset Fountain</td><td>Medium — horizon clouds &amp; wind affect fountain</td><td>Check cloud percentage before taking Line 1 west</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Cheongsapo Sky Capsule &amp; Haeundae Sea Fog Tips</h2>
+        <p>Between April and June, warm moist air over cooler ocean currents can trigger sudden <strong>sea fog</strong> around Haeundae and Busan X the Sky. On crisp clear days, ride the Sky Capsule from Mipo to <strong>Cheongsapo</strong> about 40 minutes before sunset for unobstructed ocean light.</p>
+
+        <h2>3. Visit Busan Pass Outdoor Weather Checklist</h2>
+        <ul class="guide-checklist">
+          <li><strong>Order Outdoor Rides on Your Clearest Day:</strong> Schedule Songdo Cable Car, Skyline Luge, and Blueline Park on the calmest, lowest-wind day of your 24h/48h pass.</li>
+          <li><strong>Keep Indoor Backups Ready:</strong> If sudden coastal rain hits, shift to Spa Land Centum City, Sealife Aquarium, or Museum 1—all right along Metro Line 2.</li>
+          <li><strong>Pack a Light Windbreaker:</strong> Even on sunny 15°C days, seaside cliffs at Taejongdae and Songdo feel significantly cooler than downtown Seomyeon.</li>
+        </ul>
+      `
+      : `
+        <p class="guide-lead">송도 해상케이블카, 해운대 블루라인파크 스카이캡슐, 광안리 토요일 드론쇼, 기장 스카이라인 루지까지 부산의 핵심 관광 코스는 대부분 바닷가 야외에 집중되어 있습니다. 출발 전 권역별 실시간 풍속·해무·강수량을 확인하면 헛걸음 없이 완벽한 부산 여행을 즐길 수 있습니다.</p>
+
+        <h2>1. 부산 대표 야외 명소별 기상 영향 한눈에 보기</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>명소 / 체험</th><th>기상 민감도</th><th>출발 전 체크 포인트</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>광안리 M 드론 라이트쇼 (토요일)</td><td>높음 — 비 또는 풍속 8~10m/s 이상 시 취소 가능</td><td>공연 2시간 전 광안리 실시간 풍속·강수 확인</td></tr>
+              <tr><td>송도 해상케이블카</td><td>높음 — 해상 강풍(12~15m/s+) 시 운행 중단</td><td>남포동·부산역 출발 전 송도 풍속 확인</td></tr>
+              <tr><td>청사포 스카이캡슐 · 엑스더스카이</td><td>중간 — 봄·초여름 해무 시 전망 시야 저하</td><td>구름량 적은 맑은 오후·일몰 40분 전 탑승 추천</td></tr>
+              <tr><td>기장 스카이라인 루지 · 태종대</td><td>중간 — 우천 시 루지·다누비열차 운행 제한</td><td>강수량 확인 후 비 예보 시 실내 코스로 전환</td></tr>
+              <tr><td>다대포 해수욕장 · 낙조분수</td><td>중간 — 수평선 구름 및 강풍 시 분수 취소 가능</td><td>1호선 출발 전 다대포 풍속·구름량 확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. 청사포 스카이캡슐 맑은 날 포토존 &amp; 해운대 해무 팁</h2>
+        <p>4~6월 부산 앞바다는 수온 차이로 인해 갑자기 <strong>해무(바다 안개)</strong>가 끼는 날이 잦습니다. 맑은 날 오후에 미포에서 <strong>청사포</strong>로 이동하는 스카이캡슐을 타면 햇빛이 바다에 반사되어 에메랄드빛 사진이 가장 선명하게 나오며, 다릿돌전망대와 등대 산책까지 한 번에 연결됩니다.</p>
+
+        <h2>3. 비짓 부산 패스(Visit Busan Pass) 야외 코스 체크리스트</h2>
+        <ul class="guide-checklist">
+          <li><strong>바람 약한 날 야외 어트랙션 집중 배치:</strong> 송도 해상케이블카·기장 스카이라인 루지·블루라인파크는 24/48시간 패스 중 가장 맑고 바람이 약한 날에 몰아서 이용하는 것이 유리합니다.</li>
+          <li><strong>비·강풍 시 실내 대안 코스 확보:</strong> 갑작스러운 해안 비 소식에는 센텀시티 스파랜드·아쿠아리움·뮤지엄원 등 지하철 2호선 실내 코스로 유연하게 전환하세요.</li>
+          <li><strong>해안가 바람막이 지참:</strong> 서면 도심보다 태종대·송도·기장 해안가는 체감온도가 3~5°C 낮으므로 사계절 가벼운 방풍 외투가 유용합니다.</li>
         </ul>
       `;
   }

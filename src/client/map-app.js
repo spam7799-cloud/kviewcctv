@@ -1317,6 +1317,15 @@
           : '제주 실시간 날씨·한라산 설경·해변 체크 완벽 가이드',
       };
     }
+    if (cam.region === 'busan') {
+      return {
+        href: `${prefix}/busan-live-weather-guide/`,
+        badge: isEn ? '🌊 Busan Guide' : '🌊 부산 바다·야경 가이드',
+        title: isEn
+          ? 'Busan Live Weather: Sky Capsule, Songdo & Drone Show'
+          : '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드',
+      };
+    }
     const isStarSpot =
       cam.stargazingSpot ||
       cam.streamType === 'stargazing_only' ||
