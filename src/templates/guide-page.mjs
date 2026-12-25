@@ -9,6 +9,7 @@ import { escapeHtml, renderLayout } from './layout.mjs';
 
 export const GUIDE_SLUGS = [
   'korea-stargazing-top9',
+  'jeju-live-weather-guide',
   'gangwon-winter-driving',
   'bortle-scale-guide',
   'east-coast-sunrise-surfing',
@@ -38,6 +39,30 @@ const GUIDE_META = {
       'taebaek-hambaeksan-manhangjae',
       'hoengseong-taegisan',
       'inje-jokyeongdong-achimgari',
+    ],
+  },
+  'jeju-live-weather-guide': {
+    slug: 'jeju-live-weather-guide',
+    badgeKo: '🍊 제주 날씨·한라산',
+    badgeEn: '🍊 Jeju & Hallasan',
+    titleKo: '제주 실시간 날씨·한라산 설경·해변 체크 완벽 가이드 (어리목·성산·협재)',
+    titleEn: 'Jeju Island Live Weather, Hallasan Snow & Beach Guide (Eorimok, Seongsan & Hyeopjae)',
+    descKo:
+      '동·서·남·북과 한라산 고지대 날씨가 완전히 다른 제주도! 어리목·성판악·윗세오름·1100고지 등반 전 바람·안개 체크법과 성산일출봉·협재·함덕·섭지코지·중문 해변 시즌별 팁을 정리했습니다.',
+    descEn:
+      'Plan around Jeju Island’s microclimates: compare Hallasan highland snow and wind (Eorimok, Seongpanak, Witseoreum, 1100 Altitude) with East, West, North, and South beaches.',
+    readMinKo: '6분 읽기',
+    readMinEn: '6 min read',
+    relatedSlugs: [
+      'jeju-1100-altitude',
+      'hallasan-eorimok',
+      'hallasan-seongpanak',
+      'hallasan-witseoreum',
+      'seongsan-ilchulbong',
+      'hyeopjae-beach',
+      'hamdeok-beach',
+      'seopjikoji',
+      'jungmun-saekdal-beach',
     ],
   },
   'gangwon-winter-driving': {
@@ -133,6 +158,9 @@ const GUIDE_META = {
 
 export function getRecommendedGuideForCam(cam) {
   if (!cam) return GUIDE_META['korea-stargazing-top9'];
+  if (cam.region === 'jeju') {
+    return GUIDE_META['jeju-live-weather-guide'];
+  }
   if (cam.stargazingSpot || Number(cam.bortle || 9) <= 2) {
     return GUIDE_META['korea-stargazing-top9'];
   }
@@ -284,6 +312,76 @@ function getGuideBodyHtml(slug, isEn) {
         <li><strong>자연 보호:</strong> 고랭지 배추밭(안반데기) 출입 금지 구역을 지키고, 모든 쓰레기는 되가져가는 클린 관측 문화를 지켜 주세요.</li>
       </ul>
     `;
+  }
+
+  if (slug === 'jeju-live-weather-guide') {
+    return isEn
+      ? `
+        <p class="guide-lead">Jeju Island is famous for dramatic microclimates: while Jungmun in the south basks in mild sunshine, Hallasan’s upper trails at 1,700 m can be swept by snow squalls and 15 m/s winds. Checking live regional weather before heading out saves hours of wasted driving.</p>
+
+        <h2>1. Understanding Jeju’s 5 Weather Zones</h2>
+        <p>Mount Hallasan (1,947 m) sits in the center of the island and acts as a massive weather barrier. Moist ocean air frequently drops rain or snow on one side of the island while leaving the opposite coast clear.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Zone</th><th>Key Spots</th><th>Weather Pattern</th><th>Best Season</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hallasan Highlands (750–1,700 m)</td><td>Eorimok, Seongpanak, Witseoreum, 1100 Altitude</td><td>6–12°C colder than coast, rapid fog &amp; heavy snow</td><td>Dec–Feb (Snow) / May–Jun (Azaleas)</td></tr>
+              <tr><td>East Coast</td><td>Seongsan Ilchulbong, Seopjikoji</td><td>Strong eastern ocean gusts, dramatic sunrise skies</td><td>Mar–May (Canola) / Oct–Nov (Silver Grass)</td></tr>
+              <tr><td>West Coast</td><td>Hyeopjae Beach</td><td>Shallow turquoise lagoons &amp; iconic Biyangdo sunsets</td><td>Jun–Sep (Beach &amp; Sunset)</td></tr>
+              <tr><td>North Coast</td><td>Hamdeok Beach</td><td>Close to Jeju Airport, breezy in winter</td><td>Jun–Sep (Swimming &amp; Walks)</td></tr>
+              <tr><td>South Coast</td><td>Jungmun Saekdal Beach</td><td>Warmest winter air, consistent Pacific surf swells</td><td>Jun–Sep (Surfing) / Year-round</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Pre-Hike Wind &amp; Fog Check for Mount Hallasan</h2>
+        <h3>Check Permit Requirements First</h3>
+        <p>Summit routes (<strong>Seongpanak</strong> and Gwaneumsa) require an advance online QR hiking permit, whereas <strong>Eorimok</strong> and Yeongsil trails up to <strong>Witseoreum (1,700 m)</strong> require no permit and deliver extraordinary winter hoarfrost scenery.</p>
+        <h3>Wind Speed &amp; Road 1100 Restrictions</h3>
+        <p>When gusts exceed 10 m/s on the plateau or heavy snow hits <strong>1100 Altitude</strong>, upper trails and Mountain Road 1100 may close without long notice. Always review live temperature, wind speed, and precipitation on Kviewmap before boarding Bus 240 or driving up.</p>
+
+        <h2>3. Practical Packing Checklist for Jeju Travelers</h2>
+        <ul class="guide-checklist">
+          <li><strong>Windproof Outer Layer:</strong> Jeju winds make umbrellas bend easily—pack a packable windbreaker year-round.</li>
+          <li><strong>Winter Hallasan Gear:</strong> From December through February, microspikes (crampons) and gaiters are mandatory on snowy Hallasan trails.</li>
+          <li><strong>Flexible Backup Plan:</strong> If East Jeju is rainy or windy, check West or South Jeju spots on the Kviewmap live map—the opposite side of the island is often sunny.</li>
+        </ul>
+      `
+      : `
+        <p class="guide-lead">제주도는 중앙의 한라산(1,947m)을 경계로 동·서·남·북과 산간 고지대의 날씨가 완전히 다릅니다. 서귀포 중문은 맑고 포근한데 한라산 윗세오름과 1100고지에는 폭설과 강풍 특보가 내리는 일이 흔합니다. 출발 전 권역별 실시간 날씨를 확인하면 여행 동선을 훨씬 알차게 짤 수 있습니다.</p>
+
+        <h2>1. 제주 5대 권역별 날씨 특징과 추천 시즌</h2>
+        <p>한라산이 바다에서 유입되는 비구름을 막아주기 때문에, 한쪽 해안에 비가 와도 반대편 해변은 맑은 경우가 많습니다. Kviewmap에서 제주 9개 핵심 거점의 실시간 기온·풍속·강수량을 비교해 보세요.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>권역</th><th>대표 거점</th><th>기상 특징</th><th>추천 시즌</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>한라산 고지대 (750~1,700m)</td><td>어리목 · 성판악 · 윗세오름 · 1100고지</td><td>해안보다 6~12°C 낮음, 잦은 운무·폭설</td><td>12~2월 (설경·상고대) / 5~6월 (철쭉)</td></tr>
+              <tr><td>제주 동부</td><td>성산일출봉 · 섭지코지</td><td>동풍·해안 강풍 잦음, 일출 명소</td><td>3~5월 (유채꽃) / 10~11월 (억새)</td></tr>
+              <tr><td>제주 서부</td><td>협재 해수욕장</td><td>에메랄드빛 얕은 수심, 비양도 일몰</td><td>6~9월 (물놀이·일몰)</td></tr>
+              <tr><td>제주 북부</td><td>함덕 해수욕장</td><td>공항 인접, 겨울철 북서풍 강함</td><td>6~9월 (물놀이·야간 산책)</td></tr>
+              <tr><td>제주 남부</td><td>중문 색달해변</td><td>제주에서 겨울 기온이 가장 온화, 높은 파도</td><td>6~9월 (서핑·파도) / 연중</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. 한라산 등반 전 바람·안개·통제 체크법</h2>
+        <h3>예약제 코스 vs 비예약제 코스 구분</h3>
+        <p>백록담 정상에 오르는 <strong>성판악</strong>(및 관음사) 코스는 사전 온라인 QR 탐방 예약이 필수입니다. 반면 <strong>어리목</strong>·영실 코스로 <strong>윗세오름(1,700m)</strong>까지 오르는 구간은 예약 없이도 환상적인 설경과 산철쭉을 즐길 수 있습니다.</p>
+        <h3>강풍·1100도로 통제 확인</h3>
+        <p>한라산 고지대 풍속이 10m/s를 넘거나 겨울 폭설이 내리면 1100도로가 가장 먼저 결빙·통제되고, 윗세오름·성판악 상단 입산이 제한될 수 있습니다. 출발 직전 어리목·윗세오름·1100고지 페이지에서 실시간 풍속과 강수량을 꼭 확인하세요.</p>
+
+        <h2>3. 제주 여행·한라산 등반 실전 체크리스트</h2>
+        <ul class="guide-checklist">
+          <li><strong>우산 대신 방풍 재킷:</strong> 성산일출봉·섭지코지 등 해안 명소는 바람이 강해 우산이 쉽게 뒤집힙니다. 모자가 달린 방풍 외투가 가장 실용적입니다.</li>
+          <li><strong>겨울 한라산 필수 장비:</strong> 12~2월 어리목·성판악·윗세오름 산행 시 아이젠·스패츠·보온병·여분 배터리를 반드시 챙기세요.</li>
+          <li><strong>날씨에 따른 동선 스위칭:</strong> 동부(성산)가 흐리거나 비가 온다면 Kviewmap에서 서부(협재)·남부(중문) 기상을 확인해 맑은 쪽으로 일정을 유연하게 바꿔 보세요.</li>
+        </ul>
+      `;
   }
 
   if (slug === 'gangwon-winter-driving') {

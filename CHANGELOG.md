@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.6.2] - 2026-12-25 (제주 핵심 거점 8곳 KO/EN 확장 및 제주 전용 가이드 1편 추가)
+
+### [추가]
+- **제주 핵심 관광·등산·해변 거점 8곳 추가** (`data/curated-sources.json`, `data/cameras.json`):
+  - 기존 `제주 1100고지`와 함께 총 **9개 제주 거점** 구축 (`한라산 어리목`, `한라산 성판악`, `한라산 윗세오름`, `성산일출봉`, `협재 해수욕장`, `함덕 해수욕장`, `섭지코지`, `중문 색달해변`)
+  - 8곳 모두 국문(`/cam/{slug}/`) 및 영문(`/en/cam/{slug}/`) 정적 페이지, 기상청/Open-Meteo 실황·5일 야간 예보, 상호 `hreflang`, `sitemap.xml` 자동 반영 (총 97개 거점, 64개 EN 거점)
+- **제주 8곳 KO/EN 현장 팁 + FAQ 3문 3답 + `FAQPage` JSON-LD** (`src/data/spot-local-tips.mjs`):
+  - 주차·강풍·안개·외국인 버스 접근성 팁 및 FAQ 리치 스니펫 구축 (총 51개 거점)
+- **제주 전용 에디토리얼 가이드 추가 (KO/EN)** (`src/templates/guide-page.mjs`, `src/templates/map-page.mjs`, `src/client/map-app.js`):
+  - `/guide/jeju-live-weather-guide/` 및 `/en/guide/jeju-live-weather-guide/` 신설, 제주 5대 권역 날씨 차이·한라산 등반 체크법·제주 9개 거점 내부 링크 및 드로어 자동 추천 연결
+
+---
+
 ## [v0.6.1] - 2026-12-25 (외국인 수요 핵심 거점 20곳 영문 페이지 확장 · 총 56개 EN 거점 구축)
 
 ### [추가]

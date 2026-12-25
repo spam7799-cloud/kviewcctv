@@ -785,4 +785,150 @@ export const SPOT_LOCAL_TIPS = {
       ],
     },
   },
+
+  // ===== v0.6.2 제주 핵심 거점 8곳 현장 팁 =====
+  'hallasan-eorimok': {
+    ko: {
+      title: '한라산 어리목 탐방로 · 주차·겨울 설경 팁',
+      points: [
+        '사전 탐방 예약 없이 오를 수 있는 대표 한라산 코스(윗세오름·남벽분기점 방면)로, 겨울철 눈꽃 산행과 5~6월 철쭉 시즌에 인기가 높습니다.',
+        '제주시외버스터미널에서 240번 버스로 접근 가능하며, 어리목 주차장은 겨울 주말 오전 8시 이전 만차가 잦아 이른 출발이 유리합니다.',
+        '해발 970m 기점부터 바람과 안개 변화가 빠르므로 겨울철 아이젠·스패츠·방풍 재킷과 입산 통제 시간을 반드시 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Hallasan Eorimok Trailhead Access & Snow Tips',
+      points: [
+        'No advance hiking permit required (unlike summit trails), leading up to Witseoreum Shelter with stunning winter snow and May–June azaleas.',
+        'Reachable from Jeju Intercity Bus Terminal via Bus 240; the parking lot often fills before 08:00 on snowy weekends.',
+        'Weather shifts rapidly above 970 m—pack windproof layers, crampons and gaiters in winter, and verify trail cutoff times before starting.',
+      ],
+    },
+  },
+  'hallasan-seongpanak': {
+    ko: {
+      title: '한라산 성판악 탐방로 · 백록담 예약·주차 팁',
+      points: [
+        '백록담 정상(1,947m)에 오르는 가장 인기 있는 코스(편도 약 4시간 30분)로, 한라산 탐방예약시스템 사전 QR 예약이 필수입니다.',
+        '성판악 주차장은 매우 협소해 새벽 6시 전후 만차되므로 제주국제대 환승주차장 주차 후 181·281번 버스를 이용하는 것이 가장 편리합니다.',
+        '정상부는 제주 시내보다 10°C 이상 낮고 강풍 시 진달래밭 대피소 이후 통제될 수 있으니 출발 전 기온과 풍속을 꼭 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Hallasan Seongpanak Trail (Baengnokdam Summit) Tips',
+      points: [
+        'The most popular route to Baengnokdam Crater (1,947 m, ~4.5 hrs one way)—an online QR hiking permit is strictly required in advance.',
+        'On-site parking fills before 06:00; park at Jeju International University Park-and-Ride and take Bus 181 or 281 directly to the trailhead.',
+        'Summit temperatures drop 10°C+ below coastal Jeju, and high winds can close the upper section past Jindallaebat Shelter.',
+      ],
+    },
+  },
+  'hallasan-witseoreum': {
+    ko: {
+      title: '한라산 윗세오름(1,700m) · 상고대·강풍 체크 팁',
+      points: [
+        '어리목 또는 영실 코스로 2~2.5시간 오르면 만나는 해발 1,700m 고원 지대로, 겨울철 국내 최고 수준의 상고대(눈꽃)와 설원이 펼쳐집니다.',
+        '나무가 거의 없는 개방 능선이라 제주 강풍이 그대로 불어오며 체감온도가 영하 15°C 이하로 급락할 수 있어 방풍·방한 장구가 필수입니다.',
+        '구름이 낮게 깔리는 날은 시야가 10m 미만으로 줄어드므로 출발 전 구름량·풍속과 기상 특보를 꼭 점검하세요.',
+      ],
+    },
+    en: {
+      title: 'Hallasan Witseoreum (1,700 m) Hoarfrost & Wind Tips',
+      points: [
+        'Reached in 2–2.5 hours via Eorimok or Yeongsil trails (no permit needed), offering Korea’s most dramatic winter snow plains and June azaleas.',
+        'The exposed alpine plateau takes the full brunt of Jeju winds, pushing wind chill below -15°C in winter—bring full windproof gear and crampons.',
+        'Low clouds can drop visibility under 10 m quickly; check live wind speed and cloud cover before heading up.',
+      ],
+    },
+  },
+  'seongsan-ilchulbong': {
+    ko: {
+      title: '제주 성산일출봉 · 일출 시간·주차·접근 팁',
+      points: [
+        '유네스코 세계자연유산 화산 분화구로 정상까지 계단으로 약 20~25분 소요되며, 무료 탐방 구간(해녀의 집 방면)과 유료 정상 코스로 나뉩니다.',
+        '일출 명소인 만큼 해돋이 40분 전 도착을 권장하며, 제주공항에서 111·112번 급행버스로 약 1시간 10분이면 바로 연결됩니다.',
+        '바다와 맞닿은 동쪽 돌출 지형이라 바람이 매우 강하므로 모자·우산 대신 방풍 재킷을 착용하는 것이 안전합니다.',
+      ],
+    },
+    en: {
+      title: 'Seongsan Ilchulbong Sunrise Peak Visit Tips',
+      points: [
+        'UNESCO World Natural Heritage volcanic tuff cone—allow 20–25 minutes for the stairs to the rim, or enjoy the free coastal trail on the left.',
+        'Arrive 40 minutes before sunrise for clear horizon views; Express Bus 111 or 112 runs directly from Jeju Airport (~70 min).',
+        'Strong eastern sea winds make umbrellas impractical—wear a windbreaker and sturdy shoes.',
+      ],
+    },
+  },
+  'hyeopjae-beach': {
+    ko: {
+      title: '제주 협재 해수욕장 · 비양도 일몰·물때 팁',
+      points: [
+        '에메랄드빛 얕은 수심과 하얀 조개껍질 모래, 정면 비양도 전망이 어우러진 제주 서부 최고 인기 해변입니다.',
+        '오전~이른 오후 썰물 시간대에 물빛이 가장 맑고 선명하며, 해 질 녘에는 비양도 너머 붉은 일몰 감상 명소로 유명합니다.',
+        '제주시에서 202번 해안버스로 접근 가능하며, 한림공원과 금능해수욕장을 도보·차량 5분 내로 연계해 둘러보기 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Hyeopjae Beach & Biyangdo Sunset Tips',
+      points: [
+        'Famous for shallow turquoise water, white shell sand, and sweeping views of Biyangdo Island off Jeju’s west coast.',
+        'Visit in late morning or early afternoon for the brightest emerald colors, and stay for sunset behind Biyangdo.',
+        'Accessible via Bus 202 from Jeju City, and just minutes from Hallim Park and quieter Geumneung Beach.',
+      ],
+    },
+  },
+  'hamdeok-beach': {
+    ko: {
+      title: '제주 함덕 해수욕장 · 서우봉·야간 산책 팁',
+      points: [
+        '제주공항에서 차량 25~30분(101·300번대 버스 직통) 거리로 접근성이 뛰어나 여행 첫날·마지막 날 일정으로 가장 인기 높습니다.',
+        '방파제 안쪽 수심이 얕고 잔잔해 가족 물놀이에 적합하며, 동쪽 서우봉 산책로에 오르면 함덕 바다 전경을 한눈에 담을 수 있습니다.',
+        '해변 앞 카페·식당가와 야간 조명이 잘 조성되어 있어 여름철 야간 산책과 사계절 드라이브 코스로 좋습니다.',
+      ],
+    },
+    en: {
+      title: 'Hamdeok Beach & Seoubong Peak Visit Tips',
+      points: [
+        'Only 25–30 minutes east of Jeju Airport (direct buses available), making it an ideal first or last stop on your itinerary.',
+        'Calm, shallow turquoise lagoons suit families and paddleboarding; walk up adjacent Seoubong Hill for panoramic coastal views.',
+        'Lined with beachfront cafes and illuminated walkways, great for evening strolls year-round.',
+      ],
+    },
+  },
+  'seopjikoji': {
+    ko: {
+      title: '제주 섭지코지 · 유채꽃·억새·강풍 주의 팁',
+      points: [
+        '3~5월 노란 유채꽃과 10~11월 은빛 억새가 해안 절벽·등대와 어우러져 제주 동부 대표 포토 스팟으로 손꼽힙니다.',
+        '성산일출봉에서 차량 10분 거리이며, 해안 능선 산책로(왕복 약 40~50분)는 그늘이 적어 여름엔 자외선 차단, 겨울엔 방풍 외투가 필수입니다.',
+        '성산 방면 바다 풍속이 8m/s 이상인 날은 체감온도가 크게 낮아지므로 출발 전 기상 요약의 풍속을 꼭 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Seopjikoji Coastal Cliffs & Seasonal Tips',
+      points: [
+        'Iconic eastern headland famed for yellow canola blooms (Mar–May), silver grass (Oct–Nov), and views toward Seongsan Ilchulbong.',
+        'Located 10 minutes from Seongsan; the exposed 45-minute coastal loop has little shade in summer and brisk winds in winter.',
+        'Check live wind speed before visiting—gusts over 8 m/s make the cliff path feel much colder than Jeju City.',
+      ],
+    },
+  },
+  'jungmun-saekdal-beach': {
+    ko: {
+      title: '제주 중문 색달해변 · 서핑·파도·리조트 팁',
+      points: [
+        '제주 남부 중문관광단지 아래 자리한 국내 대표 서핑 해변으로, 태평양 방면에서 밀려오는 높은 파도와 4색 모래(진모살)가 특징입니다.',
+        '제주공항 리무진 600번 버스로 중문단지까지 환승 없이 이동할 수 있어 외국인 자유여행객 접근성이 매우 좋습니다.',
+        '파도와 이안류가 강한 편이므로 수영·서핑 전 현재 풍속·강수 여부와 현장 입수 통제 깃발을 반드시 확인하세요.',
+      ],
+    },
+    en: {
+      title: 'Jungmun Saekdal Beach Surfing & Resort Access Tips',
+      points: [
+        'Jeju’s premier southern surf beach beneath Jungmun Resort Complex, known for consistent Pacific swells and multi-colored volcanic sand.',
+        'Direct Airport Limousine Bus 600 connects Jeju Airport straight to Jungmun, making it very convenient for international visitors.',
+        'Waves and rip currents can be strong—check live wind conditions and local lifeguard flags before entering the water.',
+      ],
+    },
+  },
 };

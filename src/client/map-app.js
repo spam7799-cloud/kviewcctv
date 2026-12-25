@@ -1308,6 +1308,15 @@
 
   function getDrawerRecommendedGuide(cam) {
     const prefix = isEn ? '/en/guide' : '/guide';
+    if (cam.region === 'jeju') {
+      return {
+        href: `${prefix}/jeju-live-weather-guide/`,
+        badge: isEn ? '🍊 Jeju Guide' : '🍊 제주·한라산 가이드',
+        title: isEn
+          ? 'Jeju Island Live Weather, Hallasan Snow & Beach Guide'
+          : '제주 실시간 날씨·한라산 설경·해변 체크 완벽 가이드',
+      };
+    }
     const isStarSpot =
       cam.stargazingSpot ||
       cam.streamType === 'stargazing_only' ||

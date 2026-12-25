@@ -532,6 +532,11 @@ export function renderMapPage({
           <h3>${isEn ? 'Gangwon Ski Resorts & Access Roads' : '강원도 주요 스키장 설경 & 접근 도로 가이드'}</h3>
           <p>${isEn ? 'Live slopes, snowfall, and highway status for Yongpyong, Alpensia & High1.' : '용평·알펜시아·하이원 출발 전 도로·적설·날씨 체크 요령'}</p>
         </a>
+        <a class="hub-guide-card" href="${isEn ? '/en/guide/jeju-live-weather-guide/' : '/guide/jeju-live-weather-guide/'}">
+          <span class="hub-guide-badge">🍊 ${isEn ? 'Jeju & Hallasan' : '제주·한라산'}</span>
+          <h3>${isEn ? 'Jeju Island Weather, Hallasan Snow & Beaches' : '제주 실시간 날씨·한라산 설경·해변 완벽 가이드'}</h3>
+          <p>${isEn ? 'Compare Hallasan trails, Seongsan Sunrise Peak, Hyeopjae & Jungmun weather.' : '어리목·성판악·윗세오름·성산·협재·함덕·섭지코지·중문 체크 팁'}</p>
+        </a>
       </div>
     </section>
 
