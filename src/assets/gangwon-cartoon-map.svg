@@ -15,6 +15,13 @@
       <stop offset="100%" stop-color="#eef6e4" />
     </linearGradient>
 
+    <!-- 부산 오션 크림-파스텔민트 그라데이션 -->
+    <linearGradient id="busanLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef7ec" />
+      <stop offset="55%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#e0f7fa" />
+    </linearGradient>
+
     <!-- 겨울 백두대간 설원 그라데이션 -->
     <linearGradient id="snowRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
@@ -96,8 +103,9 @@
   <path d="M 942.7 2645 C 984.5 2640.9, 991.9 2640.1, 1026.7 2652.3 C 1061.5 2664.5, 1068.9 2663.2, 1067.1 2688.6 C 1065.3 2714.0, 1053.5 2722.7, 1020.4 2743 C 987.3 2763.3, 993.3 2757.0, 948.9 2761.1 C 904.5 2765.2, 894.9 2770.7, 861.8 2757.5 C 828.7 2744.3, 826.4 2739.4, 830.7 2714 C 835.0 2688.6, 845.9 2686.1, 877.3 2666.8 C 908.7 2647.5, 900.9 2649.1, 942.7 2645 Z" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" filter="url(#softShadow)" />
   <path d="M 2286.7 1154.8 C 2298.8 1155.9, 2304.7 1157.0, 2308.4 1166.2 C 2312.1 1175.4, 2310.3 1180.7, 2299.1 1185.3 C 2287.9 1189.9, 2280.4 1188.4, 2271.1 1181.5 C 2261.8 1174.6, 2263.3 1170.4, 2268 1162.4 C 2272.7 1154.4, 2274.6 1153.7, 2286.7 1154.8 Z" fill="#f2efe6" stroke="#d9d4c7" stroke-width="2.5" />
 
-  <!-- 5. 강원특별자치도 메인 일러스트 실루엣 -->
+  <!-- 5. 강원특별자치도 & 부산광역시 메인 일러스트 실루엣 -->
   <path d="M 1132.4 851.3 C 1159.6 841.7, 1194.7 867.7, 1260 870.6 C 1325.3 873.5, 1337.0 878.3, 1393.8 862.8 C 1450.6 847.3, 1454.4 832.9, 1487.1 808.7 C 1519.8 784.5, 1506.5 760.3, 1524.4 766.1 C 1542.3 771.9, 1542.4 798.1, 1558.7 831.9 C 1575.0 865.7, 1579.7 874.4, 1589.8 901.4 C 1599.9 928.4, 1589.0 921.7, 1599.1 940 C 1609.2 958.3, 1614.7 954.4, 1630.2 974.6 C 1645.8 994.8, 1645.0 998.6, 1661.3 1020.7 C 1677.6 1042.8, 1679.3 1042.8, 1695.6 1062.9 C 1711.9 1083.0, 1712.7 1078.2, 1726.7 1101.2 C 1740.7 1124.2, 1740.7 1132.8, 1751.6 1154.8 C 1762.5 1176.8, 1757.0 1160.6, 1770.2 1189.2 C 1783.4 1217.8, 1805.2 1232.1, 1804.4 1269.2 C 1803.6 1306.3, 1801.3 1319.5, 1767.1 1337.6 C 1732.9 1355.6, 1725.1 1346.2, 1667.6 1341.4 C 1610.0 1336.7, 1597.6 1331.9, 1536.9 1318.6 C 1476.2 1305.3, 1476.2 1297.7, 1424.9 1288.2 C 1373.6 1278.7, 1362.7 1301.5, 1331.6 1280.6 C 1300.5 1259.6, 1317.5 1243.5, 1300.4 1204.4 C 1283.3 1165.3, 1274.0 1162.5, 1263.1 1124.2 C 1252.2 1086.0, 1261.6 1091.7, 1256.9 1051.4 C 1252.2 1011.1, 1270.9 998.7, 1244.4 963.1 C 1218.0 927.5, 1179.1 937.1, 1151.1 909.1 C 1123.1 881.1, 1105.2 860.9, 1132.4 851.3 Z" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
+  <path d="M 1792 1987.3 C 1803.3 1994.6, 1791.0 2003.0, 1785.8 2020.7 C 1780.6 2038.4, 1783.8 2040.0, 1773.3 2050.4 C 1762.8 2060.8, 1758.0 2047.4, 1748.4 2057.8 C 1738.8 2068.2, 1753.0 2078.1, 1739.1 2087.4 C 1725.2 2096.7, 1716.1 2099.4, 1698.7 2091.1 C 1681.3 2082.8, 1676.9 2077.5, 1676.9 2057.8 C 1676.9 2038.1, 1679.5 2038.4, 1698.7 2020.7 C 1717.9 2003.0, 1719.2 2004.1, 1745.3 1994.7 C 1771.4 1985.3, 1780.7 1980.0, 1792 1987.3 Z" fill="url(#busanLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
 
   <!-- 6. 백두대간 겨울 설경 파스텔 화이트 존 -->
   <path d="M 1505.8 874.4 C 1523.6 853.6, 1536.0 867.1, 1555.6 893.7 C 1575.2 920.3, 1554.3 916.9, 1571.1 963.1 C 1587.9 1009.3, 1587.3 1006.2, 1611.6 1047.6 C 1635.9 1089.0, 1627.8 1059.9, 1652 1101.2 C 1676.2 1142.5, 1672.8 1123.5, 1692.4 1185.3 C 1712.0 1247.1, 1726.6 1263.8, 1717.3 1307.2 C 1708.0 1350.6, 1689.3 1341.4, 1661.3 1330 C 1633.3 1318.6, 1653.8 1321.8, 1624 1269.2 C 1594.2 1216.6, 1584.2 1209.8, 1561.8 1154.8 C 1539.4 1099.8, 1568.9 1143.4, 1549.3 1085.9 C 1529.7 1028.4, 1509.5 1026.5, 1496.4 963.1 C 1483.4 899.6, 1488.0 895.2, 1505.8 874.4 Z" fill="url(#snowRidgeGrad)" stroke="#d8eefc" stroke-width="3" stroke-dasharray="10 8" />
@@ -349,6 +357,29 @@
     <circle cx="0" cy="0" r="2.2" fill="#ffffff" stroke="none" />
   </g>
 
+  <!-- 9-B. 부산 랜드마크 미니 데코 (광안대교 · 해운대 파라솔 · 부산 요트) -->
+  
+  <g transform="translate(1767.1, 2068.9) scale(0.68)">
+    <path d="M -38 8 L 38 8" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" />
+    <path d="M -20 12 L -20 -16 M 20 12 L 20 -16" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M -36 8 Q -20 -14 0 2 Q 20 -14 36 8" fill="none" stroke="#93c5fd" stroke-width="2.8" />
+    <circle cx="-20" cy="-16" r="3" fill="#fde047" />
+    <circle cx="20" cy="-16" r="3" fill="#fde047" />
+  </g>
+  
+  <g transform="translate(1792.0, 2039.2) scale(0.7)">
+    <line x1="0" y1="-2" x2="0" y2="14" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -16 0 Q 0 -16 16 0 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.8" />
+    <path d="M -6 0 Q 0 -14 6 0 Z" fill="#fef08a" />
+  </g>
+  
+  <g transform="translate(1742.2, 2120.7) scale(0.85)">
+    <path d="M -18 8 Q 0 18 18 8 L 13 15 Q 0 21 -13 15 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M 0 8 L 0 -16 L 14 4 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -2 6 L -2 -12 L -13 4 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M -22 18 Q -10 14 0 18 T 22 18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+  </g>
+
   <!-- 10. 부드러운 파스텔 지역 라벨 (강원 + 전국 주요 도시/바다) -->
   
   <text x="1316" y="1016.9" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#6b7280" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">춘천</text>
@@ -371,7 +402,7 @@
   
   <text x="1042.2" y="2050.4" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#6b7280" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">광주</text>
   
-  <text x="1732.9" y="2042.9" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="21" font-weight="700" fill="#0369a1" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">부산</text>
+  <text x="1798.2" y="2161.3" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="21" font-weight="700" fill="#0369a1" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">부산 · Busan</text>
   
   <text x="942.7" y="2797.3" text-anchor="middle" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#52796f" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0.88">제주 · 한라산</text>
   

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1600" width="1800" height="1600">
+  <defs>
+    <linearGradient id="bLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172544" />
+      <stop offset="55%" stop-color="#1b2b4d" />
+      <stop offset="100%" stop-color="#132440" />
+    </linearGradient>
+    <linearGradient id="bSandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <filter id="bSoftShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0284c7" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- 1. 바다 물결 & 요트 (배경은 투명해 전국 바다 그라데이션과 자연스럽게 결합) -->
+  
+  <g transform="translate(1200.0, 1295.9) scale(1.05)" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>
+  
+  <g transform="translate(1500.0, 991.4) scale(1)" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>
+  
+  <g transform="translate(1612.5, 534.3) scale(0.95)" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>
+  
+  <g transform="translate(562.5, 1410.0) scale(0.95)" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>
+  
+  <g transform="translate(187.5, 1333.9) scale(0.9)" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>
+  
+  <g transform="translate(1237.5, 1067.6) scale(1.05)">
+    <path d="M -14 5 L 14 5 L 9 12 L -9 12 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" />
+    <path d="M -2 5 L -2 -16 L 12 3 Z" fill="#fb7185" />
+    <path d="M -3 5 L -3 -12 L -13 3 Z" fill="#fde047" />
+  </g>
+  
+  <g transform="translate(750.0, 1295.9) scale(0.9)">
+    <path d="M -14 5 L 14 5 L 9 12 L -9 12 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" />
+    <path d="M -2 5 L -2 -16 L 12 3 Z" fill="#fb7185" />
+    <path d="M -3 5 L -3 -12 L -13 3 Z" fill="#fde047" />
+  </g>
+
+  <!-- 2. 부산 본토 & 영도 해안선 얕은 바다 파스텔 Glow -->
+  <path d="M 0.0 0.0 C 338.3 -234.9, 1199.3 -42.0, 1537.5 0.0 C 1875.8 42.0, 1558.1 106.9, 1537.5 190.9 C 1516.9 274.9, 1478.4 302.0, 1443.7 381.7 C 1409.1 461.4, 1397.3 494.6, 1380.0 553.3 C 1362.7 612.0, 1384.0 615.9, 1365.0 648.6 C 1346.0 681.3, 1319.3 677.7, 1293.8 702.0 C 1268.2 726.3, 1279.3 744.0, 1248.8 759.1 C 1218.2 774.2, 1193.8 766.4, 1155.0 770.6 C 1116.2 774.7, 1112.9 774.8, 1072.5 778.2 C 1032.1 781.5, 989.4 763.2, 971.2 785.8 C 953.1 808.4, 992.5 837.5, 990.0 881.0 C 987.5 924.6, 994.7 964.6, 960.0 983.8 C 925.4 1003.1, 888.6 982.0, 832.5 968.6 C 776.4 955.2, 743.8 913.7, 705.0 922.9 C 666.2 932.1, 676.0 974.5, 656.2 1010.5 C 636.4 1046.5, 629.0 1054.0, 615.0 1086.6 C 601.0 1119.3, 613.9 1161.4, 592.5 1158.9 C 571.0 1156.4, 558.7 1066.8, 517.5 1075.2 C 476.2 1083.6, 442.9 1180.2, 405.0 1197.0 C 367.0 1213.7, 355.7 1206.6, 345.0 1151.3 C 334.3 1096.0, 384.3 968.4, 356.3 945.8 C 328.2 923.2, 295.9 1021.8, 217.5 1048.6 C 139.1 1075.4, 47.8 1298.3, 0.0 1067.6 C -47.8 836.9, -338.3 234.9, 0.0 0.0 Z" fill="none" stroke="#1e3a6d" stroke-width="26" stroke-linejoin="round" opacity="0.92" />
+  <path d="M 0.0 0.0 C 338.3 -234.9, 1199.3 -42.0, 1537.5 0.0 C 1875.8 42.0, 1558.1 106.9, 1537.5 190.9 C 1516.9 274.9, 1478.4 302.0, 1443.7 381.7 C 1409.1 461.4, 1397.3 494.6, 1380.0 553.3 C 1362.7 612.0, 1384.0 615.9, 1365.0 648.6 C 1346.0 681.3, 1319.3 677.7, 1293.8 702.0 C 1268.2 726.3, 1279.3 744.0, 1248.8 759.1 C 1218.2 774.2, 1193.8 766.4, 1155.0 770.6 C 1116.2 774.7, 1112.9 774.8, 1072.5 778.2 C 1032.1 781.5, 989.4 763.2, 971.2 785.8 C 953.1 808.4, 992.5 837.5, 990.0 881.0 C 987.5 924.6, 994.7 964.6, 960.0 983.8 C 925.4 1003.1, 888.6 982.0, 832.5 968.6 C 776.4 955.2, 743.8 913.7, 705.0 922.9 C 666.2 932.1, 676.0 974.5, 656.2 1010.5 C 636.4 1046.5, 629.0 1054.0, 615.0 1086.6 C 601.0 1119.3, 613.9 1161.4, 592.5 1158.9 C 571.0 1156.4, 558.7 1066.8, 517.5 1075.2 C 476.2 1083.6, 442.9 1180.2, 405.0 1197.0 C 367.0 1213.7, 355.7 1206.6, 345.0 1151.3 C 334.3 1096.0, 384.3 968.4, 356.3 945.8 C 328.2 923.2, 295.9 1021.8, 217.5 1048.6 C 139.1 1075.4, 47.8 1298.3, 0.0 1067.6 C -47.8 836.9, -338.3 234.9, 0.0 0.0 Z" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" opacity="0.55" />
+  <path d="M 690.0 1014.3 C 705.6 994.5, 722.1 1002.1, 765.0 1021.9 C 807.9 1041.7, 827.7 1048.9, 855.0 1090.4 C 882.3 1132.0, 889.5 1163.9, 870.0 1181.7 C 850.5 1199.6, 822.9 1180.7, 780.0 1158.9 C 737.1 1137.2, 728.4 1135.6, 705.0 1098.0 C 681.6 1060.4, 674.4 1034.1, 690.0 1014.3 Z" fill="none" stroke="#1e3a6d" stroke-width="20" stroke-linejoin="round" opacity="0.92" />
+
+  <!-- 3. 부산 본토 & 영도 육지 -->
+  <path d="M 0.0 0.0 C 338.3 -234.9, 1199.3 -42.0, 1537.5 0.0 C 1875.8 42.0, 1558.1 106.9, 1537.5 190.9 C 1516.9 274.9, 1478.4 302.0, 1443.7 381.7 C 1409.1 461.4, 1397.3 494.6, 1380.0 553.3 C 1362.7 612.0, 1384.0 615.9, 1365.0 648.6 C 1346.0 681.3, 1319.3 677.7, 1293.8 702.0 C 1268.2 726.3, 1279.3 744.0, 1248.8 759.1 C 1218.2 774.2, 1193.8 766.4, 1155.0 770.6 C 1116.2 774.7, 1112.9 774.8, 1072.5 778.2 C 1032.1 781.5, 989.4 763.2, 971.2 785.8 C 953.1 808.4, 992.5 837.5, 990.0 881.0 C 987.5 924.6, 994.7 964.6, 960.0 983.8 C 925.4 1003.1, 888.6 982.0, 832.5 968.6 C 776.4 955.2, 743.8 913.7, 705.0 922.9 C 666.2 932.1, 676.0 974.5, 656.2 1010.5 C 636.4 1046.5, 629.0 1054.0, 615.0 1086.6 C 601.0 1119.3, 613.9 1161.4, 592.5 1158.9 C 571.0 1156.4, 558.7 1066.8, 517.5 1075.2 C 476.2 1083.6, 442.9 1180.2, 405.0 1197.0 C 367.0 1213.7, 355.7 1206.6, 345.0 1151.3 C 334.3 1096.0, 384.3 968.4, 356.3 945.8 C 328.2 923.2, 295.9 1021.8, 217.5 1048.6 C 139.1 1075.4, 47.8 1298.3, 0.0 1067.6 C -47.8 836.9, -338.3 234.9, 0.0 0.0 Z" fill="url(#bLandGrad)" stroke="#4f6da8" stroke-width="5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
+  <path d="M 690.0 1014.3 C 705.6 994.5, 722.1 1002.1, 765.0 1021.9 C 807.9 1041.7, 827.7 1048.9, 855.0 1090.4 C 882.3 1132.0, 889.5 1163.9, 870.0 1181.7 C 850.5 1199.6, 822.9 1180.7, 780.0 1158.9 C 737.1 1137.2, 728.4 1135.6, 705.0 1098.0 C 681.6 1060.4, 674.4 1034.1, 690.0 1014.3 Z" fill="url(#bLandGrad)" stroke="#4f6da8" stroke-width="4.5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
+
+  <!-- 4. 낙동강 하구 파스텔 리버 -->
+  <path d="M 487.5 0.0 C 543.1 -217.9, 516.0 184.8, 506.2 343.6 C 496.5 502.3, 479.2 491.6, 450.0 610.5 C 420.7 729.4, 424.9 702.0, 393.7 801.0 C 362.5 900.1, 356.3 892.5, 330.0 991.4 C 303.7 1090.4, 251.5 1439.5, 292.5 1181.7" fill="none" stroke="#1d4ed8" stroke-width="24" stroke-linecap="round" opacity="0.88" />
+  <path d="M 487.5 0.0 C 543.1 -217.9, 516.0 184.8, 506.2 343.6 C 496.5 502.3, 479.2 491.6, 450.0 610.5 C 420.7 729.4, 424.9 702.0, 393.7 801.0 C 362.5 900.1, 356.3 892.5, 330.0 991.4 C 303.7 1090.4, 251.5 1439.5, 292.5 1181.7" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 14" opacity="0.8" />
+
+  <!-- 5. 해운대 · 광안리 · 다대포 백사장 파스텔 샌드 라인 -->
+  <path d="M 1095.0 770.6 C 1086.6 771.5, 1117.5 768.6, 1136.3 766.7 C 1155.0 764.8, 1180.3 762.0, 1170.0 762.9" fill="none" stroke="url(#bSandGrad)" stroke-width="11" stroke-linecap="round" />
+  <path d="M 956.3 797.2 C 950.6 799.1, 964.7 793.4, 975.0 789.6 C 985.3 785.8, 1002.2 780.1, 997.5 782.0" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
+  <path d="M 375.0 1189.4 C 369.4 1190.3, 386.2 1196.0, 397.5 1197.0 C 408.7 1197.9, 425.6 1195.1, 420.0 1193.2" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
+
+  <!-- 6. 부산 주요 고속도로 (부산울산 · 경부 · 남해2지선) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 1162.5 717.2 C 1113.0 863.7, 1202.4 677.1, 1237.5 629.6 C 1272.6 582.0, 1274.5 601.4, 1308.7 519.0 C 1342.9 436.6, 1347.6 406.3, 1380.0 286.3 C 1412.4 166.3, 1496.0 -84.3, 1443.7 19.1" stroke="#0f172a" stroke-width="11" opacity="0.9" />
+    <path d="M 1162.5 717.2 C 1113.0 863.7, 1202.4 677.1, 1237.5 629.6 C 1272.6 582.0, 1274.5 601.4, 1308.7 519.0 C 1342.9 436.6, 1347.6 406.3, 1380.0 286.3 C 1412.4 166.3, 1496.0 -84.3, 1443.7 19.1" stroke="#38bdf8" stroke-width="7" />
+    <path d="M 1162.5 717.2 C 1113.0 863.7, 1202.4 677.1, 1237.5 629.6 C 1272.6 582.0, 1274.5 601.4, 1308.7 519.0 C 1342.9 436.6, 1347.6 406.3, 1380.0 286.3 C 1412.4 166.3, 1496.0 -84.3, 1443.7 19.1" stroke="#eff6ff" stroke-width="1.8" stroke-dasharray="9 9" />
+
+    <path d="M 956.3 19.1 C 976.0 -56.9, 937.9 223.3, 926.2 313.0 C 914.5 402.8, 927.3 317.2, 907.5 393.1 C 887.7 469.1, 832.0 719.3, 843.7 629.6" stroke="#0f172a" stroke-width="11" opacity="0.9" />
+    <path d="M 956.3 19.1 C 976.0 -56.9, 937.9 223.3, 926.2 313.0 C 914.5 402.8, 927.3 317.2, 907.5 393.1 C 887.7 469.1, 832.0 719.3, 843.7 629.6" stroke="#6366f1" stroke-width="7" />
+    <path d="M 956.3 19.1 C 976.0 -56.9, 937.9 223.3, 926.2 313.0 C 914.5 402.8, 927.3 317.2, 907.5 393.1 C 887.7 469.1, 832.0 719.3, 843.7 629.6" stroke="#fff7ed" stroke-width="1.8" stroke-dasharray="9 9" />
+
+    <path d="M 18.7 743.9 C -17.3 741.1, 287.7 775.9, 420.0 789.6 C 552.3 803.3, 666.3 812.0, 570.0 801.0" stroke="#0f172a" stroke-width="10" opacity="0.9" />
+    <path d="M 18.7 743.9 C -17.3 741.1, 287.7 775.9, 420.0 789.6 C 552.3 803.3, 666.3 812.0, 570.0 801.0" stroke="#818cf8" stroke-width="6.5" />
+    <path d="M 18.7 743.9 C -17.3 741.1, 287.7 775.9, 420.0 789.6 C 552.3 803.3, 666.3 812.0, 570.0 801.0" stroke="#fefce8" stroke-width="1.6" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- 7. 광안대교 해상 라인 + 랜드마크 일러스트 -->
+  <path d="M 952.5 862.0 C 936.6 873.4, 984.4 842.0, 1016.2 820.1 C 1048.1 798.2, 1095.9 763.9, 1080.0 774.4" fill="none" stroke="#60a5fa" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.85" />
+  
+  <g transform="translate(1072.5, 862.0) rotate(-26) scale(1.05)">
+    <!-- 상판 -->
+    <path d="M -72 10 L 72 10" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.92" />
+    <path d="M -70 10 L 70 10" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" />
+    <!-- 2개의 다이아몬드 주탑 -->
+    <path d="M -30 16 L -30 -28 M 30 16 L 30 -28" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M -36 -6 L -24 -6 M 24 -6 L 36 -6" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" />
+    <!-- 현수 케이블 -->
+    <path d="M -68 10 Q -48 -10 -30 -26 Q 0 2 30 -26 Q 48 -10 68 10" fill="none" stroke="#38bdf8" stroke-width="3.2" />
+    <!-- 주탑 조명 -->
+    <circle cx="-30" cy="-28" r="4" fill="#fde047" />
+    <circle cx="30" cy="-28" r="4" fill="#fde047" />
+  </g>
+  
+  <g transform="translate(1095.0, 740.1) scale(0.95)">
+    <!-- 미니 스카이라인(엑스더스카이) -->
+    <rect x="-26" y="-26" width="12" height="34" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="2" />
+    <rect x="-11" y="-36" width="14" height="44" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+    <!-- 해변 파라솔 -->
+    <line x1="18" y1="-2" x2="18" y2="10" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 4 0 Q 18 -14 32 0 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.8" />
+    <path d="M 12 0 Q 18 -12 24 0 Z" fill="#fef08a" />
+  </g>
+  
+  <g transform="translate(1342.5, 778.2) scale(0.95)">
+    <path d="M -34 10 Q 0 4 34 10" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+    <rect x="-28" y="-6" width="16" height="13" rx="4" fill="#fb7185" stroke="#ffffff" stroke-width="1.8" />
+    <rect x="-8" y="-8" width="16" height="13" rx="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8" />
+    <rect x="12" y="-6" width="16" height="13" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.8" />
+  </g>
+  
+  <g transform="translate(667.5, 1120.9) scale(0.95)">
+    <path d="M -32 -14 L 32 8" stroke="#475569" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="-10" y1="-6" x2="-10" y2="2" stroke="#475569" stroke-width="2" />
+    <rect x="-18" y="2" width="16" height="12" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+    <line x1="14" y1="2" x2="14" y2="10" stroke="#475569" stroke-width="2" />
+    <rect x="6" y="10" width="16" height="12" rx="4" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  </g>
+  
+  <g transform="translate(915.0, 1208.4) scale(0.95)">
+    <path d="M 6 -16 L 34 -24 L 34 -8 Z" fill="#fef08a" opacity="0.65" />
+    <path d="M -9 14 L -6 -12 L 6 -12 L 9 14 Z" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" />
+    <rect x="-7" y="-2" width="14" height="6" fill="#ef4444" />
+    <path d="M -8 -12 L 0 -22 L 8 -12 Z" fill="#ef4444" />
+    <circle cx="0" cy="-14" r="3" fill="#fde047" />
+  </g>
+  
+  <g transform="translate(330.0, 1242.6) scale(0.95)">
+    <path d="M -16 4 A 16 16 0 0 1 16 4 Z" fill="#fb923c" />
+    <path d="M -10 4 A 10 10 0 0 1 10 4 Z" fill="#fde047" />
+    <path d="M -22 8 L 22 8" stroke="#f97316" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M -14 14 L 14 14" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+  </g>
+
+  <!-- 8. 마커와 겹치지 않는 여백 배치 지명 라벨 -->
+  
+  <g transform="translate(345.0, 1326.3)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">다대포 일몰</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#fdba74">다대포 일몰</text>
+  </g>
+  
+  <g transform="translate(622.5, 1174.1)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">송도 케이블카</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#7dd3fc">송도 케이블카</text>
+  </g>
+  
+  <g transform="translate(922.5, 1265.4)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">태종대 · 영도</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#5eead4">태종대 · 영도</text>
+  </g>
+  
+  <g transform="translate(1106.2, 922.9)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="19" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">광안대교</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="19" font-weight="800" fill="#93c5fd">광안대교</text>
+  </g>
+  
+  <g transform="translate(1267.5, 839.1)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">해운대 · 청사포</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#7dd3fc">해운대 · 청사포</text>
+  </g>
+  
+  <g transform="translate(1492.5, 602.9)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">기장 · 오시리아</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#5eead4">기장 · 오시리아</text>
+  </g>
+  
+  <g transform="translate(1368.7, 1455.6)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="22" font-weight="800" fill="#ffffff" stroke="#0b132b" stroke-width="6" stroke-linejoin="round" opacity="0.92">부산 앞바다 · Busan Sea</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="22" font-weight="800" fill="#38bdf8">부산 앞바다 · Busan Sea</text>
+  </g>
+</svg>

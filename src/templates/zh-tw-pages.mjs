@@ -158,8 +158,8 @@ export function renderZhTwCamPage({
           <a class="btn btn-primary" style="width:100%;" href="/zh-tw/guide/busan-live-weather-guide/">
             🌊 釜山即時天氣總攻略 &rarr;
           </a>
-          <a class="btn btn-outline" style="width:100%;margin-top:8px;" href="/en/#map">
-            &larr; 開啟韓國即時地圖（English）
+          <a class="btn btn-outline" style="width:100%;margin-top:8px;" href="/?region=busan&amp;lang=zh-TW">
+            &larr; 開啟釜山即時互動地圖（繁體中文）
           </a>
         </div>
 
@@ -294,7 +294,7 @@ export function renderZhTwBusanGuidePage({
   const bodyHtml = `
     <main class="container guide-container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/en/#map">韓國即時地圖</a>
+        <a href="/?region=busan&amp;lang=zh-TW">釜山即時地圖</a>
         <span>/</span>
         <span>${escapeHtml(g.badgeZh)}</span>
       </nav>
@@ -314,7 +314,7 @@ export function renderZhTwBusanGuidePage({
             <strong>一次查看全韓國即時天氣與景點地圖</strong>
             <p>自由切換插畫地圖、觀星模式與實景道路地圖，出發前掌握最即時的釜山與韓國天氣。</p>
           </div>
-          <a class="btn btn-primary" href="/en/#map">開啟即時互動地圖 &rarr;</a>
+          <a class="btn btn-primary" href="/?region=busan&amp;lang=zh-TW">開啟釜山即時互動地圖 &rarr;</a>
         </div>
       </article>
 

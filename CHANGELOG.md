@@ -4,6 +4,23 @@
 
 ---
 
+## [v0.7.4] - 2026-12-26 (부산 권역 일러스트 · 줌인 고해상도 상세 오버레이 · `?region=busan&lang=zh-TW` 딥링크 확장)
+
+### [디자인·UI]
+- **전국 카툰 지도에 부산 권역 일러스트 추가 및 라벨 가림 해결** (`scripts/generate-cartoon-map.mjs`, `src/assets/gangwon-cartoon-map.svg`, `src/assets/gangwon-cartoon-map-night.svg`):
+  - 부산 권역 파스텔 오션-민트 해안선 실루엣, 광안대교·해운대 파라솔·요트 미니 데코 추가
+  - 마커 클러스터에 가리던 `'부산'` 라벨을 남동쪽 해상 여백(`부산 · Busan`)으로 재배치
+- **부산 전용 고해상도 줌인 상세 오버레이(주간·야간) 도입** (`src/assets/busan-cartoon-detail.svg`, `src/assets/busan-cartoon-detail-night.svg`, `src/client/map-app.js`, `scripts/build.mjs`):
+  - `zoom >= 10` & 부산 뷰포트 교차 시 정밀 해안선, 영도(태종대), 낙동강 하구, 백사장, 3개 고속도로, 6대 랜드마크(광안대교·해운대 스카이라인·청사포 스카이캡슐·송도 해상케이블카·영도등대·다대포 일몰) 고해상도 SVG가 자동 전환
+  - 부산 지역 필터 선택 시 주간 카툰 모드를 유지해 일러스트가 즉시 노출되도록 개선
+
+### [기능·SEO]
+- **부산 전용 줌인 URL & 번체 중국어 지도 UI 지원** (`src/client/map-app.js`, `scripts/lib/regions.mjs`, `src/templates/zh-tw-pages.mjs`):
+  - `/?region=busan&lang=zh-TW` 접속 시 시작화면 없이 부산 권역으로 즉시 줌인하며, 필터·모드 스위치·드로어·부산 13개 거점명 및 상세/가이드 링크가 번체 중국어(`/zh-tw/`)로 자동 연결
+  - 기존 `/zh-tw/` 부산 8개 페이지의 지도 열기 CTA 링크를 `/?region=busan&lang=zh-TW`로 일괄 연결
+
+---
+
 ## [v0.7.3] - 2026-12-26 (공식 문의 이메일 `contact@kviewmap.com` 단일 상수화 및 전 페이지 일괄 반영)
 
 ### [추가]
