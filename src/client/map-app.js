@@ -1779,6 +1779,8 @@
     all: { center: [36.25, 127.85], zoom: 7 },
     gangwon: { center: [37.75, 128.42], zoom: 9 },
     busan: { center: [35.15, 129.10], zoom: 11 },
+    jeju: { center: [33.38, 126.55], zoom: 10 },
+    seoul: { center: [37.56, 126.99], zoom: 11 },
   };
 
   function syncRegionChipStates(code) {
