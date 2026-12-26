@@ -15,9 +15,79 @@
     adsenseClientId: '',
   };
 
-  const isEn = config.lang === 'en';
+  const urlParamsInit = new URLSearchParams(window.location.search);
+  const queryLangRaw = String(urlParamsInit.get('lang') || '').trim().toLowerCase();
+  const isZh = queryLangRaw === 'zh-tw' || queryLangRaw === 'zh-hant' || config.lang === 'zh-tw';
+  const isEn = !isZh && (queryLangRaw === 'en' || config.lang === 'en');
 
-  const TEXT = isEn
+  const ZH_BUSAN_SPOTS_MAP = {
+    'haeundae-beach': { title: '海雲台海水浴場・X the SKY', region: '釜山海雲台區' },
+    'cheongsapo-blueline-park': { title: '青沙浦・海雲台膠囊列車', region: '釜山海雲台區' },
+    'gwangalli-beach': { title: '廣安里海水浴場・廣安大橋無人機秀', region: '釜山水營區' },
+    'songdo-marine-cable-car': { title: '松島海上纜車・岩南公園', region: '釜山西區' },
+    taejongdae: { title: '太宗台遊園區・影島燈塔', region: '釜山影島區' },
+    'gijang-osiria-skyline-luge': { title: '機張奧西利亞・斜坡滑車・海東龍宮寺', region: '釜山機張郡' },
+    'dadaepo-beach': { title: '多大浦海水浴場・夢幻夕陽噴泉', region: '釜山沙下區' },
+    'busan-haeundae-expy-cctv': { title: '釜山蔚山高速公路 海雲台即時路況 CCTV', region: '釜山海雲台' },
+    'busan-gijang-osiria-cctv': { title: '釜山蔚山高速公路 機張・奧西利亞 CCTV', region: '釜山機張' },
+    'busan-ilgwang-coast-cctv': { title: '釜山蔚山高速公路 日光海岸方向 CCTV', region: '釜山機張' },
+    'busan-guseo-gateway-cctv': { title: '京釜高速公路 釜山久瑞入口 CCTV', region: '釜山金井區' },
+    'busan-tollgate-cctv': { title: '京釜高速公路 釜山收費站 CCTV', region: '釜山金井區' },
+    'busan-nakdong-bridge-cctv': { title: '南海二支線 西釜山洛東江橋 CCTV', region: '釜山沙上區' },
+  };
+
+  function getLocalizedCamTitle(cam) {
+    if (isZh && ZH_BUSAN_SPOTS_MAP[cam.slug]?.title) return ZH_BUSAN_SPOTS_MAP[cam.slug].title;
+    return isEn ? cam.titleEn : cam.titleKo;
+  }
+
+  function getLocalizedCamRegion(cam) {
+    if (isZh && ZH_BUSAN_SPOTS_MAP[cam.slug]?.region) return ZH_BUSAN_SPOTS_MAP[cam.slug].region;
+    return isEn ? cam.subRegionEn || cam.regionEn || cam.region : cam.subRegion || cam.region;
+  }
+
+  function getLocalizedDetailHref(cam) {
+    if (isZh && ZH_BUSAN_SPOTS_MAP[cam.slug] && cam.sourceKind !== 'its' && cam.sourceType !== 'hls') {
+      return `/zh-tw/cam/${cam.slug}/`;
+    }
+    if ((isEn || isZh) && cam.isFeaturedEn) return `/en/cam/${cam.slug}/`;
+    return `/cam/${cam.slug}/`;
+  }
+
+  const TEXT = isZh
+    ? {
+        road: '道路・高架',
+        ski: '滑雪場',
+        mountain: '山岳',
+        coast: '海灘・海岸',
+        online: '即時運作中',
+        offline: '暫時離線',
+        temp: '目前氣溫',
+        feelsLike: '體感溫度',
+        wind: '即時風速',
+        precip: '降雨・降雪',
+        elevation: '海拔',
+        openDetail: '查看完整預報與在地攻略',
+        openExternal: '開啟官方即時影像（新視窗）',
+        ytFallback: '無法播放？前往 YouTube 觀看 ↗',
+        externalNote: '為確保連線穩定與瀏覽器安全，本影像將引導至官方網站觀看。',
+        hlsLoading: '正在連線即時 HLS 路況影像...',
+        hlsError: '即時串流暫時中斷或憑證逾時，請使用下方官方來源。',
+        vworldNoKey: '未設定 VWorld 金鑰，已自動切換為 OpenStreetMap。',
+        vworldFallback: 'VWorld 地圖載入失敗，已自動切換為 OpenStreetMap。',
+        affRoadTitle: '冬季自駕與山區防寒裝備',
+        affRoadDesc: '行經山區路段前建議準備雪鏈與防風保暖裝備。',
+        affRoadCta1: '雪鏈與冬季裝備',
+        affRoadCta2: '保暖手套與裝備',
+        affStayTitle: '附近海景飯店與度假村',
+        affStayDesc: '查看此景點周邊住宿即時房價與空房。',
+        affStayCta1: '比較周邊住宿',
+        affStayCta2: '釜山・韓國住宿優惠',
+        attributionPrefix: '影像來源',
+        weatherPrefix: '氣象來源',
+        visibleCount: (n) => `列表 (${n})`,
+      }
+    : isEn
     ? {
         road: 'Road / Pass',
         ski: 'Ski Resort',
@@ -138,7 +208,56 @@
   const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
-    attribution: '&copy; Gangwon Night-Sky Illustration',
+    attribution: '&copy; Kviewmap Night-Sky Illustration',
+  });
+
+  // 1-B단계: 부산 권역 고해상도 줌인 상세 오버레이 (zoom >= 10 & 부산 뷰포트 교차 시 자동 표시)
+  const BUSAN_DETAIL_BOUNDS = [
+    [34.94, 128.86],
+    [35.36, 129.34],
+  ];
+  const busanDetailLatLngBounds = L.latLngBounds(BUSAN_DETAIL_BOUNDS);
+  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg', BUSAN_DETAIL_BOUNDS, {
+    interactive: false,
+    opacity: 1,
+    zIndex: 12,
+  });
+  const busanDetailNightOverlay = L.imageOverlay(
+    '/assets/busan-cartoon-detail-night.svg',
+    BUSAN_DETAIL_BOUNDS,
+    {
+      interactive: false,
+      opacity: 1,
+      zIndex: 12,
+    }
+  );
+  let activeBusanDetailLayer = null;
+
+  function syncBusanDetailOverlay() {
+    const isIllustrated = currentBaseKey === 'cartoon' || currentBaseKey === 'stargazing';
+    const shouldShow =
+      isIllustrated &&
+      map.getZoom() >= 10 &&
+      map.getBounds().intersects(busanDetailLatLngBounds);
+
+    const desiredLayer = shouldShow
+      ? currentBaseKey === 'stargazing'
+        ? busanDetailNightOverlay
+        : busanDetailOverlay
+      : null;
+
+    if (activeBusanDetailLayer === desiredLayer) return;
+    if (activeBusanDetailLayer && map.hasLayer(activeBusanDetailLayer)) {
+      map.removeLayer(activeBusanDetailLayer);
+    }
+    if (desiredLayer) {
+      desiredLayer.addTo(map);
+    }
+    activeBusanDetailLayer = desiredLayer;
+  }
+
+  map.on('zoomend moveend', () => {
+    syncBusanDetailOverlay();
   });
 
   // 2단계: 실제 도로 지도 (VWorld 우선 + OpenStreetMap 자동 폴백)
@@ -346,6 +465,7 @@
       }
       currentBaseKey = key;
       renderBortleOverlays();
+      syncBusanDetailOverlay();
       return;
     }
 
@@ -358,6 +478,7 @@
       currentBaseKey = 'osm';
       lastRealTileKey = 'osm';
       renderBortleOverlays();
+      syncBusanDetailOverlay();
       showToast(TEXT.vworldNoKey);
       return;
     }
@@ -369,6 +490,7 @@
     currentBaseKey = key;
     lastRealTileKey = key;
     renderBortleOverlays();
+    syncBusanDetailOverlay();
   }
 
   function switchToTile(key) {
@@ -573,24 +695,32 @@
     if (cached) return cached;
 
     const w = weatherMap[cam.id];
-    const title = isEn ? cam.titleEn : cam.titleKo;
+    const title = getLocalizedCamTitle(cam);
     const kind = getDisplayKind(cam);
     const typePrefix =
       kind === 'its'
-        ? isEn
-          ? '🎥 Road CCTV · '
-          : '🎥 도로 CCTV · '
+        ? isZh
+          ? '🎥 道路即時 CCTV · '
+          : isEn
+            ? '🎥 Road CCTV · '
+            : '🎥 도로 CCTV · '
         : kind === 'live_embed'
-          ? isEn
-            ? '📺 Official Live · '
-            : '📺 공식 라이브 · '
-          : kind === 'official_link'
-            ? isEn
-              ? '🔗 Official Webcam · '
-              : '🔗 공식 웹캠 · '
+          ? isZh
+            ? '📺 官方直播 · '
             : isEn
-              ? '✨ Weather/Stars · '
-              : '✨ 날씨·별보기 · ';
+              ? '📺 Official Live · '
+              : '📺 공식 라이브 · '
+          : kind === 'official_link'
+            ? isZh
+              ? '🔗 官方攝影機 · '
+              : isEn
+                ? '🔗 Official Webcam · '
+                : '🔗 공식 웹캠 · '
+            : isZh
+              ? '✨ 即時天氣・觀星 · '
+              : isEn
+                ? '✨ Weather/Stars · '
+                : '✨ 날씨·별보기 · ';
     const tipTemp = w ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C` : '';
     const tipAstro = w?.astro
       ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
@@ -1383,6 +1513,13 @@
       };
     }
     if (cam.region === 'busan') {
+      if (isZh) {
+        return {
+          href: '/zh-tw/guide/busan-live-weather-guide/',
+          badge: '🌊 釜山即時天氣攻略',
+          title: '釜山即時天氣・海雲台膠囊列車・廣安里無人機秀・釜山Pass 攻略',
+        };
+      }
       return {
         href: `${prefix}/busan-live-weather-guide/`,
         badge: isEn ? '🌊 Busan Guide' : '🌊 부산 바다·야경 가이드',
@@ -1455,39 +1592,42 @@
   function openDrawer(cam) {
     drawerOpenSeq += 1;
     const seq = drawerOpenSeq;
-    const title = isEn ? cam.titleEn : cam.titleKo;
-    const region = isEn
-      ? cam.subRegionEn || cam.regionEn || cam.region
-      : cam.subRegion || cam.region;
+    const title = getLocalizedCamTitle(cam);
+    const region = getLocalizedCamRegion(cam);
     const w = weatherMap[cam.id];
 
     // 1단계(즉시 페인트): 제목·배지·현재 기온·오늘 밤 별보기 점수 뼈대만 먼저 렌더링 후 드로어 오픈
     if (drawerTitle) drawerTitle.textContent = title;
     if (drawerSub) {
       const kind = getDisplayKind(cam);
-      let statusBadge = `<span class="badge badge--spot">${isEn ? 'WEATHER' : '기상·별보기'}</span>`;
+      let statusBadge = `<span class="badge badge--spot">${
+        isZh ? '即時天氣' : isEn ? 'WEATHER' : '기상·별보기'
+      }</span>`;
       if (kind === 'its') {
         statusBadge =
           cam.status === 'online'
-            ? `<span class="badge badge--online">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`
+            ? `<span class="badge badge--online">${isZh ? 'LIVE 影像' : isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`
             : `<span class="badge badge--offline">${escapeHtml(TEXT.offline)}</span>`;
       } else if (kind === 'live_embed') {
-        statusBadge = `<span class="badge badge--live">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
+        statusBadge = `<span class="badge badge--live">${isZh ? 'LIVE 影像' : isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
       } else if (kind === 'official_link') {
-        statusBadge = `<span class="badge badge--link">${isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
+        statusBadge = `<span class="badge badge--link">${isZh ? 'LIVE 影像' : isEn ? 'LIVE CAM' : 'LIVE 영상'}</span>`;
       }
       const elevText =
         cam.elevationM !== null && cam.elevationM !== undefined
           ? `<span>${escapeHtml(TEXT.elevation)} ${cam.elevationM}m</span>`
           : '';
-      const detailHref =
-        isEn && cam.isFeaturedEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
+      const detailHref = getLocalizedDetailHref(cam);
       drawerSub.innerHTML = `${statusBadge} <span class="badge badge--cat">${getCategoryEmoji(
         cam.category
       )} ${escapeHtml(TEXT[cam.category] || cam.category)}</span> <span>${escapeHtml(
         region
       )}</span> ${elevText} <a class="drawer-top-cta" href="${escapeHtml(detailHref)}">${
-        isEn ? 'View Full Forecast & Local Tips →' : '상세 예보 · 현장 방문 팁 보기 →'
+        isZh
+          ? '查看完整預報與旅遊重點 →'
+          : isEn
+            ? 'View Full Forecast & Local Tips →'
+            : '상세 예보 · 현장 방문 팁 보기 →'
       }</a>`;
     }
 
@@ -1529,13 +1669,18 @@
       }
     }
 
-    const detailHref =
-      isEn && cam.isFeaturedEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
+    const detailHref = getLocalizedDetailHref(cam);
     const recGuide = getDrawerRecommendedGuide(cam);
     if (drawerActions) {
       drawerActions.innerHTML = `
         <a class="btn btn-primary drawer-bottom-cta" style="width:100%;" href="${escapeHtml(detailHref)}">
-          ${isEn ? 'View Full Forecast & Local Tips' : '상세 예보 · 현장 방문 팁 보기'} &rarr;
+          ${
+            isZh
+              ? '查看完整預報與旅遊重點'
+              : isEn
+                ? 'View Full Forecast & Local Tips'
+                : '상세 예보 · 현장 방문 팁 보기'
+          } &rarr;
         </a>
         <a class="drawer-guide-card" href="${escapeHtml(recGuide.href)}">
           <span class="drawer-guide-badge">${escapeHtml(recGuide.badge)}</span>
@@ -1592,28 +1737,90 @@
   );
 
   // 전국 확장 콤팩트 지역 필터 (칩 또는 셀렉트)
-  function applyRegionFilter(code) {
+  function applyRegionFilter(code, { immediate = false } = {}) {
     activeRegion = code || 'all';
     document.querySelectorAll('[data-region-chip]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-region-chip') === activeRegion);
     });
-    // 강원도 외 전국 별보기 성지 선택 시 카툰(강원 전용) 모드라면 별보기 밤하늘 모드로 자동 전환
+    if (regionSelect && regionSelect.value !== activeRegion) {
+      regionSelect.value = activeRegion;
+    }
+    // 강원·부산 외 전국 별보기 성지 선택 시 카툰 모드라면 별보기 밤하늘 모드로 자동 전환
     const shouldSwitchToAstro =
-      activeRegion !== 'all' && activeRegion !== 'gangwon' && currentBaseKey === 'cartoon';
+      activeRegion !== 'all' &&
+      activeRegion !== 'gangwon' &&
+      activeRegion !== 'busan' &&
+      currentBaseKey === 'cartoon';
     if (shouldSwitchToAstro) {
       applyModeClassesImmediate('stargazing');
     }
-    yieldToNextPaint(() => {
+    const run = () => {
       if (shouldSwitchToAstro) {
         applyBaseLayerSwitch('stargazing');
       }
       const meta = (config.regions || []).find((r) => r.code === activeRegion);
       if (meta && Array.isArray(meta.center)) {
-        map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });
+        if (immediate) {
+          map.setView(meta.center, meta.zoom || 11, { animate: false });
+        } else {
+          map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });
+        }
       }
       renderBortleOverlays();
       renderMarkers();
+      syncBusanDetailOverlay();
+    };
+    if (immediate) {
+      run();
+    } else {
+      yieldToNextPaint(run);
+    }
+  }
+
+  // ?lang=zh-TW 진입 시 상단 플로팅 필터·모드 버튼 번체 중국어 적용
+  function applyZhUiLabels() {
+    if (!isZh) return;
+    document.documentElement.lang = 'zh-Hant-TW';
+    const catLabels = {
+      all: '全部',
+      road: '道路',
+      ski: '滑雪',
+      mountain: '山岳',
+      coast: '海灘',
+    };
+    document.querySelectorAll('[data-category-chip]').forEach((el) => {
+      const key = el.getAttribute('data-category-chip');
+      if (key && catLabels[key]) el.textContent = catLabels[key];
     });
+    const modeLabels = {
+      cartoon: '🎨 插畫地圖',
+      stargazing: '✨ 觀星模式',
+      real: '🗺️ 實景地圖',
+    };
+    document.querySelectorAll('[data-map-mode]').forEach((el) => {
+      const key = el.getAttribute('data-map-mode');
+      if (key && modeLabels[key]) el.textContent = modeLabels[key];
+    });
+    const regionLabels = {
+      all: '全韓國',
+      gangwon: '江原道',
+      busan: '釜山',
+      jeju: '濟州島',
+      seoul: '首爾',
+      gyeongbuk: '慶北',
+      gyeongnam: '慶南',
+      chungbuk: '忠北',
+      jeonbuk: '全北',
+    };
+    document.querySelectorAll('[data-region-chip]').forEach((el) => {
+      const key = el.getAttribute('data-region-chip');
+      if (key && regionLabels[key]) el.textContent = regionLabels[key];
+    });
+    if (regionSelect) {
+      Array.from(regionSelect.options).forEach((opt) => {
+        if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
+      });
+    }
   }
 
   document.querySelectorAll('[data-region-chip]').forEach((btn) => {
@@ -1741,9 +1948,11 @@
       // 2시간 엣지 캐시된 최신 ITS HLS 토큰을 백그라운드로 즉시 병합
       applyFreshItsTokens();
 
-      // URL 해시(#map) 또는 ?cam=slug 직접 진입 지원
+      // URL 해시(#map), ?region=busan, ?cam=slug, ?lang=zh-TW 직접 진입 지원
+      applyZhUiLabels();
       const params = new URLSearchParams(window.location.search);
       const camSlug = params.get('cam');
+      const regionParam = String(params.get('region') || '').trim().toLowerCase();
       if (camSlug) {
         const found = allCameras.find((c) => c.slug === camSlug);
         if (found) {
@@ -1751,9 +1960,13 @@
           map.flyTo([found.lat, found.lng], 12, { duration: 0.5 });
           setTimeout(() => openDrawer(found), 250);
         }
+      } else if (regionParam) {
+        enterMapView();
+        applyRegionFilter(regionParam, { immediate: true });
       } else if (window.location.hash === '#map') {
         enterMapView();
       }
+      syncBusanDetailOverlay();
     } catch (err) {
       console.error('Failed to load CCTV data:', err);
       showToast(isEn ? 'Failed to load camera data.' : '카메라 데이터를 불러오지 못했습니다.');

@@ -289,6 +289,18 @@ async function main() {
     path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map-night.svg'),
     path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map-night.svg')
   );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'busan-cartoon-detail.svg'),
+    path.join(DIST_DIR, 'assets', 'busan-cartoon-detail.svg')
+  );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'busan-cartoon-detail-night.svg'),
+    path.join(DIST_DIR, 'assets', 'busan-cartoon-detail-night.svg')
+  );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'kviewmap-logo-light.svg'),
+    path.join(DIST_DIR, 'assets', 'kviewmap-logo-light.svg')
+  );
   await fs.writeFile(
     path.join(DIST_DIR, 'data', 'cameras.json'),
     `${JSON.stringify(enrichedCameras, null, 2)}\n`,

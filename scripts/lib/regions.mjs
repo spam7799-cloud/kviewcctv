@@ -8,7 +8,7 @@ export const REGION_CATALOG = {
   gyeongbuk: { code: 'gyeongbuk', labelKo: '경북', labelEn: 'Gyeongbuk', center: [36.55, 128.85], zoom: 9 },
   gyeongnam: { code: 'gyeongnam', labelKo: '경남', labelEn: 'Gyeongnam', center: [35.46, 128.21], zoom: 9 },
   jeju: { code: 'jeju', labelKo: '제주', labelEn: 'Jeju', center: [33.38, 126.55], zoom: 10 },
-  busan: { code: 'busan', labelKo: '부산', labelEn: 'Busan', center: [35.14, 129.08], zoom: 11 },
+  busan: { code: 'busan', labelKo: '부산', labelEn: 'Busan', labelZh: '釜山', center: [35.145, 129.10], zoom: 11 },
   seoul: { code: 'seoul', labelKo: '서울', labelEn: 'Seoul', center: [37.56, 126.99], zoom: 11 },
   chungbuk: { code: 'chungbuk', labelKo: '충북', labelEn: 'Chungbuk', center: [36.75, 127.8], zoom: 9 },
   jeonbuk: { code: 'jeonbuk', labelKo: '전북', labelEn: 'Jeonbuk', center: [35.82, 127.15], zoom: 9 },

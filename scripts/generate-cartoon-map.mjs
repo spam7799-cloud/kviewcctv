@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map.svg');
 const NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map-night.svg');
+const BUSAN_DETAIL_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'busan-cartoon-detail.svg');
+const BUSAN_DETAIL_NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'busan-cartoon-detail-night.svg');
 
 export const CARTOON_BOUNDS = {
   south: 32.0,
@@ -285,6 +287,41 @@ const DONGHAE_HWY = [
   [37.42, 129.15], // 삼척
 ];
 
+// 부산 권역 강조 실루엣 (다대포 - 영도 - 광안리 - 해운대 - 기장 - 금정)
+const BUSAN_COORDS = [
+  [35.33, 129.26], // 기장 북동
+  [35.24, 129.24], // 일광·오시리아
+  [35.16, 129.20], // 청사포·해운대
+  [35.14, 129.12], // 광안리
+  [35.06, 129.09], // 영도·태종대
+  [35.05, 128.96], // 다대포
+  [35.14, 128.89], // 낙동강 하구
+  [35.24, 128.96], // 북구·사상
+  [35.31, 129.11], // 금정·노포
+];
+
+function cuteGwanganBridge(lat, lng, scale = 0.72) {
+  const [x, y] = project(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -38 8 L 38 8" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" />
+    <path d="M -20 12 L -20 -16 M 20 12 L 20 -16" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M -36 8 Q -20 -14 0 2 Q 20 -14 36 8" fill="none" stroke="#93c5fd" stroke-width="2.8" />
+    <circle cx="-20" cy="-16" r="3" fill="#fde047" />
+    <circle cx="20" cy="-16" r="3" fill="#fde047" />
+  </g>`;
+}
+
+function cuteParasol(lat, lng, scale = 0.75) {
+  const [x, y] = project(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <line x1="0" y1="-2" x2="0" y2="14" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -16 0 Q 0 -16 16 0 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.8" />
+    <path d="M -6 0 Q 0 -14 6 0 Z" fill="#fef08a" />
+  </g>`;
+}
+
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}">
   <defs>
@@ -300,6 +337,13 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <stop offset="0%" stop-color="#f4f8e8" />
       <stop offset="50%" stop-color="#fbf9ee" />
       <stop offset="100%" stop-color="#eef6e4" />
+    </linearGradient>
+
+    <!-- 부산 오션 크림-파스텔민트 그라데이션 -->
+    <linearGradient id="busanLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef7ec" />
+      <stop offset="55%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#e0f7fa" />
     </linearGradient>
 
     <!-- 겨울 백두대간 설원 그라데이션 -->
@@ -339,8 +383,9 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" filter="url(#softShadow)" />
   <path d="${smoothPath(ULLEUNG_COORDS, true, 0.3)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="2.5" />
 
-  <!-- 5. 강원특별자치도 메인 일러스트 실루엣 -->
+  <!-- 5. 강원특별자치도 & 부산광역시 메인 일러스트 실루엣 -->
   <path d="${smoothPath(GANGWON_COORDS, true, 0.25)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
+  <path d="${smoothPath(BUSAN_COORDS, true, 0.28)}" fill="url(#busanLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
 
   <!-- 6. 백두대간 겨울 설경 파스텔 화이트 존 -->
   <path d="${smoothPath(SNOW_HIGHLAND_COORDS, true, 0.3)}" fill="url(#snowRidgeGrad)" stroke="#d8eefc" stroke-width="3" stroke-dasharray="10 8" />
@@ -395,6 +440,11 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${cuteSnowflake(37.23, 128.94, 0.9)}
   ${cuteSnowflake(37.86, 128.48, 0.8)}
 
+  <!-- 9-B. 부산 랜드마크 미니 데코 (광안대교 · 해운대 파라솔 · 부산 요트) -->
+  ${cuteGwanganBridge(35.11, 129.18, 0.68)}
+  ${cuteParasol(35.19, 129.26, 0.7)}
+  ${cuteBoat(34.97, 129.10, 0.85)}
+
   <!-- 10. 부드러운 파스텔 지역 라벨 (강원 + 전국 주요 도시/바다) -->
   ${cuteLabel(37.90, 127.73, '춘천', 18, '#6b7280')}
   ${cuteLabel(37.34, 127.92, '원주', 18, '#6b7280')}
@@ -406,7 +456,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${cuteLabel(36.35, 127.38, '대전', 20, '#6b7280')}
   ${cuteLabel(35.87, 128.60, '대구', 20, '#6b7280')}
   ${cuteLabel(35.16, 126.85, '광주', 20, '#6b7280')}
-  ${cuteLabel(35.18, 129.07, '부산', 21, '#0369a1')}
+  ${cuteLabel(34.86, 129.28, '부산 · Busan', 21, '#0369a1')}
   ${cuteLabel(33.12, 126.53, '제주 · 한라산', 20, '#52796f')}
   ${cuteLabel(37.55, 130.05, '동 해 · East Sea', 22, '#0284c7')}
   ${cuteLabel(36.15, 125.15, '서 해 · West Sea', 21, '#0284c7')}
@@ -425,6 +475,10 @@ const nightSvg = svg
   .replace('#f4f8e8', '#172544')
   .replace('#fbf9ee', '#1b2b4d')
   .replace('#eef6e4', '#14223e')
+  .replace('#fef7ec', '#1a2748')
+  .replace('#f0fdf4', '#152442')
+  .replace('#e0f7fa', '#132a4a')
+  .replace(/stroke="#5bb5c9"/g, 'stroke="#38bdf8"')
   .replace('stop-color="#ffffff" stop-opacity="0.92"', 'stop-color="#314a7c" stop-opacity="0.72"')
   .replace('stop-color="#eff8ff" stop-opacity="0.72"', 'stop-color="#1e345c" stop-opacity="0.55"')
   .replace(/fill="#f2efe6" stroke="#d9d4c7"/g, 'fill="#101a32" stroke="#223254"')
@@ -459,3 +513,335 @@ const nightSvg = svg
 
 await fs.writeFile(NIGHT_OUT_PATH, nightSvg, 'utf8');
 console.log(`[cartoon-map] 생성 완료: ${OUT_PATH} & ${NIGHT_OUT_PATH} (${WIDTH}x${HEIGHT})`);
+
+// ============================================================================
+// 2. 부산 권역 고해상도 줌인 상세 SVG 오버레이 (zoom >= 10 자동 표시)
+// ============================================================================
+const BUSAN_BOUNDS = {
+  south: 34.94,
+  north: 35.36,
+  west: 128.86,
+  east: 129.34,
+};
+const B_WIDTH = 1800;
+const B_HEIGHT = 1600;
+const bMercNorth = mercY(BUSAN_BOUNDS.north);
+const bMercSouth = mercY(BUSAN_BOUNDS.south);
+
+function bProject(lat, lng) {
+  const x = ((lng - BUSAN_BOUNDS.west) / (BUSAN_BOUNDS.east - BUSAN_BOUNDS.west)) * B_WIDTH;
+  const y = ((bMercNorth - mercY(lat)) / (bMercNorth - bMercSouth)) * B_HEIGHT;
+  return [x, y];
+}
+
+function bSmoothPath(points, close = false, tension = 0.24) {
+  const pts = points.map(([lat, lng]) => bProject(lat, lng));
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  const n = pts.length;
+  for (let i = 0; i < (close ? n : n - 1); i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i % n];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    const cp1x = p1[0] + (p2[0] - p0[0]) * tension;
+    const cp1y = p1[1] + (p2[1] - p0[1]) * tension;
+    const cp2x = p2[0] - (p3[0] - p1[0]) * tension;
+    const cp2y = p2[1] - (p3[1] - p1[1]) * tension;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  if (close) d += ' Z';
+  return d;
+}
+
+// 부산 본토 정밀 해안선 (북서 낙동강 → 다대포 → 암남/송도 → 남포/부산항 → 용호/이기대 → 광안리 → 해운대 → 청사포 → 송정 → 기장/일광)
+const BUSAN_MAIN_COAST = [
+  [35.36, 128.86],
+  [35.36, 129.27],
+  [35.31, 129.27], // 일광 북
+  [35.26, 129.245], // 일광 해변
+  [35.215, 129.228], // 대변항
+  [35.190, 129.224], // 오시리아·용궁사
+  [35.176, 129.205], // 송정해변
+  [35.161, 129.193], // 청사포
+  [35.158, 129.168], // 해운대 미포·동백
+  [35.156, 129.146], // 마린시티·수영만
+  [35.154, 129.119], // 광안리 해변
+  [35.129, 129.124], // 이기대
+  [35.102, 129.116], // 오륙도 방면
+  [35.106, 129.082], // 신선대·북항 동
+  [35.118, 129.048], // 부산역·북항
+  [35.095, 129.035], // 자갈치·남포
+  [35.075, 129.024], // 송도 해변
+  [35.056, 129.018], // 암남공원 끝
+  [35.078, 128.998], // 감천항
+  [35.046, 128.968], // 다대포 몰운대
+  [35.058, 128.952], // 다대포 서쪽
+  [35.112, 128.955], // 을숙도·하단
+  [35.085, 128.918], // 명지
+  [35.080, 128.860], // 녹산·서부산 경계
+];
+
+// 영도 (태종대 포함) 별도 섬 폴리곤
+const YEONGDO_ISLAND = [
+  [35.094, 129.044],
+  [35.092, 129.064],
+  [35.074, 129.088],
+  [35.050, 129.092], // 태종대 절벽
+  [35.056, 129.068],
+  [35.072, 129.048],
+];
+
+// 낙동강 하구 파스텔 리버 패스
+const NAKDONG_RIVER = [
+  [35.36, 128.99],
+  [35.27, 128.995],
+  [35.20, 128.98],
+  [35.15, 128.965],
+  [35.10, 128.948],
+  [35.05, 128.938],
+];
+
+// 부산 주요 고속도로·해안도로 파스텔 노선
+const BUSAN_ULSAN_HWY = [
+  [35.172, 129.170], // 해운대IC
+  [35.195, 129.190], // 송정
+  [35.224, 129.209], // 기장·오시리아
+  [35.285, 129.228], // 일광
+  [35.355, 129.245], // 울산 방면
+];
+
+const GYEONGBU_BUSAN_HWY = [
+  [35.355, 129.115], // 양산 방면
+  [35.278, 129.107], // 부산요금소
+  [35.257, 129.102], // 구서IC
+  [35.195, 129.085], // 도심 연결
+];
+
+const NAMHAE_BUSAN_HWY = [
+  [35.165, 128.865], // 김해·서부산 방면
+  [35.153, 128.972], // 낙동강교
+  [35.150, 129.012], // 사상
+];
+
+// 광안대교 실제 해안 연결 경로
+const GWANGAN_BRIDGE_PATH = [
+  [35.134, 129.114], // 남천동 진입
+  [35.145, 129.131], // 주탑 중앙
+  [35.157, 129.148], // 해운대 마린시티
+];
+
+function bWave(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})" opacity="0.72">
+    <path d="M -28 0 Q -14 -9 0 0 T 28 0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M -18 11 Q -7 4 4 11 T 24 11" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+  </g>`;
+}
+
+function bBoat(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -14 5 L 14 5 L 9 12 L -9 12 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" />
+    <path d="M -2 5 L -2 -16 L 12 3 Z" fill="#fb7185" />
+    <path d="M -3 5 L -3 -12 L -13 3 Z" fill="#fde047" />
+  </g>`;
+}
+
+function bGwanganBridgeIcon(lat, lng, scale = 1.15) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(-26) scale(${scale})">
+    <!-- 상판 -->
+    <path d="M -72 10 L 72 10" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.92" />
+    <path d="M -70 10 L 70 10" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" />
+    <!-- 2개의 다이아몬드 주탑 -->
+    <path d="M -30 16 L -30 -28 M 30 16 L 30 -28" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M -36 -6 L -24 -6 M 24 -6 L 36 -6" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" />
+    <!-- 현수 케이블 -->
+    <path d="M -68 10 Q -48 -10 -30 -26 Q 0 2 30 -26 Q 48 -10 68 10" fill="none" stroke="#93c5fd" stroke-width="3.2" />
+    <!-- 주탑 조명 -->
+    <circle cx="-30" cy="-28" r="4" fill="#fde047" />
+    <circle cx="30" cy="-28" r="4" fill="#fde047" />
+  </g>`;
+}
+
+function bSkyCapsuleIcon(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -34 10 Q 0 4 34 10" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+    <rect x="-28" y="-6" width="16" height="13" rx="4" fill="#fb7185" stroke="#ffffff" stroke-width="1.8" />
+    <rect x="-8" y="-8" width="16" height="13" rx="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8" />
+    <rect x="12" y="-6" width="16" height="13" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.8" />
+  </g>`;
+}
+
+function bHaeundaeIcon(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <!-- 미니 스카이라인(엑스더스카이) -->
+    <rect x="-26" y="-26" width="12" height="34" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="2" />
+    <rect x="-11" y="-36" width="14" height="44" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+    <!-- 해변 파라솔 -->
+    <line x1="18" y1="-2" x2="18" y2="10" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 4 0 Q 18 -14 32 0 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.8" />
+    <path d="M 12 0 Q 18 -12 24 0 Z" fill="#fef08a" />
+  </g>`;
+}
+
+function bCableCarIcon(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -32 -14 L 32 8" stroke="#475569" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="-10" y1="-6" x2="-10" y2="2" stroke="#475569" stroke-width="2" />
+    <rect x="-18" y="2" width="16" height="12" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+    <line x1="14" y1="2" x2="14" y2="10" stroke="#475569" stroke-width="2" />
+    <rect x="6" y="10" width="16" height="12" rx="4" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+  </g>`;
+}
+
+function bLighthouseIcon(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M 6 -16 L 34 -24 L 34 -8 Z" fill="#fef08a" opacity="0.65" />
+    <path d="M -9 14 L -6 -12 L 6 -12 L 9 14 Z" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" />
+    <rect x="-7" y="-2" width="14" height="6" fill="#ef4444" />
+    <path d="M -8 -12 L 0 -22 L 8 -12 Z" fill="#ef4444" />
+    <circle cx="0" cy="-14" r="3" fill="#fde047" />
+  </g>`;
+}
+
+function bSunsetIcon(lat, lng, scale = 1) {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -16 4 A 16 16 0 0 1 16 4 Z" fill="#fb923c" />
+    <path d="M -10 4 A 10 10 0 0 1 10 4 Z" fill="#fde047" />
+    <path d="M -22 8 L 22 8" stroke="#f97316" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M -14 14 L 14 14" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+  </g>`;
+}
+
+function bLabel(lat, lng, text, fontSize = 20, color = '#334155') {
+  const [x, y] = bProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="${fontSize}" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">${text}</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}">${text}</text>
+  </g>`;
+}
+
+const busanDetailSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B_WIDTH} ${B_HEIGHT}" width="${B_WIDTH}" height="${B_HEIGHT}">
+  <defs>
+    <linearGradient id="bLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9ef" />
+      <stop offset="55%" stop-color="#fefaf0" />
+      <stop offset="100%" stop-color="#ecf9f6" />
+    </linearGradient>
+    <linearGradient id="bSandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+    <filter id="bSoftShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0284c7" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- 1. 바다 물결 & 요트 (배경은 투명해 전국 바다 그라데이션과 자연스럽게 결합) -->
+  ${bWave(35.02, 129.18, 1.05)}
+  ${bWave(35.10, 129.26, 1.0)}
+  ${bWave(35.22, 129.29, 0.95)}
+  ${bWave(34.99, 129.01, 0.95)}
+  ${bWave(35.01, 128.91, 0.9)}
+  ${bBoat(35.08, 129.19, 1.05)}
+  ${bBoat(35.02, 129.06, 0.9)}
+
+  <!-- 2. 부산 본토 & 영도 해안선 얕은 바다 파스텔 Glow -->
+  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="none" stroke="#e0f7ff" stroke-width="26" stroke-linejoin="round" opacity="0.92" />
+  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linejoin="round" opacity="0.55" />
+  <path d="${bSmoothPath(YEONGDO_ISLAND, true, 0.26)}" fill="none" stroke="#e0f7ff" stroke-width="20" stroke-linejoin="round" opacity="0.92" />
+
+  <!-- 3. 부산 본토 & 영도 육지 -->
+  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="url(#bLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
+  <path d="${bSmoothPath(YEONGDO_ISLAND, true, 0.26)}" fill="url(#bLandGrad)" stroke="#5bb5c9" stroke-width="4.5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
+
+  <!-- 4. 낙동강 하구 파스텔 리버 -->
+  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#bae6fd" stroke-width="24" stroke-linecap="round" opacity="0.88" />
+  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 14" opacity="0.8" />
+
+  <!-- 5. 해운대 · 광안리 · 다대포 백사장 파스텔 샌드 라인 -->
+  <path d="${bSmoothPath([[35.158, 129.152], [35.159, 129.163], [35.160, 129.172]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="11" stroke-linecap="round" />
+  <path d="${bSmoothPath([[35.151, 129.115], [35.153, 129.120], [35.155, 129.126]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
+  <path d="${bSmoothPath([[35.048, 128.960], [35.046, 128.966], [35.047, 128.972]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
+
+  <!-- 6. 부산 주요 고속도로 (부산울산 · 경부 · 남해2지선) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="${bSmoothPath(BUSAN_ULSAN_HWY, false, 0.24)}" stroke="#ffffff" stroke-width="12" opacity="0.9" />
+    <path d="${bSmoothPath(BUSAN_ULSAN_HWY, false, 0.24)}" stroke="#93c5fd" stroke-width="7" />
+    <path d="${bSmoothPath(BUSAN_ULSAN_HWY, false, 0.24)}" stroke="#eff6ff" stroke-width="1.8" stroke-dasharray="9 9" />
+
+    <path d="${bSmoothPath(GYEONGBU_BUSAN_HWY, false, 0.24)}" stroke="#ffffff" stroke-width="12" opacity="0.9" />
+    <path d="${bSmoothPath(GYEONGBU_BUSAN_HWY, false, 0.24)}" stroke="#ffb07c" stroke-width="7" />
+    <path d="${bSmoothPath(GYEONGBU_BUSAN_HWY, false, 0.24)}" stroke="#fff7ed" stroke-width="1.8" stroke-dasharray="9 9" />
+
+    <path d="${bSmoothPath(NAMHAE_BUSAN_HWY, false, 0.24)}" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="${bSmoothPath(NAMHAE_BUSAN_HWY, false, 0.24)}" stroke="#ffd166" stroke-width="6.5" />
+    <path d="${bSmoothPath(NAMHAE_BUSAN_HWY, false, 0.24)}" stroke="#fefce8" stroke-width="1.6" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- 7. 광안대교 해상 라인 + 랜드마크 일러스트 -->
+  <path d="${bSmoothPath(GWANGAN_BRIDGE_PATH, false, 0.25)}" fill="none" stroke="#60a5fa" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.85" />
+  ${bGwanganBridgeIcon(35.134, 129.146, 1.05)}
+  ${bHaeundaeIcon(35.166, 129.152, 0.95)}
+  ${bSkyCapsuleIcon(35.156, 129.218, 0.95)}
+  ${bCableCarIcon(35.066, 129.038, 0.95)}
+  ${bLighthouseIcon(35.043, 129.104, 0.95)}
+  ${bSunsetIcon(35.034, 128.948, 0.95)}
+
+  <!-- 8. 마커와 겹치지 않는 여백 배치 지명 라벨 -->
+  ${bLabel(35.012, 128.952, '다대포 일몰', 18, '#c2410c')}
+  ${bLabel(35.052, 129.026, '송도 케이블카', 17, '#0369a1')}
+  ${bLabel(35.028, 129.106, '태종대 · 영도', 18, '#0f766e')}
+  ${bLabel(35.118, 129.155, '광안대교', 19, '#1d4ed8')}
+  ${bLabel(35.140, 129.198, '해운대 · 청사포', 18, '#0369a1')}
+  ${bLabel(35.202, 129.258, '기장 · 오시리아', 17, '#0f766e')}
+  ${bLabel(34.978, 129.225, '부산 앞바다 · Busan Sea', 22, '#0284c7')}
+</svg>
+`;
+
+await fs.writeFile(BUSAN_DETAIL_OUT_PATH, busanDetailSvg, 'utf8');
+
+const busanDetailNightSvg = busanDetailSvg
+  .replace('#f7f9ef', '#172544')
+  .replace('#fefaf0', '#1b2b4d')
+  .replace('#ecf9f6', '#132440')
+  .replace('#fde68a', '#475569')
+  .replace('#fef3c7', '#334155')
+  .replace(/stroke="#e0f7ff"/g, 'stroke="#1e3a6d"')
+  .replace(/stroke="#7dd3fc"/g, 'stroke="#38bdf8"')
+  .replace(/stroke="#5bb5c9"/g, 'stroke="#4f6da8"')
+  .replace(/stroke="#bae6fd"/g, 'stroke="#1d4ed8"')
+  .replace(/stroke="#e0f2fe"/g, 'stroke="#60a5fa"')
+  .replace(/stroke="#ffffff" stroke-width="12"/g, 'stroke="#0f172a" stroke-width="11"')
+  .replace(/stroke="#ffffff" stroke-width="11"/g, 'stroke="#0f172a" stroke-width="10"')
+  .replace(/stroke="#ffb07c"/g, 'stroke="#6366f1"')
+  .replace(/stroke="#ffd166"/g, 'stroke="#818cf8"')
+  .replace(/stroke="#93c5fd"/g, 'stroke="#38bdf8"')
+  .replace(/stroke="#ffffff" stroke-width="6"/g, 'stroke="#0b132b" stroke-width="6"')
+  .replace(/fill="#c2410c"/g, 'fill="#fdba74"')
+  .replace(/fill="#0369a1"/g, 'fill="#7dd3fc"')
+  .replace(/fill="#0f766e"/g, 'fill="#5eead4"')
+  .replace(/fill="#1d4ed8"/g, 'fill="#93c5fd"')
+  .replace(/fill="#0284c7"/g, 'fill="#38bdf8"');
+
+await fs.writeFile(BUSAN_DETAIL_NIGHT_OUT_PATH, busanDetailNightSvg, 'utf8');
+console.log(
+  `[cartoon-map] 부산 상세 생성 완료: ${BUSAN_DETAIL_OUT_PATH} & ${BUSAN_DETAIL_NIGHT_OUT_PATH} (${B_WIDTH}x${B_HEIGHT})`
+);
