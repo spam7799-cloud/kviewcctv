@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.7.9] - 2026-12-27 (해운대 해수욕장 4K YouTube 라이브 연동 및 3개 언어 표준 출처·Soft-Fail 폴백 강화)
+
+### [기능·콘텐츠]
+- **해운대 해수욕장(`haeundae-beach`) 4K YouTube 라이브 연동** (`data/curated-sources.json`, `data/cameras.json`, `data/health-status.json`):
+  - `Busan Haeundae Live` 공식 채널(`UCZsIhpfgnO7nNrDWu7dj89g`, `embed/live_stream?channel=UCZsIhpfgnO7nNrDWu7dj89g`, 원문 `@BusanHaeundaeLive/streams`) 등록 및 YouTube oEmbed `200 OK` 검증 완료 (`19/19 online`)
+  - `fallbackToWeather: true` 및 기존 `scripts/health-check.mjs` Soft-Fail(오프라인/차단 시 무중단 기상 폴백 + `consecutiveFailures >= 3` 6시간 연속 장애 시에만 알림) 자동 연동
+- **KO / EN / ZH-TW 표준 출처 바 & Soft-Fail 폴백 UI 정교화** (`src/templates/cam-page.mjs`, `src/templates/zh-tw-pages.mjs`, `src/client/map-app.js`):
+  - 3개 언어 플레이어 하단 표준 출처 바(`출처: Busan Haeundae Live 공식 YouTube 라이브 · 원문 보기 ↗` / EN·ZH-TW 대응) 및 클릭 지연 로드 유지
+  - 번체(`/zh-tw/cam/haeundae-beach/`) 페이지에 `live_stream?channel=` 우선 임베드, `📺 即時影像` / `🌊 即時天氣` 자동 배지 전환, Soft-Fail 시 `今日穿搭建議` + YouTube 바로가기 버튼 폴백 적용
+
+---
+
 ## [v0.7.8] - 2026-12-26 (Google Search Console `VideoObject` `thumbnailUrl` 누락 수정)
 
 ### [SEO·구조화 데이터]

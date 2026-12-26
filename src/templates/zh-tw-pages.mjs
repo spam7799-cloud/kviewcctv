@@ -26,6 +26,29 @@ function mapPrecipZh(w) {
   return '無降雨 (0 mm)';
 }
 
+function getBusanOutfitGuideZh(w) {
+  if (!w || w.feelsLikeC == null) {
+    return '海邊風勢多變，建議採洋蔥式穿搭並攜帶防風外套';
+  }
+  const fl = Number(w.feelsLikeC);
+  const wind = Number(w.windMs || 0);
+  let base;
+  if (fl <= 0) {
+    base = '長版羽絨衣、發熱衣、圍巾與毛帽（海邊體感極寒，務必加強防風保暖）';
+  } else if (fl <= 5) {
+    base = '厚羽絨衣或防風大衣搭配毛衣與圍巾（早晚及海邊體感偏冷）';
+  } else if (fl <= 11) {
+    base = '防風外套或風衣內搭針織衫（海風偏涼，建議洋蔥式穿搭）';
+  } else if (fl <= 18) {
+    base = '薄長袖搭輕便防風外套，早晚微涼可隨時穿脫';
+  } else if (fl <= 24) {
+    base = '短袖或薄長袖為主，海邊散步備一件薄外套防風即可';
+  } else {
+    base = '透氣短袖、太陽眼鏡與防曬用品（海邊紫外線較強，注意補水）';
+  }
+  return wind >= 7 ? `${base} · 目前陣風偏強，優先選擇防風材質` : base;
+}
+
 export function renderZhTwCamPage({
   cam,
   weather,
@@ -55,10 +78,11 @@ export function renderZhTwCamPage({
   const windStr = weather ? `${weather.windMs} m/s` : '-';
   const condStr = mapConditionZh(weather);
   const precipStr = mapPrecipZh(weather);
+  const outfitZh = getBusanOutfitGuideZh(weather);
   const cloudPct = weather?.astro?.tonightCloudPct ?? '-';
 
-  const title = `${spot.titleZh} 即時天氣・風速・旅遊攻略 | Kviewmap`;
-  const description = `${spot.titleZh}目前氣溫 ${tempStr}、體感 ${feelsStr}、風速 ${windStr}（${condStr}）。查看韓國氣象廳即時天氣、交通方式與台灣旅客必看旅遊重點。`;
+  const title = `${spot.titleZh} 釜山天氣・釜山穿搭・體感溫度即時查詢 | Kviewmap`;
+  const description = `${spot.titleZh}即時釜山天氣：目前氣溫 ${tempStr}、體感溫度 ${feelsStr}、風速 ${windStr}（${condStr}）。今日釜山穿搭建議：${outfitZh}。查看韓國氣象廳實況與交通重點。`;
 
   const otherBusanHtml = busanCameras
     .filter((c) => c.slug !== cam.slug && ZH_TW_BUSAN_SPOTS[c.slug])
@@ -100,17 +124,26 @@ export function renderZhTwCamPage({
 
   const hasLiveYoutube =
     cam.displayKind === 'live_embed' && Boolean(cam.embedId || cam.embedChannelId);
+  const isLiveFallback =
+    cam.sourceKind === 'live_embed' && cam.displayKind !== 'live_embed';
   const ytWatchUrl =
+    (cam.officialUrl && /youtube\.com/i.test(cam.officialUrl) ? cam.officialUrl : '') ||
     cam.liveUrl ||
     (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '') ||
     (cam.embedChannelId ? `https://www.youtube.com/channel/${cam.embedChannelId}/live` : '');
-  const ytEmbedSrc = cam.embedId
-    ? `https://www.youtube.com/embed/${encodeURIComponent(cam.embedId)}?rel=0&modestbranding=1`
-    : cam.embedChannelId
-      ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
-          cam.embedChannelId
-        )}&rel=0&modestbranding=1`
+  const ytEmbedSrc = cam.embedChannelId
+    ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
+        cam.embedChannelId
+      )}&rel=0&modestbranding=1`
+    : cam.embedId
+      ? `https://www.youtube.com/embed/${encodeURIComponent(cam.embedId)}?rel=0&modestbranding=1`
       : '';
+  const attrRaw = String(cam.sourceAttribution || '');
+  const zhProviderLabel = /Busan Haeundae Live/i.test(attrRaw)
+    ? 'Busan Haeundae Live 官方 YouTube 直播'
+    : /국립부경대/.test(attrRaw)
+      ? '國立釜慶大學 官方 YouTube 直播（廣安大橋即時影像）'
+      : '官方 YouTube 直播';
   const livePlayerHtml = hasLiveYoutube
     ? `
         <section style="margin-top:16px;" aria-label="官方 24 小時即時影像">
@@ -119,19 +152,29 @@ export function renderZhTwCamPage({
               src="${escapeHtml(ytEmbedSrc)}"
               title="${escapeHtml(spot.titleZh)} 官方即時影像"
               loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
               style="width:100%;height:100%;border:0;"
             ></iframe>
           </div>
           <div class="player-attribution-bar" style="margin-top:8px;">
-            <span>來源：國立釜慶大學官方 YouTube 24H 直播（廣安大橋即時影像）</span>
+            <span>來源：${escapeHtml(zhProviderLabel)}</span>
             <a href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
-              若無法播放，前往官方 YouTube 觀看 &nearr;
+              前往原始來源 &nearr;
             </a>
           </div>
         </section>`
-    : '';
+    : isLiveFallback && ytWatchUrl
+      ? `
+        <section style="margin-top:16px;" aria-label="直播暫時離線提示">
+          <div class="live-fallback-banner" style="max-width:none;background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.35);color:#0f172a;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span>目前直播暫時離線或受限（依頻道狀態自動切換），以下提供韓國氣象廳即時天氣與今日穿搭建議。</span>
+            <a class="btn btn-outline" href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+              前往 YouTube 觀看即時影像 &nearr;
+            </a>
+          </div>
+        </section>`
+      : '';
 
   const bodyHtml = `
   <main class="container">
@@ -148,8 +191,8 @@ export function renderZhTwCamPage({
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
           ${
             hasLiveYoutube
-              ? '<span class="badge badge--live">📺 官方 24H 即時影像</span>'
-              : '<span class="badge badge--spot">🌊 釜山即時天氣觀測點</span>'
+              ? '<span class="badge badge--live">📺 即時影像</span>'
+              : '<span class="badge badge--spot">🌊 即時天氣</span>'
           }
           <span class="badge badge--cat">${escapeHtml(spot.subRegionZh)}</span>
           <span class="badge badge--cat">☁️ 夜間雲量 ${escapeHtml(String(cloudPct))}%</span>
@@ -172,6 +215,12 @@ export function renderZhTwCamPage({
             <div class="weather-stat"><span class="label">降雨狀況</span><span class="value">${escapeHtml(precipStr)}</span></div>
           </div>
           <div class="season-badge" style="margin-top:12px;">
+            <div class="season-badge-top">
+              <span class="season-pill-tag">🧥 今日穿搭建議</span>
+              <span>${escapeHtml(outfitZh)}</span>
+            </div>
+          </div>
+          <div class="season-badge" style="margin-top:8px;">
             <div class="season-badge-top">
               <span class="season-pill-tag">🗓️ 推薦季節</span>
               <span>${escapeHtml(spot.bestSeasonZh)}</span>
@@ -295,9 +344,15 @@ export function renderZhTwBusanGuidePage({
   ];
 
   const dateModified = String(updatedIso).slice(0, 10);
-  const title = `${g.titleZh} | Kviewmap`;
-
   const bySlug = new Map(busanCameras.map((c) => [c.slug, c]));
+  const refCam = bySlug.get('haeundae-beach') || busanCameras[0] || null;
+  const refWx = refCam ? weatherById[refCam.id] : null;
+  const refFeelsStr = refWx && refWx.feelsLikeC != null ? `${refWx.feelsLikeC}°C` : '-';
+  const refOutfitZh = getBusanOutfitGuideZh(refWx);
+
+  const title = `${g.titleZh}（釜山天氣・釜山穿搭・體感溫度） | Kviewmap`;
+  const guideDescription = `最新釜山天氣與釜山穿搭實況攻略：海雲台目前體感溫度 ${refFeelsStr}，今日穿搭建議：${refOutfitZh}。一次查詢釜山七大景點即時風速與旅遊重點。`;
+
   const spotCardsHtml = ZH_TW_BUSAN_SLUGS.map((slug) => {
     const cam = bySlug.get(slug);
     const sp = ZH_TW_BUSAN_SPOTS[slug];
@@ -323,7 +378,7 @@ export function renderZhTwBusanGuidePage({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: g.titleZh,
-    description: g.descZh,
+    description: guideDescription,
     inLanguage: 'zh-Hant-TW',
     datePublished: '2026-12-25',
     dateModified,
@@ -347,6 +402,12 @@ export function renderZhTwBusanGuidePage({
           <span>更新日期 ${escapeHtml(dateModified)}</span>
         </div>
         <h1 class="guide-h1">${escapeHtml(g.titleZh)}</h1>
+        <div class="season-badge" style="margin:14px 0 18px;">
+          <div class="season-badge-top">
+            <span class="season-pill-tag">🧥 今日穿搭建議（海雲台體感 ${escapeHtml(refFeelsStr)}）</span>
+            <span>${escapeHtml(refOutfitZh)}</span>
+          </div>
+        </div>
         <div class="guide-prose">
           ${g.bodyHtml}
         </div>
@@ -372,7 +433,7 @@ export function renderZhTwBusanGuidePage({
   return renderLayout({
     lang: 'zh-tw',
     title,
-    description: g.descZh,
+    description: guideDescription,
     canonicalUrl: zhUrl,
     alternates,
     jsonLd,

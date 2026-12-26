@@ -1027,52 +1027,56 @@
     }
 
     const attrText = String(cam.sourceAttribution || '');
+    const isYtSource = /YouTube/i.test(attrText) || kind === 'live_embed';
     const providerKo = String(cam.sourceAttribution || '공식 기관')
       .replace(/\s*\(.+?\)\s*/g, '')
       .split('·')[0]
-      .trim();
-    const providerEn = attrText.includes('국립부경대')
-      ? 'Pukyong National University'
-      : attrText.includes('부산시설공단')
-        ? 'Busan Infrastructure Corp (BISCO)'
-        : attrText.includes('국립공원공단')
-          ? 'KNPS'
-          : attrText.includes('한라산')
-            ? 'Hallasan National Park'
-            : attrText.includes('용평')
-              ? 'Mona Yongpyong'
-              : attrText.includes('알펜시아')
-                ? 'Alpensia'
-                : attrText.includes('고성')
-                  ? 'Goseong County'
-                  : attrText.includes('미시령')
-                    ? 'Misiryeong Tunnel'
-                    : 'Official Provider';
-    const providerZh = attrText.includes('국립부경대')
-      ? '國立釜慶大學'
-      : attrText.includes('부산시설공단')
-        ? '釜山設施公團'
-        : providerEn;
+      .replace(/\s*공식\s*YouTube\s*라이브\s*/gi, '')
+      .replace(/\s*공식\s*라이브\s*/gi, '')
+      .trim() || '공식 기관';
+    const providerEn = /Busan Haeundae Live/i.test(attrText)
+      ? 'Busan Haeundae Live'
+      : attrText.includes('국립부경대')
+        ? 'Pukyong National University'
+        : attrText.includes('부산시설공단')
+          ? 'Busan Infrastructure Corp (BISCO)'
+          : attrText.includes('국립공원공단')
+            ? 'KNPS'
+            : attrText.includes('한라산')
+              ? 'Hallasan National Park'
+              : attrText.includes('용평')
+                ? 'Mona Yongpyong'
+                : attrText.includes('알펜시아')
+                  ? 'Alpensia'
+                  : attrText.includes('고성')
+                    ? 'Goseong County'
+                    : attrText.includes('미시령')
+                      ? 'Misiryeong Tunnel'
+                      : 'Official Provider';
+    const providerZh = /Busan Haeundae Live/i.test(attrText)
+      ? 'Busan Haeundae Live'
+      : attrText.includes('국립부경대')
+        ? '國立釜慶大學'
+        : attrText.includes('부산시설공단')
+          ? '釜山設施公團'
+          : providerEn;
     const srcUrl =
+      (cam.officialUrl && /youtube\.com/i.test(cam.officialUrl) ? cam.officialUrl : '') ||
       cam.liveUrl ||
       cam.officialUrl ||
       (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
     bar.innerHTML = `
       <span>${
         isZh
-          ? `來源：${escapeHtml(providerZh)} 官方直播`
+          ? `來源：${escapeHtml(providerZh)} ${isYtSource ? '官方 YouTube 直播' : '官方直播'}`
           : isEn
-            ? `Source: ${escapeHtml(providerEn)} Official Live`
-            : `출처: ${escapeHtml(providerKo)} 공식 라이브`
+            ? `Source: ${escapeHtml(providerEn)} ${isYtSource ? 'Official YouTube Live' : 'Official Live'}`
+            : `출처: ${escapeHtml(providerKo)} ${isYtSource ? '공식 YouTube 라이브' : '공식 라이브'}`
       }</span>
       ${
         srcUrl
           ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${
-              isZh
-                ? '無法播放？前往官方 YouTube 觀看'
-                : isEn
-                  ? 'Watch on Official YouTube'
-                  : '영상이 안 나오면 공식 유튜브에서 바로 보기'
+              isZh ? '前往原始來源' : isEn ? 'Watch on Source' : '원문 보기'
             } &nearr;</a>`
           : ''
       }

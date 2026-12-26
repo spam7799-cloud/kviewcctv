@@ -422,24 +422,35 @@ export function renderCamPage({
       }</div>`
     : '';
 
-  // 모든 영상 소스(ITS 69대 + YouTube 4곳 + 공식 웹캠) 아래 표준 출처 바 일괄 생성
-  const providerNameKo = String(cam.sourceAttribution || '공식 기관')
+  // 모든 영상 소스(ITS 69대 + YouTube 라이브 + 공식 웹캠) 아래 표준 출처 바 일괄 생성
+  const rawProviderKo = String(cam.sourceAttribution || '공식 기관')
     .replace(/\s*\(.+?\)\s*/g, '')
     .split('·')[0]
     .trim();
+  const isYtAttr = /YouTube/i.test(rawProviderKo) || displayKind === 'live_embed';
+  const cleanProviderKo = rawProviderKo
+    .replace(/\s*공식\s*YouTube\s*라이브\s*/gi, '')
+    .replace(/\s*공식\s*라이브\s*/gi, '')
+    .trim() || '공식 기관';
   const providerNameEn =
     displayKind === 'its'
       ? 'MOLIT ITS'
-      : String(sourceAttributionLabel || 'Official Provider')
-          .replace(/Official Live|Official Webcam|Official/gi, '')
-          .split('·')[0]
-          .trim() || 'Official Provider';
+      : /Busan Haeundae Live/i.test(rawProviderKo)
+        ? 'Busan Haeundae Live'
+        : /국립부경대/.test(rawProviderKo)
+          ? 'Pukyong National University'
+          : String(sourceAttributionLabel || 'Official Provider')
+              .replace(/Official YouTube Live|Official Live|Official Webcam|Official/gi, '')
+              .split('·')[0]
+              .trim() || 'Official Provider';
   const sourceLinkUrl =
     displayKind === 'its'
       ? ''
-      : cam.liveUrl ||
-        cam.officialUrl ||
-        (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
+      : cam.officialUrl && /youtube\.com/i.test(cam.officialUrl)
+        ? cam.officialUrl
+        : cam.liveUrl ||
+          cam.officialUrl ||
+          (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
 
   const attributionBarHtml = isStargazingOnly
     ? ''
@@ -450,8 +461,8 @@ export function renderCamPage({
       : `<div class="player-attribution-bar">
           <span>${
             isEn
-              ? `Source: ${escapeHtml(providerNameEn)} Official Live`
-              : `출처: ${escapeHtml(providerNameKo)} 공식 라이브`
+              ? `Source: ${escapeHtml(providerNameEn)} ${isYtAttr ? 'Official YouTube Live' : 'Official Live'}`
+              : `출처: ${escapeHtml(cleanProviderKo)} ${isYtAttr ? '공식 YouTube 라이브' : '공식 라이브'}`
           }</span>
           ${
             sourceLinkUrl
@@ -479,7 +490,21 @@ export function renderCamPage({
               ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination. Check nearby LIVE CAM cards below.`
               : `기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 영상은 아래 주변 LIVE 영상 카드에서 확인하세요.`
           }</p>
-          ${cam.officialUrl && !isLiveFallback ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(cam.officialUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'} &nearr;</a>` : ''}
+          ${
+            (cam.officialUrl || cam.liveUrl) && isLiveFallback
+              ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
+                  cam.officialUrl || cam.liveUrl
+                )}" target="_blank" rel="noopener noreferrer">${
+                  isEn ? 'Watch Live Video on YouTube' : 'YouTube에서 실시간 영상 보기'
+                } &nearr;</a>`
+              : cam.officialUrl && !isLiveFallback
+                ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
+                    cam.officialUrl
+                  )}" target="_blank" rel="noopener noreferrer">${
+                    isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'
+                  } &nearr;</a>`
+                : ''
+          }
         </div>
       </div>`
     : isOfficialLink
