@@ -341,6 +341,20 @@ export function renderMapPage({
           <span>${isEn ? 'Home' : '홈'}</span>
         </button>
 
+        <div class="glass-pill region-jump-group" role="group" aria-label="${
+          isEn ? 'Quick region jump' : '지역 바로가기'
+        }">
+          <button type="button" class="chip region-jump-chip is-active" data-region-jump="all">${
+            isEn ? 'All Korea' : '전국'
+          }</button>
+          <button type="button" class="chip region-jump-chip" data-region-jump="gangwon">${
+            isEn ? 'Gangwon' : '강원'
+          }</button>
+          <button type="button" class="chip region-jump-chip" data-region-jump="busan">${
+            isEn ? 'Busan' : '부산'
+          }</button>
+        </div>
+
         ${regionSelectorHtml}
 
         <div class="glass-pill cat-pill-group" role="group" aria-label="${

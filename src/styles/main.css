@@ -774,6 +774,33 @@ a:hover {
   gap: 2px;
 }
 
+.region-jump-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  gap: 3px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.region-jump-group::-webkit-scrollbar {
+  display: none;
+}
+
+.region-jump-chip {
+  font-weight: 700;
+  color: #334155;
+  padding: 6px 12px;
+}
+
+.chip.region-jump-chip.is-active {
+  background: #0ea5e9;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.32);
+}
+
 .chip {
   appearance: none;
   border: 0;
@@ -961,18 +988,32 @@ a:hover {
 .pill-marker--ski { border-color: var(--ski); }
 .pill-marker--mountain { border-color: var(--mountain); }
 .pill-marker--coast { border-color: var(--coast); }
+.pill-marker--video {
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+  border-color: #0ea5e9;
+  border-style: solid;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.24);
+}
 .pill-marker--spot {
   border-style: dashed;
-  background: rgba(248, 250, 252, 0.92);
+  border-color: #94a3b8;
+  background: rgba(255, 255, 255, 0.92);
+  color: #334155;
   opacity: 0.94;
 }
 .pill-marker--live {
+  background: linear-gradient(135deg, #fff1f2, #ffffff);
   border-color: #e11d48;
   box-shadow: 0 6px 18px rgba(225, 29, 72, 0.24);
 }
 .pill-marker--link {
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
   border-color: #2563eb;
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+.pill-marker__wind {
+  font-size: 11px;
+  line-height: 1;
 }
 .pill-marker__dot--live {
   background: #e11d48 !important;

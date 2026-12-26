@@ -520,9 +520,9 @@
     });
   });
 
-  // 글래스모피즘 파스텔 / 밤하늘 별빛 클러스터 마커 (CSS 클래스 토글로 모드 전환 시 재생성 불필요)
+  // 글래스모피즘 파스텔 / 밤하늘 별빛 클러스터 마커 (줌 11+에서는 반경을 좁혀 부산 등 밀집 거점이 깔끔하게 펼쳐짐)
   const clusterGroup = L.markerClusterGroup({
-    maxClusterRadius: 48,
+    maxClusterRadius: (zoom) => (zoom >= 11 ? 24 : 46),
     showCoverageOnHover: false,
     spiderfyOnMaxZoom: true,
     chunkedLoading: true,
@@ -641,42 +641,59 @@
           : 'pill-marker--astro-fair';
     const scoreSuffix = isEn ? '' : '점';
     const astroLeadIcon =
-      kind === 'its' ? '🎥' : kind === 'live_embed' ? '📺' : kind === 'official_link' ? '🔗' : '✨';
-
-    let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot ${astroTierCls}`;
-    let leadHtml = '<span class="pill-marker__cam" aria-hidden="true">✨</span>';
-    if (cam.status === 'offline') {
-      cls = `pill-marker pill-marker--offline ${astroTierCls}`;
-      leadHtml = '<span class="pill-marker__cam" aria-hidden="true">🎥</span>';
-    } else if (kind === 'its') {
-      cls = `pill-marker pill-marker--${cam.category} ${astroTierCls}`;
-      leadHtml =
-        '<span class="pill-marker__dot" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🎥</span>';
-    } else if (kind === 'live_embed') {
-      cls = `pill-marker pill-marker--${cam.category} pill-marker--live ${astroTierCls}`;
-      leadHtml =
-        '<span class="pill-marker__dot pill-marker__dot--live" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">📺</span>';
-    } else if (kind === 'official_link') {
-      cls = `pill-marker pill-marker--${cam.category} pill-marker--link ${astroTierCls}`;
-      leadHtml =
-        '<span class="pill-marker__dot pill-marker__dot--link" aria-hidden="true"></span><span class="pill-marker__cam" aria-hidden="true">🔗</span>';
-    }
+      kind === 'its' ? '📹' : kind === 'live_embed' ? '📺' : kind === 'official_link' ? '🔗' : '✨';
 
     const catIcon = getCategoryEmoji(cam.category);
     const wxIcon = getWeatherEmoji(w);
+    const windIcon = w && Number(w.windMs) >= 6 ? '💨' : '';
     const tempVal =
       w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°` : '';
 
+    let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot ${astroTierCls}`;
+    let normalInnerHtml = `
+      <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
+      ${windIcon ? `<span class="pill-marker__wind" aria-hidden="true">${windIcon}</span>` : ''}
+      ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+    `;
+
+    if (cam.status === 'offline') {
+      cls = `pill-marker pill-marker--offline ${astroTierCls}`;
+      normalInnerHtml = `
+        <span class="pill-marker__dot" aria-hidden="true"></span>
+        <span class="pill-marker__cam" aria-hidden="true">📹</span>
+        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+      `;
+    } else if (kind === 'its') {
+      cls = `pill-marker pill-marker--video pill-marker--${cam.category} ${astroTierCls}`;
+      normalInnerHtml = `
+        <span class="pill-marker__dot" aria-hidden="true"></span>
+        <span class="pill-marker__cam" aria-hidden="true">📹</span>
+        <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
+        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+      `;
+    } else if (kind === 'live_embed') {
+      cls = `pill-marker pill-marker--video pill-marker--live pill-marker--${cam.category} ${astroTierCls}`;
+      normalInnerHtml = `
+        <span class="pill-marker__dot pill-marker__dot--live" aria-hidden="true"></span>
+        <span class="pill-marker__cam" aria-hidden="true">📹</span>
+        <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
+        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+      `;
+    } else if (kind === 'official_link') {
+      cls = `pill-marker pill-marker--video pill-marker--link pill-marker--${cam.category} ${astroTierCls}`;
+      normalInnerHtml = `
+        <span class="pill-marker__dot pill-marker__dot--link" aria-hidden="true"></span>
+        <span class="pill-marker__cam" aria-hidden="true">📹</span>
+        <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
+        ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+      `;
+    }
+
     return L.divIcon({
       className: 'pill-marker-wrap',
-      html: `<div class="${cls}" aria-label="${escapeHtml(
-        isEn ? cam.titleEn : cam.titleKo
-      )}">
+      html: `<div class="${cls}" aria-label="${escapeHtml(getLocalizedCamTitle(cam))}">
         <span class="pill-mode-normal">
-          ${leadHtml}
-          <span class="pill-marker__cat" aria-hidden="true">${catIcon}</span>
-          <span class="pill-marker__wx" aria-hidden="true">${wxIcon}</span>
-          ${tempVal ? `<span class="pill-marker__temp">${escapeHtml(tempVal)}</span>` : ''}
+          ${normalInnerHtml}
         </span>
         <span class="pill-mode-astro">
           <span aria-hidden="true">${astroLeadIcon}</span>
@@ -1753,15 +1770,28 @@
     { passive: true }
   );
 
-  // 전국 확장 콤팩트 지역 필터 (칩 또는 셀렉트)
+  // 전국 확장 콤팩트 지역 필터 + 상단 지역 퀵 점프 칩 양방향 동기화
+  const REGION_JUMP_VIEWS = {
+    all: { center: [36.25, 127.85], zoom: 7 },
+    gangwon: { center: [37.75, 128.42], zoom: 9 },
+    busan: { center: [35.15, 129.10], zoom: 11 },
+  };
+
+  function syncRegionChipStates(code) {
+    document.querySelectorAll('[data-region-chip]').forEach((el) => {
+      el.classList.toggle('is-active', el.getAttribute('data-region-chip') === code);
+    });
+    document.querySelectorAll('[data-region-jump]').forEach((el) => {
+      el.classList.toggle('is-active', el.getAttribute('data-region-jump') === code);
+    });
+    if (regionSelect && regionSelect.value !== code) {
+      regionSelect.value = code;
+    }
+  }
+
   function applyRegionFilter(code, { immediate = false } = {}) {
     activeRegion = code || 'all';
-    document.querySelectorAll('[data-region-chip]').forEach((el) => {
-      el.classList.toggle('is-active', el.getAttribute('data-region-chip') === activeRegion);
-    });
-    if (regionSelect && regionSelect.value !== activeRegion) {
-      regionSelect.value = activeRegion;
-    }
+    syncRegionChipStates(activeRegion);
     // 강원·부산 외 전국 별보기 성지 선택 시 카툰 모드라면 별보기 밤하늘 모드로 자동 전환
     const shouldSwitchToAstro =
       activeRegion !== 'all' &&
@@ -1775,12 +1805,15 @@
       if (shouldSwitchToAstro) {
         applyBaseLayerSwitch('stargazing');
       }
+      const jumpTarget = REGION_JUMP_VIEWS[activeRegion];
       const meta = (config.regions || []).find((r) => r.code === activeRegion);
-      if (meta && Array.isArray(meta.center)) {
+      const targetCenter = jumpTarget?.center || meta?.center;
+      const targetZoom = jumpTarget?.zoom || meta?.zoom || 9;
+      if (Array.isArray(targetCenter)) {
         if (immediate) {
-          map.setView(meta.center, meta.zoom || 11, { animate: false });
+          map.setView(targetCenter, targetZoom, { animate: false });
         } else {
-          map.flyTo(meta.center, meta.zoom || 9, { duration: 0.65 });
+          map.flyTo(targetCenter, targetZoom, { duration: 0.65 });
         }
       }
       renderBortleOverlays();
@@ -1824,6 +1857,10 @@
         const key = el.getAttribute('data-region-chip');
         if (key && regionLabels[key]) el.textContent = regionLabels[key];
       });
+      document.querySelectorAll('[data-region-jump]').forEach((el) => {
+        const key = el.getAttribute('data-region-jump');
+        if (key && regionLabels[key]) el.textContent = regionLabels[key];
+      });
       if (regionSelect) {
         Array.from(regionSelect.options).forEach((opt) => {
           if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
@@ -1858,6 +1895,10 @@
         const key = el.getAttribute('data-region-chip');
         if (key && regionLabels[key]) el.textContent = regionLabels[key];
       });
+      document.querySelectorAll('[data-region-jump]').forEach((el) => {
+        const key = el.getAttribute('data-region-jump');
+        if (key && regionLabels[key]) el.textContent = regionLabels[key];
+      });
       if (regionSelect) {
         Array.from(regionSelect.options).forEach((opt) => {
           if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
@@ -1869,6 +1910,12 @@
   document.querySelectorAll('[data-region-chip]').forEach((btn) => {
     btn.addEventListener('click', () => {
       applyRegionFilter(btn.getAttribute('data-region-chip'));
+    });
+  });
+
+  document.querySelectorAll('[data-region-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyRegionFilter(btn.getAttribute('data-region-jump'));
     });
   });
 
@@ -2022,19 +2069,13 @@
         enterMapView();
         if (regionParam === 'busan') {
           activeRegion = 'busan';
-          document.querySelectorAll('[data-region-chip]').forEach((el) => {
-            el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'busan');
-          });
-          if (regionSelect) regionSelect.value = 'busan';
+          syncRegionChipStates('busan');
           renderBortleOverlays();
           renderMarkers();
           map.flyTo([35.15, 129.10], 11, { duration: 0.65 });
         } else if (regionParam === 'gangwon') {
           activeRegion = 'gangwon';
-          document.querySelectorAll('[data-region-chip]').forEach((el) => {
-            el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'gangwon');
-          });
-          if (regionSelect) regionSelect.value = 'gangwon';
+          syncRegionChipStates('gangwon');
           renderBortleOverlays();
           renderMarkers();
           map.flyTo([37.75, 128.42], 9, { duration: 0.65 });
