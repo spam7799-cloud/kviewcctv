@@ -1,14 +1,16 @@
 :root {
-  --bg: #f5f7fa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.84);
-  --glass-bg-strong: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --text: #111827;
+  --surface-soft: #e0f2fe;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(56, 189, 248, 0.25);
+  --text: #0f172a;
   --text-muted: #64748b;
   --border: rgba(15, 23, 42, 0.09);
-  --accent: #0071e3;
-  --accent-dark: #005bb5;
+  --accent: #0ea5e9;
+  --accent-secondary: #38bdf8;
+  --accent-dark: #0284c7;
   --road: #f59e0b;
   --ski: #0ea5e9;
   --mountain: #10b981;
@@ -37,8 +39,8 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'SF Pro Text', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.55;
@@ -93,6 +95,19 @@ a:hover {
   opacity: 0.85;
 }
 
+.brand-logo-img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-logo-img--sm {
+  width: 24px;
+  height: 24px;
+}
+
 .brand-mark {
   display: inline-flex;
   align-items: center;
@@ -100,11 +115,12 @@ a:hover {
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #38bdf8, #0071e3);
-  color: #fff;
+  background: var(--surface-soft);
+  border: 1px solid var(--accent-secondary);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.16);
 }
 
 .header-meta {
@@ -324,9 +340,9 @@ a:hover {
   justify-content: center;
   padding: 24px 20px 32px;
   background:
-    radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.52), transparent 55%),
-    radial-gradient(circle at 82% 78%, rgba(224, 242, 254, 0.6), transparent 52%),
-    rgba(248, 250, 252, 0.88);
+    radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.78), transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.18), transparent 52%),
+    rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   overflow-y: auto;
@@ -443,20 +459,20 @@ a:hover {
   gap: 10px;
   padding: 15px 34px;
   border-radius: 999px;
-  background: #111827;
+  background: var(--accent);
   color: #fff;
   font-size: 1.04rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   cursor: pointer;
-  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.22);
+  box-shadow: 0 14px 32px rgba(14, 165, 233, 0.28);
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .hero-cta:hover {
-  background: #0071e3;
+  background: var(--accent-dark);
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(0, 113, 227, 0.3);
+  box-shadow: 0 18px 36px rgba(14, 165, 233, 0.36);
 }
 
 .hero-cta:active {
