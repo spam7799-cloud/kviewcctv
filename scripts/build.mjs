@@ -301,6 +301,10 @@ async function main() {
     path.join(SRC_DIR, 'assets', 'kviewmap-logo-light.svg'),
     path.join(DIST_DIR, 'assets', 'kviewmap-logo-light.svg')
   );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'kviewmap-video-thumb.png'),
+    path.join(DIST_DIR, 'assets', 'kviewmap-video-thumb.png')
+  );
   await fs.writeFile(
     path.join(DIST_DIR, 'data', 'cameras.json'),
     `${JSON.stringify(enrichedCameras, null, 2)}\n`,

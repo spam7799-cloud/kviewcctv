@@ -4,6 +4,16 @@
 
 ---
 
+## [v0.7.8] - 2026-12-26 (Google Search Console `VideoObject` `thumbnailUrl` 누락 수정)
+
+### [SEO·구조화 데이터]
+- **`VideoObject` JSON-LD 필수 입력란 `thumbnailUrl` 및 `uploadDate` 보강** (`src/templates/cam-page.mjs`, `scripts/build.mjs`, `src/assets/kviewmap-video-thumb.png`):
+  - 1200×675(16:9) 브랜드 대표 PNG 썸네일(`kviewmap-video-thumb.png`) 추가 및 `dist/assets/` 배포 연결
+  - YouTube 라이브 거점에는 `https://i.ytimg.com/vi/{embedId}/hqdefault.jpg` 우선 썸네일, ITS 도로 CCTV 거점에는 대표 PNG 썸네일을 `thumbnailUrl`로 일괄 출력
+  - 인라인 영상이 없는 외부 웹캠 링크 전용(`official_link`)은 `VideoObject` 대상에서 제외해 추가 경고 예방 (전체 115개 `VideoObject` 누락 0건 검증)
+
+---
+
 ## [v0.7.7] - 2026-12-26 (상단 원클릭 지역 퀵 점프 칩 및 영상/기상 마커 시각 구분 개선)
 
 ### [디자인·UX]
