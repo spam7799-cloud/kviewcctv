@@ -4,6 +4,20 @@
 
 ---
 
+## [v0.8.2] - 2026-12-27 (정적 자산 캐시 버스팅 도입, 기상청 `-999°C` 결측값 차단, 지도 모드·모바일 UI 통합 수정)
+
+### [버그 수정·안정성]
+- **CSS/JS 24시간 브라우저 캐시 버스팅(`?v={ASSET_VERSION}`)** (`src/templates/layout.mjs`, `src/templates/map-page.mjs`, `src/templates/cam-page.mjs`):
+  - 빌드마다 고유 버전 쿼리를 `/assets/main.css`, `/assets/map-app.js`, `/assets/cam-player.js`에 자동 부착해 배포 즉시 모든 브라우저가 최신 코드를 로드하도록 수정 (상단 `부산` 등 지역 칩 클릭 먹통 및 아코디언 `모두 펼치기` 미작동 근본 원인 해결)
+- **기상청 센서 결측값(`-999°C`) 원천 차단** (`scripts/fetch-weather.mjs`, `src/templates/map-page.mjs`, `src/client/map-app.js`):
+  - KMA 관측 기온이 `-50°C ~ 60°C` 범위를 벗어나면 즉시 Open-Meteo 실황으로 자동 폴백하도록 수정해 `전국 평균 기온 -20.1°C` 및 `-999°` 마커 오류 완전 해결
+- **지도 모드 전환 빈 화면·강제 밤하늘 전환 버그 수정** (`src/client/map-app.js`):
+  - 지역 선택 시 현재 지도 모드 유지, `clearAllBaseLayers()`로 카툰↔별보기↔실제 지도 전환 시 잔여 오버레이/빈 화면 방지, `hashchange`(`/#map`) 진입 지원, 좌하단 `지역 이동` 팝오버에 부산·제주·서울 추가
+- **모바일 UI 겹침·줄바꿈 및 번체 푸터 현지화** (`src/styles/main.css`, `src/templates/layout.mjs`):
+  - 모바일 하단 버튼 `white-space: nowrap`·모드 바 간격 분리, 히어로 제목 `word-break: keep-all`, 번체 푸터(`關於我們 / 隱私權政策 / 服務條款`) 현지화
+
+---
+
 ## [v0.8.1] - 2026-12-27 (지도 상단 5개 지역 이동 버튼 확장 및 모바일 상·하단 바 겹침 수정)
 
 ### [디자인·UX]

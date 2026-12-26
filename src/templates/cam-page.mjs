@@ -5,7 +5,7 @@
  * - streamType: "stargazing_only" (CCTV 없는 별보기 전용 명소) 안전 지원
  */
 
-import { escapeHtml, renderLayout } from './layout.mjs';
+import { ASSET_VERSION, escapeHtml, renderLayout } from './layout.mjs';
 import { getRecommendedGuideForCam } from './guide-page.mjs';
 import { buildFallbackAstro } from '../../scripts/lib/astro.mjs';
 import { SPOT_LOCAL_TIPS } from '../data/spot-local-tips.mjs';
@@ -923,6 +923,6 @@ export function renderCamPage({
     extraLangLinks: hasZhTw ? [{ label: '繁體中文', href: `/zh-tw/cam/${cam.slug}/` }] : [],
     adsenseClientId,
     bodyHtml,
-    extraScripts: '<script src="/assets/cam-player.js" defer></script>',
+    extraScripts: `<script src="/assets/cam-player.js?v=${ASSET_VERSION}" defer></script>`,
   });
 }

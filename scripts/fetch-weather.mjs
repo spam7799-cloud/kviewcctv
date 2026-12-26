@@ -228,11 +228,17 @@ async function requestKmaUltraSrtNcst(nx, ny, offsetMinutes) {
   }
 
   const values = Object.fromEntries(items.map((it) => [it.category, it.obsrValue]));
-  const tempC = parseKmaNumeric(values.T1H, 0);
-  const windMs = Math.max(0, parseKmaNumeric(values.WSD, 0));
-  const precipMm = Math.max(0, parseKmaNumeric(values.RN1, 0));
+  const tempC = parseKmaNumeric(values.T1H, Number.NaN);
+  if (!Number.isFinite(tempC) || tempC <= -50 || tempC >= 60) {
+    throw new Error(`KMA sentinel/out-of-range tempC: ${values.T1H}`);
+  }
+  const rawWind = parseKmaNumeric(values.WSD, 0);
+  const windMs = rawWind >= 0 && rawWind < 100 ? rawWind : 0;
+  const rawPrecip = parseKmaNumeric(values.RN1, 0);
+  const precipMm = rawPrecip >= 0 && rawPrecip < 500 ? rawPrecip : 0;
+  const rawReh = values.REH !== undefined ? parseKmaNumeric(values.REH, Number.NaN) : Number.NaN;
   const humidityPct =
-    values.REH !== undefined ? Math.round(parseKmaNumeric(values.REH, 0)) : null;
+    Number.isFinite(rawReh) && rawReh >= 0 && rawReh <= 100 ? Math.round(rawReh) : null;
   const pty = mapKmaPty(parseKmaNumeric(values.PTY, 0));
 
   return {

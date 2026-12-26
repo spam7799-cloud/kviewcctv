@@ -3,7 +3,7 @@
  * 애플(Apple) 스타일 미니멀 시작화면 + 플로팅 글래스 지도 UI (KO / EN)
  */
 
-import { CONTACT_EMAIL, escapeHtml, renderLayout } from './layout.mjs';
+import { ASSET_VERSION, CONTACT_EMAIL, escapeHtml, renderLayout } from './layout.mjs';
 import { getRegionMeta, normalizeRegionCode } from '../../scripts/lib/regions.mjs';
 
 function getWeatherEmoji(w) {
@@ -56,12 +56,16 @@ export function renderMapPage({
   const spotOnlyCount = weatherSpotCount;
   const totalCount = cameras.length;
 
-  // 시작화면 요약 지표 계산
+  // 시작화면 요약 지표 계산 (기상청 센서 결측값 -999 등 이상치 제외)
   const weatherList = cameras.map((c) => weatherById[c.id]).filter(Boolean);
+  const validTempList = weatherList.filter((w) => {
+    const t = Number(w.tempC);
+    return Number.isFinite(t) && t > -50 && t < 60;
+  });
   const avgTemp =
-    weatherList.length > 0
+    validTempList.length > 0
       ? `${(
-          weatherList.reduce((acc, w) => acc + Number(w.tempC || 0), 0) / weatherList.length
+          validTempList.reduce((acc, w) => acc + Number(w.tempC), 0) / validTempList.length
         ).toFixed(1)}°C`
       : '-';
   const precipRegionCount = weatherList.filter(
@@ -186,7 +190,7 @@ export function renderMapPage({
   <script>window.__APP_CONFIG__ = ${JSON.stringify(appConfig).replace(/</g, '\\u003c')};</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-  <script src="/assets/map-app.js" defer></script>`;
+  <script src="/assets/map-app.js?v=${ASSET_VERSION}" defer></script>`;
 
   const FEATURED_GUIDES = [
     {
@@ -576,10 +580,13 @@ export function renderMapPage({
             <span>${isEn ? 'Regions' : '지역 이동'}</span>
           </button>
           <div id="jump-popover" class="tool-popover" role="menu">
+            <button type="button" class="popover-item" data-quick-jump="busan">🌊 ${isEn ? 'Busan Coast' : '부산 · 해운대/광안리'}</button>
+            <button type="button" class="popover-item" data-quick-jump="jeju">🍊 ${isEn ? 'Jeju / Hallasan' : '제주 · 한라산'}</button>
+            <button type="button" class="popover-item" data-quick-jump="seoul">🏙️ ${isEn ? 'Seoul Landmarks' : '서울 · 남산/한강'}</button>
             <button type="button" class="popover-item" data-quick-jump="daegwallyeong">🏔️ ${isEn ? 'Daegwallyeong' : '대관령'}</button>
             <button type="button" class="popover-item" data-quick-jump="misiryeong">🛣️ ${isEn ? 'Misiryeong / Sokcho' : '미시령 · 속초'}</button>
             <button type="button" class="popover-item" data-quick-jump="pyeongchang">🎿 ${isEn ? 'Pyeongchang / Ski' : '평창 · 스키장'}</button>
-            <button type="button" class="popover-item" data-quick-jump="gangneung">🌊 ${isEn ? 'Gangneung / Coast' : '강릉 · 동해'}</button>
+            <button type="button" class="popover-item" data-quick-jump="gangneung">🏖️ ${isEn ? 'Gangneung / Coast' : '강릉 · 동해'}</button>
           </div>
         </div>
 

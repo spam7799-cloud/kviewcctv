@@ -4,6 +4,9 @@
  */
 
 export const CONTACT_EMAIL = 'contact@kviewmap.com';
+export const ASSET_VERSION =
+  process.env.BUILD_ASSET_VERSION ||
+  new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 12);
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -101,7 +104,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="/assets/main.css" />
+  <link rel="stylesheet" href="/assets/main.css?v=${ASSET_VERSION}" />
   ${extraHead}
   ${adsenseScript}
   ${jsonLdScript}
@@ -146,9 +149,9 @@ export function renderLayout({
       </div>
       <nav class="footer-links" aria-label="${isZhTw ? '網站資訊' : isEn ? 'Site information' : '사이트 안내'}">
         <a href="${isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/guide/' : '/guide/'}">${isZhTw ? '釜山攻略' : isEn ? 'Guides' : '가이드'}</a>
-        <a href="${isZhTw ? '/en/about/' : isEn ? '/en/about/' : '/about/'}">${isZhTw ? 'About' : isEn ? 'About & Sources' : '서비스 소개'}</a>
-        <a href="${isZhTw ? '/en/privacy/' : isEn ? '/en/privacy/' : '/privacy/'}">${isZhTw ? 'Privacy' : isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
-        <a href="${isZhTw ? '/en/terms/' : isEn ? '/en/terms/' : '/terms/'}">${isZhTw ? 'Terms' : isEn ? 'Terms of Service' : '이용약관'}</a>
+        <a href="${isZhTw ? '/en/about/' : isEn ? '/en/about/' : '/about/'}">${isZhTw ? '關於我們' : isEn ? 'About & Sources' : '서비스 소개'}</a>
+        <a href="${isZhTw ? '/en/privacy/' : isEn ? '/en/privacy/' : '/privacy/'}">${isZhTw ? '隱私權政策' : isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
+        <a href="${isZhTw ? '/en/terms/' : isEn ? '/en/terms/' : '/terms/'}">${isZhTw ? '服務條款' : isEn ? 'Terms of Service' : '이용약관'}</a>
         <a href="mailto:${CONTACT_EMAIL}">${
           isZhTw
             ? `聯絡我們：${CONTACT_EMAIL}`

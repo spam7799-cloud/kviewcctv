@@ -166,6 +166,9 @@
       };
 
   const QUICK_JUMPS = {
+    busan: { lat: 35.15, lng: 129.1, zoom: 11, region: 'busan' },
+    jeju: { lat: 33.38, lng: 126.55, zoom: 10, region: 'jeju' },
+    seoul: { lat: 37.56, lng: 126.99, zoom: 11, region: 'seoul' },
     daegwallyeong: { lat: 37.684, lng: 128.738, zoom: 12 },
     misiryeong: { lat: 38.185, lng: 128.495, zoom: 11 },
     pyeongchang: { lat: 37.61, lng: 128.56, zoom: 11 },
@@ -456,11 +459,20 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
   }
 
+  function clearAllBaseLayers() {
+    [cartoonOverlay, cartoonNightOverlay, ...Object.values(tileLayers)].forEach((layer) => {
+      if (layer && map.hasLayer(layer)) {
+        map.removeLayer(layer);
+      }
+    });
+    activeBaseLayer = null;
+  }
+
   function applyBaseLayerSwitch(key) {
     if (key === 'cartoon' || key === 'stargazing') {
       const targetOverlay = key === 'stargazing' ? cartoonNightOverlay : cartoonOverlay;
-      if (activeBaseLayer !== targetOverlay) {
-        if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+      if (activeBaseLayer !== targetOverlay || !map.hasLayer(targetOverlay)) {
+        clearAllBaseLayers();
         activeBaseLayer = targetOverlay.addTo(map);
       }
       currentBaseKey = key;
@@ -471,8 +483,8 @@
 
     const nextLayer = tileLayers[key];
     if (!nextLayer) {
-      if (activeBaseLayer !== tileLayers.osm) {
-        if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+      if (activeBaseLayer !== tileLayers.osm || !map.hasLayer(tileLayers.osm)) {
+        clearAllBaseLayers();
         activeBaseLayer = tileLayers.osm.addTo(map);
       }
       currentBaseKey = 'osm';
@@ -483,8 +495,8 @@
       return;
     }
 
-    if (activeBaseLayer !== nextLayer) {
-      if (activeBaseLayer) map.removeLayer(activeBaseLayer);
+    if (activeBaseLayer !== nextLayer || !map.hasLayer(nextLayer)) {
+      clearAllBaseLayers();
       activeBaseLayer = nextLayer.addTo(map);
     }
     currentBaseKey = key;
@@ -646,8 +658,11 @@
     const catIcon = getCategoryEmoji(cam.category);
     const wxIcon = getWeatherEmoji(w);
     const windIcon = w && Number(w.windMs) >= 6 ? '💨' : '';
+    const rawTemp = w ? Number(w.tempC) : Number.NaN;
     const tempVal =
-      w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°` : '';
+      Number.isFinite(rawTemp) && rawTemp > -50 && rawTemp < 60
+        ? `${Math.round(rawTemp)}°`
+        : '';
 
     let cls = `pill-marker pill-marker--${cam.category} pill-marker--spot ${astroTierCls}`;
     let normalInnerHtml = `
@@ -1798,19 +1813,7 @@
   function applyRegionFilter(code, { immediate = false } = {}) {
     activeRegion = code || 'all';
     syncRegionChipStates(activeRegion);
-    // 강원·부산 외 전국 별보기 성지 선택 시 카툰 모드라면 별보기 밤하늘 모드로 자동 전환
-    const shouldSwitchToAstro =
-      activeRegion !== 'all' &&
-      activeRegion !== 'gangwon' &&
-      activeRegion !== 'busan' &&
-      currentBaseKey === 'cartoon';
-    if (shouldSwitchToAstro) {
-      applyModeClassesImmediate('stargazing');
-    }
     const run = () => {
-      if (shouldSwitchToAstro) {
-        applyBaseLayerSwitch('stargazing');
-      }
       const jumpTarget = REGION_JUMP_VIEWS[activeRegion];
       const meta = (config.regions || []).find((r) => r.code === activeRegion);
       const targetCenter = jumpTarget?.center || meta?.center;
@@ -1958,9 +1961,19 @@
       const key = btn.getAttribute('data-quick-jump');
       const target = QUICK_JUMPS[key];
       if (!target) return;
-      map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.7 });
+      if (target.region) {
+        applyRegionFilter(target.region);
+      } else {
+        map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.7 });
+      }
       closeAllPopovers();
     });
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#map') {
+      enterMapView();
+    }
   });
 
   // 우하단 카툰 / 별보기 / 실제 지도(VWorld) 전환 스위치

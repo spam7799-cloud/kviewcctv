@@ -404,6 +404,7 @@ a:hover {
   letter-spacing: -0.04em;
   line-height: 1.12;
   color: #0f172a;
+  word-break: keep-all;
 }
 
 .hero-subtitle {
@@ -2872,7 +2873,7 @@ a:hover {
   }
 
   .map-quick-filter-bar {
-    top: 62px;
+    top: 58px;
     left: 12px;
     max-width: calc(100vw - 24px);
     overflow-x: auto;
@@ -2882,15 +2883,38 @@ a:hover {
 
   .map-float-bl {
     left: 12px;
-    bottom: 14px;
+    bottom: 12px;
     max-width: calc(100vw - 24px);
+    flex-wrap: nowrap !important;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .map-float-bl::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-float-bl > * {
+    flex-shrink: 0;
+  }
+
+  .map-float-bl .tool-pill-btn {
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 0.76rem;
   }
 
   .map-float-br-stack {
     right: 12px;
-    bottom: 66px;
+    bottom: 62px;
+    gap: 6px;
+  }
+
+  .map-float-br-stack .mode-btn {
+    padding: 6px 9px;
+    font-size: 0.74rem;
   }
 
   .kind-pill-group {
