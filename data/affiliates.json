@@ -1,0 +1,80 @@
+{
+  "partner": "KKday",
+  "spots": {
+    "cheongsapo-blueline-park": {
+      "badgeZh": "KKday 推薦體驗",
+      "badgeEn": "KKday Recommended",
+      "titleZh": "海雲台藍線公園・天空膠囊列車門票",
+      "titleEn": "Haeundae Blueline Park Sky Capsule Ticket",
+      "descZh": "熱門日落時段經常售罄，建議出發前先確認天氣並提前線上預訂。",
+      "descEn": "Sunset slots often sell out early. Check coastal weather and book ahead.",
+      "ctaZh": "預約天空膠囊列車門票",
+      "ctaEn": "Book Sky Capsule Ticket",
+      "url": "REPLACE_WITH_KKDAY_LINK"
+    },
+    "haeundae-beach": {
+      "badgeZh": "KKday 推薦門票",
+      "badgeEn": "KKday Recommended",
+      "titleZh": "釜山 X the SKY 觀景台門票",
+      "titleEn": "Busan X the SKY Observatory Ticket",
+      "descZh": "高空俯瞰海雲台海景與廣安大橋，建議搭配即時能見度與天氣挑選入場時段。",
+      "descEn": "Panoramic ocean views above Haeundae Beach. Check visibility before visiting.",
+      "ctaZh": "預訂釜山 X the SKY 觀景台門票",
+      "ctaEn": "Book Busan X the SKY Ticket",
+      "url": "REPLACE_WITH_KKDAY_LINK"
+    },
+    "gwangalli-beach": {
+      "badgeZh": "KKday 推薦體驗",
+      "badgeEn": "KKday Recommended",
+      "titleZh": "廣安里遊艇體驗・無人機秀海上觀賞",
+      "titleEn": "Gwangalli Yacht Tour & Drone Show Cruise",
+      "descZh": "從海上近距離欣賞廣安大橋夜景與週六無人機秀，出發前可先確認現場風速。",
+      "descEn": "Enjoy Gwangan Bridge night views and Saturday drone show from the water.",
+      "ctaZh": "預訂廣安里遊艇體驗",
+      "ctaEn": "Book Gwangalli Yacht Tour",
+      "url": "REPLACE_WITH_KKDAY_LINK"
+    }
+  },
+  "common": {
+    "busan_common": [
+      {
+        "id": "visit-busan-pass",
+        "badgeZh": "KKday 必備票券",
+        "badgeEn": "KKday Essential Pass",
+        "titleZh": "釜山通行證 VISIT BUSAN PASS",
+        "titleEn": "VISIT BUSAN PASS",
+        "descZh": "涵蓋松島纜車、X the SKY、斜坡滑車等熱門景點，依即時天氣彈性安排行程。",
+        "descEn": "Covers Songdo Cable Car, X the SKY, Skyline Luge and 30+ Busan attractions.",
+        "ctaZh": "查看釜山通行證優惠",
+        "ctaEn": "View VISIT BUSAN PASS",
+        "url": "REPLACE_WITH_KKDAY_LINK"
+      },
+      {
+        "id": "korea-esim",
+        "badgeZh": "KKday 旅遊必備",
+        "badgeEn": "KKday Travel Essential",
+        "titleZh": "韓國旅遊 eSIM 網卡",
+        "titleEn": "Korea Travel eSIM",
+        "descZh": "抵達釜山即掃即用，旅途中隨時查詢即時天氣、風速與交通資訊。",
+        "descEn": "Instant QR activation for checking live weather and transit on the go.",
+        "ctaZh": "預訂韓國旅遊 eSIM 網卡",
+        "ctaEn": "Book Korea Travel eSIM",
+        "url": "REPLACE_WITH_KKDAY_LINK"
+      }
+    ],
+    "gangwon_common": [
+      {
+        "id": "gangwon-ski-nami-tour",
+        "badgeZh": "KKday 一日遊推薦",
+        "badgeEn": "KKday Day Tour",
+        "titleZh": "首爾出發・江原道滑雪／南怡島一日遊",
+        "titleEn": "Gangwon Ski & Nami Island Day Tour from Seoul",
+        "descZh": "免自駕雪地煩惱，從首爾市區直達江原道人氣滑雪場與冬季雪景名勝。",
+        "descEn": "Skip winter highway driving with round-trip transfers from Seoul to Gangwon ski & snow spots.",
+        "ctaZh": "查看江原道一日遊行程",
+        "ctaEn": "View Gangwon Day Tours",
+        "url": "REPLACE_WITH_KKDAY_LINK"
+      }
+    ]
+  }
+}

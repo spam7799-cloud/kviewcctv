@@ -51,6 +51,9 @@
 - [ ] GitHub Repository Secrets(`ITS_API_KEY`, `KMA_API_KEY`, `VWORLD_API_KEY`) 등록 및 `healthcheck.yml` 수동 실행 검증
 - [ ] 브이월드 콘솔 허용 도메인에 `https://kviewmap.com` 등록 (미등록 시 OSM 자동 폴백 동작)
 
-### 9단계: 수익화 및 검색엔진 등록 (`v0.4.0` 예정)
-- [ ] Google Search Console 및 네이버 서치어드바이저에 `sitemap.xml` 제출
-- [ ] 실제 Google AdSense 게시자 ID(`ADSENSE_CLIENT_ID`) 및 제휴 링크 트래킹 ID 반영
+### 9단계: 수익화 및 검색엔진 등록 (`v0.4.0`~`v0.8.3` 완료)
+- [x] Google Search Console 및 네이버 서치어드바이저 소유 확인·`sitemap.xml` 제출 완료
+- [x] 전국 122개 거점(강원·부산·서울·제주·별보기), YouTube LIVE 8곳, 공식 웹캠 25곳, 6그룹 아코디언, 캐시 버스팅 배포 완료 (`v0.8.3`)
+- [x] 부산 번체중문(`/zh-tw/`) 실시간 체감온도 옷차림 가이드(`今日穿搭建議`) + SNS 현장 옷차림 검색 칩 + KKday 제휴 링크(`cid=29350`) 라이브 배포 완료
+- [x] `CONTENT_CALENDAR.md` 작성 및 대만 Threads 1회차 초안 준비 완료
+- [ ] 실제 Google AdSense 심사 승인 후 게시자 ID(`ADSENSE_CLIENT_ID`) 반영

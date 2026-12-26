@@ -8,6 +8,67 @@
 import { escapeHtml, renderLayout } from './layout.mjs';
 import { ZH_TW_BUSAN_GUIDE, ZH_TW_BUSAN_SLUGS, ZH_TW_BUSAN_SPOTS } from '../data/zh-tw-busan.mjs';
 
+const KKDAY_CID = '29350';
+
+function buildKkdayAffiliateUrl(keyword, tag = 'busan') {
+  return `https://www.kkday.com/zh-tw/product/productlist?keyword=${encodeURIComponent(
+    keyword
+  )}&cid=${KKDAY_CID}&ud1=${encodeURIComponent(`kviewmap_${tag}`)}`;
+}
+
+const BUSAN_KKDAY_LINKS = {
+  'haeundae-beach': {
+    label: 'BUSAN X the SKY 展望台門票',
+    keyword: 'BUSAN X the SKY 釜山',
+  },
+  'cheongsapo-blueline-park': {
+    label: '海雲台藍線公園 膠囊列車・海岸列車',
+    keyword: '海雲台藍線公園 釜山',
+  },
+  'gwangalli-beach': {
+    label: '廣安里 鑽石灣遊艇・夜景體驗',
+    keyword: '廣安里 遊艇 釜山',
+  },
+  'songdo-marine-cable-car': {
+    label: '松島海上纜車 水晶車廂門票',
+    keyword: '松島海上纜車 釜山',
+  },
+  taejongdae: {
+    label: '太宗台・影島・白淺灘一日遊',
+    keyword: '太宗台 釜山 一日遊',
+  },
+  'gijang-osiria-skyline-luge': {
+    label: '機張斜坡滑車・釜山樂天世界門票',
+    keyword: '釜山 斜坡滑車 Skyline Luge',
+  },
+  'dadaepo-beach': {
+    label: '多大浦・甘川洞文化村一日遊',
+    keyword: '甘川洞 多大浦 釜山',
+  },
+};
+
+function renderKkdayAsideBox(slug) {
+  const spotItem = BUSAN_KKDAY_LINKS[slug] || {
+    label: '釜山熱門景點門票・一日遊',
+    keyword: '釜山 門票',
+  };
+  const passUrl = buildKkdayAffiliateUrl('Visit Busan Pass 釜山通行證', `${slug}_pass`);
+  const spotUrl = buildKkdayAffiliateUrl(spotItem.keyword, slug);
+  return `
+        <div class="panel" style="border-color:rgba(14,165,233,0.28);">
+          <div style="font-size:0.78rem;font-weight:700;color:#0284c7;margin-bottom:6px;">KKday 釜山人氣票券</div>
+          <a class="btn btn-primary" style="width:100%;font-size:0.86rem;" href="${escapeHtml(passUrl)}" target="_blank" rel="noopener noreferrer sponsored">
+            Visit Busan Pass 釜山通行證 ↗
+          </a>
+          <a class="btn btn-outline" style="width:100%;margin-top:8px;font-size:0.85rem;" href="${escapeHtml(spotUrl)}" target="_blank" rel="noopener noreferrer sponsored">
+            ${escapeHtml(spotItem.label)} ↗
+          </a>
+          <p style="margin:10px 0 0;font-size:0.74rem;line-height:1.45;color:#64748b;">
+            ※ 透過合作連結預訂，本站將獲得少量分潤以維持免費營運，不會增加您的任何費用。
+          </p>
+        </div>`;
+}
+
 function mapConditionZh(w) {
   if (!w) return '多雲';
   const ko = String(w.conditionKo || '');
@@ -49,6 +110,29 @@ function getBusanOutfitGuideZh(w) {
   return wind >= 7 ? `${base} · 目前陣風偏強，優先選擇防風材質` : base;
 }
 
+function isValidAffiliateUrl(url) {
+  const s = String(url || '').trim();
+  return /^https:\/\/.+/.test(s) && !s.includes('REPLACE_');
+}
+
+function renderKkdayCardZh(item) {
+  if (!item || !isValidAffiliateUrl(item.url)) return '';
+  return `
+        <section class="kkday-rec-card" aria-label="${escapeHtml(item.titleZh || 'KKday 推薦體驗')}">
+          <div class="kkday-rec-body">
+            <span class="kkday-rec-badge">${escapeHtml(item.badgeZh || 'KKday 推薦體驗')}</span>
+            <h2 class="kkday-rec-title">${escapeHtml(item.titleZh)}</h2>
+            <p class="kkday-rec-desc">${escapeHtml(item.descZh || '')}</p>
+          </div>
+          <div class="kkday-rec-actions">
+            <a class="kkday-rec-btn" href="${escapeHtml(item.url)}" target="_blank" rel="sponsored noopener noreferrer">
+              ${escapeHtml(item.ctaZh || '前往 KKday 預訂')} &nearr;
+            </a>
+          </div>
+          <p class="kkday-rec-note">※ 透過此連結預訂，本站將獲得微薄分潤以維持伺服器營運，不影響您的購買價格。</p>
+        </section>`;
+}
+
 export function renderZhTwCamPage({
   cam,
   weather,
@@ -58,6 +142,7 @@ export function renderZhTwCamPage({
   totalCount = 0,
   siteUrl = 'https://kviewmap.com',
   adsenseClientId = '',
+  affiliates = null,
 }) {
   const spot = ZH_TW_BUSAN_SPOTS[cam.slug];
   if (!spot) throw new Error(`Missing zh-tw Busan spot: ${cam.slug}`);
@@ -259,6 +344,8 @@ export function renderZhTwCamPage({
           </div>
         </section>
 
+        ${renderKkdayCardZh(affiliates?.spots?.[cam.slug])}
+
         <section class="spot-local-tips" aria-label="${escapeHtml(spot.tipTitleZh)}">
           <h2 class="spot-local-tips-title">🧭 ${escapeHtml(spot.tipTitleZh)}</h2>
           <ul class="spot-local-tips-list">
@@ -283,6 +370,8 @@ export function renderZhTwCamPage({
             &larr; 開啟釜山即時互動地圖（繁體中文）
           </a>
         </div>
+
+        ${renderKkdayAsideBox(cam.slug)}
 
         <div class="panel" style="font-size:0.82rem;color:#475569;">
           <strong>語言切換</strong>
@@ -361,6 +450,7 @@ export function renderZhTwBusanGuidePage({
   siteUrl = 'https://kviewmap.com',
   adsenseClientId = '',
   updatedIso = new Date().toISOString(),
+  affiliates = null,
 }) {
   const g = ZH_TW_BUSAN_GUIDE;
   const koUrl = `${siteUrl}/guide/${g.slug}/`;
@@ -442,6 +532,10 @@ export function renderZhTwBusanGuidePage({
         <div class="guide-prose">
           ${g.bodyHtml}
         </div>
+        ${(affiliates?.common?.busan_common || [])
+          .filter((item) => isValidAffiliateUrl(item?.url))
+          .map((item) => renderKkdayCardZh(item))
+          .join('')}
         <div class="guide-map-cta-box">
           <div>
             <strong>一次查看全韓國即時天氣與景點地圖</strong>
@@ -449,6 +543,18 @@ export function renderZhTwBusanGuidePage({
           </div>
           <a class="btn btn-primary" href="/?region=busan&amp;lang=zh-TW">開啟釜山即時互動地圖 &rarr;</a>
         </div>
+        <section class="panel" style="margin-top:18px;border-color:rgba(14,165,233,0.28);" aria-label="KKday 釜山人氣票券推薦">
+          <div style="font-size:0.82rem;font-weight:700;color:#0284c7;margin-bottom:8px;">KKday 釜山自由行人氣票券（查詢即時方案）</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">
+            <a class="btn btn-primary" style="font-size:0.85rem;" href="${escapeHtml(buildKkdayAffiliateUrl('Visit Busan Pass 釜山通行證', 'guide_pass'))}" target="_blank" rel="noopener noreferrer sponsored">Visit Busan Pass 釜山通行證 ↗</a>
+            <a class="btn btn-outline" style="font-size:0.85rem;" href="${escapeHtml(buildKkdayAffiliateUrl('海雲台藍線公園 釜山', 'guide_blueline'))}" target="_blank" rel="noopener noreferrer sponsored">海雲台膠囊列車・海岸列車 ↗</a>
+            <a class="btn btn-outline" style="font-size:0.85rem;" href="${escapeHtml(buildKkdayAffiliateUrl('松島海上纜車 釜山', 'guide_songdo'))}" target="_blank" rel="noopener noreferrer sponsored">松島海上纜車門票 ↗</a>
+            <a class="btn btn-outline" style="font-size:0.85rem;" href="${escapeHtml(buildKkdayAffiliateUrl('釜山 斜坡滑車 Skyline Luge', 'guide_luge'))}" target="_blank" rel="noopener noreferrer sponsored">機張斜坡滑車門票 ↗</a>
+          </div>
+          <p style="margin:10px 0 0;font-size:0.76rem;color:#64748b;">
+            ※ 透過本頁 KKday 合作連結預訂，本站將獲得少量分潤以維持免費營運，不會增加您的任何費用。
+          </p>
+        </section>
       </article>
 
       <section style="margin-top:32px;" aria-labelledby="zh-busan-spots-heading">

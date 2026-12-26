@@ -178,6 +178,7 @@
   let allCameras = [];
   let weatherMap = {};
   let healthStatusMap = {};
+  let affiliatesData = null;
   let activeCategory = 'all';
   let activeRegion = 'all';
   let activeKind = 'all';
@@ -1280,8 +1281,54 @@
     renderExternalFallback(cam, TEXT.externalNote);
   }
 
+  function isValidAffiliateUrl(url) {
+    const s = String(url || '').trim();
+    return /^https:\/\/.+/.test(s) && !s.includes('REPLACE_');
+  }
+
+  function pickDrawerKkdayItem(cam) {
+    if (!affiliatesData || !cam) return null;
+    const spotItem = affiliatesData.spots?.[cam.slug];
+    if (isValidAffiliateUrl(spotItem?.url)) return spotItem;
+    if (cam.region === 'busan' && isZh) {
+      const common = (affiliatesData.common?.busan_common || []).find((x) => isValidAffiliateUrl(x?.url));
+      if (common) return common;
+    }
+    if (cam.region === 'gangwon' && (isEn || isZh)) {
+      const common = (affiliatesData.common?.gangwon_common || []).find((x) => isValidAffiliateUrl(x?.url));
+      if (common) return common;
+    }
+    return null;
+  }
+
   function renderAffiliateBlock(cam) {
     if (!drawerAffiliate) return;
+    const kkItem = pickDrawerKkdayItem(cam);
+    if (kkItem) {
+      drawerAffiliate.style.display = '';
+      drawerAffiliate.className = 'kkday-rec-card kkday-rec-card--drawer';
+      const badge = isZh ? kkItem.badgeZh : kkItem.badgeEn || kkItem.badgeZh;
+      const title = isZh ? kkItem.titleZh : kkItem.titleEn || kkItem.titleZh;
+      const desc = isZh ? kkItem.descZh : kkItem.descEn || kkItem.descZh;
+      const cta = isZh ? kkItem.ctaZh : kkItem.ctaEn || kkItem.ctaZh;
+      const note = isZh
+        ? '※ 透過此連結預訂，本站將獲得微薄分潤以維持伺服器營運，不影響您的購買價格。'
+        : '※ Booking via this link helps support our server costs at no extra cost to you.';
+      drawerAffiliate.innerHTML = `
+        <div class="kkday-rec-body">
+          <span class="kkday-rec-badge">${escapeHtml(badge)}</span>
+          <h4 class="kkday-rec-title">${escapeHtml(title)}</h4>
+          <p class="kkday-rec-desc">${escapeHtml(desc)}</p>
+        </div>
+        <div class="kkday-rec-actions">
+          <a class="kkday-rec-btn" href="${escapeHtml(kkItem.url)}" target="_blank" rel="sponsored noopener noreferrer">
+            ${escapeHtml(cta)} &nearr;
+          </a>
+        </div>
+        <p class="kkday-rec-note">${escapeHtml(note)}</p>
+      `;
+      return;
+    }
     if (!config.enableAffiliate) {
       drawerAffiliate.style.display = 'none';
       drawerAffiliate.innerHTML = '';
@@ -2067,10 +2114,11 @@
   // 초기 데이터 로드
   async function init() {
     try {
-      const [camRes, weatherRes, healthRes] = await Promise.all([
+      const [camRes, weatherRes, healthRes, affRes] = await Promise.all([
         fetch('/data/cameras.json', { cache: 'no-cache' }),
         fetch('/data/weather.json', { cache: 'no-cache' }),
         fetch('/data/health-status.json', { cache: 'no-cache' }).catch(() => null),
+        fetch('/data/affiliates.json', { cache: 'no-cache' }).catch(() => null),
       ]);
       allCameras = await camRes.json();
       const weatherPayload = await weatherRes.json();
@@ -2078,6 +2126,9 @@
       if (healthRes && healthRes.ok) {
         const hsPayload = await healthRes.json();
         healthStatusMap = hsPayload?.byId || {};
+      }
+      if (affRes && affRes.ok) {
+        affiliatesData = await affRes.json();
       }
       renderMarkers();
       // 2시간 엣지 캐시된 최신 ITS HLS 토큰을 백그라운드로 즉시 병합

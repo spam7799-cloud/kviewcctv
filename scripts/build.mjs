@@ -232,6 +232,14 @@ async function main() {
   }
   const healthById = healthStatusPayload.byId || {};
 
+  let affiliatesPayload = { partner: 'KKday', spots: {}, common: {} };
+  try {
+    const affRaw = await fs.readFile(path.join(DATA_DIR, 'affiliates.json'), 'utf8');
+    affiliatesPayload = JSON.parse(affRaw);
+  } catch {
+    console.warn('[build] data/affiliates.json이 없어 제휴 슬롯 비활성 상태로 빌드합니다.');
+  }
+
   // 각 카메라에 영문 확장 오버라이드 + 최종 표시 유형(displayKind) 및 헬스 상태(liveHealthStatus) 결합
   const enrichedCameras = cameras.map((rawCam) => {
     const enOverride = EN_FEATURED_OVERRIDES[rawCam.slug] || null;
@@ -320,6 +328,11 @@ async function main() {
     `${JSON.stringify(weatherPayload, null, 2)}\n`,
     'utf8'
   );
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'affiliates.json'),
+    `${JSON.stringify(affiliatesPayload, null, 2)}\n`,
+    'utf8'
+  );
 
   // 1. 메인 지도 페이지 (KO / EN)
   await writeHtml(
@@ -392,6 +405,7 @@ async function main() {
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
         enableAffiliate: ENABLE_AFFILIATE,
+        affiliates: affiliatesPayload,
       })
     );
     koPages += 1;
@@ -413,6 +427,7 @@ async function main() {
           siteUrl: SITE_URL,
           adsenseClientId: ADSENSE_CLIENT_ID,
           enableAffiliate: ENABLE_AFFILIATE,
+          affiliates: affiliatesPayload,
         })
       );
       enPages += 1;
@@ -489,6 +504,7 @@ async function main() {
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
+        affiliates: affiliatesPayload,
       })
     );
     zhTwPages += 1;
@@ -503,6 +519,7 @@ async function main() {
       siteUrl: SITE_URL,
       adsenseClientId: ADSENSE_CLIENT_ID,
       updatedIso: guideUpdatedIso,
+      affiliates: affiliatesPayload,
     })
   );
   zhTwPages += 1;

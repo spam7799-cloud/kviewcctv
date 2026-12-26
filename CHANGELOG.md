@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.8.4] - 2026-12-27 (KK파트너스(KKday) 제휴 링크 전용 데이터 분리 및 조건부 추천 카드 컴포넌트 추가)
+
+### [기능·수익화]
+- **제휴 링크 전용 데이터 파일 신설** (`data/affiliates.json`, `scripts/build.mjs`):
+  - `cameras.json`과 분리해 `cheongsapo-blueline-park`(스카이캡슐), `haeundae-beach`(엑스더스카이), `gwangalli-beach`(요트투어), `busan_common`(비짓부산패스·한국 eSIM), `gangwon_common`(강원 스키·남이섬 일일투어) 슬롯 구성 (`"REPLACE_WITH_KKDAY_LINK"` 플레이스홀더 기본값)
+- **유효 URL 조건부 렌더링 & SEO/제휴 고지 준수** (`src/templates/zh-tw-pages.mjs`, `src/templates/cam-page.mjs`, `src/client/map-app.js`, `src/styles/main.css`):
+  - 유효한 `https://` URL이 입력된 슬롯만 기상·옷차림 카드 바로 아래 및 지도 드로어에 깔끔한 추천 카드(`.kkday-rec-card`)로 노출 (플레이스홀더 상태에서는 미노출)
+  - 모든 제휴 링크에 `target="_blank" rel="sponsored noopener noreferrer"` 적용 및 번체·영문 제휴 고지 문구 명시
+- **콘텐츠 캘린더 신설** (`CONTENT_CALENDAR.md`, `TASK.md`): 부산 번체 수익화 현황 및 대만 Threads 배포 일정 기록
+
+---
+
 ## [v0.8.3] - 2026-12-27 (서울 YouTube LIVE 2곳 · 공공/스키장 공식 웹캠 12곳 연동 및 부산 실시간 옷차림 SNS 검색 버튼 추가)
 
 ### [기능·콘텐츠]

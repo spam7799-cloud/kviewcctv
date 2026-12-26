@@ -28,6 +28,7 @@ export function renderCamPage({
   siteUrl,
   adsenseClientId = '',
   enableAffiliate = false,
+  affiliates = null,
 }) {
   const isEn = lang === 'en';
   const siteBrand = 'Kviewmap';
@@ -774,6 +775,31 @@ export function renderCamPage({
               : ''
           }
         </section>
+
+        ${
+          (() => {
+            const isValidUrl = (u) => /^https:\/\/.+/.test(String(u || '').trim()) && !String(u || '').includes('REPLACE_');
+            if (!isEn) return '';
+            const spotAff = affiliates?.spots?.[cam.slug];
+            const gangwonAff = cam.region === 'gangwon' ? affiliates?.common?.gangwon_common?.[0] : null;
+            const item = isValidUrl(spotAff?.url) ? spotAff : isValidUrl(gangwonAff?.url) ? gangwonAff : null;
+            if (!item) return '';
+            return `
+        <section class="kkday-rec-card" aria-label="${escapeHtml(item.titleEn || 'KKday Recommended')}">
+          <div class="kkday-rec-body">
+            <span class="kkday-rec-badge">${escapeHtml(item.badgeEn || 'KKday Recommended')}</span>
+            <h2 class="kkday-rec-title">${escapeHtml(item.titleEn)}</h2>
+            <p class="kkday-rec-desc">${escapeHtml(item.descEn || '')}</p>
+          </div>
+          <div class="kkday-rec-actions">
+            <a class="kkday-rec-btn" href="${escapeHtml(item.url)}" target="_blank" rel="sponsored noopener noreferrer">
+              ${escapeHtml(item.ctaEn || 'Book on KKday')} &nearr;
+            </a>
+          </div>
+          <p class="kkday-rec-note">※ Booking via this link helps support our server costs at no extra cost to you.</p>
+        </section>`;
+          })()
+        }
 
         ${localTipsHtml}
 
