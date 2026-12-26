@@ -827,12 +827,24 @@ export function renderCamPage({
     },
   ];
 
-  if (!isStargazingOnly && cam.streamUrl) {
+  const hasInlineVideo =
+    !isStargazingOnly &&
+    Boolean(cam.streamUrl) &&
+    (cam.sourceType === 'hls' || cam.sourceType === 'youtube' || cam.playbackSupport === 'inline');
+
+  if (hasInlineVideo) {
+    const defaultThumbUrl = `${siteUrl}/assets/kviewmap-video-thumb.png`;
+    const thumbnailUrl = cam.embedId
+      ? [`https://i.ytimg.com/vi/${cam.embedId}/hqdefault.jpg`, defaultThumbUrl]
+      : [defaultThumbUrl];
+    const uploadDate = cam.lastChecked || new Date().toISOString();
+
     graph.push({
       '@type': 'VideoObject',
       name: title,
       description,
-      uploadDate: cam.lastChecked,
+      thumbnailUrl,
+      uploadDate,
       contentUrl: cam.streamUrl,
       ...(cam.embedId
         ? { embedUrl: `https://www.youtube-nocookie.com/embed/${cam.embedId}` }
