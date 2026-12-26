@@ -1051,30 +1051,56 @@
       .trim() || '공식 기관';
     const providerEn = /Busan Haeundae Live/i.test(attrText)
       ? 'Busan Haeundae Live'
-      : attrText.includes('국립부경대')
-        ? 'Pukyong National University'
-        : attrText.includes('부산시설공단')
-          ? 'Busan Infrastructure Corp (BISCO)'
-          : attrText.includes('국립공원공단')
-            ? 'KNPS'
-            : attrText.includes('한라산')
-              ? 'Hallasan National Park'
-              : attrText.includes('용평')
-                ? 'Mona Yongpyong'
-                : attrText.includes('알펜시아')
-                  ? 'Alpensia'
-                  : attrText.includes('고성')
-                    ? 'Goseong County'
-                    : attrText.includes('미시령')
-                      ? 'Misiryeong Tunnel'
-                      : 'Official Provider';
+      : /247 Seoul Live Cam/i.test(attrText)
+        ? '247 Seoul Live Cam'
+        : /Daily Seoul Live Camera/i.test(attrText)
+          ? 'Daily Seoul Live Camera'
+          : attrText.includes('국립부경대')
+            ? 'Pukyong National University'
+            : attrText.includes('부산시설공단')
+              ? 'Busan Infrastructure Corp (BISCO)'
+              : /TOPIS/i.test(attrText)
+                ? 'Seoul TOPIS'
+                : attrText.includes('부산안전ON')
+                  ? 'Busan Safe ON'
+                  : attrText.includes('제주특별자치도')
+                    ? 'Jeju Disaster Safety HQ'
+                    : attrText.includes('하이원')
+                      ? 'High1 Resort'
+                      : attrText.includes('휘닉스')
+                        ? 'Phoenix Pyeongchang'
+                        : attrText.includes('웰리힐리')
+                          ? 'Welli Hilli Park'
+                          : attrText.includes('비발디')
+                            ? 'Vivaldi Park'
+                            : attrText.includes('엘리시안')
+                              ? 'Elysian Gangchon'
+                              : attrText.includes('국립공원공단')
+                                ? 'KNPS'
+                                : attrText.includes('한라산')
+                                  ? 'Hallasan National Park'
+                                  : attrText.includes('용평')
+                                    ? 'Mona Yongpyong'
+                                    : attrText.includes('알펜시아')
+                                      ? 'Alpensia'
+                                      : attrText.includes('고성')
+                                        ? 'Goseong County'
+                                        : attrText.includes('미시령')
+                                          ? 'Misiryeong Tunnel'
+                                          : 'Official Provider';
     const providerZh = /Busan Haeundae Live/i.test(attrText)
       ? 'Busan Haeundae Live'
-      : attrText.includes('국립부경대')
-        ? '國立釜慶大學'
-        : attrText.includes('부산시설공단')
-          ? '釜山設施公團'
-          : providerEn;
+      : /247 Seoul Live Cam/i.test(attrText)
+        ? '247 Seoul Live Cam'
+        : /Daily Seoul Live Camera/i.test(attrText)
+          ? 'Daily Seoul Live Camera'
+          : attrText.includes('국립부경대')
+            ? '國立釜慶大學'
+            : attrText.includes('부산안전ON')
+              ? '釜山安全ON'
+              : attrText.includes('부산시설공단')
+                ? '釜山設施公團'
+                : providerEn;
     const srcUrl =
       (cam.officialUrl && /youtube\.com/i.test(cam.officialUrl) ? cam.officialUrl : '') ||
       cam.liveUrl ||

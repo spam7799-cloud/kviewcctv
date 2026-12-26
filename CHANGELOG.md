@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.8.3] - 2026-12-27 (서울 YouTube LIVE 2곳 · 공공/스키장 공식 웹캠 12곳 연동 및 부산 실시간 옷차림 SNS 검색 버튼 추가)
+
+### [기능·콘텐츠]
+- **서울 24시간 YouTube LIVE 2곳 인라인 연동** (`data/curated-sources.json`, `data/cameras.json`, `data/health-status.json`):
+  - 반포 한강공원(`banpo-hangang-park`, `247 Seoul Live Cam` / `UCuTaHTWV4TjZE9r8Vjcfaog`) 및 남산 N서울타워(`namsan-seoul-tower`, `Daily Seoul Live Camera` / `UCQKQTgZJo3PlxA-9V1Z51XA`) oEmbed `200 OK` 검증 후 연동 (전체 YouTube LIVE 8곳)
+- **공공기관 · 리조트 공식 웹캠 12곳 승격 & 2차 백업 링크 추가** (`data/curated-sources.json`, `data/cameras.json`):
+  - 서울 경복궁·광화문(서울시 TOPIS), 부산 다대포·송도(부산안전ON), 제주 해변 4곳(성산·협재·함덕·중문, 제주도 재난안전대책본부 외부 링크 전용), 강원 스키장 5곳(하이원·휘닉스·웰리힐리·비발디·엘리시안) 공식 웹캠 외부 링크 연동 (전체 공식 웹캠 25곳, 통합 헬스체크 33/33 `online`)
+  - 부산 해운대·광안리 Soft-Fail 폴백 시 2차 공식 백업 링크(`부산안전ON`) 자동 노출
+- **부산 상세 페이지 실시간 현장 옷차림 SNS 검색 버튼 추가** (`src/templates/cam-page.mjs`, `src/templates/zh-tw-pages.mjs`, `src/styles/main.css`):
+  - KO(Threads `부산날씨` / Instagram), EN(Threads `Busan weather`), ZH-TW(Threads `釜山天氣` / IG `해운대`) 보조 칩 버튼 추가
+
+---
+
 ## [v0.8.2] - 2026-12-27 (정적 자산 캐시 버스팅 도입, 기상청 `-999°C` 결측값 차단, 지도 모드·모바일 UI 통합 수정)
 
 ### [버그 수정·안정성]

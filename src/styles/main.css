@@ -2633,6 +2633,48 @@ a:hover {
   margin: 0;
 }
 
+.outfit-sns-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.outfit-sns-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.outfit-sns-chip:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  transform: translateY(-1px);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.outfit-sns-chip--sub {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.outfit-sns-chip--sub:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
 @media (max-width: 1023px) {
   .hub-compact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

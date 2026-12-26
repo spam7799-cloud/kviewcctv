@@ -437,12 +437,32 @@ export function renderCamPage({
       ? 'MOLIT ITS'
       : /Busan Haeundae Live/i.test(rawProviderKo)
         ? 'Busan Haeundae Live'
-        : /국립부경대/.test(rawProviderKo)
-          ? 'Pukyong National University'
-          : String(sourceAttributionLabel || 'Official Provider')
-              .replace(/Official YouTube Live|Official Live|Official Webcam|Official/gi, '')
-              .split('·')[0]
-              .trim() || 'Official Provider';
+        : /247 Seoul Live Cam/i.test(rawProviderKo)
+          ? '247 Seoul Live Cam'
+          : /Daily Seoul Live Camera/i.test(rawProviderKo)
+            ? 'Daily Seoul Live Camera'
+            : /국립부경대/.test(rawProviderKo)
+              ? 'Pukyong National University'
+              : /TOPIS/i.test(rawProviderKo)
+                ? 'Seoul TOPIS'
+                : /부산안전ON/.test(rawProviderKo)
+                  ? 'Busan Safe ON'
+                  : /제주특별자치도/.test(rawProviderKo)
+                    ? 'Jeju Disaster Safety HQ'
+                    : /하이원/.test(rawProviderKo)
+                      ? 'High1 Resort'
+                      : /휘닉스/.test(rawProviderKo)
+                        ? 'Phoenix Pyeongchang'
+                        : /웰리힐리/.test(rawProviderKo)
+                          ? 'Welli Hilli Park'
+                          : /비발디/.test(rawProviderKo)
+                            ? 'Vivaldi Park'
+                            : /엘리시안/.test(rawProviderKo)
+                              ? 'Elysian Gangchon'
+                              : String(sourceAttributionLabel || 'Official Provider')
+                                  .replace(/Official YouTube Live|Official Live|Official Webcam|Official/gi, '')
+                                  .split('·')[0]
+                                  .trim() || 'Official Provider';
   const sourceLinkUrl =
     displayKind === 'its'
       ? ''
@@ -492,11 +512,24 @@ export function renderCamPage({
           }</p>
           ${
             (cam.officialUrl || cam.liveUrl) && isLiveFallback
-              ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
-                  cam.officialUrl || cam.liveUrl
-                )}" target="_blank" rel="noopener noreferrer">${
-                  isEn ? 'Watch Live Video on YouTube' : 'YouTube에서 실시간 영상 보기'
-                } &nearr;</a>`
+              ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;">
+                  <a class="btn btn-outline" href="${escapeHtml(
+                    cam.officialUrl || cam.liveUrl
+                  )}" target="_blank" rel="noopener noreferrer">${
+                    isEn ? 'Watch Live Video on YouTube' : 'YouTube에서 실시간 영상 보기'
+                  } &nearr;</a>
+                  ${
+                    cam.backupOfficialUrl
+                      ? `<a class="btn btn-outline" href="${escapeHtml(
+                          cam.backupOfficialUrl
+                        )}" target="_blank" rel="noopener noreferrer">${
+                          isEn
+                            ? escapeHtml(cam.backupProviderEn || 'Official Backup CCTV')
+                            : `${escapeHtml(cam.backupProviderKo || '공식 백업 CCTV')} 보기`
+                        } &nearr;</a>`
+                      : ''
+                  }
+                </div>`
               : cam.officialUrl && !isLiveFallback
                 ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
                     cam.officialUrl
@@ -728,6 +761,18 @@ export function renderCamPage({
             <div class="weather-stat"><span class="label">${isEn ? 'Wind' : '풍속'}</span><span class="value">${escapeHtml(windStr)}</span></div>
             <div class="weather-stat"><span class="label">${isEn ? 'Precip / Snow' : '강수·적설'}</span><span class="value">${escapeHtml(precipStr)}</span></div>
           </div>
+          ${
+            cam.region === 'busan'
+              ? isEn
+                ? `<div class="outfit-sns-row" aria-label="Live street outfits search">
+                    <a class="outfit-sns-chip" href="https://www.threads.net/search?q=Busan+weather" target="_blank" rel="noopener noreferrer">👕 Check Live Street Outfits (Threads &nearr;)</a>
+                  </div>`
+                : `<div class="outfit-sns-row" aria-label="실시간 현장 옷차림 검색">
+                    <a class="outfit-sns-chip" href="https://www.threads.net/search?q=%EB%B6%80%EC%82%B0%EB%82%A0%EC%94%A8" target="_blank" rel="noopener noreferrer">👕 실시간 현장 옷차림 보기 (Threads &nearr;)</a>
+                    <a class="outfit-sns-chip outfit-sns-chip--sub" href="https://www.instagram.com/explore/tags/%EB%B6%80%EC%82%B0%EB%82%A0%EC%94%A8/" target="_blank" rel="noopener noreferrer">📸 인스타그램 &nearr;</a>
+                  </div>`
+              : ''
+          }
         </section>
 
         ${localTipsHtml}

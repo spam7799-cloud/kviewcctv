@@ -124,6 +124,8 @@ export function renderZhTwCamPage({
 
   const hasLiveYoutube =
     cam.displayKind === 'live_embed' && Boolean(cam.embedId || cam.embedChannelId);
+  const hasOfficialWebcam =
+    cam.displayKind === 'official_link' && Boolean(cam.officialUrl || cam.liveUrl);
   const isLiveFallback =
     cam.sourceKind === 'live_embed' && cam.displayKind !== 'live_embed';
   const ytWatchUrl =
@@ -143,7 +145,9 @@ export function renderZhTwCamPage({
     ? 'Busan Haeundae Live 官方 YouTube 直播'
     : /국립부경대/.test(attrRaw)
       ? '國立釜慶大學 官方 YouTube 直播（廣安大橋即時影像）'
-      : '官方 YouTube 直播';
+      : /부산안전ON/.test(attrRaw)
+        ? '釜山廣域市 釜山安全ON 官方即時影像'
+        : '官方 YouTube 直播';
   const livePlayerHtml = hasLiveYoutube
     ? `
         <section style="margin-top:16px;" aria-label="官方 24 小時即時影像">
@@ -164,17 +168,38 @@ export function renderZhTwCamPage({
             </a>
           </div>
         </section>`
-    : isLiveFallback && ytWatchUrl
+    : hasOfficialWebcam
       ? `
-        <section style="margin-top:16px;" aria-label="直播暫時離線提示">
-          <div class="live-fallback-banner" style="max-width:none;background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.35);color:#0f172a;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <span>目前直播暫時離線或受限（依頻道狀態自動切換），以下提供韓國氣象廳即時天氣與今日穿搭建議。</span>
-            <a class="btn btn-outline" href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
-              前往 YouTube 觀看即時影像 &nearr;
+        <section style="margin-top:16px;" aria-label="官方即時影像入口">
+          <div class="live-fallback-banner" style="max-width:none;background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.32);color:#0f172a;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span>來源：${escapeHtml(zhProviderLabel)}（依官方安全政策採新視窗開啟）</span>
+            <a class="btn btn-primary" href="${escapeHtml(cam.officialUrl || cam.liveUrl)}" target="_blank" rel="noopener noreferrer">
+              前往官方即時影像 &nearr;
             </a>
           </div>
         </section>`
-      : '';
+      : isLiveFallback && ytWatchUrl
+        ? `
+        <section style="margin-top:16px;" aria-label="直播暫時離線提示">
+          <div class="live-fallback-banner" style="max-width:none;background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.35);color:#0f172a;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span>目前直播暫時離線或受限（依頻道狀態自動切換），以下提供韓國氣象廳即時天氣與今日穿搭建議。</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-outline" href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+                前往 YouTube 觀看即時影像 &nearr;
+              </a>
+              ${
+                cam.backupOfficialUrl
+                  ? `<a class="btn btn-outline" href="${escapeHtml(
+                      cam.backupOfficialUrl
+                    )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                      cam.backupProviderZh || '釜山安全ON 官方即時影像'
+                    )} &nearr;</a>`
+                  : ''
+              }
+            </div>
+          </div>
+        </section>`
+        : '';
 
   const bodyHtml = `
   <main class="container">
@@ -192,7 +217,9 @@ export function renderZhTwCamPage({
           ${
             hasLiveYoutube
               ? '<span class="badge badge--live">📺 即時影像</span>'
-              : '<span class="badge badge--spot">🌊 即時天氣</span>'
+              : hasOfficialWebcam
+                ? '<span class="badge badge--link">🔗 官方即時影像</span>'
+                : '<span class="badge badge--spot">🌊 即時天氣</span>'
           }
           <span class="badge badge--cat">${escapeHtml(spot.subRegionZh)}</span>
           <span class="badge badge--cat">☁️ 夜間雲量 ${escapeHtml(String(cloudPct))}%</span>
@@ -219,6 +246,10 @@ export function renderZhTwCamPage({
               <span class="season-pill-tag">🧥 今日穿搭建議</span>
               <span>${escapeHtml(outfitZh)}</span>
             </div>
+          </div>
+          <div class="outfit-sns-row" aria-label="查看今日現場穿搭">
+            <a class="outfit-sns-chip" href="https://www.threads.net/search?q=%E9%87%9C%E5%B1%B1%E5%A4%A9%E6%B0%A3" target="_blank" rel="noopener noreferrer">👕 查看今日現場穿搭（Threads 即時動態 &nearr;）</a>
+            <a class="outfit-sns-chip outfit-sns-chip--sub" href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80/" target="_blank" rel="noopener noreferrer">📸 IG 現場 &nearr;</a>
           </div>
           <div class="season-badge" style="margin-top:8px;">
             <div class="season-badge-top">
