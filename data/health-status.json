@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T22:14:25.695Z",
+  "checkedAt": "2026-12-26T22:27:17.293Z",
   "summary": {
     "total": 19,
     "online": 13,
@@ -20,7 +20,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +34,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -45,10 +45,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCrmFQpznvkrLQSjJG1wGdGg/live",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-stream-offline-or-unplayable",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
@@ -62,7 +62,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -76,7 +76,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -90,7 +90,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +104,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -115,10 +115,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/watch?v=YdIEGiAV9hU",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-page-http-429",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
@@ -129,10 +129,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCyjC8Vk4AGIXVP0zhWokf4w/live",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-stream-offline-or-unplayable",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
@@ -143,10 +143,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCDuwKtsyOe1mX68TVnM9AaQ/live",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-stream-offline-or-unplayable",
       "resolvedEmbedId": "Ep1YDUSA6dk"
     },
@@ -160,7 +160,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +174,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +188,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -202,7 +202,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -216,7 +216,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -230,7 +230,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -241,10 +241,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCZsIhpfgnO7nNrDWu7dj89g/live",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-stream-offline-or-unplayable",
       "resolvedEmbedId": "veNquzwc_TY"
     },
@@ -255,10 +255,10 @@
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCRFAob4JG1CSBEsacqaRkww/live",
       "status": "fallback",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "yt-stream-offline-or-unplayable",
       "resolvedEmbedId": "oucsz0cdONc"
     },
@@ -272,7 +272,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:14:25.695Z",
+      "checkedAt": "2026-12-26T22:27:17.293Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }
