@@ -1777,49 +1777,75 @@
     }
   }
 
-  // ?lang=zh-TW 진입 시 상단 플로팅 필터·모드 버튼 번체 중국어 적용
-  function applyZhUiLabels() {
-    if (!isZh) return;
-    document.documentElement.lang = 'zh-Hant-TW';
-    const catLabels = {
-      all: '全部',
-      road: '道路',
-      ski: '滑雪',
-      mountain: '山岳',
-      coast: '海灘',
-    };
-    document.querySelectorAll('[data-category-chip]').forEach((el) => {
-      const key = el.getAttribute('data-category-chip');
-      if (key && catLabels[key]) el.textContent = catLabels[key];
-    });
-    const modeLabels = {
-      cartoon: '🎨 插畫地圖',
-      stargazing: '✨ 觀星模式',
-      real: '🗺️ 實景地圖',
-    };
-    document.querySelectorAll('[data-map-mode]').forEach((el) => {
-      const key = el.getAttribute('data-map-mode');
-      if (key && modeLabels[key]) el.textContent = modeLabels[key];
-    });
-    const regionLabels = {
-      all: '全韓國',
-      gangwon: '江原道',
-      busan: '釜山',
-      jeju: '濟州島',
-      seoul: '首爾',
-      gyeongbuk: '慶北',
-      gyeongnam: '慶南',
-      chungbuk: '忠北',
-      jeonbuk: '全北',
-    };
-    document.querySelectorAll('[data-region-chip]').forEach((el) => {
-      const key = el.getAttribute('data-region-chip');
-      if (key && regionLabels[key]) el.textContent = regionLabels[key];
-    });
-    if (regionSelect) {
-      Array.from(regionSelect.options).forEach((opt) => {
-        if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
+  // ?lang=zh-TW 또는 ?lang=en 진입 시 상단 플로팅 필터·모드 버튼·지역 드롭다운 언어 동기화
+  function applyQueryLangUiLabels() {
+    if (!queryLangRaw || queryLangRaw === config.lang) return;
+    if (isZh) {
+      document.documentElement.lang = 'zh-Hant-TW';
+      const catLabels = { all: '全部', road: '道路', ski: '滑雪', mountain: '山岳', coast: '海灘' };
+      const modeLabels = { cartoon: '🎨 插畫地圖', stargazing: '✨ 觀星模式', real: '🗺️ 實景地圖' };
+      const regionLabels = {
+        all: '全韓國',
+        gangwon: '江原道',
+        busan: '釜山',
+        jeju: '濟州島',
+        seoul: '首爾',
+        gyeongbuk: '慶北',
+        gyeongnam: '慶南',
+        chungbuk: '忠北',
+        jeonbuk: '全北',
+      };
+      document.querySelectorAll('[data-category-chip]').forEach((el) => {
+        const key = el.getAttribute('data-category-chip');
+        if (key && catLabels[key]) el.textContent = catLabels[key];
       });
+      document.querySelectorAll('[data-map-mode]').forEach((el) => {
+        const key = el.getAttribute('data-map-mode');
+        if (key && modeLabels[key]) el.textContent = modeLabels[key];
+      });
+      document.querySelectorAll('[data-region-chip]').forEach((el) => {
+        const key = el.getAttribute('data-region-chip');
+        if (key && regionLabels[key]) el.textContent = regionLabels[key];
+      });
+      if (regionSelect) {
+        Array.from(regionSelect.options).forEach((opt) => {
+          if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
+        });
+      }
+      return;
+    }
+    if (isEn) {
+      document.documentElement.lang = 'en';
+      const catLabels = { all: 'All', road: 'Roads', ski: 'Ski', mountain: 'Mountains', coast: 'Coast' };
+      const modeLabels = { cartoon: '🎨 Illustrated', stargazing: '✨ Stargazing', real: '🗺️ Real Map' };
+      const regionLabels = {
+        all: 'All Korea',
+        gangwon: 'Gangwon',
+        busan: 'Busan',
+        jeju: 'Jeju',
+        seoul: 'Seoul',
+        gyeongbuk: 'Gyeongbuk',
+        gyeongnam: 'Gyeongnam',
+        chungbuk: 'Chungbuk',
+        jeonbuk: 'Jeonbuk',
+      };
+      document.querySelectorAll('[data-category-chip]').forEach((el) => {
+        const key = el.getAttribute('data-category-chip');
+        if (key && catLabels[key]) el.textContent = catLabels[key];
+      });
+      document.querySelectorAll('[data-map-mode]').forEach((el) => {
+        const key = el.getAttribute('data-map-mode');
+        if (key && modeLabels[key]) el.textContent = modeLabels[key];
+      });
+      document.querySelectorAll('[data-region-chip]').forEach((el) => {
+        const key = el.getAttribute('data-region-chip');
+        if (key && regionLabels[key]) el.textContent = regionLabels[key];
+      });
+      if (regionSelect) {
+        Array.from(regionSelect.options).forEach((opt) => {
+          if (regionLabels[opt.value]) opt.textContent = regionLabels[opt.value];
+        });
+      }
     }
   }
 
@@ -1948,11 +1974,12 @@
       // 2시간 엣지 캐시된 최신 ITS HLS 토큰을 백그라운드로 즉시 병합
       applyFreshItsTokens();
 
-      // URL 해시(#map), ?region=busan, ?cam=slug, ?lang=zh-TW 직접 진입 지원
-      applyZhUiLabels();
+      // URL 해시(#map), ?lang=, ?region=busan|gangwon, ?theme=sunrise, ?cam=slug 직행 진입 지원
+      applyQueryLangUiLabels();
       const params = new URLSearchParams(window.location.search);
       const camSlug = params.get('cam');
       const regionParam = String(params.get('region') || '').trim().toLowerCase();
+      const themeParam = String(params.get('theme') || '').trim().toLowerCase();
       if (camSlug) {
         const found = allCameras.find((c) => c.slug === camSlug);
         if (found) {
@@ -1960,9 +1987,43 @@
           map.flyTo([found.lat, found.lng], 12, { duration: 0.5 });
           setTimeout(() => openDrawer(found), 250);
         }
+      } else if (themeParam === 'sunrise') {
+        enterMapView();
+        activeRegion = 'all';
+        activeCategory = 'all';
+        if (regionSelect) regionSelect.value = 'all';
+        renderMarkers();
+        map.flyTo([36.45, 128.90], 8, { duration: 0.7 });
+        showToast(
+          isZh
+            ? '🌅 2027 迎曙光即時地圖 — 東海岸・大關嶺・釜山即時天氣'
+            : isEn
+              ? '🌅 2027 Sunrise View — East Coast, Daegwallyeong & Busan live'
+              : '🌅 2027 해맞이 뷰 — 동해안·대관령·부산 실시간 날씨 & CCTV'
+        );
       } else if (regionParam) {
         enterMapView();
-        applyRegionFilter(regionParam, { immediate: true });
+        if (regionParam === 'busan') {
+          activeRegion = 'busan';
+          document.querySelectorAll('[data-region-chip]').forEach((el) => {
+            el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'busan');
+          });
+          if (regionSelect) regionSelect.value = 'busan';
+          renderBortleOverlays();
+          renderMarkers();
+          map.flyTo([35.15, 129.10], 11, { duration: 0.65 });
+        } else if (regionParam === 'gangwon') {
+          activeRegion = 'gangwon';
+          document.querySelectorAll('[data-region-chip]').forEach((el) => {
+            el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'gangwon');
+          });
+          if (regionSelect) regionSelect.value = 'gangwon';
+          renderBortleOverlays();
+          renderMarkers();
+          map.flyTo([37.75, 128.42], 9, { duration: 0.65 });
+        } else {
+          applyRegionFilter(regionParam, { immediate: true });
+        }
       } else if (window.location.hash === '#map') {
         enterMapView();
       }
