@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-26T22:27:17.293Z",
+  "checkedAt": "2026-12-26T22:42:42.724Z",
   "summary": {
     "total": 19,
-    "online": 13,
-    "fallback": 6,
+    "online": 19,
+    "fallback": 0,
     "embedBlocked": 0,
     "offline": 0,
     "persistentFailures": 0
@@ -20,7 +20,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +34,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -44,12 +44,12 @@
       "titleKo": "알펜시아 리조트 스키장 베이스 & 점프대",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCrmFQpznvkrLQSjJG1wGdGg/live",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-stream-offline-or-unplayable",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
     "curated-seoraksan-sogongwon-cablecar": {
@@ -62,7 +62,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -76,7 +76,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -90,7 +90,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +104,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -114,12 +114,12 @@
       "titleKo": "강릉 강문·경포해변 (공식 라이브)",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/watch?v=YdIEGiAV9hU",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-page-http-429",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
     "curated-goseong-beach-live": {
@@ -128,12 +128,12 @@
       "titleKo": "고성 아야진·천진·거진 해변 (고성군 공식 라이브)",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCyjC8Vk4AGIXVP0zhWokf4w/live",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-stream-offline-or-unplayable",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
     "curated-ulsanbawi-misiryeong-live": {
@@ -142,13 +142,13 @@
       "titleKo": "설악산 울산바위 전경 (미시령터널 요금소 공식 라이브)",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCDuwKtsyOe1mX68TVnM9AaQ/live",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-stream-offline-or-unplayable",
-      "resolvedEmbedId": "Ep1YDUSA6dk"
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "CZUh-qbGvsM"
     },
     "curated-danyang-sobaeksan-yeonhwabong": {
       "id": "curated-danyang-sobaeksan-yeonhwabong",
@@ -160,7 +160,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +174,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +188,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -202,7 +202,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -216,7 +216,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -230,7 +230,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -240,12 +240,12 @@
       "titleKo": "부산 해운대 해수욕장 · 엑스더스카이",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCZsIhpfgnO7nNrDWu7dj89g/live",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-stream-offline-or-unplayable",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "veNquzwc_TY"
     },
     "curated-gwangalli-beach": {
@@ -254,12 +254,12 @@
       "titleKo": "부산 광안리 해수욕장 · 광안대교 드론쇼",
       "sourceKind": "live_embed",
       "liveUrl": "https://www.youtube.com/channel/UCRFAob4JG1CSBEsacqaRkww/live",
-      "status": "fallback",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
-      "reason": "yt-stream-offline-or-unplayable",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
+      "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "oucsz0cdONc"
     },
     "curated-bukhansan-baegundae": {
@@ -272,7 +272,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T22:27:17.293Z",
+      "checkedAt": "2026-12-26T22:42:42.724Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }
