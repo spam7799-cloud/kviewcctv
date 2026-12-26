@@ -188,53 +188,211 @@ export function renderMapPage({
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
   <script src="/assets/map-app.js" defer></script>`;
 
-  const cardsHtml = hubCameras
-    .map((cam) => {
-      const w = weatherById[cam.id];
-      const href = isEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
-      const name = isEn ? cam.titleEn : cam.titleKo;
-      const region = isEn
-        ? cam.subRegionEn || cam.regionEn || cam.region
-        : cam.subRegion || cam.region;
-      const temp = w ? `${getWeatherEmoji(w)} ${w.tempC}°C` : '-';
-      const astroBadge = w?.astro
-        ? `✨ B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? 'pt' : '점'}`
-        : '';
-      const kind = getKind(cam);
-      let statusCls = 'badge--spot';
-      let statusText = isEn ? 'WEATHER' : '기상·별보기';
-      if (kind === 'its') {
-        statusCls = cam.status === 'online' ? 'badge--online' : 'badge--offline';
-        statusText =
-          cam.status === 'online'
-            ? isEn
-              ? 'LIVE CAM'
-              : 'LIVE 영상'
-            : isEn
-              ? 'Offline'
-              : '오프라인';
-      } else if (kind === 'live_embed') {
-        statusCls = 'badge--live';
-        statusText = isEn ? 'LIVE CAM' : 'LIVE 영상';
-      } else if (kind === 'official_link') {
-        statusCls = 'badge--link';
-        statusText = isEn ? 'LIVE CAM' : 'LIVE 영상';
-      }
+  const FEATURED_GUIDES = [
+    {
+      slug: 'korea-stargazing-top9',
+      badgeKo: '✨ 별보기 성지',
+      badgeEn: '✨ Stargazing',
+      titleKo: '한국 별보기 성지 TOP 9 완벽 가이드',
+      titleEn: 'Korea Stargazing TOP 9 (Bortle 1–2)',
+      descKo: '안반데기·영양·황매산·제주 1100고지 은하수 시즌과 출사 팁',
+      descEn: 'Milky Way seasons, parking & cold-weather prep for 9 dark-sky spots.',
+    },
+    {
+      slug: 'gangwon-winter-driving',
+      badgeKo: '❄️ 겨울 운전',
+      badgeEn: '❄️ Winter Road',
+      titleKo: '강원도 겨울 운전·폭설 결빙 주의 구간',
+      titleEn: 'Gangwon Winter Driving & Black Ice',
+      descKo: '대관령·미시령·영동고속도로 결빙 시간대와 월동장구 체크리스트',
+      descEn: 'Pre-departure pass checks for Daegwallyeong, Misiryeong & Yeongdong Expy.',
+    },
+    {
+      slug: 'jeju-live-weather-guide',
+      badgeKo: '🍊 제주·한라산',
+      badgeEn: '🍊 Jeju & Hallasan',
+      titleKo: '제주 실시간 날씨·한라산 설경·해변 완벽 가이드',
+      titleEn: 'Jeju Island Weather, Hallasan Snow & Beaches',
+      descKo: '어리목·성판악·윗세오름·성산·협재·함덕·섭지코지·중문 체크 팁',
+      descEn: 'Compare Hallasan trails, Seongsan Sunrise Peak, Hyeopjae & Jungmun weather.',
+    },
+    {
+      slug: 'busan-live-weather-guide',
+      badgeKo: '🌊 부산 바다·야경',
+      badgeEn: '🌊 Busan Coast',
+      titleKo: '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드',
+      titleEn: 'Busan Weather: Haeundae, Sky Capsule & Drone Show',
+      descKo: '송도 케이블카·광안리 드론쇼 풍속 체크 및 해운대·태종대·다대포 팁',
+      descEn: 'Wind checks for Songdo Cable Car, Gwangalli Drone Show & Visit Busan Pass.',
+    },
+    {
+      slug: 'seoul-seasonal-weather-guide',
+      badgeKo: '🏙️ 서울 사계절·야경',
+      badgeEn: '🏙️ Seoul Seasons',
+      titleKo: '서울 실시간 날씨·벚꽃·단풍·설경·야경 가이드',
+      titleEn: 'Seoul Weather: Blossoms, Foliage, Snow & Night Views',
+      descKo: '남산·롯데타워 가시거리, 경복궁·반포 한강공원·북한산·북악팔각정 팁',
+      descEn: 'Observatory visibility at Namsan & Lotte Tower, Gyeongbokgung & Bukhansan.',
+    },
+    {
+      slug: 'gangwon-ski-season',
+      badgeKo: '🎿 스키 시즌',
+      badgeEn: '🎿 Ski Season',
+      titleKo: '강원도 주요 스키장 설경 & 접근 도로 가이드',
+      titleEn: 'Gangwon Ski Resorts & Access Roads',
+      descKo: '용평·알펜시아·하이원 출발 전 도로·적설·날씨 체크 요령',
+      descEn: 'Live slopes, snowfall, and highway status for Yongpyong, Alpensia & High1.',
+    },
+    {
+      slug: 'east-coast-sunrise-surfing',
+      badgeKo: '🌊 동해안',
+      badgeEn: '🌊 East Coast',
+      titleKo: '동해안 일출·해변·서핑 실시간 뷰 가이드',
+      titleEn: 'East Coast Sunrise & Surfing Cams',
+      descKo: '강릉·양양·속초·고성 바다 파도와 일출 날씨 확인 포인트',
+      descEn: 'Check waves and sunrise skies across Gangneung, Yangyang, Sokcho & Goseong.',
+    },
+    {
+      slug: 'bortle-scale-guide',
+      badgeKo: '🔭 관측 입문',
+      badgeEn: '🔭 Astro Guide',
+      titleKo: 'Bortle 빛공해 등급 & 별보기 점수 읽는 법',
+      titleEn: 'Bortle Scale & Stargazing Score 100',
+      descKo: '빛공해 단계 차이와 달 밝기·구름량으로 출사 타이밍 잡는 법',
+      descEn: 'How Bortle 1–9, moon phase, and cloud cover shape night-sky visibility.',
+    },
+  ];
 
-      return `
-      <a class="cam-card" href="${escapeHtml(href)}">
-        <div class="cam-card-meta">
-          <span>${getCategoryEmoji(cam.category)} ${escapeHtml(region)}</span>
-          <span class="badge ${statusCls}">${escapeHtml(statusText)}</span>
+  const featuredGuidesHtml = FEATURED_GUIDES.map((g) => {
+    const href = isEn ? `/en/guide/${g.slug}/` : `/guide/${g.slug}/`;
+    return `
+        <a class="hub-guide-card" href="${escapeHtml(href)}">
+          <span class="hub-guide-badge">${escapeHtml(isEn ? g.badgeEn : g.badgeKo)}</span>
+          <h3>${escapeHtml(isEn ? g.titleEn : g.titleKo)}</h3>
+          <p>${escapeHtml(isEn ? g.descEn : g.descKo)}</p>
+        </a>`;
+  }).join('');
+
+  // 하단 전체 거점 목록 6개 실용 그룹 분류 (SEO 정적 링크 100% 유지)
+  const HUB_GROUPS = [
+    {
+      id: 'jeju',
+      titleKo: '제주',
+      titleEn: 'Jeju',
+      icon: '🍊',
+      match: (c) => normalizeRegionCode(c.region) === 'jeju',
+    },
+    {
+      id: 'busan',
+      titleKo: '부산',
+      titleEn: 'Busan',
+      icon: '🌊',
+      match: (c) => normalizeRegionCode(c.region) === 'busan',
+    },
+    {
+      id: 'seoul',
+      titleKo: '서울',
+      titleEn: 'Seoul',
+      icon: '🏙️',
+      match: (c) => normalizeRegionCode(c.region) === 'seoul',
+    },
+    {
+      id: 'gangwon-travel',
+      titleKo: '강원 여행 · 스키 · 산 · 해변',
+      titleEn: 'Gangwon Travel, Ski & Peaks',
+      icon: '🏔️',
+      match: (c) => normalizeRegionCode(c.region) === 'gangwon' && getKind(c) !== 'its',
+    },
+    {
+      id: 'gangwon-road',
+      titleKo: '강원 실시간 도로 CCTV',
+      titleEn: 'Gangwon Highway & Mountain Pass CCTVs',
+      icon: '🛣️',
+      match: (c) => normalizeRegionCode(c.region) === 'gangwon' && getKind(c) === 'its',
+    },
+    {
+      id: 'dark-sky-other',
+      titleKo: '전국 별보기 성지 · 기타',
+      titleEn: 'Korea Dark-Sky & Other Spots',
+      icon: '✨',
+      match: (c) => {
+        const rc = normalizeRegionCode(c.region);
+        return rc !== 'jeju' && rc !== 'busan' && rc !== 'seoul' && rc !== 'gangwon';
+      },
+    },
+  ];
+
+  const groupedAccordionsHtml = HUB_GROUPS.map((grp) => {
+    const items = hubCameras.filter(grp.match);
+    if (items.length === 0) return '';
+    const liveItemsCount = items.filter((cam) => {
+      const k = getKind(cam);
+      return (k === 'its' && cam.status === 'online') || k === 'live_embed' || k === 'official_link';
+    }).length;
+    const countSummary = isEn
+      ? liveItemsCount > 0
+        ? `${items.length} spots · ${liveItemsCount} LIVE`
+        : `${items.length} spots`
+      : liveItemsCount > 0
+        ? `${items.length}곳 · LIVE ${liveItemsCount}`
+        : `${items.length}곳`;
+
+    const rowsHtml = items
+      .map((cam) => {
+        const w = weatherById[cam.id];
+        const href = isEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
+        const name = isEn ? cam.titleEn : cam.titleKo;
+        const regionLabel = isEn
+          ? cam.subRegionEn || cam.regionEn || cam.region
+          : cam.subRegion || cam.region;
+        const kind = getKind(cam);
+        const isLiveVideo =
+          (kind === 'its' && cam.status === 'online') ||
+          kind === 'live_embed' ||
+          kind === 'official_link';
+        const tempText = w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°C` : '-';
+        const showAstro =
+          (grp.id === 'dark-sky-other' || Boolean(cam.stargazingSpot)) && w?.astro;
+        const astroMini = showAstro
+          ? `<span class="hub-row-astro">B${w.astro.bortle} ${w.astro.tonightScore}</span>`
+          : '';
+        const searchIndex = isEn
+          ? `${cam.titleEn} ${cam.subRegionEn || ''} ${cam.region || ''} ${cam.slug || ''}`.toLowerCase()
+          : `${cam.titleKo} ${cam.titleEn} ${cam.subRegion || ''} ${cam.subRegionEn || ''} ${(cam.tags || []).join(' ')}`.toLowerCase();
+
+        return `
+        <a
+          class="hub-compact-row"
+          href="${escapeHtml(href)}"
+          title="${escapeHtml(name)}"
+          data-hub-row
+          data-is-live="${isLiveVideo ? '1' : '0'}"
+          data-search="${escapeHtml(searchIndex)}"
+          data-region-label="${escapeHtml(regionLabel)}"
+        >
+          <span class="hub-status-dot ${isLiveVideo ? 'hub-status-dot--live' : 'hub-status-dot--weather'}" aria-label="${
+            isLiveVideo ? 'LIVE' : isEn ? 'Weather' : '기상'
+          }"></span>
+          <span class="hub-row-name">${escapeHtml(name)}</span>
+          <span class="hub-row-meta">${astroMini}<span class="hub-row-temp">${escapeHtml(tempText)}</span></span>
+        </a>`;
+      })
+      .join('');
+
+    return `
+      <details class="hub-group-accordion" data-hub-group="${escapeHtml(grp.id)}">
+        <summary class="hub-group-summary">
+          <span class="hub-group-title">
+            <span aria-hidden="true">${grp.icon}</span>
+            <span>${escapeHtml(isEn ? grp.titleEn : grp.titleKo)}</span>
+          </span>
+          <span class="hub-group-count" data-group-count>${escapeHtml(countSummary)}</span>
+        </summary>
+        <div class="hub-compact-grid">
+          ${rowsHtml}
         </div>
-        <h3 class="cam-card-title">${escapeHtml(name)}</h3>
-        <div class="cam-card-meta">
-          <span>${escapeHtml(temp)}</span>
-          <span>${escapeHtml(astroBadge)}</span>
-        </div>
-      </a>`;
-    })
-    .join('');
+      </details>`;
+  }).join('');
 
   const bodyHtml = `
   <main>
@@ -511,78 +669,94 @@ export function renderMapPage({
           <p class="section-desc">
             ${
               isEn
-                ? 'Practical tips paired with live CCTV, KMA weather, and Bortle dark-sky forecasts.'
-                : '실시간 CCTV와 기상청 날씨, Bortle 빛공해 점수를 100% 활용하는 현장 가이드 5편을 모았습니다.'
+                ? `Explore ${FEATURED_GUIDES.length} practical field guides paired with live CCTV, KMA weather, and Bortle dark-sky forecasts.`
+                : `실시간 CCTV와 기상청 날씨, Bortle 빛공해 점수를 100% 활용하는 현장 가이드 ${FEATURED_GUIDES.length}편을 모았습니다.`
             }
           </p>
         </div>
-        <a class="hub-guides-all" href="${isEn ? '/en/guide/' : '/guide/'}">${
-          isEn ? 'View All Guides →' : '전체 가이드 보기 →'
-        }</a>
+        <div class="hub-guides-head-actions">
+          <span class="hub-guides-swipe-hint" aria-hidden="true">${
+            isEn ? 'Swipe &rarr;' : '옆으로 넘겨보기 &harr;'
+          }</span>
+          <a class="hub-guides-all" href="${isEn ? '/en/guide/' : '/guide/'}">${
+            isEn ? 'View All Guides →' : '전체 가이드 보기 →'
+          }</a>
+        </div>
       </div>
       <div class="hub-guide-grid">
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/korea-stargazing-top9/' : '/guide/korea-stargazing-top9/'}">
-          <span class="hub-guide-badge">✨ ${isEn ? 'Stargazing' : '별보기 성지'}</span>
-          <h3>${isEn ? 'Korea Stargazing TOP 9 (Bortle 1–2)' : '한국 별보기 성지 TOP 9 완벽 가이드'}</h3>
-          <p>${isEn ? 'Milky Way seasons, parking & cold-weather prep for 9 dark-sky spots.' : '안반데기·영양·황매산·제주 1100고지 은하수 시즌과 출사 팁'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/gangwon-winter-driving/' : '/guide/gangwon-winter-driving/'}">
-          <span class="hub-guide-badge">❄️ ${isEn ? 'Winter Road' : '겨울 운전'}</span>
-          <h3>${isEn ? 'Gangwon Winter Driving & Black Ice' : '강원도 겨울 운전·폭설 결빙 주의 구간'}</h3>
-          <p>${isEn ? 'Pre-departure pass checks for Daegwallyeong, Misiryeong & Yeongdong Expy.' : '대관령·미시령·영동고속도로 결빙 시간대와 월동장구 체크리스트'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/bortle-scale-guide/' : '/guide/bortle-scale-guide/'}">
-          <span class="hub-guide-badge">🔭 ${isEn ? 'Astro Guide' : '관측 입문'}</span>
-          <h3>${isEn ? 'Bortle Scale & Stargazing Score 100' : 'Bortle 빛공해 등급 & 별보기 점수 읽는 법'}</h3>
-          <p>${isEn ? 'How Bortle 1–9, moon phase, and cloud cover shape night-sky visibility.' : '빛공해 단계 차이와 달 밝기·구름량으로 출사 타이밍 잡는 법'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/east-coast-sunrise-surfing/' : '/guide/east-coast-sunrise-surfing/'}">
-          <span class="hub-guide-badge">🌊 ${isEn ? 'East Coast' : '동해안'}</span>
-          <h3>${isEn ? 'East Coast Sunrise & Surfing Cams' : '동해안 일출·해변·서핑 실시간 뷰 가이드'}</h3>
-          <p>${isEn ? 'Check waves and sunrise skies across Gangneung, Yangyang, Sokcho & Goseong.' : '강릉·양양·속초·고성 바다 파도와 일출 날씨 확인 포인트'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/gangwon-ski-season/' : '/guide/gangwon-ski-season/'}">
-          <span class="hub-guide-badge">🎿 ${isEn ? 'Ski Season' : '스키 시즌'}</span>
-          <h3>${isEn ? 'Gangwon Ski Resorts & Access Roads' : '강원도 주요 스키장 설경 & 접근 도로 가이드'}</h3>
-          <p>${isEn ? 'Live slopes, snowfall, and highway status for Yongpyong, Alpensia & High1.' : '용평·알펜시아·하이원 출발 전 도로·적설·날씨 체크 요령'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/jeju-live-weather-guide/' : '/guide/jeju-live-weather-guide/'}">
-          <span class="hub-guide-badge">🍊 ${isEn ? 'Jeju & Hallasan' : '제주·한라산'}</span>
-          <h3>${isEn ? 'Jeju Island Weather, Hallasan Snow & Beaches' : '제주 실시간 날씨·한라산 설경·해변 완벽 가이드'}</h3>
-          <p>${isEn ? 'Compare Hallasan trails, Seongsan Sunrise Peak, Hyeopjae & Jungmun weather.' : '어리목·성판악·윗세오름·성산·협재·함덕·섭지코지·중문 체크 팁'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/busan-live-weather-guide/' : '/guide/busan-live-weather-guide/'}">
-          <span class="hub-guide-badge">🌊 ${isEn ? 'Busan Coast' : '부산 바다·야경'}</span>
-          <h3>${isEn ? 'Busan Weather: Haeundae, Sky Capsule & Drone Show' : '부산 실시간 날씨·스카이캡슐·광안리 드론쇼 가이드'}</h3>
-          <p>${isEn ? 'Wind checks for Songdo Cable Car, Gwangalli Drone Show & Visit Busan Pass.' : '송도 케이블카·광안리 드론쇼 풍속 체크 및 해운대·태종대·다대포 팁'}</p>
-        </a>
-        <a class="hub-guide-card" href="${isEn ? '/en/guide/seoul-seasonal-weather-guide/' : '/guide/seoul-seasonal-weather-guide/'}">
-          <span class="hub-guide-badge">🏙️ ${isEn ? 'Seoul Seasons' : '서울 사계절·야경'}</span>
-          <h3>${isEn ? 'Seoul Weather: Blossoms, Foliage, Snow & Night Views' : '서울 실시간 날씨·벚꽃·단풍·설경·야경 가이드'}</h3>
-          <p>${isEn ? 'Observatory visibility at Namsan & Lotte Tower, Gyeongbokgung & Bukhansan.' : '남산·롯데타워 가시거리, 경복궁·반포 한강공원·북한산·북악팔각정 팁'}</p>
-        </a>
+        ${featuredGuidesHtml}
       </div>
     </section>
 
-    <!-- Below-the-Fold SEO Hub Directory -->
-    <section class="container" aria-labelledby="hub-directory-heading">
-      <h2 id="hub-directory-heading" class="section-heading">
+    <!-- Below-the-Fold SEO Hub Directory (6-Group Compact Accordions) -->
+    <section class="container hub-directory-section" aria-labelledby="hub-directory-heading">
+      <div class="hub-directory-head">
+        <div>
+          <h2 id="hub-directory-heading" class="section-heading">
+            ${
+              isEn
+                ? `Korea Live Webcams & Weather Destinations (${hubCameras.length} Spots)`
+                : `대한민국 전체 실시간 CCTV · 날씨 거점 목록 (${hubCameras.length}곳)`
+            }
+          </h2>
+          <p class="section-desc">
+            ${
+              isEn
+                ? 'Browse 6 regional groups below or search by spot name. Green dots indicate live video streams; gray dots show live KMA weather & wind.'
+                : '6개 지역·유형 그룹별로 접혀 있어 빠르게 찾을 수 있습니다. 초록 점은 실시간 LIVE 영상, 회색 점은 기상청 실황·풍속 거점입니다.'
+            }
+          </p>
+        </div>
+      </div>
+
+      <div class="hub-controls-bar" role="region" aria-label="${
+        isEn ? 'Directory search and filters' : '거점 목록 검색 및 필터'
+      }">
+        <label class="hub-search-wrap">
+          <span class="hub-search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="hub-search-input"
+            type="search"
+            class="hub-search-input"
+            placeholder="${
+              isEn
+                ? 'Quick search spots (e.g. Haeundae, Hallasan, Daegwallyeong)...'
+                : '거점명·지역 검색 (예: 대관령, 해운대, 용평)...'
+            }"
+            autocomplete="off"
+          />
+        </label>
+        <div class="hub-controls-actions">
+          <button
+            id="hub-live-only-btn"
+            type="button"
+            class="hub-ctrl-btn"
+            aria-pressed="false"
+          >
+            <span class="hub-status-dot hub-status-dot--live" aria-hidden="true"></span>
+            <span>${isEn ? 'LIVE Only' : 'LIVE 영상만 보기'}</span>
+          </button>
+          <button
+            id="hub-toggle-all-btn"
+            type="button"
+            class="hub-ctrl-btn"
+            data-expanded="0"
+          >
+            ${isEn ? 'Expand All' : '모두 펼치기'}
+          </button>
+        </div>
+      </div>
+
+      <div id="hub-accordion-list" class="hub-accordion-list">
+        ${groupedAccordionsHtml}
+      </div>
+      <p id="hub-search-empty" class="hub-search-empty" hidden>
         ${
           isEn
-            ? `Korea Live Webcams & Weather Destinations (${hubCameras.length} Spots)`
-            : `대한민국 전체 실시간 CCTV · 날씨 거점 목록 (${hubCameras.length}곳)`
-        }
-      </h2>
-      <p class="section-desc">
-        ${
-          isEn
-            ? 'Click any pill marker on the map to preview live streams without auto-playing multiple videos, or browse dedicated weather & nearby-camera pages below.'
-            : '지도의 날씨·카메라 알약 마커를 클릭하면 선택한 영상만 지연 로드됩니다. 각 거점 페이지에서 기상청 실황과 주변 카메라 4곳을 확인하세요.'
+            ? 'No matching spots found. Try another keyword or clear the LIVE filter.'
+            : '일치하는 거점이 없습니다. 다른 검색어를 입력하거나 LIVE 필터를 해제해 보세요.'
         }
       </p>
-      <div class="cam-grid">
-        ${cardsHtml}
-      </div>
     </section>
   </main>`;
 

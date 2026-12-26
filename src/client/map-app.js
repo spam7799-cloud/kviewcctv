@@ -2096,5 +2096,71 @@
     }
   }
 
+  // 하단 전체 거점 목록(6개 그룹 아코디언) 검색·LIVE 필터·모두 펼치기/접기 컨트롤
+  function initHubDirectoryControls() {
+    const searchInput = document.getElementById('hub-search-input');
+    const liveOnlyBtn = document.getElementById('hub-live-only-btn');
+    const toggleAllBtn = document.getElementById('hub-toggle-all-btn');
+    const emptyEl = document.getElementById('hub-search-empty');
+    const accordions = Array.from(document.querySelectorAll('.hub-group-accordion'));
+    if (!accordions.length) return;
+
+    let liveOnlyActive = false;
+    let manualExpanded = false;
+
+    function applyDirectoryFilter() {
+      const q = String(searchInput?.value || '').trim().toLowerCase();
+      const isFiltering = Boolean(q || liveOnlyActive);
+      let totalVisible = 0;
+
+      for (const acc of accordions) {
+        const rows = Array.from(acc.querySelectorAll('[data-hub-row]'));
+        let groupVisible = 0;
+        for (const row of rows) {
+          const isLive = row.getAttribute('data-is-live') === '1';
+          const searchStr = row.getAttribute('data-search') || '';
+          const matchLive = !liveOnlyActive || isLive;
+          const matchQuery = !q || searchStr.includes(q);
+          const show = matchLive && matchQuery;
+          row.hidden = !show;
+          if (show) groupVisible += 1;
+        }
+        acc.hidden = isFiltering && groupVisible === 0;
+        if (isFiltering) {
+          acc.open = groupVisible > 0;
+        } else {
+          acc.open = manualExpanded;
+        }
+        totalVisible += groupVisible;
+      }
+
+      if (emptyEl) emptyEl.hidden = totalVisible > 0;
+    }
+
+    searchInput?.addEventListener('input', applyDirectoryFilter);
+
+    liveOnlyBtn?.addEventListener('click', () => {
+      liveOnlyActive = !liveOnlyActive;
+      liveOnlyBtn.setAttribute('aria-pressed', liveOnlyActive ? 'true' : 'false');
+      applyDirectoryFilter();
+    });
+
+    toggleAllBtn?.addEventListener('click', () => {
+      manualExpanded = !manualExpanded;
+      toggleAllBtn.setAttribute('data-expanded', manualExpanded ? '1' : '0');
+      toggleAllBtn.textContent = manualExpanded
+        ? isEn
+          ? 'Collapse All'
+          : '모두 접기'
+        : isEn
+          ? 'Expand All'
+          : '모두 펼치기';
+      for (const acc of accordions) {
+        if (!acc.hidden) acc.open = manualExpanded;
+      }
+    });
+  }
+
+  initHubDirectoryControls();
   init();
 })();
