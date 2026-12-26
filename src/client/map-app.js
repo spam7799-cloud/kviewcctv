@@ -1003,42 +1003,59 @@
 
     bar.style.display = 'flex';
     if (kind === 'its') {
-      bar.innerHTML = `<span>${isEn ? 'Source: MOLIT ITS' : '출처: 국토교통부 ITS'}</span>`;
+      bar.innerHTML = `<span>${
+        isZh ? '來源：韓國國土交通部 ITS' : isEn ? 'Source: MOLIT ITS' : '출처: 국토교통부 ITS'
+      }</span>`;
       return;
     }
 
+    const attrText = String(cam.sourceAttribution || '');
     const providerKo = String(cam.sourceAttribution || '공식 기관')
       .replace(/\s*\(.+?\)\s*/g, '')
       .split('·')[0]
       .trim();
-    const providerEn =
-      String(cam.sourceAttribution || '').includes('국립공원공단')
-        ? 'KNPS'
-        : String(cam.sourceAttribution || '').includes('한라산')
-          ? 'Hallasan National Park'
-          : String(cam.sourceAttribution || '').includes('용평')
-            ? 'Mona Yongpyong'
-            : String(cam.sourceAttribution || '').includes('알펜시아')
-              ? 'Alpensia'
-              : String(cam.sourceAttribution || '').includes('고성')
-                ? 'Goseong County'
-                : String(cam.sourceAttribution || '').includes('미시령')
-                  ? 'Misiryeong Tunnel'
-                  : 'Official Provider';
+    const providerEn = attrText.includes('국립부경대')
+      ? 'Pukyong National University'
+      : attrText.includes('부산시설공단')
+        ? 'Busan Infrastructure Corp (BISCO)'
+        : attrText.includes('국립공원공단')
+          ? 'KNPS'
+          : attrText.includes('한라산')
+            ? 'Hallasan National Park'
+            : attrText.includes('용평')
+              ? 'Mona Yongpyong'
+              : attrText.includes('알펜시아')
+                ? 'Alpensia'
+                : attrText.includes('고성')
+                  ? 'Goseong County'
+                  : attrText.includes('미시령')
+                    ? 'Misiryeong Tunnel'
+                    : 'Official Provider';
+    const providerZh = attrText.includes('국립부경대')
+      ? '國立釜慶大學'
+      : attrText.includes('부산시설공단')
+        ? '釜山設施公團'
+        : providerEn;
     const srcUrl =
       cam.liveUrl ||
       cam.officialUrl ||
       (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '');
     bar.innerHTML = `
       <span>${
-        isEn
-          ? `Source: ${escapeHtml(providerEn)} Official Live`
-          : `출처: ${escapeHtml(providerKo)} 공식 라이브`
+        isZh
+          ? `來源：${escapeHtml(providerZh)} 官方直播`
+          : isEn
+            ? `Source: ${escapeHtml(providerEn)} Official Live`
+            : `출처: ${escapeHtml(providerKo)} 공식 라이브`
       }</span>
       ${
         srcUrl
           ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${
-              isEn ? 'Watch on Source' : '원문 보기'
+              isZh
+                ? '無法播放？前往官方 YouTube 觀看'
+                : isEn
+                  ? 'Watch on Official YouTube'
+                  : '영상이 안 나오면 공식 유튜브에서 바로 보기'
             } &nearr;</a>`
           : ''
       }

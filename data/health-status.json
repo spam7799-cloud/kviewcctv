@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-26T02:52:53.347Z",
+  "checkedAt": "2026-12-26T03:13:29.276Z",
   "summary": {
-    "total": 17,
-    "online": 17,
+    "total": 18,
+    "online": 18,
     "fallback": 0,
     "embedBlocked": 0,
     "offline": 0,
@@ -20,7 +20,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +34,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -48,7 +48,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
@@ -62,7 +62,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -76,7 +76,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -90,7 +90,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +104,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -118,7 +118,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
@@ -132,7 +132,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
@@ -146,9 +146,9 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "yt-live-oembed-ok",
-      "resolvedEmbedId": "CZUh-qbGvsM"
+      "resolvedEmbedId": "Ep1YDUSA6dk"
     },
     "curated-danyang-sobaeksan-yeonhwabong": {
       "id": "curated-danyang-sobaeksan-yeonhwabong",
@@ -160,7 +160,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +174,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +188,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -202,7 +202,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -216,7 +216,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -230,9 +230,23 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
+    },
+    "curated-gwangalli-beach": {
+      "id": "curated-gwangalli-beach",
+      "slug": "gwangalli-beach",
+      "titleKo": "부산 광안리 해수욕장 · 광안대교 드론쇼",
+      "sourceKind": "live_embed",
+      "liveUrl": "https://www.youtube.com/channel/UCRFAob4JG1CSBEsacqaRkww/live",
+      "status": "online",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "embed-ok",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
+      "reason": "yt-live-oembed-ok",
+      "resolvedEmbedId": "oucsz0cdONc"
     },
     "curated-bukhansan-baegundae": {
       "id": "curated-bukhansan-baegundae",
@@ -244,7 +258,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-26T02:52:53.347Z",
+      "checkedAt": "2026-12-26T03:13:29.276Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }

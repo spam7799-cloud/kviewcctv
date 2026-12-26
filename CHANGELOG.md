@@ -4,6 +4,18 @@
 
 ---
 
+## [v0.7.6] - 2026-12-26 (광안리 거점 공식 YouTube 24시간 광안대교 라이브 연동 및 번체 상세 플레이어 지원)
+
+### [기능·콘텐츠]
+- **광안리(`gwangalli-beach`) 실시간 영상 + 기상·풍속 통합 거점 업그레이드** (`data/curated-sources.json`, `data/cameras.json`, `data/health-status.json`):
+  - 국립부경대학교 공식 YouTube 채널(`UCRFAob4JG1CSBEsacqaRkww`)의 광안대교 24시간 실시간 LiveCam(`oucsz0cdONc`, oEmbed 200 OK 검증) 연동
+  - 기존 고속도로 ITS 6대·부산 기상 거점 6곳 무결성 유지 및 18건 통합 헬스체크 전원 `online` 통과
+- **번체중문(`/zh-tw/cam/gwangalli-beach/`) YouTube 플레이어 & 깨짐 방지 링크 추가** (`src/templates/zh-tw-pages.mjs`, `src/client/map-app.js`):
+  - 번체 상세 페이지에 공식 YouTube `iframe` 플레이어와 하단 외부 링크(`若無法播放，前往官方 YouTube 觀看 ↗`), `體感溫度`·`即時風速` 통합 렌더링 적용
+  - 지도 드로어 출처 바에 국립부경대학교·부산시설공단 다국어(KO/EN/ZH-TW) 출처 및 깨짐 방지 유튜브 바로가기 문구 보강
+
+---
+
 ## [v0.7.5] - 2026-12-26 (국내외 시즌 홍보용 직행 URL 파라미터 3종 지원 패치)
 
 ### [기능·UX]

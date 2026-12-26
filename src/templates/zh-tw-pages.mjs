@@ -98,6 +98,41 @@ export function renderZhTwCamPage({
       </div>
     </section>`;
 
+  const hasLiveYoutube =
+    cam.displayKind === 'live_embed' && Boolean(cam.embedId || cam.embedChannelId);
+  const ytWatchUrl =
+    cam.liveUrl ||
+    (cam.embedId ? `https://www.youtube.com/watch?v=${cam.embedId}` : '') ||
+    (cam.embedChannelId ? `https://www.youtube.com/channel/${cam.embedChannelId}/live` : '');
+  const ytEmbedSrc = cam.embedId
+    ? `https://www.youtube.com/embed/${encodeURIComponent(cam.embedId)}?rel=0&modestbranding=1`
+    : cam.embedChannelId
+      ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
+          cam.embedChannelId
+        )}&rel=0&modestbranding=1`
+      : '';
+  const livePlayerHtml = hasLiveYoutube
+    ? `
+        <section style="margin-top:16px;" aria-label="官方 24 小時即時影像">
+          <div class="player-shell" style="aspect-ratio:16/9;background:#0f172a;border-radius:14px;overflow:hidden;">
+            <iframe
+              src="${escapeHtml(ytEmbedSrc)}"
+              title="${escapeHtml(spot.titleZh)} 官方即時影像"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              style="width:100%;height:100%;border:0;"
+            ></iframe>
+          </div>
+          <div class="player-attribution-bar" style="margin-top:8px;">
+            <span>來源：國立釜慶大學官方 YouTube 24H 直播（廣安大橋即時影像）</span>
+            <a href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer">
+              若無法播放，前往官方 YouTube 觀看 &nearr;
+            </a>
+          </div>
+        </section>`
+    : '';
+
   const bodyHtml = `
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -111,13 +146,19 @@ export function renderZhTwCamPage({
     <div class="detail-layout">
       <article class="panel">
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-          <span class="badge badge--spot">🌊 釜山即時天氣觀測點</span>
+          ${
+            hasLiveYoutube
+              ? '<span class="badge badge--live">📺 官方 24H 即時影像</span>'
+              : '<span class="badge badge--spot">🌊 釜山即時天氣觀測點</span>'
+          }
           <span class="badge badge--cat">${escapeHtml(spot.subRegionZh)}</span>
           <span class="badge badge--cat">☁️ 夜間雲量 ${escapeHtml(String(cloudPct))}%</span>
         </div>
 
         <h1 class="detail-h1">${escapeHtml(spot.titleZh)}</h1>
         <p class="detail-summary">${escapeHtml(description)}</p>
+
+        ${livePlayerHtml}
 
         <section class="weather-box" style="margin-top:16px;" aria-label="即時天氣摘要">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
