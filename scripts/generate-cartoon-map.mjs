@@ -440,10 +440,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${cuteSnowflake(37.23, 128.94, 0.9)}
   ${cuteSnowflake(37.86, 128.48, 0.8)}
 
-  <!-- 9-B. 부산 랜드마크 미니 데코 (광안대교 · 해운대 파라솔 · 부산 요트) -->
-  ${cuteGwanganBridge(35.11, 129.18, 0.68)}
-  ${cuteParasol(35.19, 129.26, 0.7)}
-  ${cuteBoat(34.97, 129.10, 0.85)}
+  <!-- 9-B. 부산 권역은 zoom >= 10 상세 오버레이에서 선명하게 표시 (이중 겹침 방지) -->
 
   <!-- 10. 부드러운 파스텔 지역 라벨 (강원 + 전국 주요 도시/바다) -->
   ${cuteLabel(37.90, 127.73, '춘천', 18, '#6b7280')}
@@ -740,48 +737,30 @@ function bLabel(lat, lng, text, fontSize = 20, color = '#334155') {
 const busanDetailSvg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B_WIDTH} ${B_HEIGHT}" width="${B_WIDTH}" height="${B_HEIGHT}">
   <defs>
-    <linearGradient id="bLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f7f9ef" />
-      <stop offset="55%" stop-color="#fefaf0" />
-      <stop offset="100%" stop-color="#ecf9f6" />
-    </linearGradient>
     <linearGradient id="bSandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fde68a" />
       <stop offset="100%" stop-color="#fef3c7" />
     </linearGradient>
-    <filter id="bSoftShadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0284c7" flood-opacity="0.16" />
-    </filter>
   </defs>
 
-  <!-- 1. 바다 물결 & 요트 (배경은 투명해 전국 바다 그라데이션과 자연스럽게 결합) -->
+  <!-- 1. 투명 배경 위 부산 해상 물결 & 요트 (전국 지도 해안선을 그대로 공유해 사각형 절단선 0건) -->
   ${bWave(35.02, 129.18, 1.05)}
   ${bWave(35.10, 129.26, 1.0)}
   ${bWave(35.22, 129.29, 0.95)}
   ${bWave(34.99, 129.01, 0.95)}
-  ${bWave(35.01, 128.91, 0.9)}
-  ${bBoat(35.08, 129.19, 1.05)}
-  ${bBoat(35.02, 129.06, 0.9)}
+  ${bBoat(35.08, 129.19, 1.0)}
+  ${bBoat(35.01, 129.08, 0.9)}
 
-  <!-- 2. 부산 본토 & 영도 해안선 얕은 바다 파스텔 Glow -->
-  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="none" stroke="#e0f7ff" stroke-width="26" stroke-linejoin="round" opacity="0.92" />
-  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linejoin="round" opacity="0.55" />
-  <path d="${bSmoothPath(YEONGDO_ISLAND, true, 0.26)}" fill="none" stroke="#e0f7ff" stroke-width="20" stroke-linejoin="round" opacity="0.92" />
+  <!-- 2. 낙동강 하구 파스텔 리버 -->
+  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#bae6fd" stroke-width="20" stroke-linecap="round" opacity="0.72" />
+  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#e0f2fe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.75" />
 
-  <!-- 3. 부산 본토 & 영도 육지 -->
-  <path d="${bSmoothPath(BUSAN_MAIN_COAST, true, 0.22)}" fill="url(#bLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
-  <path d="${bSmoothPath(YEONGDO_ISLAND, true, 0.26)}" fill="url(#bLandGrad)" stroke="#5bb5c9" stroke-width="4.5" stroke-linejoin="round" filter="url(#bSoftShadow)" />
-
-  <!-- 4. 낙동강 하구 파스텔 리버 -->
-  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#bae6fd" stroke-width="24" stroke-linecap="round" opacity="0.88" />
-  <path d="${bSmoothPath(NAKDONG_RIVER, false, 0.26)}" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 14" opacity="0.8" />
-
-  <!-- 5. 해운대 · 광안리 · 다대포 백사장 파스텔 샌드 라인 -->
+  <!-- 3. 해운대 · 광안리 · 다대포 백사장 파스텔 샌드 라인 -->
   <path d="${bSmoothPath([[35.158, 129.152], [35.159, 129.163], [35.160, 129.172]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="11" stroke-linecap="round" />
   <path d="${bSmoothPath([[35.151, 129.115], [35.153, 129.120], [35.155, 129.126]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
   <path d="${bSmoothPath([[35.048, 128.960], [35.046, 128.966], [35.047, 128.972]], false, 0.25)}" fill="none" stroke="url(#bSandGrad)" stroke-width="10" stroke-linecap="round" />
 
-  <!-- 6. 부산 주요 고속도로 (부산울산 · 경부 · 남해2지선) -->
+  <!-- 4. 부산 주요 고속도로 (부산울산 · 경부 · 남해2지선) -->
   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="${bSmoothPath(BUSAN_ULSAN_HWY, false, 0.24)}" stroke="#ffffff" stroke-width="12" opacity="0.9" />
     <path d="${bSmoothPath(BUSAN_ULSAN_HWY, false, 0.24)}" stroke="#93c5fd" stroke-width="7" />
@@ -796,7 +775,7 @@ const busanDetailSvg = `<?xml version="1.0" encoding="UTF-8"?>
     <path d="${bSmoothPath(NAMHAE_BUSAN_HWY, false, 0.24)}" stroke="#fefce8" stroke-width="1.6" stroke-dasharray="8 8" />
   </g>
 
-  <!-- 7. 광안대교 해상 라인 + 랜드마크 일러스트 -->
+  <!-- 5. 광안대교 해상 라인 + 부산 6대 랜드마크 일러스트 -->
   <path d="${bSmoothPath(GWANGAN_BRIDGE_PATH, false, 0.25)}" fill="none" stroke="#60a5fa" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.85" />
   ${bGwanganBridgeIcon(35.134, 129.146, 1.05)}
   ${bHaeundaeIcon(35.166, 129.152, 0.95)}
@@ -805,7 +784,7 @@ const busanDetailSvg = `<?xml version="1.0" encoding="UTF-8"?>
   ${bLighthouseIcon(35.043, 129.104, 0.95)}
   ${bSunsetIcon(35.034, 128.948, 0.95)}
 
-  <!-- 8. 마커와 겹치지 않는 여백 배치 지명 라벨 -->
+  <!-- 6. 마커와 겹치지 않는 여백 배치 지명 라벨 -->
   ${bLabel(35.012, 128.952, '다대포 일몰', 18, '#c2410c')}
   ${bLabel(35.052, 129.026, '송도 케이블카', 17, '#0369a1')}
   ${bLabel(35.028, 129.106, '태종대 · 영도', 18, '#0f766e')}

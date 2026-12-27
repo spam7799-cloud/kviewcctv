@@ -204,12 +204,12 @@
     [32.0, 123.5],
     [40.5, 132.5],
   ];
-  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg', CARTOON_BOUNDS, {
+  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg?v=20261227b', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
     attribution: '&copy; Gangwon Cartoon Illustration',
   });
-  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg', CARTOON_BOUNDS, {
+  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg?v=20261227b', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
     attribution: '&copy; Kviewmap Night-Sky Illustration',
@@ -221,13 +221,13 @@
     [35.36, 129.34],
   ];
   const busanDetailLatLngBounds = L.latLngBounds(BUSAN_DETAIL_BOUNDS);
-  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg', BUSAN_DETAIL_BOUNDS, {
+  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg?v=20261227b', BUSAN_DETAIL_BOUNDS, {
     interactive: false,
     opacity: 1,
     zIndex: 12,
   });
   const busanDetailNightOverlay = L.imageOverlay(
-    '/assets/busan-cartoon-detail-night.svg',
+    '/assets/busan-cartoon-detail-night.svg?v=20261227b',
     BUSAN_DETAIL_BOUNDS,
     {
       interactive: false,
