@@ -195,7 +195,17 @@
     center: [37.75, 128.42],
     zoom: 9,
     minZoom: 6,
-    maxZoom: 18,
+    maxZoom: 12,
+    maxBounds: [
+      [31.0, 122.2],
+      [41.5, 133.8],
+    ],
+    maxBoundsViscosity: 0.7,
+    dragging: true,
+    inertia: true,
+    inertiaDeceleration: 2200,
+    inertiaMaxSpeed: 1800,
+    wheelPxPerZoomLevel: 80,
     zoomControl: false, // 우하단 애플 스타일 플로팅 줌 버튼 사용
   });
 
@@ -204,12 +214,12 @@
     [32.0, 123.5],
     [40.5, 132.5],
   ];
-  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg?v=20261227c', CARTOON_BOUNDS, {
+  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg?v=20261227d', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
     attribution: '&copy; Kviewmap Cartoon Illustration',
   });
-  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg?v=20261227c', CARTOON_BOUNDS, {
+  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg?v=20261227d', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
     attribution: '&copy; Kviewmap Night-Sky Illustration',
@@ -221,13 +231,13 @@
     [35.36, 129.34],
   ];
   const busanDetailLatLngBounds = L.latLngBounds(BUSAN_DETAIL_BOUNDS);
-  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg?v=20261227c', BUSAN_DETAIL_BOUNDS, {
+  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg?v=20261227d', BUSAN_DETAIL_BOUNDS, {
     interactive: false,
     opacity: 1,
     zIndex: 12,
   });
   const busanDetailNightOverlay = L.imageOverlay(
-    '/assets/busan-cartoon-detail-night.svg?v=20261227c',
+    '/assets/busan-cartoon-detail-night.svg?v=20261227d',
     BUSAN_DETAIL_BOUNDS,
     {
       interactive: false,
@@ -242,13 +252,13 @@
     [37.71, 127.21],
   ];
   const seoulDetailLatLngBounds = L.latLngBounds(SEOUL_DETAIL_BOUNDS);
-  const seoulDetailOverlay = L.imageOverlay('/assets/seoul-cartoon-detail.svg?v=20261227c', SEOUL_DETAIL_BOUNDS, {
+  const seoulDetailOverlay = L.imageOverlay('/assets/seoul-cartoon-detail.svg?v=20261227d', SEOUL_DETAIL_BOUNDS, {
     interactive: false,
     opacity: 1,
     zIndex: 12,
   });
   const seoulDetailNightOverlay = L.imageOverlay(
-    '/assets/seoul-cartoon-detail-night.svg?v=20261227c',
+    '/assets/seoul-cartoon-detail-night.svg?v=20261227d',
     SEOUL_DETAIL_BOUNDS,
     {
       interactive: false,
@@ -292,8 +302,51 @@
     }
   }
 
+  function syncViewportRegionChip() {
+    if (activeRegion !== 'all') return;
+    if (map.getZoom() <= 8) {
+      syncJumpChipHighlight('all');
+      return;
+    }
+    const c = map.getCenter();
+    const lat = c.lat;
+    const lng = c.lng;
+    if (lat >= 37.35 && lat <= 37.75 && lng >= 126.7 && lng <= 127.25) {
+      syncJumpChipHighlight('seoul');
+    } else if (lat >= 34.9 && lat <= 35.38 && lng >= 128.82 && lng <= 129.36) {
+      syncJumpChipHighlight('busan');
+    } else if (lat >= 33.1 && lat <= 33.65 && lng >= 126.05 && lng <= 127.05) {
+      syncJumpChipHighlight('jeju');
+    } else if (lat >= 37.0 && lat <= 38.6 && lng >= 127.2 && lng <= 129.4) {
+      syncJumpChipHighlight('gangwon');
+    } else {
+      syncJumpChipHighlight('all');
+    }
+  }
+
   map.on('zoomend moveend', () => {
     syncBusanDetailOverlay();
+    syncViewportRegionChip();
+  });
+
+  map.on('dragend', () => {
+    if (activeRegion === 'all') return;
+    const bounds = map.getBounds();
+    const hasRegionVisible = allCameras.some(
+      (cam) => cam.region === activeRegion && bounds.contains([cam.lat, cam.lng])
+    );
+    if (!hasRegionVisible) {
+      activeRegion = 'all';
+      if (regionSelect && regionSelect.value !== 'all') {
+        regionSelect.value = 'all';
+      }
+      document.querySelectorAll('[data-region-chip]').forEach((el) => {
+        el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'all');
+      });
+      renderBortleOverlays();
+      renderMarkers();
+      syncViewportRegionChip();
+    }
   });
 
   // 2단계: 실제 도로 지도 (VWorld 우선 + OpenStreetMap 자동 폴백)
@@ -509,6 +562,8 @@
         activeBaseLayer = targetOverlay.addTo(map);
       }
       currentBaseKey = key;
+      map.setMaxZoom(12);
+      if (map.getZoom() > 12) map.setZoom(12);
       renderBortleOverlays();
       syncBusanDetailOverlay();
       return;
@@ -522,6 +577,7 @@
       }
       currentBaseKey = 'osm';
       lastRealTileKey = 'osm';
+      map.setMaxZoom(18);
       renderBortleOverlays();
       syncBusanDetailOverlay();
       showToast(TEXT.vworldNoKey);
@@ -534,6 +590,7 @@
     }
     currentBaseKey = key;
     lastRealTileKey = key;
+    map.setMaxZoom(18);
     renderBortleOverlays();
     syncBusanDetailOverlay();
   }
@@ -1913,15 +1970,56 @@
     seoul: { center: [37.56, 126.99], zoom: 11 },
   };
 
+  function syncJumpChipHighlight(code) {
+    document.querySelectorAll('[data-region-jump]').forEach((el) => {
+      el.classList.toggle('is-active', el.getAttribute('data-region-jump') === code);
+    });
+  }
+
   function syncRegionChipStates(code) {
     document.querySelectorAll('[data-region-chip]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-region-chip') === code);
     });
-    document.querySelectorAll('[data-region-jump]').forEach((el) => {
-      el.classList.toggle('is-active', el.getAttribute('data-region-jump') === code);
-    });
+    syncJumpChipHighlight(code);
     if (regionSelect && regionSelect.value !== code) {
       regionSelect.value = code;
+    }
+  }
+
+  function jumpToRegionView(code, { immediate = false } = {}) {
+    const targetCode = code || 'all';
+    const hadRegionFilter = activeRegion !== 'all';
+    activeRegion = 'all';
+    if (regionSelect && regionSelect.value !== 'all') {
+      regionSelect.value = 'all';
+    }
+    document.querySelectorAll('[data-region-chip]').forEach((el) => {
+      el.classList.toggle('is-active', el.getAttribute('data-region-chip') === 'all');
+    });
+    syncJumpChipHighlight(targetCode);
+
+    const run = () => {
+      const jumpTarget = REGION_JUMP_VIEWS[targetCode];
+      const meta = (config.regions || []).find((r) => r.code === targetCode);
+      const targetCenter = jumpTarget?.center || meta?.center;
+      const targetZoom = jumpTarget?.zoom || meta?.zoom || 9;
+      if (Array.isArray(targetCenter)) {
+        if (immediate) {
+          map.setView(targetCenter, targetZoom, { animate: false });
+        } else {
+          map.flyTo(targetCenter, targetZoom, { duration: 0.45 });
+        }
+      }
+      if (hadRegionFilter) {
+        renderBortleOverlays();
+        renderMarkers();
+      }
+      syncBusanDetailOverlay();
+    };
+    if (immediate) {
+      run();
+    } else {
+      yieldToNextPaint(run);
     }
   }
 
@@ -2039,7 +2137,7 @@
 
   document.querySelectorAll('[data-region-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyRegionFilter(btn.getAttribute('data-region-jump'));
+      jumpToRegionView(btn.getAttribute('data-region-jump'));
     });
   });
 
@@ -2077,9 +2175,9 @@
       const target = QUICK_JUMPS[key];
       if (!target) return;
       if (target.region) {
-        applyRegionFilter(target.region);
+        jumpToRegionView(target.region);
       } else {
-        map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.7 });
+        map.flyTo([target.lat, target.lng], target.zoom, { duration: 0.45 });
       }
       closeAllPopovers();
     });
@@ -2205,21 +2303,7 @@
         );
       } else if (regionParam) {
         enterMapView();
-        if (regionParam === 'busan') {
-          activeRegion = 'busan';
-          syncRegionChipStates('busan');
-          renderBortleOverlays();
-          renderMarkers();
-          map.flyTo([35.15, 129.10], 11, { duration: 0.65 });
-        } else if (regionParam === 'gangwon') {
-          activeRegion = 'gangwon';
-          syncRegionChipStates('gangwon');
-          renderBortleOverlays();
-          renderMarkers();
-          map.flyTo([37.75, 128.42], 9, { duration: 0.65 });
-        } else {
-          applyRegionFilter(regionParam, { immediate: true });
-        }
+        jumpToRegionView(regionParam, { immediate: false });
       } else if (window.location.hash === '#map') {
         enterMapView();
       }

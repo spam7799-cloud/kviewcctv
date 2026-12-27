@@ -185,6 +185,15 @@ a:hover {
   height: 100%;
   z-index: 1;
   background: #b7e6f9;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.leaflet-image-layer {
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* 카툰 일러스트 모드: 원본 SVG 파스텔 색감 유지 */
@@ -568,6 +577,11 @@ a:hover {
   align-items: center;
   gap: 8px;
   max-width: calc(100vw - 220px);
+  pointer-events: none;
+}
+
+.map-float-tl > * {
+  pointer-events: auto;
 }
 
 .map-float-tr {
@@ -578,6 +592,11 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 8px;
+  pointer-events: none;
+}
+
+.map-float-tr > * {
+  pointer-events: auto;
 }
 
 .map-quick-filter-bar {
@@ -590,6 +609,11 @@ a:hover {
   align-items: flex-start;
   gap: 6px;
   max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.map-quick-filter-bar > * {
+  pointer-events: auto;
 }
 
 .kind-pill-group {
@@ -664,6 +688,11 @@ a:hover {
   display: flex;
   align-items: flex-end;
   gap: 8px;
+  pointer-events: none;
+}
+
+.map-float-bl > * {
+  pointer-events: auto;
 }
 
 .map-float-br-stack {
@@ -674,6 +703,11 @@ a:hover {
   display: flex;
   align-items: flex-end;
   gap: 10px;
+  pointer-events: none;
+}
+
+.map-float-br-stack > * {
+  pointer-events: auto;
 }
 
 .map-mode-switch {
@@ -977,6 +1011,9 @@ a:hover {
   transform: translate(-50%, -50%);
   white-space: nowrap;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
   transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1394,6 +1431,9 @@ a:hover {
   font-weight: 800;
   font-size: 12.5px;
   transform: translate(-50%, -50%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
   transition: transform 0.16s ease;
 }
 

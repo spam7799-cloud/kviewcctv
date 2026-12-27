@@ -4,6 +4,33 @@
 
 ---
 
+## [v0.9.1] - 2026-12-27 (지도 마우스 드래그·자유 이동 개편 및 전체 카메라 연결 무결성 확보)
+
+### [디자인·지도·드래그 UX]
+- **지도 마우스 드래그 방해 요소 완전 제거** (`src/styles/main.css`, `scripts/generate-cartoon-map.mjs`, `src/assets/gangwon-cartoon-map*.svg`):
+  - 카툰 SVG(`gangwon-cartoon-map.svg`·`-night.svg`)에서 줌 11~12 확대 시 GPU 래스터화 지연을 유발하던 `feDropShadow` 필터를 전면 제거
+  - 상하단 플로팅 바 컨테이너(`.map-float-tl`, `.map-float-tr`, `.map-quick-filter-bar`, `.map-float-bl`, `.map-float-br-stack`) 빈 여백에 `pointer-events: none`을 적용하고 직계 버튼·칩에만 `pointer-events: auto`를 부여해 상단 빈 공간에서도 자유롭게 지도 드래그 가능
+  - `.leaflet-image-layer`, `.pill-marker`, `.glass-cluster`에 `user-select: none`, `-webkit-user-drag: none` 적용
+- **상단 지역 퀵 점프 칩 자유 드래그 개편 & 카툰 줌 상한(12) 적용** (`src/client/map-app.js`):
+  - `전국 | 강원 | 부산 | 제주 | 서울` 칩 클릭 시 타 지역 마커를 지우지 않고 **전국 130곳 마커를 유지한 채 부드럽게 이동**하도록 개선해, 부산·서울·제주 진입 후에도 마우스로 전국 어디든 자연스럽게 드래그 이동 가능
+  - `dragend`/`moveend` 이벤트로 뷰포트 중심 지역에 맞춰 상단 지역 칩 하이라이트가 자동 동기화되며, 드롭다운 지역 필터 사용 중에도 화면에 해당 지역 마커가 사라지면 자동으로 전체 보기로 전환
+  - 카툰 모드에서 최대 줌을 `12`로 제한(실제 도로/위성 지도는 `18` 복원)해 초대형 SVG 텍스처로 인한 드래그 버벅임 방지 및 관성(`inertia`)·`maxBounds` 설정 보강
+
+### [카메라 연결·안정성]
+- **`/api/live-streams` 국도(`type=its`) 타임아웃 해소** (`src/worker/index.js`):
+  - 국도 조회를 전국 범위에서 강원 집중 바운딩 박스(`GANGWON_ITS_BBOX`)로 분리하고 타임아웃을 `15초`로 상향해 강원 국도 7대(진부IC·평창IC·용대교차로·한계령·진부령·둔내IC·두문동재) 실시간 HLS 토큰 갱신 복구
+- **공식 웹캠 해외 러너 일시 타임아웃 오탐(`fallback`) 방지** (`scripts/health-check.mjs`):
+  - 타임아웃을 `12초`로 상향하고 `AbortError` 시 1회 재시도를 추가, `official_link`의 일시 네트워크 지연은 `3회 연속 실패` 시에만 `fallback` 전환되도록 개선 (전체 공식 라이브 8곳 + 공식 웹캠 27곳 **35/35 `online`**)
+- **죽은 401 카메라 정리 및 전수 연결 검증** (`data/cameras.json`, `data/health-status.json`, `data/weather.json`):
+  - 국토부 ITS API에서 만료된 `[중앙선] 역전평교`(`its-ex-1xsje4e`, HTTP 401)를 재수집으로 제거·교체해 전체 **HLS 77/77 (100% HTTP 200)** 확인
+
+### [변경된 주요 파일]
+- `scripts/generate-cartoon-map.mjs`, `src/assets/gangwon-cartoon-map.svg`, `src/assets/gangwon-cartoon-map-night.svg`, `src/assets/seoul-cartoon-detail.svg`, `src/assets/seoul-cartoon-detail-night.svg`
+- `src/styles/main.css`, `src/client/map-app.js`, `src/worker/index.js`, `scripts/health-check.mjs`
+- `data/cameras.json`, `data/health-status.json`, `data/weather.json`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.0] - 2026-12-27 (서울 권역 카툰 상세 지도 도입 및 서울 실시간 CCTV 8대 추가 · 총 130곳 확장)
 
 ### [디자인·지도]

@@ -374,9 +374,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <stop offset="100%" stop-color="#eff8ff" stop-opacity="0.72" />
     </linearGradient>
 
-    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5b8ba3" flood-opacity="0.16" />
-    </filter>
   </defs>
 
   <!-- 1. 배경 투명 처리 (지도 컨테이너의 바다/밤하늘 그라데이션과 경계선 없이 자연스럽게 연결) -->
@@ -402,13 +399,13 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 
   <!-- 4. 대한민국 본토·제주도·울릉도 따뜻한 크림 육지 -->
   <path d="${smoothPath(MAINLAND_COORDS, true, 0.22)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="3" />
-  <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" filter="url(#softShadow)" />
+  <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" />
   <path d="${smoothPath(ULLEUNG_COORDS, true, 0.3)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="2.5" />
 
   <!-- 5. 강원특별자치도 · 서울특별시 · 부산광역시 메인 일러스트 실루엣 -->
-  <path d="${smoothPath(GANGWON_COORDS, true, 0.25)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
-  <path d="${smoothPath(SEOUL_COORDS, true, 0.28)}" fill="url(#seoulLandGrad)" stroke="#a78bfa" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
-  <path d="${smoothPath(BUSAN_COORDS, true, 0.28)}" fill="url(#busanLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
+  <path d="${smoothPath(GANGWON_COORDS, true, 0.25)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="${smoothPath(SEOUL_COORDS, true, 0.28)}" fill="url(#seoulLandGrad)" stroke="#a78bfa" stroke-width="5" stroke-linejoin="round" />
+  <path d="${smoothPath(BUSAN_COORDS, true, 0.28)}" fill="url(#busanLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" />
 
   <!-- 6. 백두대간 겨울 설경 파스텔 화이트 존 -->
   <path d="${smoothPath(SNOW_HIGHLAND_COORDS, true, 0.3)}" fill="url(#snowRidgeGrad)" stroke="#d8eefc" stroke-width="3" stroke-dasharray="10 8" />

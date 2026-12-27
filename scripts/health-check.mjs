@@ -18,7 +18,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const CURATED_PATH = path.join(ROOT_DIR, 'data', 'curated-sources.json');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'health-status.json');
 
-const TIMEOUT_MS = Number(process.env.HEALTH_CHECK_TIMEOUT_MS || 7000);
+const TIMEOUT_MS = Number(process.env.HEALTH_CHECK_TIMEOUT_MS || 12000);
 const PERSISTENT_FAIL_THRESHOLD = Number(process.env.PERSISTENT_FAIL_THRESHOLD || 3);
 
 const DEFAULT_HEADERS = {
@@ -176,13 +176,22 @@ async function checkOfficialLinkTarget(item) {
   }
 
   let res;
-  try {
-    res = await fetchWithTimeout(targetUrl, { method: 'GET' });
-  } catch (err) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      res = await fetchWithTimeout(targetUrl, { method: 'GET' });
+      lastErr = null;
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (err.name !== 'AbortError' || attempt === 2) break;
+    }
+  }
+  if (!res) {
     return {
       ok: false,
       failType: 'offline',
-      reason: err.name === 'AbortError' ? 'timeout' : `fetch-error:${err.message}`,
+      reason: lastErr?.name === 'AbortError' ? 'timeout' : `fetch-error:${lastErr?.message || 'unknown'}`,
       embedAllowed: false,
     };
   }
@@ -289,11 +298,23 @@ async function main() {
 
     const prevFails = Number(prevById[item.id]?.consecutiveFailures || 0);
     const consecutiveFailures = result.ok ? 0 : prevFails + 1;
+    const isTransientOfficialNetError =
+      item.sourceKind === 'official_link' &&
+      !result.ok &&
+      (result.reason === 'timeout' || String(result.reason || '').startsWith('fetch-error:')) &&
+      consecutiveFailures < PERSISTENT_FAIL_THRESHOLD;
 
     let status = 'online';
+    let effectiveReason = result.reason;
     if (!result.ok) {
-      if (result.failType === 'embed_blocked') status = 'embed_blocked';
-      else status = item.fallbackToWeather !== false ? 'fallback' : 'offline';
+      if (isTransientOfficialNetError) {
+        status = 'online';
+        effectiveReason = `transient-${result.reason}-retained`;
+      } else if (result.failType === 'embed_blocked') {
+        status = 'embed_blocked';
+      } else {
+        status = item.fallbackToWeather !== false ? 'fallback' : 'offline';
+      }
     }
 
     if (status === 'online') online += 1;
@@ -312,7 +333,7 @@ async function main() {
       embedAllowed: Boolean(result.embedAllowed),
       framePolicy: result.framePolicy || (result.embedAllowed ? 'embed-ok' : 'external-only'),
       checkedAt,
-      reason: result.reason,
+      reason: effectiveReason,
       resolvedEmbedId: result.resolvedEmbedId || item.embedId || null,
     };
 

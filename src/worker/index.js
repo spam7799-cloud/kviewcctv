@@ -14,26 +14,35 @@ const KOREA_BBOX = {
   maxY: '38.6',
 };
 
+// 국도(type=its)는 전국 요청 시 응답량이 커서 해외 엣지 타임아웃이 발생하므로 강원 집중 범위로 조회
+const GANGWON_ITS_BBOX = {
+  minX: '127.2',
+  maxX: '129.4',
+  minY: '37.0',
+  maxY: '38.6',
+};
+
 async function fetchItsMap(apiKey, allowedNames = null) {
   const byName = {};
   const errors = [];
 
   await Promise.all(
     ['ex', 'its'].map(async (roadType) => {
+      const bbox = roadType === 'its' ? GANGWON_ITS_BBOX : KOREA_BBOX;
       const params = new URLSearchParams({
         apiKey,
         type: roadType,
         cctvType: '4',
-        minX: KOREA_BBOX.minX,
-        maxX: KOREA_BBOX.maxX,
-        minY: KOREA_BBOX.minY,
-        maxY: KOREA_BBOX.maxY,
+        minX: bbox.minX,
+        maxX: bbox.maxX,
+        minY: bbox.minY,
+        maxY: bbox.maxY,
         getType: 'json',
       });
 
       const endpoint = `https://openapi.its.go.kr:9443/cctvInfo?${params.toString()}`;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch(endpoint, {
           signal: controller.signal,
