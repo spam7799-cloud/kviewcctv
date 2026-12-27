@@ -3038,7 +3038,7 @@ a:hover {
   .map-float-tl {
     top: 12px;
     left: 12px;
-    max-width: calc(100vw - 84px);
+    max-width: calc(100vw - 154px);
     flex-wrap: nowrap !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -3141,4 +3141,20 @@ a:hover {
 
 .player-attribution-bar a:hover {
   text-decoration: underline;
+}
+
+/* 라이트 배경(.weather-box) 내 옷차림·추천 시즌 배지 고대비 보장 */
+.weather-box .season-badge {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+.weather-box .season-badge-top {
+  color: #1e293b;
+}
+
+.weather-box .season-pill-tag {
+  background: #e0f2fe;
+  color: #0369a1;
 }
