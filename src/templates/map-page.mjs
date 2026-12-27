@@ -3,7 +3,7 @@
  * 애플(Apple) 스타일 미니멀 시작화면 + 플로팅 글래스 지도 UI (KO / EN)
  */
 
-import { ASSET_VERSION, CONTACT_EMAIL, escapeHtml, renderLayout } from './layout.mjs';
+import { ASSET_VERSION, CONTACT_EMAIL, escapeHtml, renderBrandLogoSvg, renderLayout } from './layout.mjs';
 import { getRegionMeta, normalizeRegionCode } from '../../scripts/lib/regions.mjs';
 
 function getWeatherEmoji(w) {
@@ -420,7 +420,7 @@ export function renderMapPage({
       }">
         <div class="hero-top-bar">
           <div class="brand">
-            <img class="brand-logo-img" src="/assets/kviewmap-logo-light.svg" alt="" width="30" height="30" aria-hidden="true" />
+            ${renderBrandLogoSvg(30)}
             <span>Kviewmap</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -499,7 +499,7 @@ export function renderMapPage({
         <button id="back-to-hero-btn" type="button" class="glass-pill home-pill-btn" title="${
           isEn ? 'Back to Start Screen' : '시작화면으로 돌아가기'
         }">
-          <img class="brand-logo-img brand-logo-img--sm" src="/assets/kviewmap-logo-light.svg" alt="" width="24" height="24" aria-hidden="true" />
+          ${renderBrandLogoSvg(24, 'brand-logo-img--sm')}
           <span>${isEn ? 'Home' : '홈'}</span>
         </button>
 

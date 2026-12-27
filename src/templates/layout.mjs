@@ -8,6 +8,11 @@ export const ASSET_VERSION =
   process.env.BUILD_ASSET_VERSION ||
   new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 12);
 
+export function renderBrandLogoSvg(size = 30, extraClass = '') {
+  const cls = extraClass ? `brand-logo-img ${extraClass}` : 'brand-logo-img';
+  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/><path d="M32 13C23.716 13 17 19.716 17 28c0 11.25 15 24 15 24s15-12.75 15-24c0-8.284-6.716-15-15-15z" fill="#0EA5E9"/><circle cx="32" cy="28" r="6" fill="#FFFFFF"/></svg>`;
+}
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -100,7 +105,7 @@ export function renderLayout({
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="/assets/kviewmap-logo-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/kviewmap-logo-light.svg?v=${ASSET_VERSION}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" />
@@ -116,7 +121,7 @@ export function renderLayout({
       : `<header class="site-header">
     <div class="header-inner">
       <a class="brand" href="${homeHref}">
-        <img class="brand-logo-img" src="/assets/kviewmap-logo-light.svg" alt="" width="30" height="30" aria-hidden="true" />
+        ${renderBrandLogoSvg(30)}
         <span>${escapeHtml(brandName)}</span>
       </a>
       <div class="header-meta">
