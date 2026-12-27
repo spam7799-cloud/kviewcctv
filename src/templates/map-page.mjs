@@ -427,7 +427,11 @@ export function renderMapPage({
             <a class="lang-switch" href="${isEn ? '/en/guide/' : '/guide/'}">${
               isEn ? 'Guides' : '가이드'
             }</a>
-            <a class="lang-switch" href="${isEn ? '/' : '/en/'}">${isEn ? '한국어' : 'EN'}</a>
+            <nav class="lang-switcher-group" aria-label="${isEn ? 'Language selector' : '언어 선택'}">
+              <a class="lang-switcher-item${!isEn ? ' is-active' : ''}" href="/">한국어</a>
+              <a class="lang-switcher-item${isEn ? ' is-active' : ''}" href="/en/">EN</a>
+              <a class="lang-switcher-item" href="/?lang=zh-TW&amp;region=busan">繁體中文</a>
+            </nav>
           </div>
         </div>
 
@@ -536,11 +540,15 @@ export function renderMapPage({
         </div>
       </div>
 
-      <!-- Floating Top-Right: Lang Switch -->
+      <!-- Floating Top-Right: 3-Language Selector -->
       <div class="map-float-tr">
-        <a class="glass-pill lang-pill-link" href="${isEn ? '/' : '/en/'}">${
-          isEn ? 'KO' : 'EN'
-        }</a>
+        <nav class="glass-pill lang-switcher-group lang-switcher-group--map" aria-label="${
+          isEn ? 'Language selector' : '언어 선택'
+        }">
+          <a class="lang-switcher-item${!isEn ? ' is-active' : ''}" href="/#map">KO</a>
+          <a class="lang-switcher-item${isEn ? ' is-active' : ''}" href="/en/#map">EN</a>
+          <a class="lang-switcher-item" href="/?lang=zh-TW&amp;region=busan">繁中</a>
+        </nav>
       </div>
 
       <!-- Floating Quick Filter Chips (Source Kind) -->

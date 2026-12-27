@@ -345,6 +345,9 @@ export function renderZhTwCamPage({
         </section>
 
         ${renderKkdayCardZh(affiliates?.spots?.[cam.slug])}
+        <div class="kkday-mobile-slot">
+          ${renderKkdayAsideBox(cam.slug)}
+        </div>
 
         <section class="spot-local-tips" aria-label="${escapeHtml(spot.tipTitleZh)}">
           <h2 class="spot-local-tips-title">🧭 ${escapeHtml(spot.tipTitleZh)}</h2>
@@ -371,7 +374,9 @@ export function renderZhTwCamPage({
           </a>
         </div>
 
-        ${renderKkdayAsideBox(cam.slug)}
+        <div class="kkday-desktop-slot">
+          ${renderKkdayAsideBox(cam.slug)}
+        </div>
 
         <div class="panel" style="font-size:0.82rem;color:#475569;">
           <strong>語言切換</strong>

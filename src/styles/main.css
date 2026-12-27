@@ -2759,6 +2759,69 @@ a:hover {
   line-height: 1.45;
 }
 
+.kkday-mobile-slot {
+  display: none;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .kkday-mobile-slot {
+    display: block;
+  }
+
+  .kkday-desktop-slot {
+    display: none;
+  }
+}
+
+/* 3개 언어 선택기 (한국어 / EN / 繁體中文) */
+.lang-switcher-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.lang-switcher-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lang-switcher-item:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  text-decoration: none;
+  opacity: 1;
+}
+
+.lang-switcher-item.is-active {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
+.lang-switcher-group--map .lang-switcher-item {
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .map-float-tl {
+    max-width: calc(100vw - 148px);
+  }
+}
+
 @media (max-width: 1023px) {
   .hub-compact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
