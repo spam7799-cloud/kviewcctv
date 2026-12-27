@@ -288,63 +288,74 @@ async function main() {
   let fallback = 0;
   let embedBlocked = 0;
 
-  console.log(`[health-check] 공식 라이브·웹캠 ${targets.length}건 통합 점검 시작 (timeout=${TIMEOUT_MS}ms)`);
+  const CONCURRENCY = Number(process.env.HEALTH_CHECK_CONCURRENCY || 6);
+  console.log(
+    `[health-check] 공식 라이브·웹캠 ${targets.length}건 통합 점검 시작 (timeout=${TIMEOUT_MS}ms, concurrency=${CONCURRENCY})`
+  );
 
-  for (const item of targets) {
-    const result =
-      item.sourceKind === 'live_embed' || isYouTubeUrl(item.liveUrl)
-        ? await checkYouTubeTarget(item)
-        : await checkOfficialLinkTarget(item);
-
-    const prevFails = Number(prevById[item.id]?.consecutiveFailures || 0);
-    const consecutiveFailures = result.ok ? 0 : prevFails + 1;
-    const isTransientOfficialNetError =
-      item.sourceKind === 'official_link' &&
-      !result.ok &&
-      (result.reason === 'timeout' || String(result.reason || '').startsWith('fetch-error:')) &&
-      consecutiveFailures < PERSISTENT_FAIL_THRESHOLD;
-
-    let status = 'online';
-    let effectiveReason = result.reason;
-    if (!result.ok) {
-      if (isTransientOfficialNetError) {
-        status = 'online';
-        effectiveReason = `transient-${result.reason}-retained`;
-      } else if (result.failType === 'embed_blocked') {
-        status = 'embed_blocked';
-      } else {
-        status = item.fallbackToWeather !== false ? 'fallback' : 'offline';
-      }
-    }
-
-    if (status === 'online') online += 1;
-    else if (status === 'embed_blocked') embedBlocked += 1;
-    else if (status === 'fallback') fallback += 1;
-    else offline += 1;
-
-    const entry = {
-      id: item.id,
-      slug: item.slug,
-      titleKo: item.titleKo,
-      sourceKind: item.sourceKind,
-      liveUrl: item.liveUrl || item.officialUrl || null,
-      status,
-      consecutiveFailures,
-      embedAllowed: Boolean(result.embedAllowed),
-      framePolicy: result.framePolicy || (result.embedAllowed ? 'embed-ok' : 'external-only'),
-      checkedAt,
-      reason: effectiveReason,
-      resolvedEmbedId: result.resolvedEmbedId || item.embedId || null,
-    };
-
-    byId[item.id] = entry;
-    if (!result.ok && consecutiveFailures >= PERSISTENT_FAIL_THRESHOLD) {
-      persistentFailures.push(entry);
-    }
-
-    console.log(
-      `  [${result.ok ? 'OK  ' : 'FAIL'}] ${item.slug} (${item.sourceKind}) -> ${status} (fail=${consecutiveFailures}, ${result.reason})`
+  for (let i = 0; i < targets.length; i += CONCURRENCY) {
+    const batch = targets.slice(i, i + CONCURRENCY);
+    const batchResults = await Promise.all(
+      batch.map(async (item) => {
+        const result =
+          item.sourceKind === 'live_embed' || isYouTubeUrl(item.liveUrl)
+            ? await checkYouTubeTarget(item)
+            : await checkOfficialLinkTarget(item);
+        return { item, result };
+      })
     );
+
+    for (const { item, result } of batchResults) {
+      const prevFails = Number(prevById[item.id]?.consecutiveFailures || 0);
+      const consecutiveFailures = result.ok ? 0 : prevFails + 1;
+      const isTransientOfficialNetError =
+        item.sourceKind === 'official_link' &&
+        !result.ok &&
+        (result.reason === 'timeout' || String(result.reason || '').startsWith('fetch-error:')) &&
+        consecutiveFailures < PERSISTENT_FAIL_THRESHOLD;
+
+      let status = 'online';
+      let effectiveReason = result.reason;
+      if (!result.ok) {
+        if (isTransientOfficialNetError) {
+          status = 'online';
+          effectiveReason = `transient-${result.reason}-retained`;
+        } else if (result.failType === 'embed_blocked') {
+          status = 'embed_blocked';
+        } else {
+          status = item.fallbackToWeather !== false ? 'fallback' : 'offline';
+        }
+      }
+
+      if (status === 'online') online += 1;
+      else if (status === 'embed_blocked') embedBlocked += 1;
+      else if (status === 'fallback') fallback += 1;
+      else offline += 1;
+
+      const entry = {
+        id: item.id,
+        slug: item.slug,
+        titleKo: item.titleKo,
+        sourceKind: item.sourceKind,
+        liveUrl: item.liveUrl || item.officialUrl || null,
+        status,
+        consecutiveFailures,
+        embedAllowed: Boolean(result.embedAllowed),
+        framePolicy: result.framePolicy || (result.embedAllowed ? 'embed-ok' : 'external-only'),
+        checkedAt,
+        reason: effectiveReason,
+        resolvedEmbedId: result.resolvedEmbedId || item.embedId || null,
+      };
+
+      byId[item.id] = entry;
+      if (!result.ok && consecutiveFailures >= PERSISTENT_FAIL_THRESHOLD) {
+        persistentFailures.push(entry);
+      }
+
+      console.log(
+        `  [${result.ok ? 'OK  ' : 'FAIL'}] ${item.slug} (${item.sourceKind}) -> ${status} (fail=${consecutiveFailures}, ${effectiveReason})`
+      );
+    }
   }
 
   const payload = {

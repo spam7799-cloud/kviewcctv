@@ -23,6 +23,8 @@
   - 타임아웃을 `12초`로 상향하고 `AbortError` 시 1회 재시도를 추가, `official_link`의 일시 네트워크 지연은 `3회 연속 실패` 시에만 `fallback` 전환되도록 개선 (전체 공식 라이브 8곳 + 공식 웹캠 27곳 **35/35 `online`**)
 - **죽은 401 카메라 정리 및 전수 연결 검증** (`data/cameras.json`, `data/health-status.json`, `data/weather.json`):
   - 국토부 ITS API에서 만료된 `[중앙선] 역전평교`(`its-ex-1xsje4e`, HTTP 401)를 재수집으로 제거·교체해 전체 **HLS 77/77 (100% HTTP 200)** 확인
+- **자동 배포 워크플로우 안정화** (`.github/workflows/healthcheck.yml`, `scripts/health-check.mjs`):
+  - 정기 배포 `timeout-minutes`를 `10분` → `20분`으로 상향하고 공식 라이브·웹캠 점검을 동시 6건 병렬 처리로 단축
 
 ### [변경된 주요 파일]
 - `scripts/generate-cartoon-map.mjs`, `src/assets/gangwon-cartoon-map.svg`, `src/assets/gangwon-cartoon-map-night.svg`, `src/assets/seoul-cartoon-detail.svg`, `src/assets/seoul-cartoon-detail-night.svg`
