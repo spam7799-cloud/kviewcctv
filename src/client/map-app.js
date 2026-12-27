@@ -993,6 +993,13 @@
   function renderExternalFallback(cam, message, w = null) {
     if (!drawerPlayer) return;
     const isHls = cam.sourceType === 'hls' && cam.playbackSupport === 'inline';
+    const hintText = cam.viewerHint
+      ? isZh
+        ? cam.viewerHint.zhTw || ''
+        : isEn
+          ? cam.viewerHint.en || ''
+          : cam.viewerHint.ko || ''
+      : '';
     drawerPlayer.innerHTML = `
       <div class="player-fallback">
         <p>${escapeHtml(message)}</p>
@@ -1010,6 +1017,7 @@
             ${escapeHtml(TEXT.openExternal)} &nearr;
           </a>
         </div>
+        ${hintText ? `<p class="viewer-hint-note">💡 ${escapeHtml(hintText)}</p>` : ''}
       </div>
     `;
     const retryBtn = document.getElementById('drawer-retry-hls-btn');
@@ -1062,8 +1070,10 @@
               ? 'Busan Infrastructure Corp (BISCO)'
               : /TOPIS/i.test(attrText)
                 ? 'Seoul TOPIS'
-                : attrText.includes('부산안전ON')
-                  ? 'Busan Safe ON'
+                : attrText.includes('해양수산부')
+                  ? 'Ministry of Oceans & Fisheries'
+                  : attrText.includes('부산안전ON')
+                    ? 'Busan Safe ON'
                   : attrText.includes('제주특별자치도')
                     ? 'Jeju Disaster Safety HQ'
                     : attrText.includes('하이원')

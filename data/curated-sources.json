@@ -659,7 +659,7 @@
     "sourceType": "external",
     "streamType": "external",
     "playbackSupport": "external_only",
-    "streamUrl": "https://www.high1.com/",
+    "streamUrl": "https://www.high1.com/ski/index.do",
     "embedId": null,
     "titleKo": "하이원 리조트 마운틴탑 & 아테나 슬로프",
     "titleEn": "High1 Ski Resort Mountain Top & Slopes",
@@ -684,14 +684,19 @@
       2,
       3
     ],
-    "officialUrl": "https://www.high1.com/",
+    "officialUrl": "https://www.high1.com/ski/index.do",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.high1.com/",
+    "liveUrl": "https://www.high1.com/ski/index.do",
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "embedChannelId": null,
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 상단 스키 메뉴에서 '실시간 웹캠'을 클릭하세요.",
+      "en": "Open the Ski menu on the official site and click Live Webcam.",
+      "zhTw": "開啟後於上方滑雪選單點選即時攝影機頁面。"
+    }
   },
   {
     "id": "curated-phoenix-pyeongchang-ski",
@@ -708,7 +713,7 @@
     "sourceType": "external",
     "streamType": "external",
     "playbackSupport": "external_only",
-    "streamUrl": "https://phoenixhnr.co.kr/",
+    "streamUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
     "embedId": null,
     "titleKo": "휘닉스 평창 스노우파크 몽블랑 정상",
     "titleEn": "Phoenix Pyeongchang Snow Park Mont Blanc Peak",
@@ -729,14 +734,19 @@
       7,
       8
     ],
-    "officialUrl": "https://phoenixhnr.co.kr/",
+    "officialUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://phoenixhnr.co.kr/",
+    "liveUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "embedChannelId": null,
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 스노우파크 메뉴에서 '실시간 웹캠'을 선택하세요.",
+      "en": "Open the Snow Park menu on the official site and select Live Webcam.",
+      "zhTw": "開啟後於滑雪場選單選擇即時攝影機頁面。"
+    }
   },
   {
     "id": "curated-vivaldi-park-ski",
@@ -779,9 +789,14 @@
     "sourceKind": "official_link",
     "liveUrl": "https://www.sonohotelsresorts.com/",
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "embedChannelId": null,
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 '비발디파크 → 스키월드 → 실시간 웹캠' 메뉴를 선택하세요.",
+      "en": "Navigate to Vivaldi Park → Ski World → Live Webcam on the official site.",
+      "zhTw": "開啟後依序進入 Vivaldi Park → 滑雪世界 → 即時攝影機。"
+    }
   },
   {
     "id": "curated-welli-hilli-park-ski",
@@ -824,7 +839,7 @@
     "sourceKind": "official_link",
     "liveUrl": "https://www.wellihillipark.com/home/customer/webcam",
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "embedChannelId": null,
     "status": "online"
   },
@@ -843,7 +858,7 @@
     "sourceType": "external",
     "streamType": "external",
     "playbackSupport": "external_only",
-    "streamUrl": "https://www.elysian.co.kr/",
+    "streamUrl": "https://www.elysian.co.kr/gangchon/ski/ski_webcam.asp",
     "embedId": null,
     "titleKo": "엘리시안 강촌 스키장 슬로프",
     "titleEn": "Elysian Gangchon Ski Resort",
@@ -864,12 +879,12 @@
       7,
       8
     ],
-    "officialUrl": "https://www.elysian.co.kr/",
+    "officialUrl": "https://www.elysian.co.kr/gangchon/ski/ski_webcam.asp",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.elysian.co.kr/",
+    "liveUrl": "https://www.elysian.co.kr/gangchon/ski/ski_webcam.asp",
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "embedChannelId": null,
     "status": "online"
   },
@@ -2130,9 +2145,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/",
-    "liveUrl": "https://bangjae.jeju.go.kr/",
-    "officialUrl": "https://bangjae.jeju.go.kr/",
+    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 성산일출봉 (유네스코 세계자연유산)",
@@ -2141,7 +2156,7 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
@@ -2165,7 +2180,12 @@
       11,
       12
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 CCTV 목록에서 '성산' 권역 카메라를 선택하세요.",
+      "en": "Open the Jeju CCTV list and select a Seongsan area camera.",
+      "zhTw": "開啟後於濟州 CCTV 清單中選擇城山區域攝影機。"
+    }
   },
   {
     "id": "curated-hyeopjae-beach",
@@ -2183,9 +2203,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/",
-    "liveUrl": "https://bangjae.jeju.go.kr/",
-    "officialUrl": "https://bangjae.jeju.go.kr/",
+    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 협재 해수욕장 · 비양도 일몰",
@@ -2194,7 +2214,7 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
@@ -2211,7 +2231,12 @@
       8,
       9
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 CCTV 목록에서 '한림·협재' 권역 카메라를 선택하세요.",
+      "en": "Open the Jeju CCTV list and select a Hallim / Hyeopjae area camera.",
+      "zhTw": "開啟後於濟州 CCTV 清單中選擇翰林・挾才區域攝影機。"
+    }
   },
   {
     "id": "curated-hamdeok-beach",
@@ -2229,9 +2254,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/",
-    "liveUrl": "https://bangjae.jeju.go.kr/",
-    "officialUrl": "https://bangjae.jeju.go.kr/",
+    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 함덕 해수욕장 · 서우봉 해변",
@@ -2240,7 +2265,7 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
@@ -2256,7 +2281,12 @@
       8,
       9
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 CCTV 목록에서 '조천·함덕' 권역 카메라를 선택하세요.",
+      "en": "Open the Jeju CCTV list and select a Jocheon / Hamdeok area camera.",
+      "zhTw": "開啟後於濟州 CCTV 清單中選擇朝天・咸德區域攝影機。"
+    }
   },
   {
     "id": "curated-seopjikoji",
@@ -2320,9 +2350,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/",
-    "liveUrl": "https://bangjae.jeju.go.kr/",
-    "officialUrl": "https://bangjae.jeju.go.kr/",
+    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 중문 색달해변 · 서핑 해수욕장",
@@ -2331,7 +2361,7 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
@@ -2347,7 +2377,12 @@
       8,
       9
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 CCTV 목록에서 '서귀포·중문' 권역 카메라를 선택하세요.",
+      "en": "Open the Jeju CCTV list and select a Seogwipo / Jungmun area camera.",
+      "zhTw": "開啟後於濟州 CCTV 清單中選擇西歸浦・中文區域攝影機。"
+    }
   },
   {
     "id": "curated-haeundae-beach",
@@ -2531,9 +2566,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://safecity.busan.go.kr/",
-    "liveUrl": "https://safecity.busan.go.kr/",
-    "officialUrl": "https://safecity.busan.go.kr/",
+    "streamUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
+    "liveUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
+    "officialUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "부산 송도 해상케이블카 · 암남공원",
@@ -2542,8 +2577,8 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
-    "sourceAttribution": "부산광역시 재난안전포털 부산안전ON 공식 CCTV · 기상청 실황",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
+    "sourceAttribution": "해양수산부 연안포털 실시간 연안 CCTV · 기상청 실황",
     "tags": [
       "부산",
       "송도",
@@ -2566,7 +2601,12 @@
       11,
       12
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 지역 선택에서 '부산' → '송도' 또는 인근 해안 CCTV를 선택하세요.",
+      "en": "Select Busan and then Songdo or a nearby coastal CCTV from the portal list.",
+      "zhTw": "開啟後於地區清單選擇釜山與松島或周邊海岸即時影像。"
+    }
   },
   {
     "id": "curated-taejongdae",
@@ -2681,9 +2721,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://safecity.busan.go.kr/",
-    "liveUrl": "https://safecity.busan.go.kr/",
-    "officialUrl": "https://safecity.busan.go.kr/",
+    "streamUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
+    "liveUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
+    "officialUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "부산 다대포 해수욕장 · 꿈의 낙조분수 일몰",
@@ -2692,8 +2732,8 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
-    "sourceAttribution": "부산광역시 재난안전포털 부산안전ON 공식 CCTV · 기상청 실황",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
+    "sourceAttribution": "해양수산부 연안포털 실시간 연안 CCTV · 기상청 실황",
     "tags": [
       "부산",
       "다대포",
@@ -2716,7 +2756,12 @@
       11,
       12
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 지역 선택에서 '부산' → '다대포' 연안 CCTV를 선택하세요.",
+      "en": "Select Busan and then Dadaepo from the coastal CCTV list on the portal.",
+      "zhTw": "開啟後於地區清單選擇釜山與多大浦沿岸即時影像。"
+    }
   },
   {
     "id": "curated-namsan-seoul-tower",
@@ -2884,9 +2929,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://topis.seoul.go.kr/",
-    "liveUrl": "https://topis.seoul.go.kr/",
-    "officialUrl": "https://topis.seoul.go.kr/",
+    "streamUrl": "https://topis.seoul.go.kr/map/openCctvMap.do",
+    "liveUrl": "https://topis.seoul.go.kr/map/openCctvMap.do",
+    "officialUrl": "https://topis.seoul.go.kr/map/openCctvMap.do",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "서울 경복궁 · 광화문 사계절 궁궐 풍경",
@@ -2895,7 +2940,7 @@
     "isFeaturedEn": true,
     "allowNearbyIts": false,
     "fallbackToWeather": true,
-    "verifiedAt": "2026-12-27T08:35:00.000Z",
+    "verifiedAt": "2026-12-27T09:40:00.000Z",
     "sourceAttribution": "서울시 교통정보시스템 TOPIS 공식 CCTV · 기상청 실황",
     "tags": [
       "서울",
@@ -2915,7 +2960,12 @@
       1,
       2
     ],
-    "status": "online"
+    "status": "online",
+    "viewerHint": {
+      "ko": "이동 후 지도에서 '광화문' 또는 '경복궁' 인근 CCTV 아이콘을 클릭하세요.",
+      "en": "After opening TOPIS, click any CCTV icon near Gwanghwamun or Gyeongbokgung on the map.",
+      "zhTw": "開啟後在地圖上點選光化門或景福宮周邊的 CCTV 圖示即可觀看。"
+    }
   },
   {
     "id": "curated-seokchon-lake-lotte-tower",

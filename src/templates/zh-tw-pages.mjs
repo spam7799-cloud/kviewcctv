@@ -230,9 +230,14 @@ export function renderZhTwCamPage({
     ? 'Busan Haeundae Live 官方 YouTube 直播'
     : /국립부경대/.test(attrRaw)
       ? '國立釜慶大學 官方 YouTube 直播（廣安大橋即時影像）'
-      : /부산안전ON/.test(attrRaw)
-        ? '釜山廣域市 釜山安全ON 官方即時影像'
-        : '官方 YouTube 直播';
+      : /해양수산부/.test(attrRaw)
+        ? '韓國海洋水產部 沿岸即時影像入口'
+        : /부산안전ON/.test(attrRaw)
+          ? '釜山廣域市 釜山安全ON 官方即時影像'
+          : '官方 YouTube 直播';
+  const zhViewerHintHtml = cam.viewerHint?.zhTw
+    ? `<p class="viewer-hint-note viewer-hint-note--light">💡 ${escapeHtml(cam.viewerHint.zhTw)}</p>`
+    : '';
   const livePlayerHtml = hasLiveYoutube
     ? `
         <section style="margin-top:16px;" aria-label="官方 24 小時即時影像">
@@ -262,6 +267,7 @@ export function renderZhTwCamPage({
               前往官方即時影像 &nearr;
             </a>
           </div>
+          ${zhViewerHintHtml}
         </section>`
       : isLiveFallback && ytWatchUrl
         ? `

@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.8.8] - 2026-12-27 (공식 웹캠 12곳 직행 딥링크 업그레이드 및 3개 언어 1줄 시청 길잡이 `viewerHint` 추가)
+
+### [기능·UX]
+- **`[공식웹캠]` 외부 링크 직행 딥링크(Deep Link) 전수 업그레이드** (`data/curated-sources.json`, `data/cameras.json`, `data/health-status.json`):
+  - 서울 경복궁·광화문 → 서울시 TOPIS CCTV 전용 지도 (`topis.seoul.go.kr/map/openCctvMap.do`)
+  - 부산 다대포·송도 → 해양수산부 연안포털 실시간 연안 CCTV (`coast.mof.go.kr/coastScene/coastMediaService.do`)
+  - 제주 해변 4곳(성산·협재·함덕·중문) → 제주 재난안전대책본부 CCTV 목록 (`bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm`, 외부 링크 전용)
+  - 강원 스키장 5곳 → 엘리시안 강촌(`ski_webcam.asp`), 웰리힐리파크(`/home/customer/webcam`), 하이원(`/ski/index.do`), 휘닉스 평창(`/page/main/pyeongchang`), 비발디파크 직행/전용 경로 반영 (`33/33 online` 통과)
+- **포털형 외부 링크용 3개 언어 1줄 시청 길잡이(`viewerHint`) 도입** (`src/templates/cam-page.mjs`, `src/templates/zh-tw-pages.mjs`, `src/client/map-app.js`, `src/styles/main.css`):
+  - 포털 내 추가 클릭이 필요한 10개 거점에 KO/EN/ZH-TW 1줄 안내 문구(`.viewer-hint-note`) 출력, 바로 웹캠이 열리는 직행 거점(웰리힐리·엘리시안 등)은 생략해 UI 간결성 유지
+
+---
+
 ## [v0.8.7] - 2026-12-27 (모바일 상단 언어 선택기 겹침 해소 및 번체 옷차림 배지 고대비 개선)
 
 ### [버그 수정·UX]

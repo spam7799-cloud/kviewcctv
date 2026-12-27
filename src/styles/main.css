@@ -3158,3 +3158,20 @@ a:hover {
   background: #e0f2fe;
   color: #0369a1;
 }
+
+.viewer-hint-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+  max-width: 440px;
+}
+
+.viewer-hint-note--light {
+  color: #475569;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  max-width: none;
+}

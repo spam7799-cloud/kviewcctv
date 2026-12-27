@@ -446,8 +446,10 @@ export function renderCamPage({
               ? 'Pukyong National University'
               : /TOPIS/i.test(rawProviderKo)
                 ? 'Seoul TOPIS'
-                : /부산안전ON/.test(rawProviderKo)
-                  ? 'Busan Safe ON'
+                : /해양수산부/.test(rawProviderKo)
+                  ? 'Ministry of Oceans & Fisheries (Coast Portal)'
+                  : /부산안전ON/.test(rawProviderKo)
+                    ? 'Busan Safe ON'
                   : /제주특별자치도/.test(rawProviderKo)
                     ? 'Jeju Disaster Safety HQ'
                     : /하이원/.test(rawProviderKo)
@@ -495,6 +497,15 @@ export function renderCamPage({
               : ''
           }
         </div>`;
+
+  const viewerHintText = cam.viewerHint
+    ? isEn
+      ? cam.viewerHint.en || ''
+      : cam.viewerHint.ko || ''
+    : '';
+  const viewerHintHtml = viewerHintText
+    ? `<p class="viewer-hint-note">💡 ${escapeHtml(viewerHintText)}</p>`
+    : '';
 
   const playerBlockHtml = isStargazingOnly
     ? `<div class="player-shell">
@@ -556,6 +567,7 @@ export function renderCamPage({
                 : '공식 기관·리조트의 외부 임베드 정책을 준수해 공식 사이트로 바로 연결합니다. 실시간 기상청 날씨·풍속·예보는 이 페이지에서 함께 확인하세요.'
             }</p>
             ${officialLinkBtn}
+            ${viewerHintHtml}
           </div>
         </div>
         ${attributionBarHtml}`
