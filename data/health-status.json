@@ -1,14 +1,29 @@
 {
-  "checkedAt": "2026-12-27T08:15:22.455Z",
+  "checkedAt": "2026-12-27T12:56:15.641Z",
   "summary": {
     "total": 35,
-    "online": 35,
-    "fallback": 0,
+    "online": 34,
+    "fallback": 1,
     "embedBlocked": 0,
     "offline": 0,
-    "persistentFailures": 0
+    "persistentFailures": 1
   },
-  "persistentFailures": [],
+  "persistentFailures": [
+    {
+      "id": "curated-phoenix-pyeongchang-ski",
+      "slug": "phoenix-pyeongchang-ski",
+      "titleKo": "휘닉스 평창 스노우파크 몽블랑 정상",
+      "sourceKind": "official_link",
+      "liveUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
+      "status": "fallback",
+      "consecutiveFailures": 3,
+      "embedAllowed": false,
+      "framePolicy": "external-only",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
+      "reason": "fetch-error:fetch failed",
+      "resolvedEmbedId": null
+    }
+  ],
   "byId": {
     "curated-yongpyong-resort-dragon-plaza": {
       "id": "curated-yongpyong-resort-dragon-plaza",
@@ -20,7 +35,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +49,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -48,7 +63,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
@@ -62,7 +77,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -72,12 +87,12 @@
       "titleKo": "휘닉스 평창 스노우파크 몽블랑 정상",
       "sourceKind": "official_link",
       "liveUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
-      "status": "online",
-      "consecutiveFailures": 2,
+      "status": "fallback",
+      "consecutiveFailures": 3,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
-      "reason": "transient-fetch-error:fetch failed-retained",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
+      "reason": "fetch-error:fetch failed",
       "resolvedEmbedId": null
     },
     "curated-vivaldi-park-ski": {
@@ -90,7 +105,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +119,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -118,7 +133,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -132,7 +147,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -146,7 +161,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -160,7 +175,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +189,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +203,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
@@ -202,7 +217,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
@@ -216,7 +231,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "CZUh-qbGvsM"
     },
@@ -230,7 +245,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -244,7 +259,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -258,7 +273,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -272,7 +287,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -286,7 +301,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -300,7 +315,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -314,7 +329,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -328,7 +343,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -342,7 +357,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -356,7 +371,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -370,7 +385,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "veNquzwc_TY"
     },
@@ -384,7 +399,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "oucsz0cdONc"
     },
@@ -395,11 +410,11 @@
       "sourceKind": "official_link",
       "liveUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
       "status": "online",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
-      "reason": "transient-fetch-error:fetch failed-retained",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "open-external",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
+      "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
     "curated-dadaepo-beach": {
@@ -409,11 +424,11 @@
       "sourceKind": "official_link",
       "liveUrl": "https://coast.mof.go.kr/coastScene/coastMediaService.do",
       "status": "online",
-      "consecutiveFailures": 2,
-      "embedAllowed": false,
-      "framePolicy": "external-only",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
-      "reason": "transient-fetch-error:fetch failed-retained",
+      "consecutiveFailures": 0,
+      "embedAllowed": true,
+      "framePolicy": "open-external",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
+      "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
     "curated-namsan-seoul-tower": {
@@ -426,7 +441,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "RVvYQghFCXk"
     },
@@ -440,7 +455,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "Thrn0bRje5E"
     },
@@ -454,7 +469,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -468,7 +483,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -482,7 +497,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -496,7 +511,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-27T08:15:22.455Z",
+      "checkedAt": "2026-12-27T12:56:15.641Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }
