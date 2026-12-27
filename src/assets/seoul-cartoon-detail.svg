@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1500" width="1800" height="1500">
+  <!-- 1. 한강 파스텔 리버 & 여의도 (무절단 투명 배경) -->
+  <path d="M 95.7 425.6 C -282.6 399.6, 177.7 488.6, 287.2 575.7 C 396.8 662.9, 407.5 684.0, 517.0 760.8 C 626.6 837.5, 615.9 816.2, 708.5 870.7 C 801.1 925.3, 800.5 943.4, 873.2 970.7 C 945.9 998.0, 908.4 1000.4, 988.1 975.7 C 1067.7 951.0, 1080.0 890.0, 1179.6 875.7 C 1279.1 861.4, 1277.5 955.8, 1371.1 920.7 C 1464.7 885.6, 1443.0 804.4, 1539.6 740.8 C 1636.2 677.1, 2117.9 757.7, 1742.6 675.7" fill="none" stroke="#bae6fd" stroke-width="34" stroke-linecap="round" opacity="0.9" />
+  <path d="M 95.7 425.6 C -282.6 399.6, 177.7 488.6, 287.2 575.7 C 396.8 662.9, 407.5 684.0, 517.0 760.8 C 626.6 837.5, 615.9 816.2, 708.5 870.7 C 801.1 925.3, 800.5 943.4, 873.2 970.7 C 945.9 998.0, 908.4 1000.4, 988.1 975.7 C 1067.7 951.0, 1080.0 890.0, 1179.6 875.7 C 1279.1 861.4, 1277.5 955.8, 1371.1 920.7 C 1464.7 885.6, 1443.0 804.4, 1539.6 740.8 C 1636.2 677.1, 2117.9 757.7, 1742.6 675.7" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round" opacity="0.72" />
+  <path d="M 95.7 425.6 C -282.6 399.6, 177.7 488.6, 287.2 575.7 C 396.8 662.9, 407.5 684.0, 517.0 760.8 C 626.6 837.5, 615.9 816.2, 708.5 870.7 C 801.1 925.3, 800.5 943.4, 873.2 970.7 C 945.9 998.0, 908.4 1000.4, 988.1 975.7 C 1067.7 951.0, 1080.0 890.0, 1179.6 875.7 C 1279.1 861.4, 1277.5 955.8, 1371.1 920.7 C 1464.7 885.6, 1443.0 804.4, 1539.6 740.8 C 1636.2 677.1, 2117.9 757.7, 1742.6 675.7" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 14" opacity="0.85" />
+  <path d="M 658.7 890.7 C 664.1 866.9, 688.3 861.7, 716.2 875.7 C 744.1 889.7, 763.7 916.9, 758.3 940.7 C 752.9 964.5, 724.9 974.7, 697.0 960.7 C 669.1 946.7, 653.4 914.5, 658.7 890.7 Z" fill="#fef9c3" stroke="#eab308" stroke-width="2.5" />
+
+  <!-- 2. 서울 주요 고속도로·순환선 파스텔 라인 -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 563.0 180.3 C 418.7 -30.9, 692.7 230.4, 911.5 260.4 C 1130.2 290.5, 1324.6 255.0, 1474.5 305.5 C 1624.3 355.9, 1498.1 379.4, 1535.7 470.7 C 1573.4 561.9, 1594.7 601.7, 1631.5 685.7 C 1668.3 769.8, 1707.3 740.4, 1688.9 820.7 C 1670.6 901.1, 1597.2 943.9, 1554.9 1020.7 C 1512.6 1097.4, 1750.8 1342.2, 1512.8 1140.6" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="M 563.0 180.3 C 418.7 -30.9, 692.7 230.4, 911.5 260.4 C 1130.2 290.5, 1324.6 255.0, 1474.5 305.5 C 1624.3 355.9, 1498.1 379.4, 1535.7 470.7 C 1573.4 561.9, 1594.7 601.7, 1631.5 685.7 C 1668.3 769.8, 1707.3 740.4, 1688.9 820.7 C 1670.6 901.1, 1597.2 943.9, 1554.9 1020.7 C 1512.6 1097.4, 1750.8 1342.2, 1512.8 1140.6" stroke="#a78bfa" stroke-width="6.5" />
+    <path d="M 563.0 180.3 C 418.7 -30.9, 692.7 230.4, 911.5 260.4 C 1130.2 290.5, 1324.6 255.0, 1474.5 305.5 C 1624.3 355.9, 1498.1 379.4, 1535.7 470.7 C 1573.4 561.9, 1594.7 601.7, 1631.5 685.7 C 1668.3 769.8, 1707.3 740.4, 1688.9 820.7 C 1670.6 901.1, 1597.2 943.9, 1554.9 1020.7 C 1512.6 1097.4, 1750.8 1342.2, 1512.8 1140.6" stroke="#f5f3ff" stroke-width="1.6" stroke-dasharray="8 8" />
+
+    <path d="M 563.0 180.3 C 479.3 -10.4, 333.7 368.1, 229.8 460.6 C 125.9 553.1, 115.5 451.7, 130.2 565.7 C 144.9 679.7, 183.5 770.2, 291.1 935.7 C 398.6 1101.2, 513.0 1436.7, 578.3 1255.4" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="M 563.0 180.3 C 479.3 -10.4, 333.7 368.1, 229.8 460.6 C 125.9 553.1, 115.5 451.7, 130.2 565.7 C 144.9 679.7, 183.5 770.2, 291.1 935.7 C 398.6 1101.2, 513.0 1436.7, 578.3 1255.4" stroke="#93c5fd" stroke-width="6.5" />
+    <path d="M 563.0 180.3 C 479.3 -10.4, 333.7 368.1, 229.8 460.6 C 125.9 553.1, 115.5 451.7, 130.2 565.7 C 144.9 679.7, 183.5 770.2, 291.1 935.7 C 398.6 1101.2, 513.0 1436.7, 578.3 1255.4" stroke="#eff6ff" stroke-width="1.6" stroke-dasharray="8 8" />
+
+    <path d="M 1026.4 975.7 C 990.5 906.2, 1064.1 1072.0, 1095.3 1135.6 C 1126.6 1199.1, 1120.7 1170.9, 1156.6 1240.4 C 1192.4 1309.9, 1275.9 1488.7, 1244.7 1425.1" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="M 1026.4 975.7 C 990.5 906.2, 1064.1 1072.0, 1095.3 1135.6 C 1126.6 1199.1, 1120.7 1170.9, 1156.6 1240.4 C 1192.4 1309.9, 1275.9 1488.7, 1244.7 1425.1" stroke="#ffb07c" stroke-width="6.5" />
+    <path d="M 1026.4 975.7 C 990.5 906.2, 1064.1 1072.0, 1095.3 1135.6 C 1126.6 1199.1, 1120.7 1170.9, 1156.6 1240.4 C 1192.4 1309.9, 1275.9 1488.7, 1244.7 1425.1" stroke="#fff7ed" stroke-width="1.6" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- 3. 서울 대표 랜드마크 카툰 일러스트 -->
+  
+  <g transform="translate(980.4, 230.4) scale(1.05)">
+    <path d="M -32 14 L -6 -24 L 18 14 Z" fill="#86efac" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -6 14 L 14 -16 L 34 14 Z" fill="#6ee7b7" stroke="#15803d" stroke-width="2" stroke-linejoin="round" />
+    <path d="M -13 -12 L -6 -24 L 1 -12 Q -6 -8 -13 -12 Z" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(827.2, 620.7) scale(0.95)">
+    <rect x="-20" y="0" width="40" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+    <path d="M -26 2 Q 0 -14 26 2 L 22 6 L -22 6 Z" fill="#475569" stroke="#1e293b" stroke-width="1.8" />
+    <path d="M -18 -7 Q 0 -20 18 -7 L 15 -3 L -15 -3 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.6" />
+    <rect x="-5" y="5" width="10" height="9" rx="2" fill="#b45309" />
+  </g>
+  
+  <g transform="translate(1026.4, 810.7) scale(1.05)">
+    <ellipse cx="0" cy="18" rx="22" ry="9" fill="#a7f3d0" opacity="0.85" />
+    <line x1="0" y1="16" x2="0" y2="-32" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+    <line x1="0" y1="-32" x2="0" y2="-46" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="-11" y="-26" width="22" height="10" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="2.2" />
+    <circle cx="0" cy="-46" r="3" fill="#fde047" />
+  </g>
+  
+  <g transform="translate(903.8, 970.7) scale(0.95)">
+    <path d="M -22 6 A 22 18 0 0 1 22 6" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+    <path d="M -17 6 A 17 14 0 0 1 17 6" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+    <path d="M -12 6 A 12 10 0 0 1 12 6" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+    <line x1="-26" y1="8" x2="26" y2="8" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+  
+  <g transform="translate(1447.7, 975.7) scale(1)">
+    <ellipse cx="-16" cy="16" rx="18" ry="8" fill="#bae6fd" stroke="#38bdf8" stroke-width="2" />
+    <path d="M -6 16 L -1 -44 L 3 -44 L 8 16 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" />
+    <line x1="1" y1="-36" x2="1" y2="12" stroke="#7dd3fc" stroke-width="1.5" />
+  </g>
+
+  <!-- 4. 마커와 겹치지 않는 여백 라벨 -->
+  
+  <g transform="translate(658.7, 830.7)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">여의도 · 한강</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#0284c7">여의도 · 한강</text>
+  </g>
+  
+  <g transform="translate(1217.9, 760.8)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">한강 · Han River</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="800" fill="#0284c7">한강 · Han River</text>
+  </g>
+  
+  <g transform="translate(980.4, 130.2)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">북한산</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="18" font-weight="800" fill="#15803d">북한산</text>
+  </g>
+  
+  <g transform="translate(773.6, 560.7)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">경복궁 · 광화문</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#b45309">경복궁 · 광화문</text>
+  </g>
+  
+  <g transform="translate(1080.0, 890.7)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">남산타워</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#dc2626">남산타워</text>
+  </g>
+  
+  <g transform="translate(1432.3, 1075.6)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">잠실 · 롯데타워</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#0369a1">잠실 · 롯데타워</text>
+  </g>
+  
+  <g transform="translate(183.8, 675.7)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">김포 · 서서울</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#475569">김포 · 서서울</text>
+  </g>
+  
+  <g transform="translate(1704.3, 740.8)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">강동 · 하남</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="800" fill="#6d28d9">강동 · 하남</text>
+  </g>
+</svg>

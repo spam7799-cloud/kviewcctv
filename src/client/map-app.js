@@ -204,30 +204,30 @@
     [32.0, 123.5],
     [40.5, 132.5],
   ];
-  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg?v=20261227b', CARTOON_BOUNDS, {
+  const cartoonOverlay = L.imageOverlay('/assets/gangwon-cartoon-map.svg?v=20261227c', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
-    attribution: '&copy; Gangwon Cartoon Illustration',
+    attribution: '&copy; Kviewmap Cartoon Illustration',
   });
-  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg?v=20261227b', CARTOON_BOUNDS, {
+  const cartoonNightOverlay = L.imageOverlay('/assets/gangwon-cartoon-map-night.svg?v=20261227c', CARTOON_BOUNDS, {
     interactive: false,
     opacity: 1,
     attribution: '&copy; Kviewmap Night-Sky Illustration',
   });
 
-  // 1-B단계: 부산 권역 고해상도 줌인 상세 오버레이 (zoom >= 10 & 부산 뷰포트 교차 시 자동 표시)
+  // 1-B단계: 부산 · 서울 권역 고해상도 줌인 상세 오버레이 (zoom >= 10 & 뷰포트 교차 시 자동 표시)
   const BUSAN_DETAIL_BOUNDS = [
     [34.94, 128.86],
     [35.36, 129.34],
   ];
   const busanDetailLatLngBounds = L.latLngBounds(BUSAN_DETAIL_BOUNDS);
-  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg?v=20261227b', BUSAN_DETAIL_BOUNDS, {
+  const busanDetailOverlay = L.imageOverlay('/assets/busan-cartoon-detail.svg?v=20261227c', BUSAN_DETAIL_BOUNDS, {
     interactive: false,
     opacity: 1,
     zIndex: 12,
   });
   const busanDetailNightOverlay = L.imageOverlay(
-    '/assets/busan-cartoon-detail-night.svg?v=20261227b',
+    '/assets/busan-cartoon-detail-night.svg?v=20261227c',
     BUSAN_DETAIL_BOUNDS,
     {
       interactive: false,
@@ -237,27 +237,59 @@
   );
   let activeBusanDetailLayer = null;
 
+  const SEOUL_DETAIL_BOUNDS = [
+    [37.41, 126.74],
+    [37.71, 127.21],
+  ];
+  const seoulDetailLatLngBounds = L.latLngBounds(SEOUL_DETAIL_BOUNDS);
+  const seoulDetailOverlay = L.imageOverlay('/assets/seoul-cartoon-detail.svg?v=20261227c', SEOUL_DETAIL_BOUNDS, {
+    interactive: false,
+    opacity: 1,
+    zIndex: 12,
+  });
+  const seoulDetailNightOverlay = L.imageOverlay(
+    '/assets/seoul-cartoon-detail-night.svg?v=20261227c',
+    SEOUL_DETAIL_BOUNDS,
+    {
+      interactive: false,
+      opacity: 1,
+      zIndex: 12,
+    }
+  );
+  let activeSeoulDetailLayer = null;
+
   function syncBusanDetailOverlay() {
     const isIllustrated = currentBaseKey === 'cartoon' || currentBaseKey === 'stargazing';
-    const shouldShow =
-      isIllustrated &&
-      map.getZoom() >= 10 &&
-      map.getBounds().intersects(busanDetailLatLngBounds);
+    const z = map.getZoom();
+    const bounds = map.getBounds();
 
-    const desiredLayer = shouldShow
+    const showBusan = isIllustrated && z >= 10 && bounds.intersects(busanDetailLatLngBounds);
+    const desiredBusan = showBusan
       ? currentBaseKey === 'stargazing'
         ? busanDetailNightOverlay
         : busanDetailOverlay
       : null;
+    if (activeBusanDetailLayer !== desiredBusan) {
+      if (activeBusanDetailLayer && map.hasLayer(activeBusanDetailLayer)) {
+        map.removeLayer(activeBusanDetailLayer);
+      }
+      if (desiredBusan) desiredBusan.addTo(map);
+      activeBusanDetailLayer = desiredBusan;
+    }
 
-    if (activeBusanDetailLayer === desiredLayer) return;
-    if (activeBusanDetailLayer && map.hasLayer(activeBusanDetailLayer)) {
-      map.removeLayer(activeBusanDetailLayer);
+    const showSeoul = isIllustrated && z >= 10 && bounds.intersects(seoulDetailLatLngBounds);
+    const desiredSeoul = showSeoul
+      ? currentBaseKey === 'stargazing'
+        ? seoulDetailNightOverlay
+        : seoulDetailOverlay
+      : null;
+    if (activeSeoulDetailLayer !== desiredSeoul) {
+      if (activeSeoulDetailLayer && map.hasLayer(activeSeoulDetailLayer)) {
+        map.removeLayer(activeSeoulDetailLayer);
+      }
+      if (desiredSeoul) desiredSeoul.addTo(map);
+      activeSeoulDetailLayer = desiredSeoul;
     }
-    if (desiredLayer) {
-      desiredLayer.addTo(map);
-    }
-    activeBusanDetailLayer = desiredLayer;
   }
 
   map.on('zoomend moveend', () => {

@@ -306,6 +306,14 @@ async function main() {
     path.join(DIST_DIR, 'assets', 'busan-cartoon-detail-night.svg')
   );
   await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'seoul-cartoon-detail.svg'),
+    path.join(DIST_DIR, 'assets', 'seoul-cartoon-detail.svg')
+  );
+  await fs.copyFile(
+    path.join(SRC_DIR, 'assets', 'seoul-cartoon-detail-night.svg'),
+    path.join(DIST_DIR, 'assets', 'seoul-cartoon-detail-night.svg')
+  );
+  await fs.copyFile(
     path.join(SRC_DIR, 'assets', 'kviewmap-logo-light.svg'),
     path.join(DIST_DIR, 'assets', 'kviewmap-logo-light.svg')
   );

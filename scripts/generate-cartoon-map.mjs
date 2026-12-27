@@ -17,6 +17,8 @@ const OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon
 const NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'gangwon-cartoon-map-night.svg');
 const BUSAN_DETAIL_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'busan-cartoon-detail.svg');
 const BUSAN_DETAIL_NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'busan-cartoon-detail-night.svg');
+const SEOUL_DETAIL_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'seoul-cartoon-detail.svg');
+const SEOUL_DETAIL_NIGHT_OUT_PATH = path.resolve(__dirname, '..', 'src', 'assets', 'seoul-cartoon-detail-night.svg');
 
 export const CARTOON_BOUNDS = {
   south: 32.0,
@@ -287,6 +289,19 @@ const DONGHAE_HWY = [
   [37.42, 129.15], // 삼척
 ];
 
+// 서울 권역 강조 실루엣 (김포 - 북한산 - 노원/구리 - 강동/송파 - 서초/관악 - 구로/신월)
+const SEOUL_COORDS = [
+  [37.68, 127.04],
+  [37.65, 127.12],
+  [37.56, 127.17],
+  [37.47, 127.14],
+  [37.44, 127.03],
+  [37.45, 126.90],
+  [37.50, 126.82],
+  [37.58, 126.80],
+  [37.64, 126.92],
+];
+
 // 부산 권역 강조 실루엣 (다대포 - 영도 - 광안리 - 해운대 - 기장 - 금정)
 const BUSAN_COORDS = [
   [35.33, 129.26], // 기장 북동
@@ -346,6 +361,13 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <stop offset="100%" stop-color="#e0f7fa" />
     </linearGradient>
 
+    <!-- 서울 따뜻한 크림-파스텔라벤더 그라데이션 -->
+    <linearGradient id="seoulLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf5ff" />
+      <stop offset="55%" stop-color="#fefce8" />
+      <stop offset="100%" stop-color="#eff6ff" />
+    </linearGradient>
+
     <!-- 겨울 백두대간 설원 그라데이션 -->
     <linearGradient id="snowRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
@@ -383,8 +405,9 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path d="${smoothPath(JEJU_COORDS, true, 0.28)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="4" filter="url(#softShadow)" />
   <path d="${smoothPath(ULLEUNG_COORDS, true, 0.3)}" fill="#f2efe6" stroke="#d9d4c7" stroke-width="2.5" />
 
-  <!-- 5. 강원특별자치도 & 부산광역시 메인 일러스트 실루엣 -->
+  <!-- 5. 강원특별자치도 · 서울특별시 · 부산광역시 메인 일러스트 실루엣 -->
   <path d="${smoothPath(GANGWON_COORDS, true, 0.25)}" fill="url(#gangwonLandGrad)" stroke="#9ac8a7" stroke-width="5.5" stroke-linejoin="round" filter="url(#softShadow)" />
+  <path d="${smoothPath(SEOUL_COORDS, true, 0.28)}" fill="url(#seoulLandGrad)" stroke="#a78bfa" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
   <path d="${smoothPath(BUSAN_COORDS, true, 0.28)}" fill="url(#busanLandGrad)" stroke="#5bb5c9" stroke-width="5" stroke-linejoin="round" filter="url(#softShadow)" />
 
   <!-- 6. 백두대간 겨울 설경 파스텔 화이트 존 -->
@@ -449,7 +472,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${cuteLabel(37.76, 128.90, '강릉', 18, '#0369a1')}
   ${cuteLabel(38.22, 128.57, '속초', 17, '#0369a1')}
   ${cuteLabel(37.18, 128.98, '태백', 17, '#52796f')}
-  ${cuteLabel(37.56, 126.98, '서울', 22, '#6b7280')}
+  ${cuteLabel(37.41, 126.90, '서울 · Seoul', 21, '#6d28d9')}
   ${cuteLabel(36.35, 127.38, '대전', 20, '#6b7280')}
   ${cuteLabel(35.87, 128.60, '대구', 20, '#6b7280')}
   ${cuteLabel(35.16, 126.85, '광주', 20, '#6b7280')}
@@ -475,6 +498,11 @@ const nightSvg = svg
   .replace('#fef7ec', '#1a2748')
   .replace('#f0fdf4', '#152442')
   .replace('#e0f7fa', '#132a4a')
+  .replace('#faf5ff', '#1e1b4b')
+  .replace('#fefce8', '#172544')
+  .replace('#eff6ff', '#142648')
+  .replace(/stroke="#a78bfa"/g, 'stroke="#818cf8"')
+  .replace(/fill="#6d28d9"/g, 'fill="#c4b5fd"')
   .replace(/stroke="#5bb5c9"/g, 'stroke="#38bdf8"')
   .replace('stop-color="#ffffff" stop-opacity="0.92"', 'stop-color="#314a7c" stop-opacity="0.72"')
   .replace('stop-color="#eff8ff" stop-opacity="0.72"', 'stop-color="#1e345c" stop-opacity="0.55"')
@@ -823,4 +851,223 @@ const busanDetailNightSvg = busanDetailSvg
 await fs.writeFile(BUSAN_DETAIL_NIGHT_OUT_PATH, busanDetailNightSvg, 'utf8');
 console.log(
   `[cartoon-map] 부산 상세 생성 완료: ${BUSAN_DETAIL_OUT_PATH} & ${BUSAN_DETAIL_NIGHT_OUT_PATH} (${B_WIDTH}x${B_HEIGHT})`
+);
+
+// ============================================================================
+// 3. 서울 권역 고해상도 줌인 상세 SVG 오버레이 (zoom >= 10 자동 표시, 무절단 투명 배경)
+// ============================================================================
+const SEOUL_BOUNDS = {
+  south: 37.41,
+  north: 37.71,
+  west: 126.74,
+  east: 127.21,
+};
+const S_WIDTH = 1800;
+const S_HEIGHT = 1500;
+const sMercNorth = mercY(SEOUL_BOUNDS.north);
+const sMercSouth = mercY(SEOUL_BOUNDS.south);
+
+function sProject(lat, lng) {
+  const x = ((lng - SEOUL_BOUNDS.west) / (SEOUL_BOUNDS.east - SEOUL_BOUNDS.west)) * S_WIDTH;
+  const y = ((sMercNorth - mercY(lat)) / (sMercNorth - sMercSouth)) * S_HEIGHT;
+  return [x, y];
+}
+
+function sSmoothPath(points, close = false, tension = 0.24) {
+  const pts = points.map(([lat, lng]) => sProject(lat, lng));
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  const n = pts.length;
+  for (let i = 0; i < (close ? n : n - 1); i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i % n];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    const cp1x = p1[0] + (p2[0] - p0[0]) * tension;
+    const cp1y = p1[1] + (p2[1] - p0[1]) * tension;
+    const cp2x = p2[0] - (p3[0] - p1[0]) * tension;
+    const cp2y = p2[1] - (p3[1] - p1[1]) * tension;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  if (close) d += ' Z';
+  return d;
+}
+
+// 한강 파스텔 리버 (김포 → 행주 → 여의도 → 반포 → 잠실 → 강일/팔당)
+const HAN_RIVER = [
+  [37.625, 126.765],
+  [37.595, 126.815],
+  [37.558, 126.875],
+  [37.536, 126.925], // 여의도
+  [37.516, 126.968], // 동작·한강대교
+  [37.515, 126.998], // 반포대교
+  [37.535, 127.048], // 성수·뚝섬
+  [37.526, 127.098], // 잠실
+  [37.562, 127.142], // 암사·구리
+  [37.575, 127.195], // 강일·미사
+];
+
+// 여의도 섬 실루엣
+const YEOUIDO_ISLAND = [
+  [37.532, 126.912],
+  [37.535, 126.927],
+  [37.522, 126.938],
+  [37.518, 126.922],
+];
+
+// 서울 주요 고속도로·순환선 파스텔 노선
+const SEOUL_RING_EAST = [
+  [37.674, 126.887], // 통일로IC
+  [37.658, 126.978], // 북한산 북
+  [37.649, 127.125], // 불암산TG
+  [37.616, 127.141], // 구리
+  [37.573, 127.166], // 강일
+  [37.546, 127.181], // 상일
+  [37.506, 127.146], // 서하남
+  [37.482, 127.135], // 송파·위례
+];
+
+const SEOUL_RING_WEST = [
+  [37.674, 126.887], // 통일로
+  [37.618, 126.800], // 자유로분기점
+  [37.597, 126.774], // 김포
+  [37.523, 126.816], // 신월
+  [37.459, 126.891], // 금천
+];
+
+const SEOUL_GYEONGBU = [
+  [37.515, 127.008], // 한남·반포
+  [37.483, 127.026], // 서초
+  [37.462, 127.042], // 양재
+  [37.425, 127.065], // 판교 방면
+];
+
+function sNamsanTower(lat, lng, scale = 1.05) {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <ellipse cx="0" cy="18" rx="22" ry="9" fill="#a7f3d0" opacity="0.85" />
+    <line x1="0" y1="16" x2="0" y2="-32" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+    <line x1="0" y1="-32" x2="0" y2="-46" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="-11" y="-26" width="22" height="10" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="2.2" />
+    <circle cx="0" cy="-46" r="3" fill="#fde047" />
+  </g>`;
+}
+
+function sLotteTower(lat, lng, scale = 1.0) {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <ellipse cx="-16" cy="16" rx="18" ry="8" fill="#bae6fd" stroke="#38bdf8" stroke-width="2" />
+    <path d="M -6 16 L -1 -44 L 3 -44 L 8 16 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" />
+    <line x1="1" y1="-36" x2="1" y2="12" stroke="#7dd3fc" stroke-width="1.5" />
+  </g>`;
+}
+
+function sPalace(lat, lng, scale = 0.95) {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <rect x="-20" y="0" width="40" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+    <path d="M -26 2 Q 0 -14 26 2 L 22 6 L -22 6 Z" fill="#475569" stroke="#1e293b" stroke-width="1.8" />
+    <path d="M -18 -7 Q 0 -20 18 -7 L 15 -3 L -15 -3 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.6" />
+    <rect x="-5" y="5" width="10" height="9" rx="2" fill="#b45309" />
+  </g>`;
+}
+
+function sMountain(lat, lng, scale = 1.0) {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -32 14 L -6 -24 L 18 14 Z" fill="#86efac" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -6 14 L 14 -16 L 34 14 Z" fill="#6ee7b7" stroke="#15803d" stroke-width="2" stroke-linejoin="round" />
+    <path d="M -13 -12 L -6 -24 L 1 -12 Q -6 -8 -13 -12 Z" fill="#ffffff" />
+  </g>`;
+}
+
+function sRainbowBridge(lat, lng, scale = 0.95) {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">
+    <path d="M -22 6 A 22 18 0 0 1 22 6" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+    <path d="M -17 6 A 17 14 0 0 1 17 6" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+    <path d="M -12 6 A 12 10 0 0 1 12 6" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+    <line x1="-26" y1="8" x2="26" y2="8" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" />
+  </g>`;
+}
+
+function sLabel(lat, lng, text, fontSize = 18, color = '#334155') {
+  const [x, y] = sProject(lat, lng);
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="${fontSize}" font-weight="800" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" opacity="0.92">${text}</text>
+    <text x="0" y="0" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}">${text}</text>
+  </g>`;
+}
+
+const seoulDetailSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S_WIDTH} ${S_HEIGHT}" width="${S_WIDTH}" height="${S_HEIGHT}">
+  <!-- 1. 한강 파스텔 리버 & 여의도 (무절단 투명 배경) -->
+  <path d="${sSmoothPath(HAN_RIVER, false, 0.26)}" fill="none" stroke="#bae6fd" stroke-width="34" stroke-linecap="round" opacity="0.9" />
+  <path d="${sSmoothPath(HAN_RIVER, false, 0.26)}" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round" opacity="0.72" />
+  <path d="${sSmoothPath(HAN_RIVER, false, 0.26)}" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 14" opacity="0.85" />
+  <path d="${sSmoothPath(YEOUIDO_ISLAND, true, 0.28)}" fill="#fef9c3" stroke="#eab308" stroke-width="2.5" />
+
+  <!-- 2. 서울 주요 고속도로·순환선 파스텔 라인 -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="${sSmoothPath(SEOUL_RING_EAST, false, 0.24)}" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="${sSmoothPath(SEOUL_RING_EAST, false, 0.24)}" stroke="#a78bfa" stroke-width="6.5" />
+    <path d="${sSmoothPath(SEOUL_RING_EAST, false, 0.24)}" stroke="#f5f3ff" stroke-width="1.6" stroke-dasharray="8 8" />
+
+    <path d="${sSmoothPath(SEOUL_RING_WEST, false, 0.24)}" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="${sSmoothPath(SEOUL_RING_WEST, false, 0.24)}" stroke="#93c5fd" stroke-width="6.5" />
+    <path d="${sSmoothPath(SEOUL_RING_WEST, false, 0.24)}" stroke="#eff6ff" stroke-width="1.6" stroke-dasharray="8 8" />
+
+    <path d="${sSmoothPath(SEOUL_GYEONGBU, false, 0.24)}" stroke="#ffffff" stroke-width="11" opacity="0.9" />
+    <path d="${sSmoothPath(SEOUL_GYEONGBU, false, 0.24)}" stroke="#ffb07c" stroke-width="6.5" />
+    <path d="${sSmoothPath(SEOUL_GYEONGBU, false, 0.24)}" stroke="#fff7ed" stroke-width="1.6" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- 3. 서울 대표 랜드마크 카툰 일러스트 -->
+  ${sMountain(37.664, 126.996, 1.05)}
+  ${sPalace(37.586, 126.956, 0.95)}
+  ${sNamsanTower(37.548, 127.008, 1.05)}
+  ${sRainbowBridge(37.516, 126.976, 0.95)}
+  ${sLotteTower(37.515, 127.118, 1.0)}
+
+  <!-- 4. 마커와 겹치지 않는 여백 라벨 -->
+  ${sLabel(37.544, 126.912, '여의도 · 한강', 18, '#0284c7')}
+  ${sLabel(37.558, 127.058, '한강 · Han River', 20, '#0284c7')}
+  ${sLabel(37.684, 126.996, '북한산', 18, '#15803d')}
+  ${sLabel(37.598, 126.942, '경복궁 · 광화문', 17, '#b45309')}
+  ${sLabel(37.532, 127.022, '남산타워', 17, '#dc2626')}
+  ${sLabel(37.495, 127.114, '잠실 · 롯데타워', 17, '#0369a1')}
+  ${sLabel(37.575, 126.788, '김포 · 서서울', 17, '#475569')}
+  ${sLabel(37.562, 127.185, '강동 · 하남', 17, '#6d28d9')}
+</svg>
+`;
+
+await fs.writeFile(SEOUL_DETAIL_OUT_PATH, seoulDetailSvg, 'utf8');
+
+const seoulDetailNightSvg = seoulDetailSvg
+  .replace(/stroke="#bae6fd"/g, 'stroke="#1e3a8a"')
+  .replace(/stroke="#7dd3fc"/g, 'stroke="#1d4ed8"')
+  .replace(/stroke="#e0f2fe"/g, 'stroke="#60a5fa"')
+  .replace(/fill="#fef9c3"/g, 'fill="#334155"')
+  .replace(/stroke="#ffffff" stroke-width="11"/g, 'stroke="#0f172a" stroke-width="10"')
+  .replace(/stroke="#a78bfa"/g, 'stroke="#818cf8"')
+  .replace(/stroke="#93c5fd"/g, 'stroke="#38bdf8"')
+  .replace(/stroke="#ffb07c"/g, 'stroke="#6366f1"')
+  .replace(/stroke="#ffffff" stroke-width="6"/g, 'stroke="#0b132b" stroke-width="6"')
+  .replace(/fill="#0284c7"/g, 'fill="#7dd3fc"')
+  .replace(/fill="#15803d"/g, 'fill="#86efac"')
+  .replace(/fill="#b45309"/g, 'fill="#fcd34d"')
+  .replace(/fill="#dc2626"/g, 'fill="#fda4af"')
+  .replace(/fill="#0369a1"/g, 'fill="#7dd3fc"')
+  .replace(/fill="#475569"/g, 'fill="#cbd5e1"')
+  .replace(/fill="#6d28d9"/g, 'fill="#c4b5fd"');
+
+await fs.writeFile(SEOUL_DETAIL_NIGHT_OUT_PATH, seoulDetailNightSvg, 'utf8');
+console.log(
+  `[cartoon-map] 서울 상세 생성 완료: ${SEOUL_DETAIL_OUT_PATH} & ${SEOUL_DETAIL_NIGHT_OUT_PATH} (${S_WIDTH}x${S_HEIGHT})`
 );
