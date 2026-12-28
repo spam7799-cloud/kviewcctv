@@ -845,7 +845,7 @@
                 : '✨ 날씨·별보기 · ';
     const tipTemp = w ? ` · ${getWeatherEmoji(w)} ${w.tempC}°C` : '';
     const tipAstro = w?.astro
-      ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isEn ? '/100' : '점'}`
+      ? ` · B${w.astro.bortle} · ${w.astro.tonightScore}${isZh ? '分' : isEn ? '/100' : '점'}`
       : '';
 
     const marker = L.marker([cam.lat, cam.lng], {
@@ -907,9 +907,11 @@
     if (emptyNoticeEl) {
       if (showEmptyLiveNotice) {
         emptyNoticeEl.hidden = false;
-        emptyNoticeEl.textContent = isEn
-          ? 'No active official live streams right now (off-season or provider schedule). Showing ✨ Weather & Stargazing spots instead.'
-          : '현재 조건에 활성화된 공식 라이브가 없습니다. 대신 ✨ 날씨·별보기 거점을 함께 안내합니다.';
+        emptyNoticeEl.textContent = isZh
+          ? '目前沒有運作中的官方直播，改為顯示 ✨ 即時天氣・觀星景點。'
+          : isEn
+            ? 'No active official live streams right now (off-season or provider schedule). Showing ✨ Weather & Stargazing spots instead.'
+            : '현재 조건에 활성화된 공식 라이브가 없습니다. 대신 ✨ 날씨·별보기 거점을 함께 안내합니다.';
       } else {
         emptyNoticeEl.hidden = true;
         emptyNoticeEl.textContent = '';
@@ -939,7 +941,8 @@
 
   function enterMapView() {
     heroOverlay?.classList.add('is-hidden');
-    setTimeout(() => map.invalidateSize(), 260);
+    map.invalidateSize({ animate: false });
+    setTimeout(() => map.invalidateSize({ animate: false }), 260);
   }
 
   function showHeroView() {
@@ -1047,9 +1050,11 @@
     const score = astro?.tonightScore ?? '-';
     const noticeHtml = inactiveNotice
       ? `<div class="live-fallback-banner">${
-          isEn
-            ? 'Live stream is currently inactive (off-season or provider schedule). Showing live KMA weather & stargazing info.'
-            : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 기상청 실황 날씨·별보기 정보로 전환되었습니다.'
+          isZh
+            ? '官方直播目前暫停（季節或來源調整），已切換為韓國氣象廳即時天氣與觀星資訊。'
+            : isEn
+              ? 'Live stream is currently inactive (off-season or provider schedule). Showing live KMA weather & stargazing info.'
+              : '현재 라이브가 비활성 상태입니다(시즌/기관 사정). 기상청 실황 날씨·별보기 정보로 전환되었습니다.'
         }</div>`
       : '';
     const officialBtn =
@@ -1057,22 +1062,26 @@
         ? `<a class="btn btn-outline" style="margin-top:4px;font-size:0.78rem;padding:6px 13px;" href="${escapeHtml(
             cam.officialUrl
           )}" target="_blank" rel="noopener noreferrer nofollow">${
-            isEn ? 'Official Site Info' : '공식 홈페이지 안내'
+            isZh ? '官方網站資訊' : isEn ? 'Official Site Info' : '공식 홈페이지 안내'
           } &nearr;</a>`
         : '';
     drawerPlayer.innerHTML = `
       <div class="stargazing-only-hero">
         <div style="font-size:1.65rem;">✨</div>
         <h3>${
-          isEn
-            ? `Weather & Stargazing Spot · Bortle ${bortle}`
-            : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
+          isZh
+            ? `即時天氣・觀星觀測點 · Bortle ${bortle}`
+            : isEn
+              ? `Weather & Stargazing Spot · Bortle ${bortle}`
+              : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
         }</h3>
         ${noticeHtml}
         <p>${
-          isEn
-            ? `Live KMA weather & tonight's stargazing score (${score}/100) are updated automatically. Check nearby 🎥 Road CCTV markers for live road video.`
-            : `기상청 실황·적설·별보기 점수(${score}점)를 실시간 제공합니다. 인근 도로 영상은 지도의 🎥 마커를 확인하세요.`
+          isZh
+            ? `自動更新韓國氣象廳即時天氣與今晚觀星評分（${score}分）。周邊道路即時影像請點選地圖上的 🎥 圖示。`
+            : isEn
+              ? `Live KMA weather & tonight's stargazing score (${score}/100) are updated automatically. Check nearby 🎥 Road CCTV markers for live road video.`
+              : `기상청 실황·적설·별보기 점수(${score}점)를 실시간 제공합니다. 인근 도로 영상은 지도의 🎥 마커를 확인하세요.`
         }</p>
         ${officialBtn}
       </div>
@@ -1240,24 +1249,44 @@
 
     if (kind === 'official_link') {
       const targetUrl = cam.liveUrl || cam.officialUrl || '';
+      const hintText = cam.viewerHint
+        ? isZh
+          ? cam.viewerHint.zhTw || ''
+          : isEn
+            ? cam.viewerHint.en || ''
+            : cam.viewerHint.ko || ''
+        : '';
       drawerPlayer.innerHTML = `
         <div class="stargazing-only-hero">
           <div style="font-size:1.65rem;">🔗</div>
-          <h3>${isEn ? 'Official Public / Resort Webcam' : '공식 기관·리조트 실시간 웹캠'}</h3>
+          <h3>${
+            isZh
+              ? '官方機構・度假村即時攝影機'
+              : isEn
+                ? 'Official Public / Resort Webcam'
+                : '공식 기관·리조트 실시간 웹캠'
+          }</h3>
           <p>${
-            isEn
-              ? 'View the official live video on the provider website below while checking live KMA weather and forecasts here.'
-              : '외부 임베드 정책을 준수해 공식 사이트로 바로 연결합니다. 실시간 기상청 날씨·풍속은 아래에서 함께 확인하세요.'
+            isZh
+              ? '配合外部嵌入政策，請透過下方連結前往官方網站觀看即時影像，並於下方查看即時天氣與風速。'
+              : isEn
+                ? 'View the official live video on the provider website below while checking live KMA weather and forecasts here.'
+                : '외부 임베드 정책을 준수해 공식 사이트로 바로 연결합니다. 실시간 기상청 날씨·풍속은 아래에서 함께 확인하세요.'
           }</p>
           ${
             targetUrl
               ? `<a class="btn btn-primary" style="margin-top:6px;font-size:0.82rem;padding:8px 15px;" href="${escapeHtml(
                   targetUrl
                 )}" target="_blank" rel="noopener noreferrer">${
-                  isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'
+                  isZh
+                    ? '前往官方網站觀看即時影像'
+                    : isEn
+                      ? 'Open Live Video on Official Site'
+                      : '공식 사이트에서 실시간 영상 보기'
                 } &nearr;</a>`
               : ''
           }
+          ${hintText ? `<p class="viewer-hint-note">💡 ${escapeHtml(hintText)}</p>` : ''}
         </div>
       `;
       return;
@@ -1479,15 +1508,48 @@
   }
 
   function gradeLabel(score) {
+    if (isZh) {
+      if (score >= 82) return '極佳';
+      if (score >= 66) return '良好';
+      if (score >= 48) return '普通';
+      return '偏陰';
+    }
     if (score >= 82) return isEn ? 'Prime' : '최적';
     if (score >= 66) return isEn ? 'Good' : '좋음';
     if (score >= 48) return isEn ? 'Fair' : '보통';
     return isEn ? 'Poor' : '흐림';
   }
 
+  function zhWeatherText(koVal, enVal) {
+    const s = String(koVal || '').trim();
+    const map = {
+      맑음: '晴朗',
+      '구름 조금': '晴時多雲',
+      구름많음: '多雲',
+      흐림: '陰天',
+      비: '降雨',
+      '비/눈': '雨夾雪',
+      눈: '降雪',
+      빗방울: '小雨',
+      소나기: '陣雨',
+      안개: '起霧',
+      없음: '無降水',
+      강수없음: '無降水',
+      '기상청(KMA)': '韓國氣象廳 (KMA)',
+      'Open-Meteo': 'Open-Meteo',
+    };
+    return map[s] || enVal || s;
+  }
+
   function getAstroObsTip(cloudPct, moonPct) {
     const c = Number(cloudPct ?? 0);
     const m = Number(moonPct ?? 0);
+    if (isZh) {
+      if (c >= 30) return '雲量偏多較不利觀星，建議滑動時間軸查看雲層較少的時段。';
+      if (m >= 70) return '月光較亮較難拍攝銀河，但明亮星座與行星仍清晰可見。';
+      if (m >= 30) return '觀星條件尚可，建議選擇月落後的時段夜空更清晰。';
+      return '月光干擾極低，非常適合觀測銀河與星空攝影。';
+    }
     if (c >= 30) {
       return isEn
         ? 'Heavy clouds limit stargazing tonight. Check the slider for a clearer hour.'
@@ -1509,24 +1571,27 @@
   }
 
   function renderSeasonHtml(cam) {
-    const seasonText = isEn ? cam.bestSeasonEn || cam.bestSeason : cam.bestSeason;
+    const seasonText = isZh
+      ? cam.bestSeasonEn || cam.bestSeason
+      : isEn
+        ? cam.bestSeasonEn || cam.bestSeason
+        : cam.bestSeason;
     if (!seasonText) return '';
     const months = Array.isArray(cam.bestMonths) ? new Set(cam.bestMonths) : new Set();
     const monthsBar =
       months.size > 0
-        ? `<div class="season-months" aria-label="${isEn ? 'Best Months' : '월별 추천 시기'}">${Array.from(
-            { length: 12 },
-            (_, idx) => {
-              const m = idx + 1;
-              return `<span class="season-month-dot ${months.has(m) ? 'is-peak' : ''}">${m}</span>`;
-            }
-          ).join('')}</div>`
+        ? `<div class="season-months" aria-label="${
+            isZh ? '推薦月份' : isEn ? 'Best Months' : '월별 추천 시기'
+          }">${Array.from({ length: 12 }, (_, idx) => {
+            const m = idx + 1;
+            return `<span class="season-month-dot ${months.has(m) ? 'is-peak' : ''}">${m}</span>`;
+          }).join('')}</div>`
         : '';
 
     return `
       <div class="season-badge">
         <div class="season-badge-top">
-          <span class="season-pill-tag">🗓️ ${isEn ? 'Best Season' : '추천 시즌'}</span>
+          <span class="season-pill-tag">🗓️ ${isZh ? '推薦季節' : isEn ? 'Best Season' : '추천 시즌'}</span>
           <span>${escapeHtml(seasonText)}</span>
         </div>
         ${monthsBar}
@@ -1552,23 +1617,29 @@
     const moonEl = document.getElementById('drawer-slot-moon');
 
     if (labelEl) {
-      labelEl.textContent = `${isEn ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
+      labelEl.textContent = `${isEn || isZh ? night.dateLabelEn : night.dateLabelKo} ${slot.h}`;
     }
     if (scoreEl) {
-      scoreEl.textContent = isEn
-        ? `At this hour ${slot.s} (${gradeLabel(slot.s)})`
-        : `이 시각 ${slot.s}점 (${gradeLabel(slot.s)})`;
+      scoreEl.textContent = isZh
+        ? `此時段 ${slot.s}分（${gradeLabel(slot.s)}）`
+        : isEn
+          ? `At this hour ${slot.s} (${gradeLabel(slot.s)})`
+          : `이 시각 ${slot.s}점 (${gradeLabel(slot.s)})`;
     }
     if (cloudEl) cloudEl.textContent = `☁️ ${slot.c}%`;
     if (tempEl) tempEl.textContent = `${slot.t}°C`;
     if (moonEl) {
       const moonStatus = slot.mu
-        ? isEn
-          ? `Up ${night.moonPct}%`
-          : `${night.moonPct}% 월출`
-        : isEn
-          ? 'Moonset'
-          : '달 없음';
+        ? isZh
+          ? `月出 ${night.moonPct}%`
+          : isEn
+            ? `Up ${night.moonPct}%`
+            : `${night.moonPct}% 월출`
+        : isZh
+          ? '月落'
+          : isEn
+            ? 'Moonset'
+            : '달 없음';
       moonEl.textContent = `${night.moonEmoji || '🌙'} ${moonStatus}`;
     }
   }
@@ -1622,20 +1693,32 @@
       <div class="astro-card">
         <div class="astro-card-header">
           <strong style="font-size:0.86rem;">✨ ${
-            isEn ? `Stargazing · Bortle ${astro.bortle}` : `별보기 · 빛공해 Bortle ${astro.bortle}`
+            isZh
+              ? `觀星・光害 Bortle ${astro.bortle}`
+              : isEn
+                ? `Stargazing · Bortle ${astro.bortle}`
+                : `별보기 · 빛공해 Bortle ${astro.bortle}`
           }</strong>
           <span class="astro-score-pill">${
-            isEn
-              ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
-              : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+            isZh
+              ? `今晚平均 ${astro.tonightScore}分（${gradeLabel(astro.tonightScore)}）`
+              : isEn
+                ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
+                : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
           }</span>
         </div>
         <div class="astro-meta-row">
-          <span>${escapeHtml(isEn ? astro.bortleLabelEn : astro.bortleLabelKo)}</span>
+          <span>${escapeHtml(isEn || isZh ? astro.bortleLabelEn : astro.bortleLabelKo)}</span>
           <span>${astro.moonEmoji || '🌙'} ${
-            isEn ? `Moon ${astro.moonPct}%` : `달 밝기 ${astro.moonPct}%`
+            isZh ? `月相 ${astro.moonPct}%` : isEn ? `Moon ${astro.moonPct}%` : `달 밝기 ${astro.moonPct}%`
           }</span>
-          <span>☁️ ${isEn ? `Clouds ${astro.tonightCloudPct}%` : `구름 ${astro.tonightCloudPct}%`}</span>
+          <span>☁️ ${
+            isZh
+              ? `雲量 ${astro.tonightCloudPct}%`
+              : isEn
+                ? `Clouds ${astro.tonightCloudPct}%`
+                : `구름 ${astro.tonightCloudPct}%`
+          }</span>
         </div>
         <p class="astro-obs-tip">💡 ${escapeHtml(getAstroObsTip(astro.tonightCloudPct, astro.moonPct))}</p>
       </div>
@@ -1660,8 +1743,8 @@
         return `<button type="button" class="astro-day-chip ${isBest ? 'is-best' : ''} ${
           idx === 0 ? 'is-active' : ''
         }" data-drawer-astro-day="${idx}">
-          <span>${escapeHtml(isEn ? d.dateLabelEn : d.dateLabelKo)}</span>
-          <strong>${d.score}${isEn ? '' : '점'}</strong>
+          <span>${escapeHtml(isEn || isZh ? d.dateLabelEn : d.dateLabelKo)}</span>
+          <strong>${d.score}${isZh ? '分' : isEn ? '' : '점'}</strong>
         </button>`;
       })
       .join('');
@@ -1670,32 +1753,48 @@
       <div class="astro-card">
         <div class="astro-card-header">
           <strong style="font-size:0.86rem;">✨ ${
-            isEn ? `Stargazing · Bortle ${astro.bortle}` : `별보기 · 빛공해 Bortle ${astro.bortle}`
+            isZh
+              ? `觀星・光害 Bortle ${astro.bortle}`
+              : isEn
+                ? `Stargazing · Bortle ${astro.bortle}`
+                : `별보기 · 빛공해 Bortle ${astro.bortle}`
           }</strong>
           <span class="astro-score-pill">${
-            isEn
-              ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
-              : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
+            isZh
+              ? `今晚平均 ${astro.tonightScore}分（${gradeLabel(astro.tonightScore)}）`
+              : isEn
+                ? `Tonight Avg ${astro.tonightScore} (${astro.tonightGradeEn})`
+                : `오늘 밤 평균 ${astro.tonightScore}점 (${astro.tonightGradeKo})`
           }</span>
         </div>
         <div class="astro-meta-row">
-          <span>${escapeHtml(isEn ? astro.bortleLabelEn : astro.bortleLabelKo)}</span>
+          <span>${escapeHtml(isEn || isZh ? astro.bortleLabelEn : astro.bortleLabelKo)}</span>
           <span>${astro.moonEmoji || '🌙'} ${
-            isEn ? `Moon ${astro.moonPct}%` : `달 밝기 ${astro.moonPct}%`
+            isZh ? `月相 ${astro.moonPct}%` : isEn ? `Moon ${astro.moonPct}%` : `달 밝기 ${astro.moonPct}%`
           }</span>
-          <span>☁️ ${isEn ? `Clouds ${astro.tonightCloudPct}%` : `구름 ${astro.tonightCloudPct}%`}</span>
+          <span>☁️ ${
+            isZh
+              ? `雲量 ${astro.tonightCloudPct}%`
+              : isEn
+                ? `Clouds ${astro.tonightCloudPct}%`
+                : `구름 ${astro.tonightCloudPct}%`
+          }</span>
         </div>
         <p class="astro-obs-tip">💡 ${escapeHtml(getAstroObsTip(astro.tonightCloudPct, astro.moonPct))}</p>
         ${
           best
             ? `<div class="astro-best-window">${
-                isEn
-                  ? `Best 5-Day Window: <strong>${escapeHtml(best.dateLabelEn)} ${escapeHtml(
+                isZh
+                  ? `未來 5 日最佳觀星時段：<strong>${escapeHtml(best.dateLabelEn)} ${escapeHtml(
                       best.timeRange
-                    )}</strong> (${best.score}/100)`
-                  : `향후 5일 최적 별보기: <strong>${escapeHtml(best.dateLabelKo)} ${escapeHtml(
-                      best.timeRange
-                    )}</strong> (${best.score}점)`
+                    )}</strong>（${best.score}分）`
+                  : isEn
+                    ? `Best 5-Day Window: <strong>${escapeHtml(best.dateLabelEn)} ${escapeHtml(
+                        best.timeRange
+                      )}</strong> (${best.score}/100)`
+                    : `향후 5일 최적 별보기: <strong>${escapeHtml(best.dateLabelKo)} ${escapeHtml(
+                        best.timeRange
+                      )}</strong> (${best.score}점)`
               }</div>`
             : ''
         }
@@ -1708,13 +1807,13 @@
                   <span id="drawer-slot-score" class="astro-slider-score"></span>
                 </div>
                 <input id="drawer-astro-range" class="astro-range-input" type="range" min="0" max="0" step="1" value="0" aria-label="${
-                  isEn ? 'Select night time' : '별보기 시간대 선택'
+                  isZh ? '選擇觀星時段' : isEn ? 'Select night time' : '별보기 시간대 선택'
                 }" />
                 <div id="drawer-slider-ticks" class="astro-slider-ticks"></div>
                 <div class="astro-slot-metrics">
-                  <div class="astro-slot-stat"><span>${isEn ? 'Clouds' : '구름량'}</span><strong id="drawer-slot-cloud">-</strong></div>
-                  <div class="astro-slot-stat"><span>${isEn ? 'Temp' : '예상 기온'}</span><strong id="drawer-slot-temp">-</strong></div>
-                  <div class="astro-slot-stat"><span>${isEn ? 'Moon' : '달·월출/월몰'}</span><strong id="drawer-slot-moon">-</strong></div>
+                  <div class="astro-slot-stat"><span>${isZh ? '雲量' : isEn ? 'Clouds' : '구름량'}</span><strong id="drawer-slot-cloud">-</strong></div>
+                  <div class="astro-slot-stat"><span>${isZh ? '預估氣溫' : isEn ? 'Temp' : '예상 기온'}</span><strong id="drawer-slot-temp">-</strong></div>
+                  <div class="astro-slot-stat"><span>${isZh ? '月相・月出/落' : isEn ? 'Moon' : '달·월출/월몰'}</span><strong id="drawer-slot-moon">-</strong></div>
                 </div>
               </div>`
             : ''
@@ -1860,8 +1959,21 @@
 
     if (drawerWeather) {
       if (w) {
-        const cond = isEn ? w.conditionEn : w.conditionKo;
-        const pType = isEn ? w.precipTypeEn || 'None' : w.precipTypeKo || '없음';
+        const cond = isZh
+          ? zhWeatherText(w.conditionKo, w.conditionEn)
+          : isEn
+            ? w.conditionEn
+            : w.conditionKo;
+        const pType = isZh
+          ? zhWeatherText(w.precipTypeKo || '없음', w.precipTypeEn || 'None')
+          : isEn
+            ? w.precipTypeEn || 'None'
+            : w.precipTypeKo || '없음';
+        const providerTxt = isZh
+          ? zhWeatherText(w.provider, w.providerEn)
+          : isEn
+            ? w.providerEn
+            : w.provider;
         const amountText =
           w.snowfallCm > 0
             ? `${w.snowfallCm} cm`
@@ -1872,9 +1984,7 @@
         drawerWeather.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;font-weight:700;">
             <span>${getWeatherEmoji(w)} ${escapeHtml(cond)}</span>
-            <span style="font-size:0.74rem;color:#64748b;">${escapeHtml(
-              isEn ? w.providerEn : w.provider
-            )}</span>
+            <span style="font-size:0.74rem;color:#64748b;">${escapeHtml(providerTxt)}</span>
           </div>
           <div class="weather-grid">
             <div class="weather-stat"><span class="label">${escapeHtml(
@@ -1921,7 +2031,11 @@
     teardownPlayer();
     if (drawerPlayer) {
       drawerPlayer.innerHTML = `<div class="player-fallback"><p>${escapeHtml(
-        isEn ? 'Preparing live view...' : '실시간 화면을 준비하고 있습니다...'
+        isZh
+          ? '正在準備即時畫面...'
+          : isEn
+            ? 'Preparing live view...'
+            : '실시간 화면을 준비하고 있습니다...'
       )}</p></div>`;
     }
 
@@ -2051,12 +2165,19 @@
     }
   }
 
-  // ?lang=zh-TW 또는 ?lang=en 진입 시 상단 플로팅 필터·모드 버튼·지역 드롭다운 언어 동기화
+  // ?lang=zh-TW 또는 ?lang=en 진입 시 지도 전체 플로팅 UI·언어 선택기·팝오버 언어 동기화
   function applyQueryLangUiLabels() {
     if (!queryLangRaw || queryLangRaw === config.lang) return;
     if (isZh) {
       document.documentElement.lang = 'zh-Hant-TW';
       const catLabels = { all: '全部', road: '道路', ski: '滑雪', mountain: '山岳', coast: '海灘' };
+      const kindLabels = {
+        all: '全部',
+        its: '🎥 道路 CCTV',
+        live_embed: '📺 官方直播',
+        official_link: '🔗 官方攝影機',
+        weather_spot: '✨ 天氣・觀星',
+      };
       const modeLabels = { cartoon: '🎨 插畫地圖', stargazing: '✨ 觀星模式', real: '🗺️ 實景地圖' };
       const regionLabels = {
         all: '全韓國',
@@ -2069,6 +2190,56 @@
         chungbuk: '忠北',
         jeonbuk: '全北',
       };
+      const quickJumpLabels = {
+        busan: '🌊 釜山 · 海雲台／廣安里',
+        jeju: '🍊 濟州 · 漢拏山',
+        seoul: '🏙️ 首爾 · 南山／漢江',
+        daegwallyeong: '🏔️ 大關嶺',
+        misiryeong: '🛣️ 彌矢嶺 · 束草',
+        pyeongchang: '🎿 平昌 · 滑雪場',
+        gangneung: '🏖️ 江陵 · 東海',
+      };
+      const tileLabels = {
+        cartoon: '🎨 插畫地圖（預設）',
+        stargazing: '✨ 觀星夜空模式',
+        vworldBase: '🗺️ VWorld 實際道路',
+        vworldWhite: '⬜ VWorld 淺色地圖',
+        vworldSat: '🛰️ VWorld 衛星地圖',
+        osm: '🌍 OpenStreetMap',
+        topo: '⛰️ 地形 · 等高線',
+      };
+      // 우상단 및 시작화면 언어 선택기 활성 상태 동기화
+      document.querySelectorAll('.lang-switcher-group .lang-switcher-item').forEach((el) => {
+        const href = el.getAttribute('href') || '';
+        el.classList.toggle('is-active', href.includes('lang=zh-TW'));
+      });
+      const homeText = document.querySelector('#back-to-hero-btn span:last-child');
+      if (homeText) homeText.textContent = '首頁';
+      const jumpBtnText = document.querySelector('[data-popover-trigger="jump-popover"] span:last-child');
+      if (jumpBtnText) jumpBtnText.textContent = '區域跳轉';
+      const styleBtnText = document.querySelector('[data-popover-trigger="style-popover"] span:last-child');
+      if (styleBtnText) styleBtnText.textContent = '地圖樣式';
+      const guideLink = document.querySelector('.map-float-bl a[href="/guide/"], .map-float-bl a[href="/en/guide/"]');
+      if (guideLink) {
+        guideLink.setAttribute('href', '/zh-tw/guide/busan-live-weather-guide/');
+        const guideText = guideLink.querySelector('span:last-child');
+        if (guideText) guideText.textContent = '釜山攻略';
+      }
+      const astroLegendText = document.querySelector('#stargazing-legend span:last-child');
+      if (astroLegendText) astroLegendText.textContent = '暗空觀星區（Bortle 1–3）・今晚觀星評分';
+      document.querySelectorAll('[data-kind-chip]').forEach((el) => {
+        const key = el.getAttribute('data-kind-chip');
+        const labelSpan = el.querySelector('span:first-child');
+        if (key && labelSpan && kindLabels[key]) labelSpan.textContent = kindLabels[key];
+      });
+      document.querySelectorAll('[data-quick-jump]').forEach((el) => {
+        const key = el.getAttribute('data-quick-jump');
+        if (key && quickJumpLabels[key]) el.textContent = quickJumpLabels[key];
+      });
+      document.querySelectorAll('[data-tile-option]').forEach((el) => {
+        const key = el.getAttribute('data-tile-option');
+        if (key && tileLabels[key]) el.textContent = tileLabels[key];
+      });
       document.querySelectorAll('[data-category-chip]').forEach((el) => {
         const key = el.getAttribute('data-category-chip');
         if (key && catLabels[key]) el.textContent = catLabels[key];
@@ -2095,6 +2266,13 @@
     if (isEn) {
       document.documentElement.lang = 'en';
       const catLabels = { all: 'All', road: 'Roads', ski: 'Ski', mountain: 'Mountains', coast: 'Coast' };
+      const kindLabels = {
+        all: 'All',
+        its: '🎥 Road CCTV',
+        live_embed: '📺 Official Live',
+        official_link: '🔗 Official Webcam',
+        weather_spot: '✨ Weather & Stars',
+      };
       const modeLabels = { cartoon: '🎨 Illustrated', stargazing: '✨ Stargazing', real: '🗺️ Real Map' };
       const regionLabels = {
         all: 'All Korea',
@@ -2107,6 +2285,27 @@
         chungbuk: 'Chungbuk',
         jeonbuk: 'Jeonbuk',
       };
+      document.querySelectorAll('.lang-switcher-group .lang-switcher-item').forEach((el) => {
+        const href = el.getAttribute('href') || '';
+        el.classList.toggle('is-active', href === '/en/' || href === '/en/#map');
+      });
+      const homeText = document.querySelector('#back-to-hero-btn span:last-child');
+      if (homeText) homeText.textContent = 'Home';
+      const jumpBtnText = document.querySelector('[data-popover-trigger="jump-popover"] span:last-child');
+      if (jumpBtnText) jumpBtnText.textContent = 'Regions';
+      const styleBtnText = document.querySelector('[data-popover-trigger="style-popover"] span:last-child');
+      if (styleBtnText) styleBtnText.textContent = 'Map Style';
+      const guideLink = document.querySelector('.map-float-bl a[href="/guide/"]');
+      if (guideLink) {
+        guideLink.setAttribute('href', '/en/guide/');
+        const guideText = guideLink.querySelector('span:last-child');
+        if (guideText) guideText.textContent = 'Guides';
+      }
+      document.querySelectorAll('[data-kind-chip]').forEach((el) => {
+        const key = el.getAttribute('data-kind-chip');
+        const labelSpan = el.querySelector('span:first-child');
+        if (key && labelSpan && kindLabels[key]) labelSpan.textContent = kindLabels[key];
+      });
       document.querySelectorAll('[data-category-chip]').forEach((el) => {
         const key = el.getAttribute('data-category-chip');
         if (key && catLabels[key]) el.textContent = catLabels[key];
@@ -2305,7 +2504,7 @@
         );
       } else if (regionParam) {
         enterMapView();
-        jumpToRegionView(regionParam, { immediate: false });
+        jumpToRegionView(regionParam, { immediate: true });
       } else if (window.location.hash === '#map') {
         enterMapView();
       }
@@ -2381,6 +2580,8 @@
     });
   }
 
+  // ?lang=zh-TW / ?lang=en 진입 시 네트워크 응답 전에도 UI 텍스트·언어 선택기 즉시 동기화
+  applyQueryLangUiLabels();
   initHubDirectoryControls();
   init();
 })();
