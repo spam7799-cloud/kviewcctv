@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T01:09:55.349Z",
+  "checkedAt": "2026-12-28T03:03:30.849Z",
   "summary": {
     "total": 35,
     "online": 35,
@@ -20,7 +20,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -34,7 +34,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -48,7 +48,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "mNElgJ0XYTU"
     },
@@ -62,7 +62,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -76,7 +76,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "external-only",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "ci-geo-blocked-retained",
       "resolvedEmbedId": null
     },
@@ -90,7 +90,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -104,7 +104,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -118,7 +118,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -132,7 +132,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -146,7 +146,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -160,7 +160,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -174,7 +174,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -188,7 +188,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "YdIEGiAV9hU"
     },
@@ -202,7 +202,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "VSiH88nJHGk"
     },
@@ -216,7 +216,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "CZUh-qbGvsM"
     },
@@ -230,7 +230,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -244,7 +244,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -258,7 +258,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -272,7 +272,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -286,7 +286,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -300,7 +300,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -314,7 +314,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -328,7 +328,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -342,7 +342,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -356,7 +356,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -370,7 +370,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "veNquzwc_TY"
     },
@@ -384,7 +384,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "oucsz0cdONc"
     },
@@ -398,7 +398,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -412,7 +412,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -426,7 +426,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "RVvYQghFCXk"
     },
@@ -440,7 +440,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "embed-ok",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "yt-live-oembed-ok",
       "resolvedEmbedId": "Thrn0bRje5E"
     },
@@ -454,7 +454,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": false,
       "framePolicy": "xfo:sameorigin",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -468,7 +468,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -482,7 +482,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     },
@@ -496,7 +496,7 @@
       "consecutiveFailures": 0,
       "embedAllowed": true,
       "framePolicy": "open-external",
-      "checkedAt": "2026-12-28T01:09:55.349Z",
+      "checkedAt": "2026-12-28T03:03:30.849Z",
       "reason": "http-200-ok",
       "resolvedEmbedId": null
     }
