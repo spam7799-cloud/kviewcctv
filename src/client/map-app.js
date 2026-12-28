@@ -1163,8 +1163,10 @@
                   ? 'Ministry of Oceans & Fisheries'
                   : attrText.includes('부산안전ON')
                     ? 'Busan Safe ON'
-                  : attrText.includes('제주특별자치도')
-                    ? 'Jeju Disaster Safety HQ'
+                  : attrText.includes('제주특별자치도 교통정보센터')
+                    ? 'Jeju Traffic Info Center (ITS)'
+                    : attrText.includes('제주특별자치도')
+                      ? 'Jeju Disaster Safety HQ'
                     : attrText.includes('하이원')
                       ? 'High1 Resort'
                       : attrText.includes('휘닉스')

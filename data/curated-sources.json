@@ -736,6 +736,7 @@
     ],
     "officialUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
     "allowNearbyIts": false,
+    "allowCiGeoBlock": true,
     "sourceKind": "official_link",
     "liveUrl": "https://phoenixhnr.co.kr/page/main/pyeongchang",
     "fallbackToWeather": true,
@@ -903,7 +904,7 @@
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "titleKo": "설악산 국립공원 소공원·권금성 설경",
     "titleEn": "Seoraksan National Park Sogongwon & Gwongeumseong",
@@ -923,10 +924,10 @@
       1,
       2
     ],
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
@@ -945,7 +946,7 @@
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "titleKo": "설악산 대청봉·중청대피소 (해발 1,708m)",
     "titleEn": "Seoraksan Daecheongbong Peak (1,708m)",
@@ -965,10 +966,10 @@
       1,
       2
     ],
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
@@ -987,7 +988,7 @@
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "titleKo": "오대산 국립공원 월정사 전나무숲길",
     "titleEn": "Odaesan National Park Woljeongsa Fir Forest",
@@ -1008,10 +1009,10 @@
       1,
       2
     ],
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
@@ -1030,7 +1031,7 @@
     "sourceType": "stargazing_only",
     "streamType": "stargazing_only",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "titleKo": "태백산 국립공원 천제단·당골 눈꽃산행",
     "titleEn": "Taebaeksan National Park Cheonjedan Peak",
@@ -1054,10 +1055,10 @@
       1,
       2
     ],
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "allowNearbyIts": false,
     "sourceKind": "official_link",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-25T06:05:00.000Z"
   },
@@ -1439,7 +1440,7 @@
     "titleKo": "동해 추암 촛대바위·출렁다리 일출",
     "titleEn": "Chuam Candlestick Rock Sunrise Donghae",
     "isFeaturedEn": false,
-    "sourceAttribution": "기상청 실황 · 동해 관광 안내",
+    "sourceAttribution": "기상청 실황 · 동해문화관광재단 안내",
     "tags": [
       "동해",
       "추암",
@@ -1456,7 +1457,7 @@
       12,
       1
     ],
-    "officialUrl": "https://www.dh.go.kr/tour/",
+    "officialUrl": "https://www.dctf.or.kr/",
     "allowNearbyIts": false,
     "sourceKind": "weather_spot",
     "liveUrl": null,
@@ -1693,9 +1694,9 @@
     "streamType": "stargazing_only",
     "sourceKind": "official_link",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "embedChannelId": null,
     "isFeaturedEn": true,
@@ -1742,9 +1743,9 @@
     "streamType": "stargazing_only",
     "sourceKind": "official_link",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "embedChannelId": null,
     "isFeaturedEn": true,
@@ -2145,9 +2146,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "streamUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "liveUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "officialUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 성산일출봉 (유네스코 세계자연유산)",
@@ -2157,7 +2158,7 @@
     "allowNearbyIts": false,
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-27T09:40:00.000Z",
-    "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
+    "sourceAttribution": "제주특별자치도 교통정보센터 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
       "성산일출봉",
@@ -2182,9 +2183,9 @@
     ],
     "status": "online",
     "viewerHint": {
-      "ko": "이동 후 CCTV 목록에서 '성산' 권역 카메라를 선택하세요.",
-      "en": "Open the Jeju CCTV list and select a Seongsan area camera.",
-      "zhTw": "開啟後於濟州 CCTV 清單中選擇城山區域攝影機。"
+      "ko": "지도에서 '성산' 권역 CCTV 마커를 클릭해 실시간 영상을 확인하세요.",
+      "en": "Select a Seongsan area CCTV marker on the Jeju ITS map.",
+      "zhTw": "開啟後於濟州交通資訊地圖點選城山區域 CCTV 圖示。"
     }
   },
   {
@@ -2203,9 +2204,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "streamUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "liveUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "officialUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 협재 해수욕장 · 비양도 일몰",
@@ -2215,7 +2216,7 @@
     "allowNearbyIts": false,
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-27T09:40:00.000Z",
-    "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
+    "sourceAttribution": "제주특별자치도 교통정보센터 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
       "협재해수욕장",
@@ -2233,9 +2234,9 @@
     ],
     "status": "online",
     "viewerHint": {
-      "ko": "이동 후 CCTV 목록에서 '한림·협재' 권역 카메라를 선택하세요.",
-      "en": "Open the Jeju CCTV list and select a Hallim / Hyeopjae area camera.",
-      "zhTw": "開啟後於濟州 CCTV 清單中選擇翰林・挾才區域攝影機。"
+      "ko": "지도에서 '한림·협재' 권역 CCTV 마커를 클릭해 실시간 영상을 확인하세요.",
+      "en": "Select a Hallim / Hyeopjae area CCTV marker on the Jeju ITS map.",
+      "zhTw": "開啟後於濟州交通資訊地圖點選翰林・挾才區域 CCTV 圖示。"
     }
   },
   {
@@ -2254,9 +2255,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "streamUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "liveUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "officialUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 함덕 해수욕장 · 서우봉 해변",
@@ -2266,7 +2267,7 @@
     "allowNearbyIts": false,
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-27T09:40:00.000Z",
-    "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
+    "sourceAttribution": "제주특별자치도 교통정보센터 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
       "함덕해수욕장",
@@ -2283,9 +2284,9 @@
     ],
     "status": "online",
     "viewerHint": {
-      "ko": "이동 후 CCTV 목록에서 '조천·함덕' 권역 카메라를 선택하세요.",
-      "en": "Open the Jeju CCTV list and select a Jocheon / Hamdeok area camera.",
-      "zhTw": "開啟後於濟州 CCTV 清單中選擇朝天・咸德區域攝影機。"
+      "ko": "지도에서 '조천·함덕' 권역 CCTV 마커를 클릭해 실시간 영상을 확인하세요.",
+      "en": "Select a Jocheon / Hamdeok area CCTV marker on the Jeju ITS map.",
+      "zhTw": "開啟後於濟州交通資訊地圖點選朝天・咸德區域 CCTV 圖示。"
     }
   },
   {
@@ -2350,9 +2351,9 @@
     "streamType": "external",
     "sourceKind": "official_link",
     "playbackSupport": "external_only",
-    "streamUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "liveUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
-    "officialUrl": "https://bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm",
+    "streamUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "liveUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
+    "officialUrl": "https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "제주 중문 색달해변 · 서핑 해수욕장",
@@ -2362,7 +2363,7 @@
     "allowNearbyIts": false,
     "fallbackToWeather": true,
     "verifiedAt": "2026-12-27T09:40:00.000Z",
-    "sourceAttribution": "제주특별자치도 재난안전대책본부 공식 CCTV · 기상청 실황",
+    "sourceAttribution": "제주특별자치도 교통정보센터 공식 CCTV · 기상청 실황",
     "tags": [
       "제주",
       "중문색달해변",
@@ -2379,9 +2380,9 @@
     ],
     "status": "online",
     "viewerHint": {
-      "ko": "이동 후 CCTV 목록에서 '서귀포·중문' 권역 카메라를 선택하세요.",
-      "en": "Open the Jeju CCTV list and select a Seogwipo / Jungmun area camera.",
-      "zhTw": "開啟後於濟州 CCTV 清單中選擇西歸浦・中文區域攝影機。"
+      "ko": "지도에서 '서귀포·중문' 권역 CCTV 마커를 클릭해 실시간 영상을 확인하세요.",
+      "en": "Select a Seogwipo / Jungmun area CCTV marker on the Jeju ITS map.",
+      "zhTw": "開啟後於濟州交通資訊地圖點選西歸浦・中文區域 CCTV 圖示。"
     }
   },
   {
@@ -2883,9 +2884,9 @@
     "streamType": "stargazing_only",
     "sourceKind": "official_link",
     "playbackSupport": "external",
-    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
-    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020112",
+    "streamUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "liveUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
+    "officialUrl": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168",
     "embedId": null,
     "embedChannelId": null,
     "titleKo": "서울 북한산 백운대 정상 (해발 836m)",

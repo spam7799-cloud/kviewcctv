@@ -221,13 +221,25 @@ async function checkOfficialLinkTarget(item) {
   if (/에러페이지|404\s*error|not found/i.test(title)) {
     return { ok: false, failType: 'offline', reason: `error-page-title:${title.slice(0, 40)}`, embedAllowed: false };
   }
+  if (/비밀번호찾기|아이디찾기|회원가입.*로그인/i.test(title)) {
+    return { ok: false, failType: 'offline', reason: `login-or-pwd-page:${title.slice(0, 40)}`, embedAllowed: false };
+  }
+  const headingsText = (html.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi) || [])
+    .map((h) => h.replace(/<[^>]+>/g, '').trim())
+    .join(' ');
+  if (/프로그램을 실행하는데 문제가 있습니다|서비스 점검 중입니다/i.test(headingsText)) {
+    return { ok: false, failType: 'offline', reason: 'app-error-heading', embedAllowed: false };
+  }
+
+  const downgradedToHttp = targetUrl.startsWith('https://') && finalUrl.startsWith('http://');
 
   return {
     ok: true,
     failType: null,
-    reason: `http-${res.status}-ok`,
+    reason: downgradedToHttp ? `http-${res.status}-ok-http-downgrade` : `http-${res.status}-ok`,
     embedAllowed,
     framePolicy,
+    downgradedToHttp,
   };
 }
 
@@ -307,17 +319,24 @@ async function main() {
 
     for (const { item, result } of batchResults) {
       const prevFails = Number(prevById[item.id]?.consecutiveFailures || 0);
-      const consecutiveFailures = result.ok ? 0 : prevFails + 1;
+      const isNetDrop =
+        result.reason === 'timeout' || String(result.reason || '').startsWith('fetch-error:');
+      const isCiGeoBlocked =
+        item.sourceKind === 'official_link' && item.allowCiGeoBlock === true && !result.ok && isNetDrop;
+      const consecutiveFailures = result.ok || isCiGeoBlocked ? 0 : prevFails + 1;
       const isTransientOfficialNetError =
         item.sourceKind === 'official_link' &&
         !result.ok &&
-        (result.reason === 'timeout' || String(result.reason || '').startsWith('fetch-error:')) &&
+        isNetDrop &&
         consecutiveFailures < PERSISTENT_FAIL_THRESHOLD;
 
       let status = 'online';
       let effectiveReason = result.reason;
       if (!result.ok) {
-        if (isTransientOfficialNetError) {
+        if (isCiGeoBlocked) {
+          status = 'online';
+          effectiveReason = 'ci-geo-blocked-retained';
+        } else if (isTransientOfficialNetError) {
           status = 'online';
           effectiveReason = `transient-${result.reason}-retained`;
         } else if (result.failType === 'embed_blocked') {
@@ -348,12 +367,12 @@ async function main() {
       };
 
       byId[item.id] = entry;
-      if (!result.ok && consecutiveFailures >= PERSISTENT_FAIL_THRESHOLD) {
+      if (!result.ok && !isCiGeoBlocked && consecutiveFailures >= PERSISTENT_FAIL_THRESHOLD) {
         persistentFailures.push(entry);
       }
 
       console.log(
-        `  [${result.ok ? 'OK  ' : 'FAIL'}] ${item.slug} (${item.sourceKind}) -> ${status} (fail=${consecutiveFailures}, ${effectiveReason})`
+        `  [${result.ok || isCiGeoBlocked ? 'OK  ' : 'FAIL'}] ${item.slug} (${item.sourceKind}) -> ${status} (fail=${consecutiveFailures}, ${effectiveReason})`
       );
     }
   }

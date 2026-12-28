@@ -4,6 +4,28 @@
 
 ---
 
+## [v0.9.2] - 2026-12-28 (외부 오연결·깨진 링크 4종 교정 및 위장 200 오류 감지 도입)
+
+### [링크 교정·콘텐츠]
+- **국립공원공단 7곳 오연결 교정** (`data/curated-sources.json`, `data/cameras.json`):
+  - 비밀번호 찾기 페이지로 바뀌어 있던 `menuNo=7020112`를 실제 국립공원 실시간 영상 포털(`menuNo=8000168`)로 전면 교체 (설악산 소공원·대청봉, 오대산 월정사, 태백산 천제단, 단양 소백산, 무주 덕유산, 북한산 백운대)
+- **동해 추암 촛대바위 깨진 공식 링크 교정** (`data/curated-sources.json`):
+  - TLS 인증서 오류 및 404로 이동하던 `dh.go.kr/tour/`를 유효한 공식 안내 사이트인 동해문화관광재단(`https://www.dctf.or.kr/`)으로 교체
+- **제주 해변 4곳 HTTPS 유지 공식 링크 전환** (`data/curated-sources.json`, `src/templates/cam-page.mjs`, `src/client/map-app.js`):
+  - `http://`로 다운그레이드되던 `bangjae.jeju.go.kr/realtimeinfor/cctv/cctv.htm`을 HTTPS 직행 `200 OK`인 제주특별자치도 교통정보센터 CCTV 지도(`https://www.jejuits.go.kr/jido/mainView.do?DEVICE_KIND=CCTV`)로 교체하고 영문 출처명(`Jeju Traffic Info Center (ITS)`)과 3개 언어 `viewerHint` 갱신
+
+### [헬스체크·알림 안정화]
+- **위장 HTTP 200 오류·로그인 페이지 자동 감지 추가** (`scripts/health-check.mjs`):
+  - `<title>`·`<h1>~<h3>` 내 `비밀번호찾기`·`아이디찾기`·`프로그램을 실행하는데 문제가 있습니다` 등 HTTP 200을 반환하는 비정상 페이지를 즉시 감지해 차단하고, HTTPS→HTTP 다운그레이드를 로그에 기록
+- **휘닉스 평창 해외 CI IP 차단 오탐 해소** (`data/curated-sources.json`, `scripts/health-check.mjs`):
+  - 한국 기준 정상(`200 OK`)이나 GitHub Actions 미국 러너에서 지속 차단되던 `phoenix-pyeongchang-ski`에 `allowCiGeoBlock: true`를 명시해 Issue #4 오탐 알림 해소 (실제 404/5xx/오류 페이지 발생 시에는 정상 경보 유지)
+
+### [변경된 주요 파일]
+- `data/curated-sources.json`, `data/cameras.json`, `data/health-status.json`
+- `scripts/health-check.mjs`, `src/templates/cam-page.mjs`, `src/client/map-app.js`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.1] - 2026-12-27 (지도 마우스 드래그·자유 이동 개편 및 전체 카메라 연결 무결성 확보)
 
 ### [디자인·지도·드래그 UX]

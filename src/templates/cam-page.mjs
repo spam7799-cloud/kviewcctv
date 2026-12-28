@@ -450,8 +450,10 @@ export function renderCamPage({
                   ? 'Ministry of Oceans & Fisheries (Coast Portal)'
                   : /부산안전ON/.test(rawProviderKo)
                     ? 'Busan Safe ON'
-                  : /제주특별자치도/.test(rawProviderKo)
-                    ? 'Jeju Disaster Safety HQ'
+                  : /제주특별자치도.*교통정보센터/.test(rawProviderKo)
+                    ? 'Jeju Traffic Info Center (ITS)'
+                    : /제주특별자치도/.test(rawProviderKo)
+                      ? 'Jeju Disaster Safety HQ'
                     : /하이원/.test(rawProviderKo)
                       ? 'High1 Resort'
                       : /휘닉스/.test(rawProviderKo)
