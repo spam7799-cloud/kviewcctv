@@ -160,6 +160,19 @@ export default {
       return response;
     }
 
+    if (url.pathname === '/favicon.ico') {
+      const iconRes = await env.ASSETS.fetch(new Request(`${url.origin}/assets/kviewmap-logo-light.svg`));
+      if (iconRes.ok) {
+        return new Response(iconRes.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'image/svg+xml; charset=utf-8',
+            'Cache-Control': 'public, max-age=86400',
+          },
+        });
+      }
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

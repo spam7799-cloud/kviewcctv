@@ -115,24 +115,34 @@ async function main() {
     })
   );
 
-  // 4. weather.json 커버리지 및 신선도
+  // 4. weather.json 커버리지 및 신선도 (배포 직후 엣지 전파 지연 대비 최대 3회 재시도)
   checks.push(
     await runCheck('weather.json (기상 갱신)', async () => {
-      const res = await fetchWithTimeout(`${SITE_URL}/data/weather.json?${bust}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = await res.json();
-      const count = Object.keys(payload?.byCameraId || {}).length;
-      const updatedAt = payload?.updatedAt ? new Date(payload.updatedAt) : null;
-      if (!updatedAt || Number.isNaN(updatedAt.getTime())) {
-        throw new Error('updatedAt 누락');
+      let lastErr = null;
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        const res = await fetchWithTimeout(`${SITE_URL}/data/weather.json?t=${Date.now()}&a=${attempt}`);
+        if (!res.ok) {
+          lastErr = new Error(`HTTP ${res.status}`);
+        } else {
+          const payload = await res.json();
+          const count = Object.keys(payload?.byCameraId || {}).length;
+          const updatedAt = payload?.updatedAt ? new Date(payload.updatedAt) : null;
+          if (!updatedAt || Number.isNaN(updatedAt.getTime())) {
+            throw new Error('updatedAt 누락');
+          }
+          const ageHours = (Date.now() - updatedAt.getTime()) / (1000 * 60 * 60);
+          const summary = `${count}곳, ${ageHours.toFixed(1)}시간 전 갱신 (${payload.sourceMode || 'unknown'})`;
+          if (count < MIN_TOTAL_CAMERAS) throw new Error(`기상 항목 수 부족 (${summary})`);
+          if (ageHours <= MAX_WEATHER_AGE_HOURS) {
+            return summary;
+          }
+          lastErr = new Error(`기상 갱신 지연 (${ageHours.toFixed(1)}시간 > ${MAX_WEATHER_AGE_HOURS}시간)`);
+        }
+        if (attempt < 3) {
+          await new Promise((r) => setTimeout(r, 5000));
+        }
       }
-      const ageHours = (Date.now() - updatedAt.getTime()) / (1000 * 60 * 60);
-      const summary = `${count}곳, ${ageHours.toFixed(1)}시간 전 갱신 (${payload.sourceMode || 'unknown'})`;
-      if (count < MIN_TOTAL_CAMERAS) throw new Error(`기상 항목 수 부족 (${summary})`);
-      if (ageHours > MAX_WEATHER_AGE_HOURS) {
-        throw new Error(`기상 갱신 지연 (${ageHours.toFixed(1)}시간 > ${MAX_WEATHER_AGE_HOURS}시간)`);
-      }
-      return summary;
+      throw lastErr || new Error('weather.json 확인 실패');
     })
   );
 

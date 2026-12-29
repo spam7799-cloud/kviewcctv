@@ -4,6 +4,20 @@
 
 ---
 
+## [v0.9.4] - 2026-12-29 (배포 직후 기상 갱신 오탐 방지 및 `/favicon.ico` 404 제거)
+
+### [안정성·운영]
+- **배포 직후 `weather.json` 엣지 전파 레이스(Issue #5 오탐) 방지** (`.github/workflows/healthcheck.yml`, `scripts/site-monitor.mjs`):
+  - `wrangler deploy` 완료 직후 스모크 테스트 실행 전 `10초` 엣지 전파 대기(`sleep 10`) 추가
+  - `scripts/site-monitor.mjs`의 `weather.json` 신선도 점검에 최대 3회(5초 간격) 재시도 및 고유 쿼리 캐시 우회 적용
+- **`/favicon.ico` 404 제거** (`src/worker/index.js`):
+  - 브라우저·크롤러의 기본 `/favicon.ico` 요청을 로고 SVG(`200 OK`, `Cache-Control: public, max-age=86400`)로 직접 응답해 불필요한 404 로그를 줄임
+
+### [변경된 주요 파일]
+- `.github/workflows/healthcheck.yml`, `scripts/site-monitor.mjs`, `src/worker/index.js`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.3] - 2026-12-28 (번체 중문 `?lang=zh-TW` 전체 UI 전환 누락 수정 및 부산 직행 줌인 동기화)
 
 ### [디자인·다국어 UI]
