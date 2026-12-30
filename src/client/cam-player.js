@@ -162,10 +162,12 @@
         loadBtn.textContent = isEn ? 'Connecting stream...' : '실시간 스트림 연결 중...';
       }
 
-      // 2시간 엣지 캐시된 최신 ITS HLS 토큰 조회 (실패 시 기존 streamUrl 유지)
+      // 2시간 엣지 캐시된 최신 ITS HLS 토큰 조회 (4초 타임아웃 — 지연 시 기존 streamUrl로 즉시 재생)
       if (itsName) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
         try {
-          const liveRes = await fetch('/api/live-streams');
+          const liveRes = await fetch('/api/live-streams', ctrl ? { signal: ctrl.signal } : {});
           if (liveRes.ok) {
             const liveJson = await liveRes.json();
             if (liveJson?.byName?.[itsName]) {
@@ -173,7 +175,9 @@
             }
           }
         } catch {
-          // ignore
+          // 타임아웃·네트워크 오류 시 정적 cameras.json의 streamUrl로 즉시 폴백
+        } finally {
+          if (timer) clearTimeout(timer);
         }
       }
 
@@ -188,6 +192,12 @@
         if (video.canPlayType('application/vnd.apple.mpegurl')) {
           root.innerHTML = '';
           root.appendChild(video);
+          video.onerror = () =>
+            showFallback(
+              isEn
+                ? 'Stream temporarily offline or token expired.'
+                : '스트림이 일시 중단되었거나 토큰이 만료되었습니다.'
+            );
           video.src = streamUrl;
           video.play().catch(() => {});
           return;
