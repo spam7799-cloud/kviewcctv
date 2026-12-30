@@ -4,6 +4,18 @@
 
 ---
 
+## [chore/remote-env-setup] - 2026-12-30 (원격 클라우드 에이전트용 `.agents/environment.json` 환경 구성)
+
+### [개발 환경·자동화]
+- **원격 에이전트 부트스트랩 설정 추가** (`.agents/environment.json`):
+  - 외부 npm 패키지 의존성이 없는 순수 Node.js(>=20) 정적 빌더·Cloudflare Workers 프로젝트 특성에 맞춰, 새 클라우드 환경에서 문법 검증과 정적 빌드를 즉시 확인하는 `install` 명령(`node --check src/client/map-app.js && node --check src/worker/index.js && npm run build`) 구성
+  - API 키·토큰 등 비밀 값 하드코딩 0건 유지 (외부 API 연동은 원격 환경의 Network Secrets / 환경변수 사용)
+
+### [변경된 주요 파일]
+- `.agents/environment.json`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.4] - 2026-12-29 (배포 직후 기상 갱신 오탐 방지 및 `/favicon.ico` 404 제거)
 
 ### [안정성·운영]
