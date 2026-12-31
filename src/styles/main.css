@@ -3215,3 +3215,608 @@ a:hover {
   border: 1px solid #e2e8f0;
   max-width: none;
 }
+
+
+/* ============================================================
+   Kviewmap v2.0 — 신뢰성 · 화면 개편 · 무료 핵심 기능 스타일
+   ============================================================ */
+
+/* 상단 4항목 네비게이션 */
+.site-primary-nav,
+.hero-primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav-link,
+.hero-nav-link {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.site-nav-link:hover,
+.hero-nav-link:hover {
+  background: rgba(14, 165, 233, 0.12);
+  color: #0284c7;
+  text-decoration: none;
+}
+
+/* 홈 검색창 + 4개 카테고리 퀵 버튼 */
+.hero-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  margin: 14px auto 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.hero-search-icon {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.hero-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.hero-search-btn {
+  border: 0;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hero-search-btn:hover {
+  background: #0369a1;
+}
+
+.hero-cat-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-cat-btn {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-cat-btn:hover {
+  transform: translateY(-1px);
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.hero-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-secondary-cta:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+/* 시즌 배너 + 오늘의 추천 3곳 */
+.today-picks-section {
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+.season-spotlight-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border: 1px solid #bae6fd;
+}
+
+.season-spotlight-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.season-spotlight-text strong {
+  font-size: 0.96rem;
+  color: #0f172a;
+}
+
+.season-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.today-picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.today-pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.today-pick-card__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.today-pick-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.today-pick-card__title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.today-pick-card__title a {
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.today-pick-card__title a:hover {
+  color: #0284c7;
+}
+
+.today-pick-card__meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.today-pick-card__reason {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.today-pick-card__cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0284c7;
+  text-decoration: none;
+}
+
+/* 홈 하단 전체 거점 목록 분리 CTA 카드 */
+.hub-directory-cta-section {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+.hub-directory-cta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.hub-directory-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 상세 페이지: 1. 한 줄 결론 박스 & 도로 참고용 면책 */
+.verdict-hero-box {
+  margin: 12px 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.verdict-tone--good {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.verdict-tone--warn {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.verdict-tone--bad {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.verdict-hero-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.verdict-hero-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.verdict-hero-disclaimer,
+.road-disclaimer-bar {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.astro-formula-note {
+  margin: 4px 0 10px;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* 영상 없음 상태 → 가장 가까운 정상 LIVE CCTV 3곳 */
+.nearest-live-box {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  text-align: left;
+}
+
+.nearest-live-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.nearest-live-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nearest-live-chip {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nearest-live-chip:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+/* 즐겨찾기 버튼 */
+.fav-toggle-btn,
+.fav-icon-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fav-icon-btn {
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+.fav-toggle-btn.is-favorited,
+.fav-icon-btn.is-favorited {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.hub-compact-row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hub-compact-row-wrap .hub-compact-row {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 별보기 순위(/stargazing/), 즐겨찾기(/favorites/), 구간별 CCTV(/routes/) */
+.formula-info-box {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: 0.86rem;
+}
+
+.formula-info-box p {
+  margin: 4px 0 0;
+  color: #334155;
+}
+
+.star-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.star-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.star-sort-select {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 0.84rem;
+}
+
+.star-geo-status {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  color: #475569;
+  min-height: 18px;
+}
+
+.star-rank-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.star-rank-card,
+.fav-spot-card,
+.route-spot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.star-rank-card__head,
+.fav-spot-card__top,
+.route-spot-card__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.star-rank-num {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0284c7;
+}
+
+.star-rank-card__title,
+.route-spot-card__title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.star-rank-card__title a,
+.route-spot-card__title a,
+.fav-spot-card__link {
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.star-rank-card__region,
+.star-rank-card__verdict,
+.fav-spot-card__meta,
+.route-spot-card__verdict {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.star-rank-card__foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.fav-spot-grid,
+.route-spot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.empty-state-panel {
+  margin-top: 24px;
+  padding: 36px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  text-align: center;
+}
+
+.corridor-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.corridor-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.corridor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.corridor-stat {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.route-spot-temp {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.route-tone--bad {
+  color: #b91c1c;
+}
+
+.route-tone--warn {
+  color: #92400e;
+}
+
+@media (max-width: 960px) {
+  .today-picks-grid,
+  .fav-spot-grid,
+  .route-spot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .star-rank-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-primary-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 6px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+  .hero-primary-nav {
+    display: none;
+  }
+  .today-picks-grid,
+  .fav-spot-grid,
+  .route-spot-grid {
+    grid-template-columns: 1fr;
+  }
+  /* 모바일 390px 지도 가림 최소화: 3버튼 모드 스위치를 숨기고 좌하단 '지도 스타일' 1개 팝오버 버튼으로 통합 */
+  .map-mode-switch {
+    display: none !important;
+  }
+}
