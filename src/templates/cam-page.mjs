@@ -10,6 +10,11 @@ import { getRecommendedGuideForCam } from './guide-page.mjs';
 import { buildFallbackAstro } from '../../scripts/lib/astro.mjs';
 import { SPOT_LOCAL_TIPS } from '../data/spot-local-tips.mjs';
 import { ZH_TW_BUSAN_SPOTS } from '../data/zh-tw-busan.mjs';
+import {
+  evaluateSpotVerdict,
+  formatKstTimestamp,
+  isLiveCamera,
+} from '../lib/spot-utils.mjs';
 
 const CATEGORY_LABELS = {
   ko: { road: '도로·고개', ski: '스키장', mountain: '산악·설경', coast: '동해안·해변' },
@@ -21,9 +26,12 @@ export function renderCamPage({
   cam,
   weather,
   nearestCameras,
+  nearestLiveCameras = [],
   recommendedSpots = [],
   weatherById,
+  weatherUpdatedAt = '',
   onlineCount,
+  liveCount = null,
   totalCount,
   siteUrl,
   adsenseClientId = '',
@@ -277,28 +285,10 @@ export function renderCamPage({
       </div>`
     : '';
 
-  const astroObsTip = (() => {
-    const c = Number(astro.tonightCloudPct ?? 0);
-    const m = Number(astro.moonPct ?? 0);
-    if (c >= 30) {
-      return isEn
-        ? 'Heavy clouds limit stargazing tonight. Check the slider for a clearer hour.'
-        : '구름이 많아 별을 보기 어렵습니다. 구름이 걷히는 시간대를 확인해 보세요.';
-    }
-    if (m >= 70) {
-      return isEn
-        ? 'The bright moon washes out the Milky Way, but bright constellations and planets look crisp.'
-        : '달이 매우 밝아 은하수는 어렵지만, 밝은 별자리와 행성 관측에는 좋습니다.';
-    }
-    if (m >= 30) {
-      return isEn
-        ? 'Decent conditions. Aim for hours after moonset for sharper, darker skies.'
-        : '적당한 조건입니다. 월몰(달이 진 뒤) 시간대를 노리면 더 선명합니다.';
-    }
-    return isEn
-      ? 'Dark skies with minimal moonlight—ideal for Milky Way viewing and astrophotography.'
-      : '달빛 영향이 적은 최적의 밤하늘입니다. 은하수·별사진 출사에 추천합니다.';
-  })();
+  const verdictInfo = evaluateSpotVerdict(cam, { ...(weather || {}), astro }, lang);
+  const astroObsTip = verdictInfo.starVerdict;
+  const updatedTimeStr = formatKstTimestamp(weatherUpdatedAt || weather?.updatedAt || cam.lastChecked);
+  const isLiveNow = isLiveCamera(cam);
 
   const sliderBlockHtml = initialSlot
     ? `<div class="astro-slider-box">
@@ -366,6 +356,9 @@ export function renderCamPage({
         }</span>
       </div>
       <p class="astro-obs-tip">💡 ${escapeHtml(astroObsTip)}</p>
+      <p class="astro-formula-note">${
+        isEn ? 'Score Formula: ' : '점수 산정 기준: '
+      }${escapeHtml(verdictInfo.formulaSummary)}</p>
       <div class="astro-best-window">
         ${
           isEn
@@ -509,24 +502,45 @@ export function renderCamPage({
     ? `<p class="viewer-hint-note">💡 ${escapeHtml(viewerHintText)}</p>`
     : '';
 
+  const nearestLiveHtml =
+    Array.isArray(nearestLiveCameras) && nearestLiveCameras.length > 0
+      ? `<div class="nearest-live-box">
+          <div class="nearest-live-title">📹 ${
+            isEn ? 'Nearest Online LIVE CCTVs' : '가장 가까운 정상 LIVE CCTV'
+          }</div>
+          <div class="nearest-live-list">
+            ${nearestLiveCameras
+              .slice(0, 3)
+              .map((nc) => {
+                const nhref = isEn && nc.isFeaturedEn ? `/en/cam/${nc.slug}/` : `/cam/${nc.slug}/`;
+                const nname = isEn ? nc.titleEn : nc.titleKo;
+                const dist = Number.isFinite(Number(nc.distanceKm)) ? ` (${nc.distanceKm}km)` : '';
+                return `<a class="nearest-live-chip" href="${escapeHtml(nhref)}">🟢 ${escapeHtml(nname)}${escapeHtml(dist)} &rarr;</a>`;
+              })
+              .join('')}
+          </div>
+        </div>`
+      : '';
+
   const playerBlockHtml = isStargazingOnly
     ? `<div class="player-shell">
         <div class="stargazing-only-hero">
-          <div style="font-size:2.1rem;">✨</div>
+          <div style="font-size:1.85rem;">📷</div>
           <h3>${
             isEn
-              ? `Weather & Stargazing Spot · Bortle ${bortle}`
-              : `실시간 날씨·별보기 관측 거점 · Bortle ${bortle}`
+              ? `No Live Video · Weather & Stargazing Spot (Bortle ${bortle})`
+              : `영상 없음 · 실시간 날씨·별보기 관측 거점 (Bortle ${bortle})`
           }</h3>
           ${fallbackNoticeHtml}
           <p>${
             isEn
-              ? `This summit/resort point tracks live KMA weather, snow, cloud cover, and lunar illumination. Check nearby LIVE CAM cards below.`
-              : `기상청 실황·적설·5일 별보기 예보를 제공합니다. 인근 실시간 영상은 아래 주변 LIVE 영상 카드에서 확인하세요.`
+              ? `This point tracks live KMA weather, snow, cloud cover, and lunar illumination without an inline CCTV stream.`
+              : `이 거점은 실시간 CCTV 영상이 제공되지 않는 기상·별보기 관측 지점입니다. 아래 가장 가까운 정상 LIVE CCTV와 기상청 실황을 함께 확인하세요.`
           }</p>
+          ${nearestLiveHtml}
           ${
             (cam.officialUrl || cam.liveUrl) && isLiveFallback
-              ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;">
+              ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;">
                   <a class="btn btn-outline" href="${escapeHtml(
                     cam.officialUrl || cam.liveUrl
                   )}" target="_blank" rel="noopener noreferrer">${
@@ -545,7 +559,7 @@ export function renderCamPage({
                   }
                 </div>`
               : cam.officialUrl && !isLiveFallback
-                ? `<a class="btn btn-outline" style="margin-top:6px;" href="${escapeHtml(
+                ? `<a class="btn btn-outline" style="margin-top:8px;" href="${escapeHtml(
                     cam.officialUrl
                   )}" target="_blank" rel="noopener noreferrer">${
                     isEn ? 'Open Live Video on Official Site' : '공식 사이트에서 실시간 영상 보기'
@@ -597,14 +611,14 @@ export function renderCamPage({
           <p>${
             canInline
               ? isEn
-                ? 'Connecting to live stream automatically (muted)...'
-                : '실시간 영상을 음소거 상태로 자동 연결하고 있습니다...'
+                ? 'Click below to load the live video stream on demand (saves mobile data & boosts page speed).'
+                : '모바일 데이터와 로딩 속도 보호를 위해 버튼을 누르면 실시간 영상이 로드됩니다.'
               : isEn
                 ? 'This camera streams on its official provider website for security & compatibility.'
                 : '브라우저 보안(HTTPS) 및 공식 사이트 정책상 공식 실시간 페이지에서 시청할 수 있습니다.'
           }</p>
           <button id="load-stream-btn" type="button" class="btn btn-primary">
-            ${escapeHtml(playButtonLabel)}
+            ▶ ${escapeHtml(playButtonLabel)}
           </button>
         </div>
       </div>`;
@@ -632,7 +646,21 @@ export function renderCamPage({
           ${localTip.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
         </ul>
       </section>`
-    : '';
+    : `<section class="spot-local-tips spot-local-tips--pending" aria-label="${
+        isEn ? 'Parking, Access & Gear' : '주차 · 접근 · 준비물 안내'
+      }">
+        <h2 class="spot-local-tips-title">🧭 ${
+          isEn ? 'Parking, Access & Preparation' : '주차 · 접근 · 준비물 안내'
+        }</h2>
+        <ul class="spot-local-tips-list">
+          <li><strong>${isEn ? 'Parking / Access' : '주차·접근로'}:</strong> ${
+            isEn ? '[Verification Needed] Please check official local maps before visiting.' : '[확인 필요] 현장 주차·접근 여부는 방문 전 공식 안내를 확인하세요.'
+          }</li>
+          <li><strong>${isEn ? 'Recommended Gear' : '준비물·복장'}:</strong> ${
+            isEn ? '[Verification Needed] Dress according to live temperature and wind above.' : '[확인 필요] 상단 실시간 기온·풍속·강수 여부에 맞춰 복장을 준비하세요.'
+          }</li>
+        </ul>
+      </section>`;
 
   // 현장 팁이 보강된 주요 거점(23곳)에 FAQ 3문 3답 아코디언 + FAQPage JSON-LD 자동 생성
   const faqItems = localTip
@@ -713,38 +741,32 @@ export function renderCamPage({
 
     <div class="detail-layout">
       <article class="panel">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;">
           <span class="badge ${
-            isStargazingOnly
-              ? 'badge--spot'
-              : isLiveEmbed
+            isLiveNow
+              ? isLiveEmbed
                 ? 'badge--live'
-                : isOfficialLink
-                  ? 'badge--link'
-                  : cam.status === 'online'
-                    ? 'badge--online'
-                    : 'badge--offline'
+                : 'badge--online'
+              : isOfficialLink
+                ? 'badge--link'
+                : 'badge--spot'
           }">
             ${
-              isStargazingOnly
-                ? isEn
-                  ? 'WEATHER'
-                  : '기상·별보기'
-                : isLiveEmbed
+              isLiveNow
+                ? isLiveEmbed
                   ? isEn
                     ? 'LIVE CAM · Official Live'
                     : 'LIVE 영상 · 공식 라이브'
-                  : isOfficialLink
-                    ? isEn
-                      ? 'LIVE CAM · Official Webcam'
-                      : 'LIVE 영상 · 공식 웹캠'
-                    : cam.status === 'online'
-                      ? isEn
-                        ? 'LIVE CAM · Road CCTV'
-                        : 'LIVE 영상 · 도로 CCTV'
-                      : isEn
-                        ? 'Offline'
-                        : '오프라인'
+                  : isEn
+                    ? 'LIVE CAM · Road CCTV'
+                    : 'LIVE 영상 · 도로 CCTV'
+                : isOfficialLink
+                  ? isEn
+                    ? 'Official Webcam'
+                    : '공식 웹캠 링크'
+                  : isEn
+                    ? 'No Video · Weather'
+                    : '영상 없음 · 기상·별보기'
             }
           </span>
           <span class="badge badge--cat">${escapeHtml(catLabel)}</span>
@@ -755,20 +777,39 @@ export function renderCamPage({
               ? `<span class="badge badge--cat">${isEn ? 'Elev.' : '해발'} ${cam.elevationM}m</span>`
               : ''
           }
+          <button type="button" class="fav-toggle-btn" data-fav-slug="${escapeHtml(
+            cam.slug
+          )}" data-fav-lang="${lang}" aria-pressed="false" style="margin-left:auto;">${
+            isEn ? '☆ Save Spot' : '☆ 즐겨찾기'
+          }</button>
         </div>
 
         <h1 class="detail-h1">${escapeHtml(name)}</h1>
+
+        <!-- 1. Quick Verdict -->
+        <section class="verdict-hero-box verdict-tone--${verdictInfo.tone}" aria-label="${
+          isEn ? 'Quick Verdict' : '한 줄 결론'
+        }">
+          <div class="verdict-hero-label">${isEn ? 'Quick Verdict' : '지금 가도 될까? 한 줄 결론'}</div>
+          <p class="verdict-hero-text">${escapeHtml(verdictInfo.verdict)}</p>
+          ${
+            verdictInfo.roadDisclaimer
+              ? `<p class="verdict-hero-disclaimer">⚠️ ${escapeHtml(verdictInfo.roadDisclaimer)}</p>`
+              : ''
+          }
+        </section>
+
         <p class="detail-summary">${escapeHtml(description)}</p>
 
+        <!-- 2. Click-to-Load Player or Nearest Online LIVE CCTVs -->
         ${playerBlockHtml}
         ${!isStargazingOnly && !isOfficialLink ? attributionBarHtml : ''}
 
-        ${astroSectionHtml}
-
+        <!-- 3. Current Weather & 5-Day Stargazing Forecast -->
         <section class="weather-box" style="margin-top:16px;" aria-label="${isEn ? 'Current Weather' : '현재 기상 정보'}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <strong>${isEn ? `Current Weather · ${escapeHtml(condStr)}` : `실시간 기상 요약 · ${escapeHtml(condStr)}`}</strong>
-            <span style="font-size:0.78rem;color:#64748b;">${escapeHtml(weatherProvider)}</span>
+            <span style="font-size:0.78rem;color:#64748b;">${isEn ? 'Source' : '출처'}: ${escapeHtml(weatherProvider)} · ${isEn ? 'Updated' : '갱신'}: ${escapeHtml(updatedTimeStr)}</span>
           </div>
           <div class="weather-grid weather-grid--four">
             <div class="weather-stat"><span class="label">${isEn ? 'Temp' : '기온'}</span><span class="value">${escapeHtml(tempStr)}</span></div>
@@ -789,6 +830,8 @@ export function renderCamPage({
               : ''
           }
         </section>
+
+        ${astroSectionHtml}
 
         ${
           (() => {
@@ -1003,6 +1046,7 @@ export function renderCamPage({
     alternates,
     jsonLd,
     onlineCount,
+    liveCount,
     totalCount,
     switchLangHref,
     extraLangLinks: hasZhTw ? [{ label: '繁體中文', href: `/zh-tw/cam/${cam.slug}/` }] : [],

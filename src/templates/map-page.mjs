@@ -5,6 +5,7 @@
 
 import { ASSET_VERSION, CONTACT_EMAIL, escapeHtml, renderBrandLogoSvg, renderLayout } from './layout.mjs';
 import { getRegionMeta, normalizeRegionCode } from '../../scripts/lib/regions.mjs';
+import { computeSiteCounts, formatKstTimestamp, isLiveCamera, pickTodaysTop3 } from '../lib/spot-utils.mjs';
 
 function getWeatherEmoji(w) {
   if (!w) return '🌤️';
@@ -31,30 +32,25 @@ export function renderMapPage({
   lang = 'ko',
   cameras,
   weatherById,
+  weatherUpdatedAt = '',
   siteUrl,
   vworldApiKey = '',
   adsenseClientId = '',
   enableAffiliate = false,
 }) {
   const isEn = lang === 'en';
-  const getKind = (c) =>
-    c.displayKind ||
-    c.sourceKind ||
-    (c.hasLiveVideo || c.playbackSupport === 'inline' ? 'its' : 'weather_spot');
-  const onlineCount = cameras.filter((c) => c.status === 'online').length;
-  const itsCount = cameras.filter((c) => c.status === 'online' && getKind(c) === 'its').length;
-  const liveEmbedCount = cameras.filter(
-    (c) => c.status === 'online' && getKind(c) === 'live_embed'
-  ).length;
-  const officialLinkCount = cameras.filter(
-    (c) => c.status === 'online' && getKind(c) === 'official_link'
-  ).length;
-  const weatherSpotCount = cameras.filter(
-    (c) => c.status === 'online' && getKind(c) === 'weather_spot'
-  ).length;
-  const liveCctvCount = itsCount + liveEmbedCount;
-  const spotOnlyCount = weatherSpotCount;
-  const totalCount = cameras.length;
+  const counts = computeSiteCounts(cameras);
+  const {
+    onlineCount,
+    itsCount,
+    liveEmbedCount,
+    officialLinkCount,
+    weatherSpotCount,
+    liveVideoCount: liveCctvCount,
+    totalCount,
+  } = counts;
+  const updatedTimeStr = formatKstTimestamp(weatherUpdatedAt);
+  const todaysTop3 = pickTodaysTop3(cameras, weatherById, lang);
 
   // 시작화면 요약 지표 계산 (기상청 센서 결측값 -999 등 이상치 제외)
   const weatherList = cameras.map((c) => weatherById[c.id]).filter(Boolean);
@@ -183,7 +179,11 @@ export function renderMapPage({
     vworldApiKey,
     adsenseClientId,
     enableAffiliate,
-    regions: regionMetaList,
+    regions: isEn
+      ? regionMetaList.map((r) => ({ code: r.code, labelEn: r.labelEn }))
+      : regionMetaList,
+    counts,
+    updatedAt: weatherUpdatedAt,
   };
 
   const extraScripts = `
@@ -277,126 +277,36 @@ export function renderMapPage({
         </a>`;
   }).join('');
 
-  // 하단 전체 거점 목록 6개 실용 그룹 분류 (SEO 정적 링크 100% 유지)
-  const HUB_GROUPS = [
-    {
-      id: 'jeju',
-      titleKo: '제주',
-      titleEn: 'Jeju',
-      icon: '🍊',
-      match: (c) => normalizeRegionCode(c.region) === 'jeju',
-    },
-    {
-      id: 'busan',
-      titleKo: '부산',
-      titleEn: 'Busan',
-      icon: '🌊',
-      match: (c) => normalizeRegionCode(c.region) === 'busan',
-    },
-    {
-      id: 'seoul',
-      titleKo: '서울',
-      titleEn: 'Seoul',
-      icon: '🏙️',
-      match: (c) => normalizeRegionCode(c.region) === 'seoul',
-    },
-    {
-      id: 'gangwon-travel',
-      titleKo: '강원 여행 · 스키 · 산 · 해변',
-      titleEn: 'Gangwon Travel, Ski & Peaks',
-      icon: '🏔️',
-      match: (c) => normalizeRegionCode(c.region) === 'gangwon' && getKind(c) !== 'its',
-    },
-    {
-      id: 'gangwon-road',
-      titleKo: '강원 실시간 도로 CCTV',
-      titleEn: 'Gangwon Highway & Mountain Pass CCTVs',
-      icon: '🛣️',
-      match: (c) => normalizeRegionCode(c.region) === 'gangwon' && getKind(c) === 'its',
-    },
-    {
-      id: 'dark-sky-other',
-      titleKo: '전국 별보기 성지 · 기타',
-      titleEn: 'Korea Dark-Sky & Other Spots',
-      icon: '✨',
-      match: (c) => {
-        const rc = normalizeRegionCode(c.region);
-        return rc !== 'jeju' && rc !== 'busan' && rc !== 'seoul' && rc !== 'gangwon';
-      },
-    },
-  ];
-
-  const groupedAccordionsHtml = HUB_GROUPS.map((grp) => {
-    const items = hubCameras.filter(grp.match);
-    if (items.length === 0) return '';
-    const liveItemsCount = items.filter((cam) => {
-      const k = getKind(cam);
-      return (k === 'its' && cam.status === 'online') || k === 'live_embed' || k === 'official_link';
-    }).length;
-    const countSummary = isEn
-      ? liveItemsCount > 0
-        ? `${items.length} spots · ${liveItemsCount} LIVE`
-        : `${items.length} spots`
-      : liveItemsCount > 0
-        ? `${items.length}곳 · LIVE ${liveItemsCount}`
-        : `${items.length}곳`;
-
-    const rowsHtml = items
-      .map((cam) => {
-        const w = weatherById[cam.id];
-        const href = isEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
-        const name = isEn ? cam.titleEn : cam.titleKo;
-        const regionLabel = isEn
-          ? cam.subRegionEn || cam.regionEn || cam.region
-          : cam.subRegion || cam.region;
-        const kind = getKind(cam);
-        const isLiveVideo =
-          (kind === 'its' && cam.status === 'online') ||
-          kind === 'live_embed' ||
-          kind === 'official_link';
-        const tempText = w && Number.isFinite(Number(w.tempC)) ? `${Math.round(Number(w.tempC))}°C` : '-';
-        const showAstro =
-          (grp.id === 'dark-sky-other' || Boolean(cam.stargazingSpot)) && w?.astro;
-        const astroMini = showAstro
-          ? `<span class="hub-row-astro">B${w.astro.bortle} ${w.astro.tonightScore}</span>`
-          : '';
-        const searchIndex = isEn
-          ? `${cam.titleEn} ${cam.subRegionEn || ''} ${cam.region || ''} ${cam.slug || ''}`.toLowerCase()
-          : `${cam.titleKo} ${cam.titleEn} ${cam.subRegion || ''} ${cam.subRegionEn || ''} ${(cam.tags || []).join(' ')}`.toLowerCase();
-
-        return `
-        <a
-          class="hub-compact-row"
-          href="${escapeHtml(href)}"
-          title="${escapeHtml(name)}"
-          data-hub-row
-          data-is-live="${isLiveVideo ? '1' : '0'}"
-          data-search="${escapeHtml(searchIndex)}"
-          data-region-label="${escapeHtml(regionLabel)}"
-        >
-          <span class="hub-status-dot ${isLiveVideo ? 'hub-status-dot--live' : 'hub-status-dot--weather'}" aria-label="${
-            isLiveVideo ? 'LIVE' : isEn ? 'Weather' : '기상'
-          }"></span>
-          <span class="hub-row-name">${escapeHtml(name)}</span>
-          <span class="hub-row-meta">${astroMini}<span class="hub-row-temp">${escapeHtml(tempText)}</span></span>
-        </a>`;
-      })
-      .join('');
-
-    return `
-      <details class="hub-group-accordion" data-hub-group="${escapeHtml(grp.id)}">
-        <summary class="hub-group-summary">
-          <span class="hub-group-title">
-            <span aria-hidden="true">${grp.icon}</span>
-            <span>${escapeHtml(isEn ? grp.titleEn : grp.titleKo)}</span>
-          </span>
-          <span class="hub-group-count" data-group-count>${escapeHtml(countSummary)}</span>
-        </summary>
-        <div class="hub-compact-grid">
-          ${rowsHtml}
-        </div>
-      </details>`;
-  }).join('');
+  // 오늘의 추천 3곳 카드 HTML (실제 기상·별보기·LIVE 데이터 기반)
+  const todaysTop3Html = todaysTop3
+    .map((pick) => {
+      const cam = pick.cam;
+      const w = weatherById[cam.id];
+      const href = isEn && cam.isFeaturedEn ? `/en/cam/${cam.slug}/` : `/cam/${cam.slug}/`;
+      const name = isEn ? cam.titleEn : cam.titleKo;
+      const region = isEn ? cam.subRegionEn || cam.region : cam.subRegion || cam.region;
+      const tempText = w && Number.isFinite(Number(w.tempC)) ? `${Number(w.tempC).toFixed(1)}°C` : '-';
+      const live = isLiveCamera(cam);
+      return `
+        <article class="today-pick-card">
+          <div class="today-pick-card__top">
+            <span class="today-pick-tag">${escapeHtml(pick.tag)}</span>
+            <span class="badge ${live ? 'badge--online' : 'badge--spot'}">${
+        live ? 'LIVE' : isEn ? 'WEATHER' : '기상·별보기'
+      }</span>
+            <button type="button" class="fav-icon-btn" data-fav-slug="${escapeHtml(
+              cam.slug
+            )}" data-fav-lang="${lang}" data-fav-compact="1" aria-pressed="false" style="margin-left:auto;">☆</button>
+          </div>
+          <h3 class="today-pick-card__title"><a href="${escapeHtml(href)}">${escapeHtml(name)}</a></h3>
+          <p class="today-pick-card__meta">${escapeHtml(region)} · <strong>${escapeHtml(tempText)}</strong></p>
+          <p class="today-pick-card__reason">${escapeHtml(pick.reason)}</p>
+          <a class="today-pick-card__cta" href="${escapeHtml(href)}">${
+        isEn ? 'Check Live Conditions →' : '현장 상태 보기 →'
+      }</a>
+        </article>`;
+    })
+    .join('');
 
   const bodyHtml = `
   <main>
@@ -423,10 +333,13 @@ export function renderMapPage({
             ${renderBrandLogoSvg(30)}
             <span>Kviewmap</span>
           </div>
+          <nav class="hero-primary-nav" aria-label="${isEn ? 'Primary Navigation' : '주요 메뉴'}">
+            <a class="hero-nav-link" href="${isEn ? '/en/#map' : '/#map'}" data-hero-open-map>${isEn ? 'Map' : '지도'}</a>
+            <a class="hero-nav-link" href="#today-picks">${isEn ? "Today's Picks" : '오늘의 추천'}</a>
+            <a class="hero-nav-link" href="${isEn ? '/en/guide/' : '/guide/'}">${isEn ? 'Guides' : '가이드'}</a>
+            <a class="hero-nav-link" href="${isEn ? '/en/favorites/' : '/favorites/'}">${isEn ? 'Favorites' : '즐겨찾기'}</a>
+          </nav>
           <div style="display:flex;align-items:center;gap:8px;">
-            <a class="lang-switch" href="${isEn ? '/en/guide/' : '/guide/'}">${
-              isEn ? 'Guides' : '가이드'
-            }</a>
             <nav class="lang-switcher-group" aria-label="${isEn ? 'Language selector' : '언어 선택'}">
               <a class="lang-switcher-item${!isEn ? ' is-active' : ''}" href="/">한국어</a>
               <a class="lang-switcher-item${isEn ? ' is-active' : ''}" href="/en/">EN</a>
@@ -440,23 +353,47 @@ export function renderMapPage({
             <span class="live-dot" aria-hidden="true"></span>
             <span>${
               isEn
-                ? `${itsCount} Road CCTVs · ${liveEmbedCount} Official Lives · ${officialLinkCount} Webcams · ${weatherSpotCount} Weather/Star Spots`
-                : `도로 CCTV ${itsCount}곳 · 공식 라이브 ${liveEmbedCount}곳 · 공식 웹캠 ${officialLinkCount}곳 · 날씨/별보기 ${weatherSpotCount}곳`
+                ? `${counts.totalCount} Spots · ${liveCctvCount} LIVE Streams · ${officialLinkCount} Webcams · ${weatherSpotCount} Weather/Star`
+                : `전체 ${counts.totalCount}곳 · LIVE 영상 ${liveCctvCount}곳 · 공식 웹캠 ${officialLinkCount}곳 · 날씨/별보기 ${weatherSpotCount}곳`
             }</span>
           </div>
 
           <h1 class="hero-title">${
-            isEn ? 'Korea Live, At a Glance.' : '대한민국의 지금, 한눈에.'
+            isEn ? 'Can I Go Right Now? Answered in 10 Seconds.' : '지금 가도 될까? 10초 만에 확인하세요.'
           }</h1>
           <p class="hero-subtitle">${
             isEn
               ? 'Live road CCTVs, KMA weather, Hallasan snow, Busan coastal wind & dark-sky scores on one map.'
-              : '강원·제주·부산·서울 실시간 CCTV, 날씨, 별보기 점수를 한 지도에서 바로 확인하세요.'
+              : '강원·제주·부산·서울 실시간 CCTV, 기상청 날씨, 별보기 점수를 한 지도에서 바로 확인합니다.'
           }</p>
+
+          <!-- Hero Search & 4 Quick Category Buttons -->
+          <form id="hero-search-form" class="hero-search-box" role="search">
+            <span class="hero-search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="hero-search-input"
+              type="search"
+              class="hero-search-input"
+              placeholder="${
+                isEn
+                  ? 'Search spot (e.g. Daegwallyeong, Haeundae, Hallasan, Anbandegi)...'
+                  : '어디로 가시나요? (예: 대관령, 해운대, 한라산, 안반데기)...'
+              }"
+              autocomplete="off"
+            />
+            <button type="submit" class="hero-search-btn">${isEn ? 'Search' : '지도에서 보기'}</button>
+          </form>
+
+          <div class="hero-cat-quick-row" role="group" aria-label="${isEn ? 'Quick categories' : '빠른 카테고리 선택'}">
+            <button type="button" class="hero-cat-btn" data-hero-cat="road">🚗 ${isEn ? 'Roads' : '도로'}</button>
+            <button type="button" class="hero-cat-btn" data-hero-cat="stargazing">✨ ${isEn ? 'Stargazing' : '별보기'}</button>
+            <button type="button" class="hero-cat-btn" data-hero-cat="coast">🌊 ${isEn ? 'Beaches' : '해변'}</button>
+            <button type="button" class="hero-cat-btn" data-hero-cat="ski">🎿 ${isEn ? 'Ski' : '스키'}</button>
+          </div>
 
           <div class="hero-metrics" aria-label="${isEn ? 'Live Summary' : '실시간 요약 지표'}">
             <div class="hero-metric-card">
-              <span class="metric-label">${isEn ? 'Live CCTVs' : '실시간 CCTV'}</span>
+              <span class="metric-label">${isEn ? 'LIVE Streams' : 'LIVE 영상'}</span>
               <span class="metric-value">${liveCctvCount} <span style="font-size:0.82rem;color:#64748b;font-weight:600;">/ ${totalCount}</span></span>
             </div>
             <div class="hero-metric-card">
@@ -469,10 +406,18 @@ export function renderMapPage({
             </div>
           </div>
 
-          <button id="enter-map-btn" type="button" class="hero-cta">
-            <span>${isEn ? 'Open Live Map' : '실시간 지도 열기'}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+            <button id="enter-map-btn" type="button" class="hero-cta">
+              <span>${isEn ? 'Open Live Map' : '실시간 지도 열기'}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a class="hero-secondary-cta" href="${isEn ? '/en/stargazing/' : '/stargazing/'}">✨ ${
+              isEn ? 'Tonight Stargazing Rank' : '오늘 밤 별보기 순위'
+            }</a>
+            <a class="hero-secondary-cta" href="${isEn ? '/en/routes/' : '/routes/'}">🛣️ ${
+              isEn ? 'Route CCTVs' : '구간별 CCTV'
+            }</a>
+          </div>
 
           <div class="hero-quick-section">
             <div class="hero-quick-label">${isEn ? 'Popular Spots' : '인기 거점 바로 보기'}</div>
@@ -480,21 +425,6 @@ export function renderMapPage({
               ${quickCardsHtml}
             </div>
           </div>
-
-          <nav class="hero-guide-strip" aria-label="${isEn ? 'Featured Guides' : '추천 여행·별보기 가이드'}">
-            <a class="hero-guide-chip" href="${isEn ? '/en/guide/korea-stargazing-top9/' : '/guide/korea-stargazing-top9/'}">✨ ${
-              isEn ? 'Korea Stargazing TOP 9' : '한국 별보기 성지 TOP 9'
-            }</a>
-            <a class="hero-guide-chip" href="${isEn ? '/en/guide/gangwon-winter-driving/' : '/guide/gangwon-winter-driving/'}">❄️ ${
-              isEn ? 'Winter Driving & Snow' : '겨울 운전·결빙 가이드'
-            }</a>
-            <a class="hero-guide-chip" href="${isEn ? '/en/guide/bortle-scale-guide/' : '/guide/bortle-scale-guide/'}">🔭 ${
-              isEn ? 'Bortle Score Guide' : '별보기 점수·Bortle 읽는 법'
-            }</a>
-            <a class="hero-guide-chip hero-guide-chip--all" href="${isEn ? '/en/guide/' : '/guide/'}">${
-              isEn ? 'All Guides →' : '가이드 전체 →'
-            }</a>
-          </nav>
         </div>
       </section>
 
@@ -614,14 +544,14 @@ export function renderMapPage({
           </div>
         </div>
 
-        <a class="glass-pill tool-pill-btn" href="#hub-directory-heading">
+        <a class="glass-pill tool-pill-btn" href="${isEn ? '/en/spots/' : '/spots/'}">
           <span aria-hidden="true">📋</span>
-          <span id="visible-cam-count">${isEn ? `${onlineCount} cams` : `목록 (${onlineCount})`}</span>
+          <span id="visible-cam-count">${isEn ? `All (${totalCount})` : `전체 (${totalCount})`}</span>
         </a>
 
-        <a class="glass-pill tool-pill-btn" href="${isEn ? '/en/guide/' : '/guide/'}">
-          <span aria-hidden="true">📖</span>
-          <span>${isEn ? 'Guides' : '가이드'}</span>
+        <a class="glass-pill tool-pill-btn" href="${isEn ? '/en/favorites/' : '/favorites/'}">
+          <span aria-hidden="true">★</span>
+          <span>${isEn ? 'Favorites' : '즐겨찾기'}</span>
         </a>
       </div>
 
@@ -680,6 +610,49 @@ export function renderMapPage({
       </div>
     </aside>
 
+    <!-- Below-the-Fold Season Banner + Today's Top 3 Picks -->
+    <section id="today-picks" class="container today-picks-section" aria-labelledby="today-picks-heading">
+      <div class="season-spotlight-banner">
+        <div class="season-spotlight-text">
+          <span class="badge badge--live">${isEn ? '❄️ Winter & Sunrise Season' : '❄️ 겨울 설경 · 해돋이 · 결빙 시즌'}</span>
+          <strong>${
+            isEn
+              ? 'Check mountain pass snow, highway ice & clear night skies before leaving'
+              : '출발 전 대관령·미시령 결빙, 동해안 일출, 오늘 밤 별보기 조건을 한눈에 확인하세요'
+          }</strong>
+        </div>
+        <div class="season-spotlight-actions">
+          <a class="btn btn-primary" href="${isEn ? '/en/routes/' : '/routes/'}">🛣️ ${
+            isEn ? 'Route CCTVs' : '구간별 CCTV'
+          }</a>
+          <a class="btn btn-outline" href="${isEn ? '/en/stargazing/' : '/stargazing/'}">✨ ${
+            isEn ? 'Stargazing Rank' : '별보기 순위'
+          }</a>
+        </div>
+      </div>
+
+      <div class="hub-guides-head" style="margin-top:24px;">
+        <div>
+          <h2 id="today-picks-heading" class="section-heading">
+            ${isEn ? "Today's Top 3 Picks" : '오늘의 추천 3곳'}
+          </h2>
+          <p class="section-desc">
+            ${
+              isEn
+                ? `Auto-selected from live KMA weather, stargazing scores, and online LIVE streams (Updated ${updatedTimeStr}).`
+                : `실제 기상청 실황·별보기 점수·정상 가동 LIVE 영상 기준으로 자동 선정했습니다 (갱신: ${updatedTimeStr}).`
+            }
+          </p>
+        </div>
+        <a class="hub-guides-all" href="${isEn ? '/en/spots/' : '/spots/'}">${
+          isEn ? `Browse All ${totalCount} Spots →` : `전체 ${totalCount}곳 목록 보기 →`
+        }</a>
+      </div>
+      <div class="today-picks-grid">
+        ${todaysTop3Html}
+      </div>
+    </section>
+
     <!-- Below-the-Fold Featured Guides Section -->
     <section class="container hub-guides-section" aria-labelledby="hub-guides-heading">
       <div class="hub-guides-head">
@@ -709,75 +682,37 @@ export function renderMapPage({
       </div>
     </section>
 
-    <!-- Below-the-Fold SEO Hub Directory (6-Group Compact Accordions) -->
-    <section class="container hub-directory-section" aria-labelledby="hub-directory-heading">
-      <div class="hub-directory-head">
+    <!-- Compact Directory & Tools Entry Banner (Full 130-spot directory moved to /spots/) -->
+    <section class="container hub-directory-cta-section" aria-labelledby="hub-directory-heading">
+      <div class="hub-directory-cta-card">
         <div>
-          <h2 id="hub-directory-heading" class="section-heading">
+          <h2 id="hub-directory-heading" class="section-heading" style="margin:0 0 6px;">
             ${
               isEn
-                ? `Korea Live Webcams & Weather Destinations (${hubCameras.length} Spots)`
-                : `대한민국 전체 실시간 CCTV · 날씨 거점 목록 (${hubCameras.length}곳)`
+                ? `Full Nationwide Directory (${totalCount} Spots · ${liveCctvCount} LIVE)`
+                : `대한민국 전체 거점 목록 (${totalCount}곳 · LIVE ${liveCctvCount}곳)`
             }
           </h2>
-          <p class="section-desc">
+          <p class="section-desc" style="margin:0;">
             ${
               isEn
-                ? 'Browse 6 regional groups below or search by spot name. Green dots indicate live video streams; gray dots show live KMA weather & wind.'
-                : '6개 지역·유형 그룹별로 접혀 있어 빠르게 찾을 수 있습니다. 초록 점은 실시간 LIVE 영상, 회색 점은 기상청 실황·풍속 거점입니다.'
+                ? 'Search all Gangwon, Jeju, Busan, Seoul & dark-sky spots on the dedicated directory page, or compare highway corridors.'
+                : '긴 130곳 목록은 전용 전체 거점 페이지(/spots/)에서 지역·검색·LIVE 필터로 빠르게 찾을 수 있습니다.'
             }
           </p>
         </div>
-      </div>
-
-      <div class="hub-controls-bar" role="region" aria-label="${
-        isEn ? 'Directory search and filters' : '거점 목록 검색 및 필터'
-      }">
-        <label class="hub-search-wrap">
-          <span class="hub-search-icon" aria-hidden="true">🔍</span>
-          <input
-            id="hub-search-input"
-            type="search"
-            class="hub-search-input"
-            placeholder="${
-              isEn
-                ? 'Quick search spots (e.g. Haeundae, Hallasan, Daegwallyeong)...'
-                : '거점명·지역 검색 (예: 대관령, 해운대, 용평)...'
-            }"
-            autocomplete="off"
-          />
-        </label>
-        <div class="hub-controls-actions">
-          <button
-            id="hub-live-only-btn"
-            type="button"
-            class="hub-ctrl-btn"
-            aria-pressed="false"
-          >
-            <span class="hub-status-dot hub-status-dot--live" aria-hidden="true"></span>
-            <span>${isEn ? 'LIVE Only' : 'LIVE 영상만 보기'}</span>
-          </button>
-          <button
-            id="hub-toggle-all-btn"
-            type="button"
-            class="hub-ctrl-btn"
-            data-expanded="0"
-          >
-            ${isEn ? 'Expand All' : '모두 펼치기'}
-          </button>
+        <div class="hub-directory-cta-actions">
+          <a class="btn btn-primary" href="${isEn ? '/en/spots/' : '/spots/'}">📋 ${
+            isEn ? `Open All ${totalCount} Spots →` : `전체 거점 목록 (${totalCount}곳) →`
+          }</a>
+          <a class="btn btn-outline" href="${isEn ? '/en/routes/' : '/routes/'}">🛣️ ${
+            isEn ? 'Route CCTVs' : '구간별 CCTV'
+          }</a>
+          <a class="btn btn-outline" href="${isEn ? '/en/favorites/' : '/favorites/'}">★ ${
+            isEn ? 'My Favorites' : '즐겨찾기'
+          }</a>
         </div>
       </div>
-
-      <div id="hub-accordion-list" class="hub-accordion-list">
-        ${groupedAccordionsHtml}
-      </div>
-      <p id="hub-search-empty" class="hub-search-empty" hidden>
-        ${
-          isEn
-            ? 'No matching spots found. Try another keyword or clear the LIVE filter.'
-            : '일치하는 거점이 없습니다. 다른 검색어를 입력하거나 LIVE 필터를 해제해 보세요.'
-        }
-      </p>
     </section>
   </main>`;
 
@@ -821,6 +756,7 @@ export function renderMapPage({
     jsonLd,
     extraHead,
     onlineCount,
+    liveCount: liveCctvCount,
     totalCount,
     switchLangHref: isEn ? '/' : '/en/',
     adsenseClientId,

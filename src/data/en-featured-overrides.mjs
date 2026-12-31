@@ -132,7 +132,7 @@ export const EN_FEATURED_OVERRIDES = {
     regionEn: 'Gangwon',
     bestSeasonEn: 'Year-round (Seoraksan, Sokcho & Yangyang Hub)',
   },
-  '115115': {
+  'seoul-yangyang-inje-yangyang-tunnel-115': {
     isFeaturedEn: true,
     titleEn: 'Seoul–Yangyang Expy Inje–Yangyang Tunnel (11 km Tunnel)',
     subRegionEn: 'Yangyang, Gangwon',

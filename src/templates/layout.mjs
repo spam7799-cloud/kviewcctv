@@ -31,6 +31,7 @@ export function renderLayout({
   jsonLd = null,
   extraHead = '',
   onlineCount = 0,
+  liveCount = null,
   totalCount = 0,
   switchLangHref = '/en/',
   extraLangLinks = [],
@@ -48,11 +49,40 @@ export function renderLayout({
     : 'Kviewmap';
   const homeHref = isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/' : '/';
   const switchLabel = isZhTw ? 'EN' : isEn ? '한국어' : 'EN';
+  const effectiveLive = liveCount !== null && liveCount !== undefined ? liveCount : onlineCount;
   const liveLabel = isZhTw
-    ? `${onlineCount} 處即時觀測中`
+    ? `LIVE ${effectiveLive} / 共 ${totalCount} 處`
     : isEn
-      ? `${onlineCount}/${totalCount} Online`
-      : `실시간 온라인 ${onlineCount}/${totalCount}`;
+      ? `LIVE ${effectiveLive} / ${totalCount}`
+      : `LIVE ${effectiveLive} / 전체 ${totalCount}`;
+
+  const navItems = isZhTw
+    ? [
+        { label: '地圖', href: '/?lang=zh-TW&region=busan' },
+        { label: '今日推薦', href: '/stargazing/' },
+        { label: '攻略', href: '/zh-tw/guide/busan-live-weather-guide/' },
+        { label: '我的最愛', href: '/favorites/' },
+      ]
+    : isEn
+      ? [
+          { label: 'Map', href: '/en/#map' },
+          { label: "Today's Picks", href: '/en/#today-picks' },
+          { label: 'Guides', href: '/en/guide/' },
+          { label: 'Favorites', href: '/en/favorites/' },
+        ]
+      : [
+          { label: '지도', href: '/#map' },
+          { label: '오늘의 추천', href: '/#today-picks' },
+          { label: '가이드', href: '/guide/' },
+          { label: '즐겨찾기', href: '/favorites/' },
+        ];
+
+  const primaryNavHtml = navItems
+    .map(
+      (item) =>
+        `<a class="site-nav-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`
+    )
+    .join('');
 
   const extraLangHtml = (extraLangLinks || [])
     .map(
@@ -124,10 +154,10 @@ export function renderLayout({
         ${renderBrandLogoSvg(30)}
         <span>${escapeHtml(brandName)}</span>
       </a>
+      <nav class="site-primary-nav" aria-label="${isZhTw ? '主選單' : isEn ? 'Primary Navigation' : '주요 메뉴'}">
+        ${primaryNavHtml}
+      </nav>
       <div class="header-meta">
-        <a class="header-guide-link" href="${
-          isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/guide/' : '/guide/'
-        }">${isZhTw ? '釜山攻略' : isEn ? 'Guides' : '가이드'}</a>
         <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(
           liveLabel
         )}</span>
@@ -153,6 +183,10 @@ export function renderLayout({
         }
       </div>
       <nav class="footer-links" aria-label="${isZhTw ? '網站資訊' : isEn ? 'Site information' : '사이트 안내'}">
+        <a href="${isEn ? '/en/spots/' : '/spots/'}">${isZhTw ? '全部景點列表' : isEn ? 'All Spots' : '전체 거점 목록'}</a>
+        <a href="${isEn ? '/en/stargazing/' : '/stargazing/'}">${isZhTw ? '今晚觀星排行' : isEn ? 'Stargazing Rank' : '오늘 밤 별보기 순위'}</a>
+        <a href="${isEn ? '/en/routes/' : '/routes/'}">${isZhTw ? '路線 CCTV 總覽' : isEn ? 'Route CCTVs' : '구간별 CCTV'}</a>
+        <a href="${isEn ? '/en/favorites/' : '/favorites/'}">${isZhTw ? '我的最愛' : isEn ? 'Favorites' : '즐겨찾기'}</a>
         <a href="${isZhTw ? '/zh-tw/guide/busan-live-weather-guide/' : isEn ? '/en/guide/' : '/guide/'}">${isZhTw ? '釜山攻略' : isEn ? 'Guides' : '가이드'}</a>
         <a href="${isZhTw ? '/en/about/' : isEn ? '/en/about/' : '/about/'}">${isZhTw ? '關於我們' : isEn ? 'About & Sources' : '서비스 소개'}</a>
         <a href="${isZhTw ? '/en/privacy/' : isEn ? '/en/privacy/' : '/privacy/'}">${isZhTw ? '隱私權政策' : isEn ? 'Privacy Policy' : '개인정보처리방침'}</a>
@@ -176,6 +210,7 @@ export function renderLayout({
       </div>
     </div>
   </footer>
+  <script src="/assets/favorites.js?v=${ASSET_VERSION}" defer></script>
   ${extraScripts}
 </body>
 </html>

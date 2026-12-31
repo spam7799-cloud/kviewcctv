@@ -27,6 +27,19 @@ import {
 import { EN_FEATURED_OVERRIDES } from '../src/data/en-featured-overrides.mjs';
 import { ZH_TW_BUSAN_GUIDE, ZH_TW_BUSAN_SPOTS } from '../src/data/zh-tw-busan.mjs';
 import { renderZhTwBusanGuidePage, renderZhTwCamPage } from '../src/templates/zh-tw-pages.mjs';
+import {
+  computeSiteCounts,
+  isLiveCamera,
+  LEGACY_EN_NUMERIC_SLUGS,
+  LEGACY_NUMERIC_SLUG_MAP,
+  resolveCanonicalSlug,
+} from '../src/lib/spot-utils.mjs';
+import {
+  renderFavoritesPage,
+  renderRoutesPage,
+  renderSpotsDirectoryPage,
+  renderStargazingRankPage,
+} from '../src/templates/feature-pages.mjs';
 
 const INFO_PAGE_KEYS = ['about', 'privacy', 'terms'];
 
@@ -86,6 +99,19 @@ function buildSitemapXml(cameras, lastmod) {
       { hreflang: 'x-default', href: `${SITE_URL}/` },
     ],
   });
+
+  // 신규 기능 허브 페이지 (/spots/, /stargazing/, /routes/, KO & EN)
+  for (const key of ['spots', 'stargazing', 'routes']) {
+    const koUrl = `${SITE_URL}/${key}/`;
+    const enUrl = `${SITE_URL}/en/${key}/`;
+    const alts = [
+      { hreflang: 'ko', href: koUrl },
+      { hreflang: 'en', href: enUrl },
+      { hreflang: 'x-default', href: koUrl },
+    ];
+    urls.push({ loc: koUrl, lastmod, changefreq: 'hourly', priority: '0.85', alternates: alts });
+    urls.push({ loc: enUrl, lastmod, changefreq: 'hourly', priority: '0.85', alternates: alts });
+  }
 
   // 가이드 허브 및 5개 가이드 페이지 (KO & EN)
   const guideHubKo = `${SITE_URL}/guide/`;
@@ -240,10 +266,14 @@ async function main() {
     console.warn('[build] data/affiliates.json이 없어 제휴 슬롯 비활성 상태로 빌드합니다.');
   }
 
-  // 각 카메라에 영문 확장 오버라이드 + 최종 표시 유형(displayKind) 및 헬스 상태(liveHealthStatus) 결합
+  // 각 카메라에 숫자 ID 슬러그 변환 + 영문 확장 오버라이드 + 최종 표시 유형(displayKind) 및 헬스 상태 결합
   const enrichedCameras = cameras.map((rawCam) => {
-    const enOverride = EN_FEATURED_OVERRIDES[rawCam.slug] || null;
-    const cam = enOverride ? { ...rawCam, ...enOverride } : rawCam;
+    const canonicalSlug = resolveCanonicalSlug(rawCam.slug);
+    const legacySlug = canonicalSlug !== rawCam.slug ? rawCam.slug : undefined;
+    const enOverride = EN_FEATURED_OVERRIDES[canonicalSlug] || EN_FEATURED_OVERRIDES[rawCam.slug] || null;
+    const cam = enOverride
+      ? { ...rawCam, ...enOverride, slug: canonicalSlug, ...(legacySlug ? { legacySlug } : {}) }
+      : { ...rawCam, slug: canonicalSlug, ...(legacySlug ? { legacySlug } : {}) };
     const kind =
       cam.sourceKind ||
       (cam.sourceType === 'hls'
@@ -278,8 +308,9 @@ async function main() {
     };
   });
 
-  const onlineCount = enrichedCameras.filter((c) => c.status === 'online').length;
-  const totalCount = enrichedCameras.length;
+  const siteCounts = computeSiteCounts(enrichedCameras);
+  const { onlineCount, totalCount, liveVideoCount: liveCount } = siteCounts;
+  const liveOnlineCameras = enrichedCameras.filter((c) => isLiveCamera(c));
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await ensureDir(path.join(DIST_DIR, 'assets'));
@@ -289,6 +320,7 @@ async function main() {
   await fs.copyFile(path.join(SRC_DIR, 'styles', 'main.css'), path.join(DIST_DIR, 'assets', 'main.css'));
   await fs.copyFile(path.join(SRC_DIR, 'client', 'map-app.js'), path.join(DIST_DIR, 'assets', 'map-app.js'));
   await fs.copyFile(path.join(SRC_DIR, 'client', 'cam-player.js'), path.join(DIST_DIR, 'assets', 'cam-player.js'));
+  await fs.copyFile(path.join(SRC_DIR, 'client', 'favorites.js'), path.join(DIST_DIR, 'assets', 'favorites.js'));
   await fs.copyFile(
     path.join(SRC_DIR, 'assets', 'gangwon-cartoon-map.svg'),
     path.join(DIST_DIR, 'assets', 'gangwon-cartoon-map.svg')
@@ -349,6 +381,7 @@ async function main() {
       lang: 'ko',
       cameras: enrichedCameras,
       weatherById,
+      weatherUpdatedAt: weatherPayload.updatedAt,
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
       adsenseClientId: ADSENSE_CLIENT_ID,
@@ -362,12 +395,59 @@ async function main() {
       lang: 'en',
       cameras: enrichedCameras,
       weatherById,
+      weatherUpdatedAt: weatherPayload.updatedAt,
       siteUrl: SITE_URL,
       vworldApiKey: VWORLD_API_KEY,
       adsenseClientId: ADSENSE_CLIENT_ID,
       enableAffiliate: ENABLE_AFFILIATE,
     })
   );
+
+  // 1-B. v2.0 전용 기능 페이지 4종 (KO & EN: /spots/, /stargazing/, /favorites/, /routes/)
+  for (const l of ['ko', 'en']) {
+    const prefix = l === 'en' ? 'en/' : '';
+    await writeHtml(
+      `${prefix}spots/index.html`,
+      renderSpotsDirectoryPage({
+        lang: l,
+        cameras: enrichedCameras,
+        weatherById,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    await writeHtml(
+      `${prefix}stargazing/index.html`,
+      renderStargazingRankPage({
+        lang: l,
+        cameras: enrichedCameras,
+        weatherById,
+        updatedAt: weatherPayload.updatedAt,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    await writeHtml(
+      `${prefix}favorites/index.html`,
+      renderFavoritesPage({
+        lang: l,
+        cameras: enrichedCameras,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+    await writeHtml(
+      `${prefix}routes/index.html`,
+      renderRoutesPage({
+        lang: l,
+        cameras: enrichedCameras,
+        weatherById,
+        updatedAt: weatherPayload.updatedAt,
+        siteUrl: SITE_URL,
+        adsenseClientId: ADSENSE_CLIENT_ID,
+      })
+    );
+  }
 
   // 2. 거점별 정적 SEO 페이지 (KO 전체 / EN 핵심 명소만)
   let koPages = 0;
@@ -396,6 +476,7 @@ async function main() {
 
   for (const cam of enrichedCameras) {
     const nearest = findNearestCameras(cam, enrichedCameras, 4);
+    const nearestLive = findNearestCameras(cam, liveOnlineCameras, 3);
     const recommendedSpots = pickRecommendedSpots(cam, enrichedCameras, weatherById, 3);
     const weather = weatherById[cam.id] || null;
 
@@ -406,9 +487,12 @@ async function main() {
         cam,
         weather,
         nearestCameras: nearest,
+        nearestLiveCameras: nearestLive,
         recommendedSpots,
         weatherById,
+        weatherUpdatedAt: weatherPayload.updatedAt,
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -420,6 +504,11 @@ async function main() {
 
     if (cam.isFeaturedEn) {
       const nearestEn = findNearestCameras(cam, enFeaturedCameras, 4);
+      const nearestLiveEn = findNearestCameras(
+        cam,
+        liveOnlineCameras.filter((c) => c.isFeaturedEn),
+        3
+      );
       const recommendedEn = pickRecommendedSpots(cam, enFeaturedCameras, weatherById, 3);
       await writeHtml(
         `en/cam/${cam.slug}/index.html`,
@@ -428,9 +517,12 @@ async function main() {
           cam,
           weather,
           nearestCameras: nearestEn,
+          nearestLiveCameras: nearestLiveEn.length ? nearestLiveEn : nearestLive,
           recommendedSpots: recommendedEn,
           weatherById,
+          weatherUpdatedAt: weatherPayload.updatedAt,
           onlineCount,
+          liveCount,
           totalCount,
           siteUrl: SITE_URL,
           adsenseClientId: ADSENSE_CLIENT_ID,
@@ -475,6 +567,7 @@ async function main() {
         cameras: enrichedCameras,
         weatherById,
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -489,6 +582,7 @@ async function main() {
         cameras: enrichedCameras,
         weatherById,
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -509,6 +603,7 @@ async function main() {
         busanCameras,
         weatherById,
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -540,6 +635,7 @@ async function main() {
         pageKey,
         lang: 'ko',
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -551,6 +647,7 @@ async function main() {
         pageKey,
         lang: 'en',
         onlineCount,
+        liveCount,
         totalCount,
         siteUrl: SITE_URL,
         adsenseClientId: ADSENSE_CLIENT_ID,
@@ -577,10 +674,21 @@ async function main() {
     })
   );
 
-  // 4. sitemap.xml, robots.txt & Cloudflare _headers (정적 자산 장기 캐시)
+  // 4. sitemap.xml, robots.txt, _redirects (숫자 ID 301) & Cloudflare _headers
   const lastmod = weatherPayload.updatedAt || new Date().toISOString();
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), buildSitemapXml(enrichedCameras, lastmod), 'utf8');
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
+
+  const redirectLines = ['# Legacy numeric-only camera slugs -> descriptive slugs (301)'];
+  for (const [oldSlug, newSlug] of Object.entries(LEGACY_NUMERIC_SLUG_MAP)) {
+    redirectLines.push(`/cam/${oldSlug} /cam/${newSlug}/ 301`);
+    redirectLines.push(`/cam/${oldSlug}/ /cam/${newSlug}/ 301`);
+    if (LEGACY_EN_NUMERIC_SLUGS.has(oldSlug)) {
+      redirectLines.push(`/en/cam/${oldSlug} /en/cam/${newSlug}/ 301`);
+      redirectLines.push(`/en/cam/${oldSlug}/ /en/cam/${newSlug}/ 301`);
+    }
+  }
+  await fs.writeFile(path.join(DIST_DIR, '_redirects'), `${redirectLines.join('\n')}\n`, 'utf8');
   await fs.writeFile(
     path.join(DIST_DIR, '_headers'),
     [

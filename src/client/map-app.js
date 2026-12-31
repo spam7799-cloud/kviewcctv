@@ -628,6 +628,7 @@
     showCoverageOnHover: false,
     spiderfyOnMaxZoom: true,
     chunkedLoading: true,
+    removeOutsideVisibleBounds: true,
     iconCreateFunction: (cluster) => {
       const count = cluster.getChildCount();
       return L.divIcon({
@@ -1948,13 +1949,18 @@
         cam.category
       )} ${escapeHtml(TEXT[cam.category] || cam.category)}</span> <span>${escapeHtml(
         region
-      )}</span> ${elevText} <a class="drawer-top-cta" href="${escapeHtml(detailHref)}">${
+      )}</span> ${elevText} <button type="button" class="fav-toggle-btn" data-fav-slug="${escapeHtml(
+        cam.slug
+      )}" data-fav-lang="${isEn ? 'en' : 'ko'}" aria-pressed="false">${
+        isEn ? '☆ Save Spot' : '☆ 즐겨찾기'
+      }</button> <a class="drawer-top-cta" href="${escapeHtml(detailHref)}">${
         isZh
           ? '查看完整預報與旅遊重點 →'
           : isEn
             ? 'View Full Forecast & Local Tips →'
             : '상세 예보 · 현장 방문 팁 보기 →'
       }</a>`;
+      window.KviewmapFavorites?.sync?.();
     }
 
     if (drawerWeather) {
@@ -2463,7 +2469,97 @@
     }
   }
 
-  // 초기 데이터 로드 (기상·헬스체크 파일이 일시 실패해도 130개 지도 마커와 영상은 정상 렌더링)
+  // 홈 상단 네비게이션 '지도' 링크, 검색창, 4개 카테고리 퀵 버튼 연동
+  document.querySelectorAll('[data-hero-open-map]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      enterMapView();
+    });
+  });
+
+  const heroSearchForm = document.getElementById('hero-search-form');
+  const heroSearchInput = document.getElementById('hero-search-input');
+  heroSearchForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = String(heroSearchInput?.value || '').trim().toLowerCase();
+    enterMapView();
+    if (!q || !allCameras.length) return;
+    const match = allCameras.find((c) => {
+      const hay = `${c.titleKo || ''} ${c.titleEn || ''} ${c.subRegion || ''} ${c.subRegionEn || ''} ${c.region || ''} ${c.slug || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (match) {
+      map.flyTo([match.lat, match.lng], 12, { duration: 0.5 });
+      setTimeout(() => openDrawer(match), 280);
+    } else {
+      showToast(
+        isEn
+          ? `No exact match for "${q}". Explore the map or All Spots page.`
+          : `"${q}"와 일치하는 거점을 찾지 못했습니다. 지도나 전체 목록에서 찾아보세요.`
+      );
+    }
+  });
+
+  document.querySelectorAll('[data-hero-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-hero-cat') || 'all';
+      enterMapView();
+      if (cat === 'stargazing') {
+        activeCategory = 'all';
+        activeKind = 'all';
+        switchToTile('stargazing');
+        renderMarkers();
+        return;
+      }
+      activeCategory = cat;
+      document
+        .querySelectorAll('[data-category-chip]')
+        .forEach((el) => el.classList.toggle('is-active', el.getAttribute('data-category-chip') === cat));
+      yieldToNextPaint(renderMarkers);
+    });
+  });
+
+  // localStorage 마지막 정상 스냅샷 캐시 (네트워크 장애·타임아웃 시 빈 화면 방지)
+  const LAST_GOOD_CACHE_KEY = 'kviewmap_last_good_cache_v1';
+
+  function formatCacheTime(isoStr) {
+    const d = new Date(isoStr || Date.now());
+    if (Number.isNaN(d.getTime())) return '';
+    const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+    const yyyy = kst.getUTCFullYear();
+    const mm = String(kst.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(kst.getUTCDate()).padStart(2, '0');
+    const hh = String(kst.getUTCHours()).padStart(2, '0');
+    const min = String(kst.getUTCMinutes()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+  }
+
+  function saveLastGoodCache(cameras, weatherObj) {
+    try {
+      const payload = {
+        savedAt: new Date().toISOString(),
+        cameras,
+        weatherMap: weatherObj || {},
+      };
+      localStorage.setItem(LAST_GOOD_CACHE_KEY, JSON.stringify(payload));
+    } catch {
+      // 사생활 보호 모드 또는 용량 제한 시 조용히 무시
+    }
+  }
+
+  function loadLastGoodCache() {
+    try {
+      const raw = localStorage.getItem(LAST_GOOD_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.cameras) || !parsed.cameras.length) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  // 초기 데이터 로드 (기상·헬스체크 실패 시에도 마커 유지 + 전체 장애 시 localStorage 마지막 캐시로 폴백)
   async function init() {
     try {
       const [camRes, weatherRes, healthRes, affRes] = await Promise.all([
@@ -2493,6 +2589,7 @@
       if (affRes && affRes.ok) {
         affiliatesData = await affRes.json();
       }
+      saveLastGoodCache(allCameras, weatherMap);
       renderMarkers();
       // 2시간 엣지 캐시된 최신 ITS HLS 토큰을 백그라운드로 즉시 병합
       applyFreshItsTokens();
@@ -2533,7 +2630,20 @@
       syncBusanDetailOverlay();
     } catch (err) {
       console.error('Failed to load CCTV data:', err);
-      showToast(isEn ? 'Failed to load camera data.' : '카메라 데이터를 불러오지 못했습니다.');
+      const cached = loadLastGoodCache();
+      if (cached) {
+        allCameras = cached.cameras;
+        weatherMap = cached.weatherMap || {};
+        renderMarkers();
+        const ts = formatCacheTime(cached.savedAt);
+        showToast(
+          isEn
+            ? `Live update failed — showing last cached data (${ts})`
+            : `실시간 연결 지연 — 마지막 캐시 기준 (${ts})으로 표시 중입니다.`
+        );
+      } else {
+        showToast(isEn ? 'Failed to load camera data.' : '카메라 데이터를 불러오지 못했습니다.');
+      }
     }
   }
 
