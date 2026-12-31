@@ -4,6 +4,21 @@
 
 ---
 
+## [v0.9.5] - 2026-12-31 (신정 해돋이 대비 도로 CCTV 77대 토큰 긴급 갱신 및 Worker 3권역 분할 최적화)
+
+### [안정성·긴급 복구]
+- **도로 CCTV 77대 HLS 401 만료 긴급 복구** (`data/cameras.json`):
+  - 해외 엣지 타임아웃으로 `static-fallback` 전환 시 만료된 정적 토큰(HTTP 401)이 내려가던 문제를 해소하기 위해 국내에서 `npm run collect`로 전체 77대 ITS HLS 스트림 토큰을 최신화 (`77/77 HTTP 200` 검증)
+- **Cloudflare Worker `/api/live-streams` 3권역 분할 조회** (`src/worker/index.js`):
+  - `ex` 전국 단일 조회(4,700+건 대용량)로 인해 해외 엣지(`HKG`/`NRT`)에서 15초 타임아웃이 발생하던 문제를 강원·서울·부산 3개 소형 바운딩 박스 + 강원 국도 1개 병렬 조회(타임아웃 20초)로 경량화
+- **신정 해돋이 트래픽 폴백 PR #7 통합 반영** (`src/client/cam-player.js`, `src/client/map-app.js`):
+  - 상세 페이지 `/api/live-streams` 4초 타임아웃, iOS Safari 네이티브 HLS `video.onerror` 폴백, 지도 `weather.json` 실패 격리 포함
+
+### [변경된 주요 파일]
+- `src/worker/index.js`, `data/cameras.json`, `src/client/cam-player.js`, `src/client/map-app.js`, `CHANGELOG.md`
+
+---
+
 ## [fix/sunrise-health-check] - 2026-12-30 (신정 해돋이 트래픽 대비 API 지연·실패 폴백 보강)
 
 ### [안정성·폴백]

@@ -7,42 +7,35 @@
  */
 
 const CACHE_TTL_SEC = 7200; // 2시간
-const KOREA_BBOX = {
-  minX: '126.0',
-  maxX: '129.6',
-  minY: '33.0',
-  maxY: '38.6',
-};
 
-// 국도(type=its)는 전국 요청 시 응답량이 커서 해외 엣지 타임아웃이 발생하므로 강원 집중 범위로 조회
-const GANGWON_ITS_BBOX = {
-  minX: '127.2',
-  maxX: '129.4',
-  minY: '37.0',
-  maxY: '38.6',
-};
+// 전국 단일 조회(ex 4,700+건)는 해외 엣지에서 타임아웃 위험이 커 실제 운영 중인 3대 권역(강원·서울·부산)으로 분할 조회
+const ITS_REGION_QUERIES = [
+  { id: 'ex-gangwon', roadType: 'ex', minX: '127.2', maxX: '129.4', minY: '37.0', maxY: '38.6' },
+  { id: 'ex-seoul', roadType: 'ex', minX: '126.6', maxX: '127.35', minY: '37.35', maxY: '37.78' },
+  { id: 'ex-busan', roadType: 'ex', minX: '128.8', maxX: '129.38', minY: '35.0', maxY: '35.38' },
+  { id: 'its-gangwon', roadType: 'its', minX: '127.2', maxX: '129.4', minY: '37.0', maxY: '38.6' },
+];
 
 async function fetchItsMap(apiKey, allowedNames = null) {
   const byName = {};
   const errors = [];
 
   await Promise.all(
-    ['ex', 'its'].map(async (roadType) => {
-      const bbox = roadType === 'its' ? GANGWON_ITS_BBOX : KOREA_BBOX;
+    ITS_REGION_QUERIES.map(async (q) => {
       const params = new URLSearchParams({
         apiKey,
-        type: roadType,
+        type: q.roadType,
         cctvType: '4',
-        minX: bbox.minX,
-        maxX: bbox.maxX,
-        minY: bbox.minY,
-        maxY: bbox.maxY,
+        minX: q.minX,
+        maxX: q.maxX,
+        minY: q.minY,
+        maxY: q.maxY,
         getType: 'json',
       });
 
       const endpoint = `https://openapi.its.go.kr:9443/cctvInfo?${params.toString()}`;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timer = setTimeout(() => controller.abort(), 20000);
       try {
         const res = await fetch(endpoint, {
           signal: controller.signal,
@@ -50,7 +43,7 @@ async function fetchItsMap(apiKey, allowedNames = null) {
         });
         clearTimeout(timer);
         if (!res.ok) {
-          errors.push(`${roadType}:http-${res.status}`);
+          errors.push(`${q.id}:http-${res.status}`);
           return;
         }
         const payload = await res.json();
@@ -66,7 +59,7 @@ async function fetchItsMap(apiKey, allowedNames = null) {
         }
       } catch (err) {
         clearTimeout(timer);
-        errors.push(`${roadType}:${err?.name || 'error'}:${err?.message || ''}`);
+        errors.push(`${q.id}:${err?.name || 'error'}:${err?.message || ''}`);
       }
     })
   );
