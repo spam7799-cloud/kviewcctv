@@ -2426,9 +2426,20 @@
     return cam.titleKo || null;
   }
 
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function applyFreshItsTokens() {
     try {
-      const res = await fetch('/api/live-streams');
+      const res = await fetchWithTimeout('/api/live-streams', {}, 8000);
       if (!res.ok) return;
       const payload = await res.json();
       const byName = payload?.byName;
@@ -2452,18 +2463,29 @@
     }
   }
 
-  // 초기 데이터 로드
+  // 초기 데이터 로드 (기상·헬스체크 파일이 일시 실패해도 130개 지도 마커와 영상은 정상 렌더링)
   async function init() {
     try {
       const [camRes, weatherRes, healthRes, affRes] = await Promise.all([
-        fetch('/data/cameras.json', { cache: 'no-cache' }),
-        fetch('/data/weather.json', { cache: 'no-cache' }),
-        fetch('/data/health-status.json', { cache: 'no-cache' }).catch(() => null),
-        fetch('/data/affiliates.json', { cache: 'no-cache' }).catch(() => null),
+        fetchWithTimeout('/data/cameras.json', { cache: 'no-cache' }, 10000),
+        fetchWithTimeout('/data/weather.json', { cache: 'no-cache' }, 10000).catch(() => null),
+        fetchWithTimeout('/data/health-status.json', { cache: 'no-cache' }, 8000).catch(() => null),
+        fetchWithTimeout('/data/affiliates.json', { cache: 'no-cache' }, 8000).catch(() => null),
       ]);
+      if (!camRes || !camRes.ok) {
+        throw new Error(`cameras.json HTTP ${camRes?.status || 'network'}`);
+      }
       allCameras = await camRes.json();
-      const weatherPayload = await weatherRes.json();
-      weatherMap = weatherPayload?.byCameraId || {};
+      if (weatherRes && weatherRes.ok) {
+        try {
+          const weatherPayload = await weatherRes.json();
+          weatherMap = weatherPayload?.byCameraId || {};
+        } catch {
+          weatherMap = {};
+        }
+      } else {
+        weatherMap = {};
+      }
       if (healthRes && healthRes.ok) {
         const hsPayload = await healthRes.json();
         healthStatusMap = hsPayload?.byId || {};

@@ -4,6 +4,20 @@
 
 ---
 
+## [fix/sunrise-health-check] - 2026-12-30 (신정 해돋이 트래픽 대비 API 지연·실패 폴백 보강)
+
+### [안정성·폴백]
+- **상세 페이지 실시간 스트림 연결 블로킹 및 iOS Safari 폴백 보강** (`src/client/cam-player.js`):
+  - `/api/live-streams` 조회에 `4초` `AbortController` 타임아웃을 적용해 ITS 상류 지연 시에도 기존 `streamUrl`로 즉시 HLS 재생이 시작되도록 개선
+  - iOS Safari 네이티브 HLS(`application/vnd.apple.mpegurl`) 경로에 `video.onerror` 폴백 핸들러를 연결해 스트림 오류 시 재시도·공식 출처 버튼이 정상 노출되도록 보강
+- **지도 초기 로딩 시 기상 데이터 실패 격리 및 타임아웃 적용** (`src/client/map-app.js`):
+  - `weather.json` 일시 실패 시 예외가 전파되어 130개 CCTV 마커 전체가 비어 보이던 리스크를 차단하고, `cameras.json`·`/api/live-streams` 요청에 `fetchWithTimeout`(8~10초) 적용
+
+### [변경된 주요 파일]
+- `src/client/cam-player.js`, `src/client/map-app.js`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.4] - 2026-12-29 (배포 직후 기상 갱신 오탐 방지 및 `/favicon.ico` 404 제거)
 
 ### [안정성·운영]
