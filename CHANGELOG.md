@@ -4,6 +4,40 @@
 
 ---
 
+## [v2.0.0-pr] - 2026-12-31 (`feat/kviewmap-v2-ux` PR — 비수익화 UX · 신뢰성 · 무료 핵심 기능 개편)
+
+### [Phase 1: 신뢰성 · 단일 소스화 · 301 슬러그]
+- **거점 수·LIVE 수 단일 집계** (`src/lib/spot-utils.mjs`, `scripts/build.mjs`, `src/templates/layout.mjs`):
+  - 홈·헤더·전체 목록·상세·가이드 등 모든 페이지(KO/EN/ZH-TW)가 `computeSiteCounts()` 단일 헬퍼에서 계산된 동일한 거점 수·LIVE 수를 표시하도록 통합
+- **별보기 점수 공식 투명화 & 한 줄 결론 단일 판정** (`src/lib/spot-utils.mjs`, `src/templates/cam-page.mjs`):
+  - `구름량 45% + 빛공해(Bortle) 25% + 달 밝기 20% + 습도·풍속 10% (강수 감점)` 계산 가중치를 UI에 공개하고, 점수와 한 줄 결론이 항상 동일한 판정 함수(`evaluateSpotVerdict`)에서 생성되도록 통일
+- **LIVE 배지 판정과 영상 Click-to-Load 분리** (`src/client/cam-player.js`, `src/templates/cam-page.mjs`):
+  - 상세 페이지 자동재생을 제거해 사용자가 누른 뒤 로드(Click-to-Load)하도록 전환하고, 영상 미제공/오프라인 거점은 `영상 없음` 표시와 함께 **가장 가까운 정상 LIVE CCTV 3곳**을 자동 노출
+  - 모든 기상·영상 카드에 출처·갱신 시각(KST)과 도로 참고용 면책 문구 일관 적용
+- **숫자 ID 전용 슬러그 13개 설명형 전환 & 301 리다이렉트** (`src/lib/spot-utils.mjs`, `src/worker/index.js`, `dist/_redirects`):
+  - 기존 설명형 슬러그 117개는 그대로 보존하고, 숫자 ID만 쓰이던 13개 경로(`/cam/1/` ~ `/cam/4-2/`, `/en/cam/115115/`)만 설명형 슬러그로 전환하고 Worker + `_redirects` 301 영구 리다이렉트 적용
+
+### [Phase 2: 화면 구조 개편 · 무료 핵심 기능 3종]
+- **4항목 상단 네비게이션 & 홈 개편** (`src/templates/layout.mjs`, `src/templates/map-page.mjs`):
+  - 상단 메뉴를 **`지도 · 오늘의 추천 · 가이드 · 즐겨찾기`** 4개 핵심 항목으로 단순화하고, 긴 130곳 전체 목록은 전용 `/spots/`(`/en/spots/`) 페이지로 분리
+  - 홈 상단에 검색창 + 4개 카테고리 퀵 버튼(`도로/별보기/해변/스키`), 중단 시즌 배너 1개 + **`오늘의 추천 3곳`** 배치, 모바일(390px)에서는 지도 스타일 전환을 1개 팝오버 버튼으로 압축해 지도 가림 최소화
+- **상세 페이지 5단계 순서 정리** (`src/templates/cam-page.mjs`):
+  - `결론 한 줄 → 영상(Click-to-Load) → 현재 날씨 & 별보기 5일 예보 → 주차·접근·준비물(미확인 거점은 [확인 필요] 명시) → 주변 거점 & 관련 가이드` 순으로 재구성
+- **무로그인·무DB 신규 기능 3종 추가** (`src/templates/feature-pages.mjs`, `src/client/favorites.js`, `src/data/corridors.mjs`):
+  - **`오늘 밤 별보기 순위`** (`/stargazing/`, `/en/stargazing/`): 오늘 밤 점수·최적 시간대 순위 + 선택적 내 위치 거리 계산(거부 시 안전 폴백)
+  - **`즐겨찾기`** (`/favorites/`, `/en/favorites/`): `localStorage` 기반 거점 저장/해제/목록 관리
+  - **`구간별 CCTV 모아보기`** (`/routes/`, `/en/routes/`): 영동·서울양양·동해안·고갯길/스키·부산·서울 축별 CCTV 순차 확인 MVP
+
+### [Phase 3: 성능 · 캐시 폴백 · 문서화]
+- **클라이언트 마지막 정상 캐시 폴백 & 뷰포트 마커 컬링** (`src/client/map-app.js`):
+  - `localStorage` 마지막 정상 스냅샷 저장 및 네트워크 실패 시 `"마지막 캐시 기준 (YYYY-MM-DD HH:MM)"` 안내와 함께 자동 복구, Leaflet `removeOutsideVisibleBounds: true` 적용
+- **향후 로드맵 메모 추가** (`docs/FUTURE_ROADMAP.md`): 실시간 경로 탐색 연동 및 알림 기능 보류 설계 메모 정리
+
+### [변경된 주요 파일]
+- `src/lib/spot-utils.mjs`, `src/data/corridors.mjs`, `src/templates/feature-pages.mjs`, `src/client/favorites.js`, `src/templates/layout.mjs`, `src/templates/map-page.mjs`, `src/templates/cam-page.mjs`, `src/templates/guide-page.mjs`, `src/templates/info-pages.mjs`, `src/templates/zh-tw-pages.mjs`, `src/client/cam-player.js`, `src/client/map-app.js`, `src/worker/index.js`, `src/data/en-featured-overrides.mjs`, `src/styles/main.css`, `scripts/build.mjs`, `docs/FUTURE_ROADMAP.md`, `CHANGELOG.md`
+
+---
+
 ## [v0.9.5] - 2026-12-31 (신정 해돋이 대비 도로 CCTV 77대 토큰 긴급 갱신 및 Worker 3권역 분할 최적화)
 
 ### [안정성·긴급 복구]
