@@ -8,6 +8,23 @@
 
 const CACHE_TTL_SEC = 7200; // 2시간
 
+// 숫자 ID만 쓰이던 레거시 URL → 설명형 슬러그 301 영구 리다이렉트
+const LEGACY_NUMERIC_REDIRECTS = {
+  '1': 'donghae-gujeong-1-bridge',
+  '1-2': 'yeongdong-hyeoncheon-1-bridge',
+  '4': 'jungang-wonchang-4-bridge',
+  '61': 'seoul-yangyang-seomyeon-6-tunnel',
+  '18': 'seoul-yangyang-bukbang-1-tunnel',
+  '32': 'seoul-yangyang-bukbang-3-tunnel',
+  '115115': 'seoul-yangyang-inje-yangyang-tunnel-115',
+  '2': 'donghae-songrim-2-bridge',
+  '2-2': 'donghae-gangdong-2-bridge',
+  '1-3': 'seoul-yangyang-haengchon-1-bridge',
+  '1-4': 'yeongdong-saemal-1',
+  '2-3': 'jungang-worun-2-bridge',
+  '4-2': 'jungang-geumdae-4-bridge',
+};
+
 // 전국 단일 조회(ex 4,700+건)는 해외 엣지에서 타임아웃 위험이 커 실제 운영 중인 3대 권역(강원·서울·부산)으로 분할 조회
 const ITS_REGION_QUERIES = [
   { id: 'ex-gangwon', roadType: 'ex', minX: '127.2', maxX: '129.4', minY: '37.0', maxY: '38.6' },
@@ -70,6 +87,18 @@ async function fetchItsMap(apiKey, allowedNames = null) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // 숫자 ID 레거시 경로(/cam/1/, /en/cam/115115/ 등) 301 영구 리다이렉트
+    const legacyMatch = url.pathname.match(/^\/(en\/)?cam\/([0-9]+(?:-[0-9]+)?)\/?$/);
+    if (legacyMatch) {
+      const langPrefix = legacyMatch[1] || '';
+      const oldSlug = legacyMatch[2];
+      const newSlug = LEGACY_NUMERIC_REDIRECTS[oldSlug];
+      if (newSlug) {
+        const dest = `${url.origin}/${langPrefix}cam/${newSlug}/${url.search || ''}`;
+        return Response.redirect(dest, 301);
+      }
+    }
 
     if (url.pathname === '/api/live-streams') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {

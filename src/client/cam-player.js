@@ -255,11 +255,7 @@
   }
 
   loadBtn?.addEventListener('click', startPlayback);
-
-  // 상세 페이지(단일 영상)는 진입 즉시 음소거 자동 재생 (외부 링크 전용 카메라는 제외)
-  if (playbackSupport === 'inline') {
-    startPlayback();
-  }
+  // v2.0: LIVE 배지 판정과 영상 로드를 분리 — 모바일 속도·데이터 보호를 위해 클릭 시에만 로드(Click-to-Load)
 })();
 
 /**
