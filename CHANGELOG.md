@@ -4,6 +4,19 @@
 
 ---
 
+## [v2.0.1] - 2027-01-01 (모바일 390px UI 겹침·헤더·상세 카드 잘림 긴급 수정)
+
+### [모바일 UX 수정]
+- **홈 시작화면 상단 겹침 해소** (`src/styles/main.css`): `.hero-top-bar`를 일반 플렉스 흐름(`position: relative`)으로 전환해 모바일에서 로고·언어 선택기와 요약 배지가 겹치지 않도록 수정
+- **공통 헤더 2단 정렬 정리** (`src/styles/main.css`): `.header-inner`에 `flex-wrap: wrap` 및 `.live-pill` `white-space: nowrap`을 적용해 모바일에서 `LIVE 85 / 전체 130` 배지와 4항목 네비게이션(`지도 · 오늘의 추천 · 가이드 · 즐겨찾기`)이 깔끔하게 2단 배치되도록 개선
+- **상세 페이지 우측 잘림 해결** (`src/styles/main.css`): `.detail-layout > *` 및 `.panel`에 `min-width: 0; max-width: 100%`을 적용해 모바일 390px 폭에서 카드 텍스트가 우측으로 밀려 잘리는 현상 제거
+- **지도 하단 바 위치 보정** (`src/styles/main.css`): 모바일 `.map-float-bl`을 Leaflet 크레딧 위로 올려(`bottom: 24px`) 버튼 간격과 가독성 개선
+
+### [변경된 주요 파일]
+- `src/styles/main.css`, `CHANGELOG.md`
+
+---
+
 ## [v2.0.0-pr] - 2026-12-31 (`feat/kviewmap-v2-ux` PR — 비수익화 UX · 신뢰성 · 무료 핵심 기능 개편)
 
 ### [Phase 1: 신뢰성 · 단일 소스화 · 301 슬러그]
