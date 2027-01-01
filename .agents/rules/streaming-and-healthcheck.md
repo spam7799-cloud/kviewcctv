@@ -10,3 +10,4 @@ description: Rules for Kviewmap live video playback, Click-to-Load lazy loading,
 - **표준 출처 & 약관 준수**: 모든 영상 하단에 공식 출처와 원문 링크를 언어별(KO/EN/ZH-TW)로 노출한다. `X-Frame-Options`/`CSP`로 임베드가 차단된 공공·리조트 웹캠은 우회하지 않고 외부 링크로만 연결한다.
 - **Soft-Fail 헬스체크**: HLS(`#EXTM3U` + 세그먼트), YouTube(`oEmbed 200`), 공식 웹캠 타임아웃을 경량 점검한다. 일부 스트림 장애가 빌드·배포를 중단시키지 않게 Soft-Fail 처리하고, `consecutiveFailures` 3회 연속 실패 시에만 알림을 보낸다.
 - **외부 API 캐시 폴백**: 클라이언트 기상·목록 호출 실패 시 빈 화면 대신 `localStorage` 마지막 정상 캐시와 갱신 시각을 표시한다.
+- **수동 큐레이션 보존**: `npm run collect` 실행 시 수동 등록한 YouTube 라이브·공식 웹캠·시청 길잡이(`viewerHint`) 데이터가 덮어쓰이지 않도록 보존한다.

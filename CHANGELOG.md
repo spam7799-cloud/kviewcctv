@@ -4,6 +4,17 @@
 
 ---
 
+## [v2.0.3] - 2027-01-02 (프로젝트 규칙 정합성·보안·완료 게이트 보강)
+
+### [문서/운영 규칙]
+- **`GEMINI.md` 보안·파이프라인·완료 게이트 보강** (`GEMINI.md`): 규칙 문서 내 운영자 개인 이메일 ID 문자열 제거·일반화, 2시간 GitHub Actions 자동화·`/api/live-streams` Worker 계약 보존 및 완료 전 `npm run build`·민감 키·다국어 혼입 0건 검증 기준 추가
+- **조건부 규칙 보강** (`.agents/rules/streaming-and-healthcheck.md`, `.agents/rules/release-and-seo.md`): `npm run collect` 시 수동 큐레이션 보존 규칙, 전체 색인 URL 보존 확장, 정적 HTML·CLS 방어 항목 추가 및 `description` 중복 제거
+
+### [변경된 주요 파일]
+- `GEMINI.md`, `.agents/rules/streaming-and-healthcheck.md`, `.agents/rules/release-and-seo.md`, `CHANGELOG.md`
+
+---
+
 ## [v2.0.2] - 2027-01-01 (에이전트 규칙 다이어트 및 조건부 로딩 분리)
 
 ### [문서/운영 규칙]
