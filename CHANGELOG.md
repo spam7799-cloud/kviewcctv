@@ -4,6 +4,17 @@
 
 ---
 
+## [v2.0.2] - 2027-01-01 (에이전트 규칙 다이어트 및 조건부 로딩 분리)
+
+### [문서/운영 규칙]
+- **`GEMINI.md` 경량화 및 v2.0 최신화** (`GEMINI.md`): 매 턴 상시 주입되는 프로젝트 규칙을 41줄 → 10줄 핵심 원칙(월 0원 인프라·구현 금지·보안·버전 관리)으로 압축하고 `Kviewmap` v2.0 기준으로 현행화
+- **상세 규칙 조건부 로딩 분리** (`.agents/rules/streaming-and-healthcheck.md`, `.agents/rules/release-and-seo.md`): 영상 Click-to-Load·Soft-Fail 헬스체크·캐시 폴백 규칙과 다국어 SEO·URL 보존·감시·롤백 규칙을 `trigger: model_decision` 파일로 분리해 일반 코딩 턴의 토큰 소모 절감
+
+### [변경된 주요 파일]
+- `GEMINI.md`, `.agents/rules/streaming-and-healthcheck.md`, `.agents/rules/release-and-seo.md`, `CHANGELOG.md`
+
+---
+
 ## [v2.0.1] - 2027-01-01 (모바일 390px UI 겹침·헤더·상세 카드 잘림 긴급 수정)
 
 ### [모바일 UX 수정]
